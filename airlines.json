@@ -1720,6 +1720,17 @@
         }
     },
     {
+        "name": "Chengdu Airlines",
+        "slug": "chengdu-airlines",
+        "iata": "EU",
+        "icao": "UEA",
+        "country": "CN",
+        "website": "https://www.cdal.com.cn",
+        "branding": {
+            "primary_color": "#d82128"
+        }
+    },
+    {
         "name": "China Airlines",
         "slug": "china-airlines",
         "iata": "CI",
