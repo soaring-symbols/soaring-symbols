@@ -21,7 +21,8 @@ import { LINE_DOCS, releaseLine, updateLineDocs } from './release-line.js'
 const BRANCH = 'main'
 const REMOTE = 'origin'
 // The framework packages (packages/*), released with the same version and
-// depending on exactly that version of soaring-symbols
+// depending on that version of soaring-symbols or a later patch (~), so an
+// app that installs a later one shares it
 const PACKAGES = readdirSync('packages').map((name) => `packages/${name}`)
 const RELEASE_FILES = [
     'package.json',
@@ -138,7 +139,7 @@ for (const dir of PACKAGES) {
     const file = `${dir}/package.json`
     const pkg = JSON.parse(readFileSync(file, 'utf8'))
     pkg.version = version
-    pkg.dependencies['soaring-symbols'] = version
+    pkg.dependencies['soaring-symbols'] = `~${version}`
     writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`)
 }
 // Refresh the lockfile's copy of the workspaces' versions

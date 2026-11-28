@@ -3211,7 +3211,7 @@ describe('framework packages', () => {
         }
     })
 
-    it('carry the version of soaring-symbols and depend on it exactly', () => {
+    it('carry the version of soaring-symbols and take its later patches', () => {
         for (const name of names) {
             const pkg = JSON.parse(
                 readFileSync(join(packagesDir, name, 'package.json')),
@@ -3219,7 +3219,7 @@ describe('framework packages', () => {
             assert.equal(pkg.version, root.version, name)
             assert.equal(
                 pkg.dependencies['soaring-symbols'],
-                root.version,
+                `~${root.version}`,
                 name,
             )
         }

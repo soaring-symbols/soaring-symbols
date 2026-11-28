@@ -17,11 +17,30 @@ export interface AirlineLogoProps extends Omit<
     /** Defaults to `'icon'`. */
     type?: AssetType
     variant?: AirlineLogoVariant
+    /**
+     * The page is dark, as its own theme switch says: show the file for dark
+     * backgrounds when there is one, else the one `variant` names. Unlike
+     * `variant: 'dark'`, which renders the fallback when there is none. Only
+     * where the server knows the theme; else use `lightClass` and `darkClass`.
+     */
+    dark?: boolean
+    /**
+     * Class of the color (or mono) image. With it or `darkClass`, the
+     * component renders both files and the page's CSS shows one, e.g.
+     * `dark:hidden` in Tailwind: the way to follow a theme switch on a page
+     * rendered on the server, where `dark` can't know the theme.
+     */
+    lightClass?: string
+    /** Class of the image for dark backgrounds, e.g. `hidden dark:block`. */
+    darkClass?: string
     /** The older mark introduced that year, from the airline's `history`. */
     since?: number
     /** URL of a copy of soaring-symbols' `dist/` folder; defaults to jsDelivr. */
     baseUrl?: string
-    /** Width and height, in pixels or any CSS length; defaults to 24. */
+    /**
+     * Width and height: pixels (the `width` and `height` attributes) or any
+     * CSS length (the style's); defaults to 24.
+     */
     size?: number | string
     /** Defaults to the airline's name. */
     alt?: string

@@ -32,7 +32,7 @@
     "test": "node --test test.js"
   },
   "dependencies": {
-    "soaring-symbols": "0.6.1"
+    "soaring-symbols": "~0.6.1"
   },
   "peerDependencies": {
     "svelte": ">=5"

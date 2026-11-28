@@ -63,6 +63,59 @@ describe('AirlineLogo (React)', () => {
         assert.ok(html.includes('alt=""'))
     })
 
+    it('shows the dark file with dark, else the one variant names', () => {
+        assert.ok(
+            render({ airline: 'VN', dark: true }).includes(
+                `src="${getAssetUrl('VN', 'icon', { dark: true })}"`,
+            ),
+        )
+        // dark wins over auto: no <picture> left to switch
+        assert.match(
+            render({ airline: 'VN', variant: 'auto', dark: true }),
+            /^<img /,
+        )
+        // Bamboo Airways' logo has no dark file
+        assert.ok(
+            render({ airline: 'QH', type: 'logo', dark: true }).includes(
+                `src="${getAssetUrl('QH', 'logo')}"`,
+            ),
+        )
+    })
+
+    it('renders both files with lightClass and darkClass', () => {
+        const html = render({
+            airline: 'VN',
+            className: 'logo',
+            lightClass: 'dark:hidden',
+            darkClass: 'hidden dark:block',
+        })
+        assert.equal(
+            html,
+            `<img src="${getAssetUrl('VN', 'icon')}" alt="Vietnam Airlines" width="24" height="24" loading="lazy" decoding="async" class="logo dark:hidden"/>` +
+                `<img src="${getAssetUrl('VN', 'icon', { dark: true })}" alt="Vietnam Airlines" width="24" height="24" loading="lazy" decoding="async" class="logo hidden dark:block"/>`,
+        )
+        // One image, without lightClass, when there is no dark file
+        assert.equal(
+            render({
+                airline: 'QH',
+                type: 'logo',
+                lightClass: 'dark:hidden',
+            }).match(/<img/g).length,
+            1,
+        )
+    })
+
+    it('puts a CSS length in the style, pixels in the attributes', () => {
+        const html = render({
+            airline: 'VN',
+            size: '4rem',
+            style: { opacity: 0.5 },
+        })
+        assert.ok(!html.includes('width="'))
+        assert.ok(html.includes('style="width:4rem;height:4rem;opacity:0.5"'))
+        assert.ok(render({ airline: 'VN', size: '32' }).includes('width="32"'))
+    })
+
     it('renders the fallback for an unknown airline or a missing file', () => {
         assert.equal(render({ airline: 'ZZZZ' }), '')
         assert.equal(

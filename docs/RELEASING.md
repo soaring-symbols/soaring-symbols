@@ -8,7 +8,7 @@ Patch releases go out weekly, by hand, in a week with something users see since 
 
 Pushing the tag (`git push --atomic origin main v<version>`, the maintainer's call) runs `.github/workflows/release.yml`: it publishes a GitHub release titled `v<version>` with only a compare link to the previous tag (never touching a release that already exists) and, in a job of its own, purges jsDelivr's cache of the files changed since the previous release (`scripts/purge-cdn.js`). Nothing is released automatically or on a schedule; that is not decided yet.
 
-The framework packages in `packages/` (`@soaring-symbols/react`, `/vue` and `/svelte`) go out in the same run: `scripts/release.js` sets each one's version, and its `soaring-symbols` dependency, to the new version, publishes them right after `soaring-symbols` (`npm publish --workspaces --access public`) and commits their `package.json` with the rest.
+The framework packages in `packages/` (`@soaring-symbols/react`, `/vue` and `/svelte`) go out in the same run: `scripts/release.js` sets each one's version to the new version and its `soaring-symbols` dependency to `~<version>` (that release or a later patch, so an app with a later patch installed gets one copy of the catalog), publishes them right after `soaring-symbols` (`npm publish --workspaces --access public`) and commits their `package.json` with the rest.
 
 Then release the draw.io libraries ([soaring-symbols/drawio](https://github.com/soaring-symbols/drawio)) from the version just published: `npm run release -- <version>` there publishes `@soaring-symbols/drawio` under the same version. It is done by hand for now; whether this workflow should trigger it, or a schedule there, is not decided ("Releasing automatically" in its README).
 

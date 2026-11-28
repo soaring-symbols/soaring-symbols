@@ -35,7 +35,7 @@
       "name": "@soaring-symbols/react",
       "version": "0.6.1",
       "dependencies": {
-        "soaring-symbols": "0.6.1",
+        "soaring-symbols": "~0.6.1",
       },
       "devDependencies": {
         "react": "^19.0.0",
@@ -49,7 +49,7 @@
       "name": "@soaring-symbols/svelte",
       "version": "0.6.1",
       "dependencies": {
-        "soaring-symbols": "0.6.1",
+        "soaring-symbols": "~0.6.1",
       },
       "devDependencies": {
         "svelte": "^5.0.0",
@@ -62,7 +62,7 @@
       "name": "@soaring-symbols/vue",
       "version": "0.6.1",
       "dependencies": {
-        "soaring-symbols": "0.6.1",
+        "soaring-symbols": "~0.6.1",
       },
       "devDependencies": {
         "vue": "^3.5.0",
