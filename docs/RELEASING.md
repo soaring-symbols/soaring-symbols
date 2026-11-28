@@ -10,6 +10,12 @@ Pushing the tag (`git push --atomic origin main v<version>`, the maintainer's ca
 
 The framework packages in `packages/` (`@soaring-symbols/react`, `/vue` and `/svelte`) go out in the same run: `scripts/release.js` sets each one's version to the new version and its `soaring-symbols` dependency to `~<version>` (that release or a later patch, so an app with a later patch installed gets one copy of the catalog), publishes them right after `soaring-symbols` (`npm publish --workspaces --access public`) and commits their `package.json` with the rest.
 
+They share one version with `soaring-symbols`, always, so a fix to one package is a release of all four:
+
+- A fix or an addition in any package (a framework one alone included) is a `patch` of all four, even when `soaring-symbols` itself is unchanged; its release notes say which package changed. The extensions, plugins and apps on the release line get that patch too, which is harmless when the data is the same.
+- Never give one package a version of its own, and never add a suffix such as `0.6.2-1`: npm sorts that before `0.6.2` as a prerelease, and `~0.6.2` doesn't match it.
+- A breaking change to a framework package is a `minor` of all four, which moves the extensions, plugins and apps to a new release line though the data is the same, so avoid one: add a prop and keep the old one working, deprecated in the README and the types, and remove it with the next minor release that `soaring-symbols` needs anyway.
+
 Then release the draw.io libraries ([soaring-symbols/drawio](https://github.com/soaring-symbols/drawio)) from the version just published: `npm run release -- <version>` there publishes `@soaring-symbols/drawio` under the same version. It is done by hand for now; whether this workflow should trigger it, or a schedule there, is not decided ("Releasing automatically" in its README).
 
 The release notes are written afterwards, when the maintainer asks. Start from the draft `node scripts/release-notes.js --to v<version>` prints (the commits since the previous tag, grouped into breaking changes, features, airlines and fixes) and rewrite it for readers of the package, the way the existing releases read:
