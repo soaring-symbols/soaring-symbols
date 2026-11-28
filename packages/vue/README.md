@@ -17,9 +17,7 @@ import { AirlineLogo } from '@soaring-symbols/vue'
 
 <template>
   <AirlineLogo airline="VN" />
-  <AirlineLogo airline="vietnam-airlines" type="logo" theme="system" :size="64" />
-  <!-- On a site with its own theme switch, such as Tailwind's dark class -->
-  <AirlineLogo airline="VN" theme="class" />
+  <AirlineLogo airline="vietnam-airlines" type="logo" variant="dark" :size="64" />
   <AirlineLogo airline="ZZ">
     <template #fallback><span>ZZ</span></template>
   </AirlineLogo>
@@ -28,16 +26,15 @@ import { AirlineLogo } from '@soaring-symbols/vue'
 
 `AirlineLogo` renders an `<img>` linking the SVG on jsDelivr, pinned to that `soaring-symbols` release, so your bundle gets the catalog (about 15 kB gzipped) but none of the marks. It renders on the server as it does in the browser.
 
-| Prop      | Default    | Description                                                                                                                                                                                                                                                                                                                                                                                                               |
-| :-------- | :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `airline` | (required) | An `Airline` from `soaring-symbols`, or anything `getAirline()` finds: IATA or ICAO code, slug, name, alias or former name.                                                                                                                                                                                                                                                                                               |
-| `type`    | `'icon'`   | `'icon'`, `'logo'`, `'logo-stacked'` or `'tail'`.                                                                                                                                                                                                                                                                                                                                                                         |
-| `variant` | `'color'`  | `'color'` or `'mono'`.                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `theme`   | `'light'`  | How dark backgrounds are handled: `'light'` shows the file `variant` names; `'dark'` the file for dark backgrounds when there is one, else that file; `'system'` a `<picture>` that switches to it under `prefers-color-scheme: dark`; `'class'` both files, for your CSS to show one (see below). A site with its own theme switch takes `'class'`: it works with server rendering, where `'dark'` can't know the theme. |
-| `since`   |            | Year an older mark from the airline's `history` was introduced, to show that one.                                                                                                                                                                                                                                                                                                                                         |
-| `size`    | `24`       | Width and height: a number of pixels, for the `width` and `height` attributes, or any CSS length (`'4rem'`), for the style.                                                                                                                                                                                                                                                                                               |
+| Prop      | Default    | Description                                                                                                                                                                                                |
+| :-------- | :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `airline` | (required) | An `Airline` from `soaring-symbols`, or anything `getAirline()` finds: IATA or ICAO code, slug, name, alias or former name.                                                                                |
+| `type`    | `'icon'`   | `'icon'`, `'logo'`, `'logo-stacked'` or `'tail'`.                                                                                                                                                          |
+| `variant` | `'color'`  | Which file: `'color'`, `'mono'` (one color) or `'dark'` (the version for dark backgrounds, else the color file where a mark has none). Pick the one that suits the background behind the mark (see below). |
+| `since`   |            | Year an older mark from the airline's `history` was introduced, to show that one.                                                                                                                          |
+| `size`    | `24`       | Width and height: a number of pixels, for the `width` and `height` attributes, or any CSS length (`'4rem'`), for the style.                                                                                |
 
-The `fallback` slot is rendered when the airline or the file does not exist; nothing by default. Any other attribute goes to the `<img>`, `alt` included, which is the airline's name unless you give one (the name on the mark, for an older one): pass `alt=""` where the name is already written next to the mark.
+The `fallback` slot is rendered when the airline or that file does not exist; nothing by default. Any other attribute goes to the `<img>`, `alt` included, which is the airline's name unless you give one (the name on the mark, for an older one): pass `alt=""` where the name is already written next to the mark.
 
 To serve the files yourself instead of from jsDelivr, render an `<img>` with `getAssetUrl(airline, type, { baseUrl })` from `soaring-symbols`.
 
@@ -97,15 +94,24 @@ const legs = [
 
 The components show each file as it is drawn: they add no background, crop or recolor nothing and never put one mark on another, so how marks sit together is up to your page. Airlines' brand guidelines often ask for clear space around a mark and a minimum size, and rule out overlapping it with another mark, cropping it (a `border-radius` on the `<img>` crops it too), or putting it on a background of your own. Keep marks apart, as above, and check the guidelines of the airlines you show; see the [disclaimer](https://github.com/soaring-symbols/soaring-symbols/blob/main/DISCLAIMER.md).
 
-On a page with a theme switch, give each component `theme="class"`. It renders both files, marked `data-theme="light"` and `data-theme="dark"`, with Tailwind's `dark:hidden` and `hidden dark:block`, so a site on Tailwind's dark variant needs nothing more. Other sites show one with a rule of their own, `.dark` being whatever the theme switch sets:
-
-```css
-img[data-theme="dark"] { display: none }
-.dark img[data-theme="light"] { display: none }
-.dark img[data-theme="dark"] { display: revert }
-```
-
 For everything else (listing airlines, alliances, the data model), use [`soaring-symbols`](https://github.com/soaring-symbols/soaring-symbols/blob/main/API.md) itself, which this package installs.
+
+## Choosing the file
+
+The component shows the file you pick and never swaps it for another: which one suits a mark depends on the background right behind it, which only your page knows. Airlines' brand guidelines usually ask for:
+
+- the color mark on a light background (`variant="color"`, the default);
+- their version for dark backgrounds on a dark one (`variant="dark"`), in white or with some colors changed, as each airline's guidelines show it;
+- one color on a photo, a brand-colored panel or a one-color interface (`variant="mono"`).
+
+Most marks have a dark file; where one has none, `variant="dark"` shows its color file, so check `assets.icon.dark` (from `getAirline()` in `soaring-symbols`) if you'd rather show something else there. A missing `mono` file renders `fallback`.
+
+On a page with a theme switch, render the two files and let your CSS show one, here with Tailwind's dark variant:
+
+```vue
+<AirlineLogo airline="VN" class="dark:hidden" />
+<AirlineLogo airline="VN" variant="dark" class="hidden dark:block" />
+```
 
 ## License
 

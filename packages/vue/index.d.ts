@@ -6,26 +6,18 @@ import type {
     AssetType,
 } from 'soaring-symbols'
 
-/** `color` (the default) or `mono`: which file to show. */
-export type MarkVariant = 'color' | 'mono'
-
 /**
- * How dark backgrounds are handled: `light` (the default) shows the file
- * `variant` names; `dark`, for a page that is dark, the file for dark
- * backgrounds when there is one, else that file; `system` switches to it
- * under `prefers-color-scheme: dark`; `class` renders both files, for the
- * page's CSS to show one, which is how a site's own theme switch works with
- * server rendering: each has `data-theme="light"` or `"dark"` and Tailwind's
- * `dark:hidden` or `hidden dark:block`.
+ * Which file to show: `color` (the default), `mono` (one color) or `dark`
+ * (the version for dark backgrounds, else the color file where a mark has
+ * none). Pick the one that suits the background behind the mark.
  */
-export type MarkTheme = 'light' | 'dark' | 'system' | 'class'
+export type MarkVariant = 'color' | 'mono' | 'dark'
 
 /** The props AirlineLogo and AllianceLogo share; `T` is the asset type. */
 export interface MarkProps<T extends string> {
     /** Defaults to `'icon'`. */
     type?: T
     variant?: MarkVariant
-    theme?: MarkTheme
     /** The older mark introduced that year, from the `history`. */
     since?: number
     /**
