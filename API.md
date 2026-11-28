@@ -3,7 +3,7 @@
 The functions the `soaring-symbols` package exports and the data they return. Upgrading from `0.1.0-alpha.14` or earlier? See [Migrating from the old API](#migrating-from-the-old-api).
 
 ```js
-import { listAirlines, getAirline, findAirlines, getAssetPath } from 'soaring-symbols'
+import { listAirlines, getAirline, findAirlines, getAssetPath, getAssetUrl } from 'soaring-symbols'
 ```
 
 It works in ESM (`import`) and CommonJS (`require`). The library only reads the bundled `airlines.json` and `alliances.json`, so it runs in Node, browsers and edge runtimes.
@@ -123,6 +123,20 @@ Without a bundler, a page can import the library from unpkg as an ES module. Nam
 import { getAirline } from 'https://unpkg.com/soaring-symbols@0.6/dist/index.js'
 ```
 
+### `getAssetUrl(airline, type, options?)`
+
+The URL of the file [`getAssetPath()`](#getassetpathairline-type-options) names, for an `<img>` or a CSS background: on jsDelivr, pinned to the release you installed, so the catalog and the files always match. It takes the same arguments, plus:
+
+- `options.baseUrl` (string, optional): the URL of a copy of the package's `dist/` folder to link the file under instead, to serve the files yourself
+- **Returns:** `string`, or `undefined` where `getAssetPath()` returns `undefined`.
+
+```js
+getAssetUrl('VN', 'logo') // 'https://cdn.jsdelivr.net/npm/soaring-symbols@<installed version>/dist/airlines/vietnam-airlines/logo.svg'
+getAssetUrl('VN', 'logo', { baseUrl: '/static/soaring-symbols' }) // '/static/soaring-symbols/airlines/vietnam-airlines/logo.svg'
+```
+
+The React, Vue and Svelte components ([`packages/`](packages)) render an airline's mark with it.
+
 ### `listAlliances()`
 
 Returns every alliance an airline may name in `alliance`, sorted by name, as [`Alliance`](#alliance) objects. One whose logos aren't in the collection yet has empty `assets`. In releases after 0.3.3.
@@ -144,7 +158,7 @@ getAlliance(getAirline('VN').alliance).name // 'SkyTeam'
 getAllianceAssetPath('Star Alliance', 'logo') // 'soaring-symbols/alliances/star-alliance/logo.svg', once it has one
 ```
 
-On jsDelivr: `https://cdn.jsdelivr.net/npm/soaring-symbols/dist/alliances/${alliance.slug}/logo.svg`.
+On jsDelivr: `https://cdn.jsdelivr.net/npm/soaring-symbols/dist/alliances/${alliance.slug}/logo.svg`, or pinned to the installed release with `getAllianceAssetUrl(alliance, type, options?)`, which works as [`getAssetUrl()`](#getasseturlairline-type-options).
 
 ### Fixing an SVG in the browser
 

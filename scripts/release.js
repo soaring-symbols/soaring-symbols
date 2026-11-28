@@ -13,16 +13,20 @@
 // and assets, fixes, additions) and minor for breaking API or data changes.
 // Every release goes to the `latest` dist-tag; prereleases are not used.
 import { spawnSync } from 'child_process'
-import { readFileSync, writeFileSync } from 'fs'
+import { readdirSync, readFileSync, writeFileSync } from 'fs'
 import { parseArgs } from 'util'
 import { purgeRelease } from './purge-cdn.js'
 import { LINE_DOCS, releaseLine, updateLineDocs } from './release-line.js'
 
 const BRANCH = 'main'
 const REMOTE = 'origin'
+// The framework packages (packages/*), released with the same version and
+// depending on exactly that version of soaring-symbols
+const PACKAGES = readdirSync('packages').map((name) => `packages/${name}`)
 const RELEASE_FILES = [
     'package.json',
     'package-lock.json',
+    ...PACKAGES.map((dir) => `${dir}/package.json`),
     'published-slugs.json',
     // A minor release moves their release line links (scripts/release-line.js)
     ...LINE_DOCS,
@@ -130,6 +134,15 @@ run('npm', ['version', bump, '--no-git-tag-version'])
 
 const version = readVersion()
 const tag = `v${version}`
+for (const dir of PACKAGES) {
+    const file = `${dir}/package.json`
+    const pkg = JSON.parse(readFileSync(file, 'utf8'))
+    pkg.version = version
+    pkg.dependencies['soaring-symbols'] = version
+    writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`)
+}
+// Refresh the lockfile's copy of the workspaces' versions
+run('npm', ['install', '--package-lock-only', '--ignore-scripts'])
 // A minor release starts a new line: the docs' examples move to it before
 // publishing, so the README on npm shows it too
 const movedDocs = updateLineDocs(releaseLine(version))
@@ -149,6 +162,7 @@ if (read('git', ['tag', '--list', tag])) {
 if (dryRun) {
     step('Dry run: showing the package contents')
     run('npm', ['pack', '--dry-run'])
+    run('npm', ['pack', '--dry-run', '--workspaces'])
     step('Dry run: files jsDelivr would be purged of')
     await purgeRelease({
         version,
@@ -166,6 +180,22 @@ step(`Publishing ${version} to npm`)
 if (!run('npm', ['publish', '--tag', 'latest'], { allowFail: true })) {
     restoreReleaseFiles()
     fail('npm publish failed; the version bump was reverted.')
+}
+// The framework packages after it, since they depend on this very version.
+// Scoped packages are private by default, hence --access public.
+step(`Publishing the framework packages ${version} to npm`)
+if (
+    !run(
+        'npm',
+        ['publish', '--workspaces', '--tag', 'latest', '--access', 'public'],
+        { allowFail: true },
+    )
+) {
+    fail(
+        `soaring-symbols@${version} is published but a framework package is not.` +
+            `\n   Publish the rest with "npm publish --workspace packages/<name> --access public",` +
+            `\n   then commit the release files and tag ${tag} by hand.`,
+    )
 }
 
 // --- Record the slugs this release shipped, so a later rename keeps their
@@ -189,7 +219,7 @@ step(`Tagging ${tag}`)
 run('git', ['tag', '--annotate', '--message', tag, tag])
 
 console.log(
-    `\n✅ Published soaring-symbols@${version} and tagged ${tag}.` +
+    `\n✅ Published soaring-symbols@${version} (and ${PACKAGES.map((dir) => `@soaring-symbols/${dir.split('/')[1]}`).join(', ')}) and tagged ${tag}.` +
         `\n   Push both with "git push --atomic ${REMOTE} ${BRANCH} ${tag}"; the release workflow` +
         `\n   then publishes the GitHub release, ready for its notes, and purges jsDelivr.`,
 )

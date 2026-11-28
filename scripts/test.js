@@ -84,9 +84,11 @@ for (const [format, api] of [
         getAirline,
         findAirlines,
         getAssetPath,
+        getAssetUrl,
         listAlliances,
         getAlliance,
         getAllianceAssetPath,
+        getAllianceAssetUrl,
     } = api
 
     describe(`${format} build`, () => {
@@ -99,7 +101,9 @@ for (const [format, api] of [
                 'getAirline',
                 'getAlliance',
                 'getAllianceAssetPath',
+                'getAllianceAssetUrl',
                 'getAssetPath',
+                'getAssetUrl',
                 'listAirlines',
                 'listAlliances',
             ])
@@ -336,6 +340,52 @@ for (const [format, api] of [
                 for (const query of ['ZZZZ', '', '   ', undefined, null, 42]) {
                     assert.equal(getAirline(query), undefined, String(query))
                 }
+            })
+        })
+
+        describe('getAssetUrl', () => {
+            const { version } = JSON.parse(
+                readFileSync(
+                    fileURLToPath(new URL('../package.json', import.meta.url)),
+                    'utf8',
+                ),
+            )
+            const cdn = `https://cdn.jsdelivr.net/npm/soaring-symbols@${version}/dist`
+
+            it('links the file on jsDelivr, pinned to this release', () => {
+                assert.equal(
+                    getAssetUrl('VN', 'logo'),
+                    `${cdn}/airlines/vietnam-airlines/logo.svg`,
+                )
+                assert.equal(
+                    getAssetUrl('VN', 'icon', { dark: true }),
+                    `${cdn}/airlines/vietnam-airlines/icon-dark.svg`,
+                )
+            })
+
+            it('links it under another base URL', () => {
+                assert.equal(
+                    getAssetUrl('VN', 'logo', {
+                        mono: true,
+                        baseUrl: '/static/soaring-symbols/',
+                    }),
+                    '/static/soaring-symbols/airlines/vietnam-airlines/logo-mono.svg',
+                )
+            })
+
+            it('returns undefined where getAssetPath() does', () => {
+                assert.equal(getAssetUrl('VN', 'tail'), undefined)
+                assert.equal(getAssetUrl('ZZZZ', 'logo'), undefined)
+            })
+
+            it('links an alliance file', () => {
+                assert.equal(
+                    getAllianceAssetUrl('Star Alliance', 'logo'),
+                    getAllianceAssetPath('Star Alliance', 'logo')?.replace(
+                        'soaring-symbols/',
+                        `${cdn}/`,
+                    ),
+                )
             })
         })
 
@@ -3140,5 +3190,38 @@ describe('svg-fixer', () => {
             }
         }
         assert.deepEqual(differences, [])
+    })
+})
+
+describe('framework packages', () => {
+    const packagesDir = fileURLToPath(new URL('../packages', import.meta.url))
+    const names = readdirSync(packagesDir)
+    const root = JSON.parse(
+        readFileSync(
+            fileURLToPath(new URL('../package.json', import.meta.url)),
+        ),
+    )
+
+    it('share one copy of mark.js', () => {
+        const [first, ...rest] = names.map((name) =>
+            readFileSync(join(packagesDir, name, 'mark.js'), 'utf8'),
+        )
+        for (const [i, copy] of rest.entries()) {
+            assert.equal(copy, first, `packages/${names[i + 1]}/mark.js`)
+        }
+    })
+
+    it('carry the version of soaring-symbols and depend on it exactly', () => {
+        for (const name of names) {
+            const pkg = JSON.parse(
+                readFileSync(join(packagesDir, name, 'package.json')),
+            )
+            assert.equal(pkg.version, root.version, name)
+            assert.equal(
+                pkg.dependencies['soaring-symbols'],
+                root.version,
+                name,
+            )
+        }
     })
 })

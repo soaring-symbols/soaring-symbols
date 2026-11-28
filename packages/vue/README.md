@@ -1,0 +1,45 @@
+# @soaring-symbols/vue
+
+Vue component for [Soaring Symbols](https://github.com/soaring-symbols/soaring-symbols): an airline's logo, icon or tail by IATA or ICAO code, slug or name.
+
+```sh
+npm install @soaring-symbols/vue
+```
+
+It needs Vue 3.3 or later. Each release carries the version of the `soaring-symbols` release it depends on, so the catalog and the marks always match.
+
+## Usage
+
+```vue
+<script setup>
+import { AirlineLogo } from '@soaring-symbols/vue'
+</script>
+
+<template>
+  <AirlineLogo airline="VN" />
+  <AirlineLogo airline="vietnam-airlines" type="logo" variant="auto" :size="64" />
+  <AirlineLogo airline="ZZ">
+    <template #fallback><span>ZZ</span></template>
+  </AirlineLogo>
+</template>
+```
+
+`AirlineLogo` renders an `<img>` linking the SVG on jsDelivr, pinned to that `soaring-symbols` release, so your bundle gets the catalog (about 15 kB gzipped) but none of the marks. It renders on the server as it does in the browser.
+
+| Prop      | Default        | Description                                                                                                                                                         |
+| :-------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `airline` | (required)     | An `Airline` from `soaring-symbols`, or anything `getAirline()` finds: IATA or ICAO code, slug, name, alias or former name.                                         |
+| `type`    | `'icon'`       | `'icon'`, `'logo'`, `'logo-stacked'` or `'tail'`.                                                                                                                   |
+| `variant` | `'color'`      | `'color'`, `'mono'`, `'dark'` (for dark backgrounds) or `'auto'`: the color file in a `<picture>` that switches to the dark one under `prefers-color-scheme: dark`. |
+| `since`   |                | Year an older mark from the airline's `history` was introduced, to show that one.                                                                                   |
+| `baseUrl` | jsDelivr       | URL of a copy of `soaring-symbols`' `dist/` folder, to serve the files yourself.                                                                                    |
+| `size`    | `24`           | Width and height.                                                                                                                                                   |
+| `alt`     | airline's name | The image's alt text; the name on the mark for an older one.                                                                                                        |
+
+The `fallback` slot is rendered when the airline or the file does not exist; nothing by default. Any other attribute goes to the `<img>`.
+
+For everything else (listing airlines, alliances, the data model), use [`soaring-symbols`](https://github.com/soaring-symbols/soaring-symbols/blob/main/API.md) itself, which this package installs.
+
+## License
+
+MIT for the code. The marks are trademarks of their owners; see the [disclaimer](https://github.com/soaring-symbols/soaring-symbols/blob/main/DISCLAIMER.md).

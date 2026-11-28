@@ -222,9 +222,22 @@ async function copyFormerSlugs(airlines) {
     }
 }
 
-// ESM version (as-is, just copy to dist)
-async function buildESM() {
+// index.js with the package's version in place of its placeholder, so
+// getAssetUrl() links this release's files on the CDN
+async function readEntry() {
     const content = await fs.readFile(inputFile, 'utf-8')
+    const { version } = JSON.parse(await fs.readFile('package.json', 'utf-8'))
+    const placeholder = "const VERSION = '0.0.0-development'"
+    if (!content.includes(placeholder)) {
+        throw new Error('readEntry: index.js has no VERSION placeholder')
+    }
+
+    return content.replace(placeholder, `const VERSION = '${version}'`)
+}
+
+// ESM version (index.js with its version, nothing else changed)
+async function buildESM() {
+    const content = await readEntry()
     await fs.mkdir(distDir, { recursive: true })
     await fs.writeFile(path.join(distDir, 'index.js'), content)
 }
@@ -250,7 +263,7 @@ function transformToCJS(content) {
 
 // CJS version
 async function buildCJS() {
-    const content = await fs.readFile(inputFile, 'utf-8')
+    const content = await readEntry()
     const cjsContent = transformToCJS(content)
     await fs.mkdir(distDir, { recursive: true })
     await fs.writeFile(path.join(distDir, 'index.cjs'), cjsContent)

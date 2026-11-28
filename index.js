@@ -5,6 +5,10 @@ import alliances from './alliances.json' with { type: 'json' }
 const ASSET_TYPES = ['icon', 'logo', 'logo-stacked', 'tail']
 // An alliance has no tail
 const ALLIANCE_ASSET_TYPES = ['icon', 'logo']
+// The package's own version, which scripts/build.js writes in place of the
+// placeholder, so getAssetUrl() links the files of this very release
+const VERSION = '0.0.0-development'
+const CDN_URL = `https://cdn.jsdelivr.net/npm/soaring-symbols@${VERSION}/dist`
 
 const byIata = new Map()
 const byIcao = new Map()
@@ -242,12 +246,42 @@ function getAllianceAssetPath(alliance, type, options = {}) {
     return markPath('alliances', ALLIANCE_ASSET_TYPES, entry, type, options)
 }
 
+// A package path from markPath() as a URL under `baseUrl`, which stands for
+// the package's dist/ folder
+const markUrl = (path, options) => {
+    if (!path) return undefined
+    const base = (options.baseUrl ?? CDN_URL).replace(/\/+$/, '')
+
+    return `${base}/${path.slice('soaring-symbols/'.length)}`
+}
+
+/**
+ * URL of one asset file, for an `<img>` or a CSS background: by default on
+ * jsDelivr, pinned to this release, e.g.
+ * 'https://cdn.jsdelivr.net/npm/soaring-symbols@0.6.2/dist/airlines/vietnam-airlines/logo.svg'.
+ * `options.baseUrl` puts it under another copy of the package's dist/
+ * folder (a self-hosted one, say). `mono`, `dark` and `since` work as in
+ * getAssetPath(). Returns undefined when that file does not exist.
+ */
+function getAssetUrl(airline, type, options = {}) {
+    return markUrl(getAssetPath(airline, type, options), options)
+}
+
+/**
+ * URL of one file of an alliance's marks, as getAssetUrl() for an airline.
+ */
+function getAllianceAssetUrl(alliance, type, options = {}) {
+    return markUrl(getAllianceAssetPath(alliance, type, options), options)
+}
+
 export {
     listAirlines,
     getAirline,
     findAirlines,
     getAssetPath,
+    getAssetUrl,
     listAlliances,
     getAlliance,
     getAllianceAssetPath,
+    getAllianceAssetUrl,
 }

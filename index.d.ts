@@ -264,6 +264,15 @@ export interface AssetPathOptions {
     since?: number
 }
 
+export interface AssetUrlOptions extends AssetPathOptions {
+    /**
+     * URL of a copy of the package's `dist/` folder to link the file under,
+     * e.g. 'https://example.com/soaring-symbols'. Defaults to jsDelivr,
+     * pinned to this release.
+     */
+    baseUrl?: string
+}
+
 export function listAirlines(): Airline[]
 /**
  * Find an airline by IATA code, ICAO code, slug or name (case-insensitive),
@@ -291,6 +300,15 @@ export function getAssetPath(
     type: AssetType,
     options?: AssetPathOptions,
 ): string | undefined
+/**
+ * URL of one asset file, by default on jsDelivr pinned to this release, e.g.
+ * 'https://cdn.jsdelivr.net/npm/soaring-symbols@0.6.2/dist/airlines/vietnam-airlines/logo.svg'.
+ */
+export function getAssetUrl(
+    airline: Airline | string,
+    type: AssetType,
+    options?: AssetUrlOptions,
+): string | undefined
 /** All alliances, sorted by name, including those without SVGs yet. */
 export function listAlliances(): Alliance[]
 /**
@@ -306,4 +324,10 @@ export function getAllianceAssetPath(
     alliance: Alliance | string,
     type: AllianceAssetType,
     options?: AssetPathOptions,
+): string | undefined
+/** URL of one file of an alliance's marks, as getAssetUrl() for an airline. */
+export function getAllianceAssetUrl(
+    alliance: Alliance | string,
+    type: AllianceAssetType,
+    options?: AssetUrlOptions,
 ): string | undefined
