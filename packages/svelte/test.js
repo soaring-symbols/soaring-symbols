@@ -78,8 +78,8 @@ describe('AirlineLogo (Svelte)', () => {
         assert.ok(html.includes('height="48"'))
     })
 
-    it('switches to the dark file with variant="auto"', () => {
-        const html = render({ airline: 'VN', variant: 'auto' })
+    it('switches to the dark file with theme="system"', () => {
+        const html = render({ airline: 'VN', theme: 'system' })
         assert.match(html, /^<picture><source /)
         assert.ok(
             html.includes(
@@ -89,35 +89,32 @@ describe('AirlineLogo (Svelte)', () => {
         assert.ok(html.includes('media="(prefers-color-scheme: dark)"'))
     })
 
-    it('links under baseUrl and passes other props to the img', () => {
-        const html = render({ airline: 'VN', baseUrl: '/ss', class: 'logo' })
-        assert.ok(html.includes('src="/ss/airlines/vietnam-airlines/icon.svg"'))
+    it('passes other props to the img, alt included', () => {
+        const html = render({ airline: 'VN', class: 'logo', alt: '' })
+        assert.ok(html.includes(`src="${getAssetUrl('VN', 'icon')}"`))
         assert.ok(html.includes('class="logo"'))
+        assert.ok(html.includes('alt=""'))
     })
 
-    it('shows the dark file with dark, else the one variant names', () => {
+    it('shows the dark file with theme="dark", else the color one', () => {
         assert.ok(
-            render({ airline: 'VN', dark: true }).includes(
+            render({ airline: 'VN', theme: 'dark' }).includes(
                 `src="${getAssetUrl('VN', 'icon', { dark: true })}"`,
             ),
         )
-        assert.match(
-            render({ airline: 'VN', variant: 'auto', dark: true }),
-            /^<img /,
-        )
+        // Bamboo Airways' logo has no dark file
         assert.ok(
-            render({ airline: 'QH', type: 'logo', dark: true }).includes(
+            render({ airline: 'QH', type: 'logo', theme: 'dark' }).includes(
                 `src="${getAssetUrl('QH', 'logo')}"`,
             ),
         )
     })
 
-    it('renders both files with lightClass and darkClass', () => {
+    it('renders both files with theme="class"', () => {
         const html = render({
             airline: 'VN',
             class: 'logo',
-            lightClass: 'dark:hidden',
-            darkClass: 'hidden dark:block',
+            theme: 'class',
         })
         assert.ok(html.includes(`src="${getAssetUrl('VN', 'icon')}"`))
         assert.ok(html.includes('class="logo dark:hidden"'))
@@ -129,10 +126,26 @@ describe('AirlineLogo (Svelte)', () => {
             render({
                 airline: 'QH',
                 type: 'logo',
-                lightClass: 'dark:hidden',
+                theme: 'class',
             }).match(/<img/g).length,
             1,
         )
+    })
+
+    it('marks each image of theme="class" with data-theme', () => {
+        const html = render({ airline: 'VN', theme: 'class' })
+        assert.match(html, /<img[^>]*data-theme="light"[^>]*>/)
+        assert.match(html, /<img[^>]*data-theme="dark"[^>]*>/)
+        assert.ok(!html.includes('lightclass') && !html.includes('darkclass'))
+    })
+
+    it('refuses an unknown theme or variant', () => {
+        for (const props of [
+            { airline: 'VN', theme: 'auto' },
+            { airline: 'VN', variant: 'dark' },
+        ]) {
+            assert.throws(() => render(props), TypeError)
+        }
     })
 
     it('puts a CSS length in the style, pixels in the attributes', () => {
@@ -170,11 +183,10 @@ describe('AllianceLogo (Svelte)', () => {
         assert.equal(renderWith(AllianceLogo, { alliance: 'skyteam' }), html)
     })
 
-    it('renders both files with lightClass and darkClass', () => {
+    it('renders both files with theme="class"', () => {
         const html = renderWith(AllianceLogo, {
             alliance: 'Star Alliance',
-            lightClass: 'dark:hidden',
-            darkClass: 'hidden dark:block',
+            theme: 'class',
         })
         assert.equal(html.match(/<img/g).length, 2)
         assert.ok(
@@ -210,8 +222,7 @@ describe('several marks in one tree (Svelte)', () => {
             // HAN-CDG on Vietnam Airlines, then CDG-JFK on Air France
             legs: ['VN', 'AF'],
             themed: {
-                lightClass: 'dark:hidden',
-                darkClass: 'hidden dark:block',
+                theme: 'class',
             },
         })
         assert.deepEqual(srcs(html), [

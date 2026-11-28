@@ -33,8 +33,8 @@ describe('AirlineLogo (Vue)', () => {
         assert.ok(html.includes('height="48"'))
     })
 
-    it('switches to the dark file with variant="auto"', async () => {
-        const html = await render({ airline: 'VN', variant: 'auto' })
+    it('switches to the dark file with theme="system"', async () => {
+        const html = await render({ airline: 'VN', theme: 'system' })
         assert.match(html, /^<picture><source /)
         assert.ok(
             html.includes(
@@ -44,39 +44,37 @@ describe('AirlineLogo (Vue)', () => {
         assert.ok(html.includes('media="(prefers-color-scheme: dark)"'))
     })
 
-    it('links under baseUrl and passes other attributes to the img', async () => {
+    it('passes other attributes to the img, alt included', async () => {
         const html = await render({
             airline: 'VN',
-            baseUrl: '/ss',
             class: 'logo',
+            alt: '',
         })
-        assert.ok(html.includes('src="/ss/airlines/vietnam-airlines/icon.svg"'))
+        assert.ok(html.includes(`src="${getAssetUrl('VN', 'icon')}"`))
         assert.ok(html.includes('class="logo"'))
+        // Vue writes an empty alt as a bare attribute, the same in HTML
+        assert.match(html, / alt(="")?[ >]/)
     })
 
-    it('shows the dark file with dark, else the one variant names', async () => {
+    it('shows the dark file with theme="dark", else the color one', async () => {
         assert.ok(
-            (await render({ airline: 'VN', dark: true })).includes(
+            (await render({ airline: 'VN', theme: 'dark' })).includes(
                 `src="${getAssetUrl('VN', 'icon', { dark: true })}"`,
             ),
         )
-        assert.match(
-            await render({ airline: 'VN', variant: 'auto', dark: true }),
-            /^<img /,
-        )
+        // Bamboo Airways' logo has no dark file
         assert.ok(
             (
-                await render({ airline: 'QH', type: 'logo', dark: true })
+                await render({ airline: 'QH', type: 'logo', theme: 'dark' })
             ).includes(`src="${getAssetUrl('QH', 'logo')}"`),
         )
     })
 
-    it('renders both files with light-class and dark-class', async () => {
+    it('renders both files with theme="class"', async () => {
         const html = await render({
             airline: 'VN',
             class: 'logo',
-            lightClass: 'dark:hidden',
-            darkClass: 'hidden dark:block',
+            theme: 'class',
         })
         assert.ok(html.includes(`src="${getAssetUrl('VN', 'icon')}"`))
         assert.ok(html.includes('class="logo dark:hidden"'))
@@ -89,11 +87,27 @@ describe('AirlineLogo (Vue)', () => {
                 await render({
                     airline: 'QH',
                     type: 'logo',
-                    lightClass: 'dark:hidden',
+                    theme: 'class',
                 })
             ).match(/<img/g).length,
             1,
         )
+    })
+
+    it('marks each image of theme="class" with data-theme', async () => {
+        const html = await render({ airline: 'VN', theme: 'class' })
+        assert.match(html, /<img[^>]*data-theme="light"[^>]*>/)
+        assert.match(html, /<img[^>]*data-theme="dark"[^>]*>/)
+        assert.ok(!html.includes('lightclass') && !html.includes('darkclass'))
+    })
+
+    it('refuses an unknown theme or variant', async () => {
+        for (const props of [
+            { airline: 'VN', theme: 'auto' },
+            { airline: 'VN', variant: 'dark' },
+        ]) {
+            await assert.rejects(() => render(props), TypeError)
+        }
     })
 
     it('puts a CSS length in the style, pixels in the attributes', async () => {
@@ -133,11 +147,10 @@ describe('AllianceLogo (Vue)', () => {
         )
     })
 
-    it('renders both files with light-class and dark-class', async () => {
+    it('renders both files with theme="class"', async () => {
         const html = await renderWith(AllianceLogo, {
             alliance: 'Star Alliance',
-            lightClass: 'dark:hidden',
-            darkClass: 'hidden dark:block',
+            theme: 'class',
         })
         assert.equal(html.match(/<img/g).length, 2)
         assert.ok(
@@ -160,7 +173,7 @@ describe('AllianceLogo (Vue)', () => {
 })
 
 describe('several marks in one tree (Vue)', () => {
-    const themed = { lightClass: 'dark:hidden', darkClass: 'hidden dark:block' }
+    const themed = { theme: 'class' }
     const srcs = (html) => [...html.matchAll(/src="([^"]+)"/g)].map((m) => m[1])
     const renderTree = (tree) => renderToString(createSSRApp({ render: tree }))
 

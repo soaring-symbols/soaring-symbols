@@ -1,12 +1,10 @@
 <!--
     An airline's mark as an <img> linking its SVG (on jsDelivr, pinned to the
-    soaring-symbols release this package came with, unless `baseUrl` says
-    otherwise). With variant="auto", a <picture> that switches to the mark
-    for dark backgrounds under prefers-color-scheme: dark; with `dark`, that
-    mark whenever there is one, for a page with its own theme switch, but only
-    where the server knows the theme. Where it doesn't, `lightClass` and
-    `darkClass` render both files, each with its class, and the page's CSS
-    shows one (`dark:hidden` and `hidden dark:block` in Tailwind). Renders the
+    soaring-symbols release this package came with). `theme` handles dark backgrounds: `dark` shows the mark for
+    them when there is one, `system` a <picture> that switches to it under
+    prefers-color-scheme: dark, and `class` both files, for the page's CSS to
+    show one: each has data-theme="light" or "dark" and Tailwind's
+    `dark:hidden` or `hidden dark:block`. Renders the
     `fallback` snippet (nothing by default) when the airline or the file
     doesn't exist. Other props go to the <img>.
 -->

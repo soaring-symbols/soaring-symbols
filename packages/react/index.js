@@ -1,5 +1,5 @@
 import { createElement, Fragment } from 'react'
-import { DARK_MEDIA, markSize, resolveMark } from './mark.js'
+import { DARK_MEDIA, THEME_CLASSES, markSize, resolveMark } from './mark.js'
 
 // The markup both components render for one mark
 function renderMark(
@@ -8,53 +8,49 @@ function renderMark(
     {
         type,
         variant,
-        dark,
+        theme,
         since,
-        baseUrl,
         size = 24,
-        alt,
         fallback = null,
-        lightClass,
-        darkClass,
         className,
         style,
         ...rest
     },
 ) {
-    const both = Boolean(lightClass || darkClass)
     const mark = resolveMark({
         kind,
         query,
         type,
         variant,
-        dark,
-        both,
+        theme,
         since,
-        baseUrl,
     })
     if (!mark) return fallback
     const { pixels, css } = markSize(size)
-    const image = (src, extraClass) =>
+    // `which` marks the two images of theme 'class': 'light' or 'dark'
+    const image = (src, which) =>
         createElement('img', {
             key: src,
             src,
-            alt: alt ?? mark.name,
+            alt: mark.name,
             width: pixels,
             height: pixels,
             loading: 'lazy',
             decoding: 'async',
             ...rest,
+            'data-theme': which,
             className:
-                [className, extraClass].filter(Boolean).join(' ') || undefined,
+                [className, THEME_CLASSES[which]].filter(Boolean).join(' ') ||
+                undefined,
             style: css ? { width: css, height: css, ...style } : style,
         })
     if (!mark.darkSrc) return image(mark.src)
-    if (both) {
+    if (theme === 'class') {
         return createElement(
             Fragment,
             null,
-            image(mark.src, lightClass),
-            image(mark.darkSrc, darkClass),
+            image(mark.src, 'light'),
+            image(mark.darkSrc, 'dark'),
         )
     }
 
@@ -68,13 +64,11 @@ function renderMark(
 
 /**
  * An airline's mark as an `<img>` linking its SVG (on jsDelivr, pinned to
- * the soaring-symbols release this package came with, unless `baseUrl` says
- * otherwise). With `variant="auto"`, a `<picture>` that switches to the mark
- * for dark backgrounds under `prefers-color-scheme: dark`; with `dark`, that
- * mark whenever there is one, for a page with its own theme switch, but only
- * where the server knows the theme. Where it doesn't, `lightClass` and
- * `darkClass` render both files, each with its class, and the page's CSS
- * shows one (`dark:hidden` and `hidden dark:block` in Tailwind). Renders
+ * the soaring-symbols release this package came with). `theme` handles dark backgrounds: `dark` shows the mark for
+ * them when there is one, `system` a `<picture>` that switches to it under
+ * `prefers-color-scheme: dark`, and `class` both files, for the page's CSS
+ * to show one: each has `data-theme="light"` or `"dark"` and Tailwind's
+ * `dark:hidden` or `hidden dark:block`. Renders
  * `fallback` (nothing by default) when the airline or the file doesn't exist.
  * Other props go to the `<img>`.
  */

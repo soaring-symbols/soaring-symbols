@@ -32,8 +32,8 @@ describe('AirlineLogo (React)', () => {
         assert.ok(html.includes('height="48"'))
     })
 
-    it('switches to the dark file with variant="auto"', () => {
-        const html = render({ airline: 'VN', variant: 'auto' })
+    it('switches to the dark file with theme="system"', () => {
+        const html = render({ airline: 'VN', theme: 'system' })
         assert.match(html, /^<picture><source /)
         assert.ok(
             html.includes(
@@ -43,66 +43,75 @@ describe('AirlineLogo (React)', () => {
         assert.ok(html.includes('media="(prefers-color-scheme: dark)"'))
     })
 
-    it('stays a plain img with variant="auto" when there is no dark file', () => {
+    it('stays a plain img with theme="system" when there is no dark file', () => {
         // Bamboo Airways' logo neither reads on dark nor has a mono
         assert.match(
-            render({ airline: 'QH', type: 'logo', variant: 'auto' }),
+            render({ airline: 'QH', type: 'logo', theme: 'system' }),
             /^<img /,
         )
     })
 
-    it('links under baseUrl and passes other props to the img', () => {
+    it('passes other props to the img, alt included', () => {
         const html = render({
             airline: 'VN',
-            baseUrl: '/ss',
             className: 'logo',
             alt: '',
         })
-        assert.ok(html.includes('src="/ss/airlines/vietnam-airlines/icon.svg"'))
+        assert.ok(html.includes(`src="${getAssetUrl('VN', 'icon')}"`))
         assert.ok(html.includes('class="logo"'))
         assert.ok(html.includes('alt=""'))
     })
 
-    it('shows the dark file with dark, else the one variant names', () => {
+    it('shows the dark file with theme="dark", else the color one', () => {
         assert.ok(
-            render({ airline: 'VN', dark: true }).includes(
+            render({ airline: 'VN', theme: 'dark' }).includes(
                 `src="${getAssetUrl('VN', 'icon', { dark: true })}"`,
             ),
         )
-        // dark wins over auto: no <picture> left to switch
-        assert.match(
-            render({ airline: 'VN', variant: 'auto', dark: true }),
-            /^<img /,
-        )
         // Bamboo Airways' logo has no dark file
         assert.ok(
-            render({ airline: 'QH', type: 'logo', dark: true }).includes(
+            render({ airline: 'QH', type: 'logo', theme: 'dark' }).includes(
                 `src="${getAssetUrl('QH', 'logo')}"`,
             ),
         )
     })
 
-    it('renders both files with lightClass and darkClass', () => {
+    it('renders both files with theme="class"', () => {
         const html = render({
             airline: 'VN',
             className: 'logo',
-            lightClass: 'dark:hidden',
-            darkClass: 'hidden dark:block',
+            theme: 'class',
         })
         assert.equal(
             html,
-            `<img src="${getAssetUrl('VN', 'icon')}" alt="Vietnam Airlines" width="24" height="24" loading="lazy" decoding="async" class="logo dark:hidden"/>` +
-                `<img src="${getAssetUrl('VN', 'icon', { dark: true })}" alt="Vietnam Airlines" width="24" height="24" loading="lazy" decoding="async" class="logo hidden dark:block"/>`,
+            `<img src="${getAssetUrl('VN', 'icon')}" alt="Vietnam Airlines" width="24" height="24" loading="lazy" decoding="async" data-theme="light" class="logo dark:hidden"/>` +
+                `<img src="${getAssetUrl('VN', 'icon', { dark: true })}" alt="Vietnam Airlines" width="24" height="24" loading="lazy" decoding="async" data-theme="dark" class="logo hidden dark:block"/>`,
         )
-        // One image, without lightClass, when there is no dark file
+        // One image, without its class, when there is no dark file
         assert.equal(
             render({
                 airline: 'QH',
                 type: 'logo',
-                lightClass: 'dark:hidden',
+                theme: 'class',
             }).match(/<img/g).length,
             1,
         )
+    })
+
+    it('marks each image of theme="class" with data-theme', () => {
+        const html = render({ airline: 'VN', theme: 'class' })
+        assert.match(html, /<img[^>]*data-theme="light"[^>]*>/)
+        assert.match(html, /<img[^>]*data-theme="dark"[^>]*>/)
+        assert.ok(!html.includes('lightclass') && !html.includes('darkclass'))
+    })
+
+    it('refuses an unknown theme or variant', () => {
+        for (const props of [
+            { airline: 'VN', theme: 'auto' },
+            { airline: 'VN', variant: 'dark' },
+        ]) {
+            assert.throws(() => render(props), TypeError)
+        }
     })
 
     it('puts a CSS length in the style, pixels in the attributes', () => {
@@ -145,11 +154,10 @@ describe('AllianceLogo (React)', () => {
         assert.equal(renderAlliance({ alliance: 'skyteam' }), html)
     })
 
-    it('renders both files with lightClass and darkClass', () => {
+    it('renders both files with theme="class"', () => {
         const html = renderAlliance({
             alliance: 'Star Alliance',
-            lightClass: 'dark:hidden',
-            darkClass: 'hidden dark:block',
+            theme: 'class',
         })
         assert.equal(html.match(/<img/g).length, 2)
         assert.ok(
@@ -176,7 +184,7 @@ describe('AllianceLogo (React)', () => {
 })
 
 describe('several marks in one tree (React)', () => {
-    const themed = { lightClass: 'dark:hidden', darkClass: 'hidden dark:block' }
+    const themed = { theme: 'class' }
     const srcs = (html) => [...html.matchAll(/src="([^"]+)"/g)].map((m) => m[1])
 
     it('renders each leg of a connecting itinerary', () => {

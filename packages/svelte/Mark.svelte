@@ -4,41 +4,36 @@
     AirlineLogo.svelte.
 -->
 <script>
-    import { DARK_MEDIA, markSize, resolveMark } from './mark.js'
+    import { DARK_MEDIA, THEME_CLASSES, markSize, resolveMark } from './mark.js'
 
     let {
         kind = 'airline',
         query,
         type = 'icon',
         variant = 'color',
-        dark = false,
+        theme = 'light',
         since,
-        baseUrl,
         size = 24,
-        alt,
         fallback,
-        lightClass,
-        darkClass,
         class: className,
         style,
         ...rest
     } = $props()
 
-    const both = $derived(Boolean(lightClass || darkClass))
     const mark = $derived(
         resolveMark({
             kind,
             query,
             type,
             variant,
-            dark,
-            both,
+            theme,
             since,
-            baseUrl,
         }),
     )
-    const classOf = (extra) =>
-        [className, extra].filter(Boolean).join(' ') || undefined
+    // `which` marks the two images of theme 'class': 'light' or 'dark'
+    const classOf = (which) =>
+        [className, THEME_CLASSES[which]].filter(Boolean).join(' ') ||
+        undefined
     const sized = $derived(markSize(size))
     const css = $derived(
         [sized.css && `width: ${sized.css}; height: ${sized.css}`, style]
@@ -47,11 +42,12 @@
     )
 </script>
 
-{#snippet image(src, extra)}
+{#snippet image(src, which)}
     <img
         {src}
-        class={classOf(extra)}
-        alt={alt ?? mark.name}
+        class={classOf(which)}
+        data-theme={which}
+        alt={mark.name}
         width={sized.pixels}
         height={sized.pixels}
         loading="lazy"
@@ -61,9 +57,9 @@
     />
 {/snippet}
 
-{#if mark?.darkSrc && both}
-    {@render image(mark.src, lightClass)}
-    {@render image(mark.darkSrc, darkClass)}
+{#if mark?.darkSrc && theme === 'class'}
+    {@render image(mark.src, 'light')}
+    {@render image(mark.darkSrc, 'dark')}
 {:else if mark?.darkSrc}
     <picture>
         <source srcset={mark.darkSrc} media={DARK_MEDIA} />
