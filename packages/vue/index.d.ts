@@ -1,5 +1,10 @@
 import type { DefineComponent } from 'vue'
-import type { Airline, AssetType } from 'soaring-symbols'
+import type {
+    Airline,
+    Alliance,
+    AllianceAssetType,
+    AssetType,
+} from 'soaring-symbols'
 
 /**
  * `color` (the default), `mono`, `dark` (for dark backgrounds), or `auto`:
@@ -8,11 +13,10 @@ import type { Airline, AssetType } from 'soaring-symbols'
  */
 export type AirlineLogoVariant = 'color' | 'mono' | 'dark' | 'auto'
 
-export interface AirlineLogoProps {
-    /** An `Airline`, or any `getAirline()` query: IATA or ICAO code, slug or name. */
-    airline: Airline | string
+/** The props AirlineLogo and AllianceLogo share; `T` is the asset type. */
+export interface MarkProps<T extends string> {
     /** Defaults to `'icon'`. */
-    type?: AssetType
+    type?: T
     variant?: AirlineLogoVariant
     /**
      * The page is dark, as its own theme switch says: show the file for dark
@@ -30,7 +34,7 @@ export interface AirlineLogoProps {
     lightClass?: string | unknown[] | Record<string, boolean>
     /** Class of the image for dark backgrounds, e.g. `hidden dark:block`. */
     darkClass?: string | unknown[] | Record<string, boolean>
-    /** The older mark introduced that year, from the airline's `history`. */
+    /** The older mark introduced that year, from the `history`. */
     since?: number
     /** URL of a copy of soaring-symbols' `dist/` folder; defaults to jsDelivr. */
     baseUrl?: string
@@ -39,9 +43,21 @@ export interface AirlineLogoProps {
      * CSS length (the style's); defaults to 24.
      */
     size?: number | string
-    /** Defaults to the airline's name. */
+    /** Defaults to the airline's or alliance's name. */
     alt?: string
+}
+
+export interface AirlineLogoProps extends MarkProps<AssetType> {
+    /** An `Airline`, or any `getAirline()` query: IATA or ICAO code, slug or name. */
+    airline: Airline | string
+}
+
+export interface AllianceLogoProps extends MarkProps<AllianceAssetType> {
+    /** An `Alliance`, or its name ("Star Alliance") or slug. */
+    alliance: Alliance | string
 }
 
 /** Its `fallback` slot is rendered when the airline or the file doesn't exist. */
 export declare const AirlineLogo: DefineComponent<AirlineLogoProps>
+/** Its `fallback` slot is rendered when the alliance or the file doesn't exist. */
+export declare const AllianceLogo: DefineComponent<AllianceLogoProps>

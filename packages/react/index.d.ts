@@ -1,5 +1,10 @@
 import type { ImgHTMLAttributes, ReactNode } from 'react'
-import type { Airline, AssetType } from 'soaring-symbols'
+import type {
+    Airline,
+    Alliance,
+    AllianceAssetType,
+    AssetType,
+} from 'soaring-symbols'
 
 /**
  * `color` (the default), `mono`, `dark` (for dark backgrounds), or `auto`:
@@ -8,14 +13,13 @@ import type { Airline, AssetType } from 'soaring-symbols'
  */
 export type AirlineLogoVariant = 'color' | 'mono' | 'dark' | 'auto'
 
-export interface AirlineLogoProps extends Omit<
+/** The props AirlineLogo and AllianceLogo share; `T` is the asset type. */
+export interface MarkProps<T extends string> extends Omit<
     ImgHTMLAttributes<HTMLImageElement>,
     'src' | 'srcSet' | 'width' | 'height' | 'alt'
 > {
-    /** An `Airline`, or any `getAirline()` query: IATA or ICAO code, slug or name. */
-    airline: Airline | string
     /** Defaults to `'icon'`. */
-    type?: AssetType
+    type?: T
     variant?: AirlineLogoVariant
     /**
      * The page is dark, as its own theme switch says: show the file for dark
@@ -33,7 +37,7 @@ export interface AirlineLogoProps extends Omit<
     lightClass?: string
     /** Class of the image for dark backgrounds, e.g. `hidden dark:block`. */
     darkClass?: string
-    /** The older mark introduced that year, from the airline's `history`. */
+    /** The older mark introduced that year, from the `history`. */
     since?: number
     /** URL of a copy of soaring-symbols' `dist/` folder; defaults to jsDelivr. */
     baseUrl?: string
@@ -42,10 +46,21 @@ export interface AirlineLogoProps extends Omit<
      * CSS length (the style's); defaults to 24.
      */
     size?: number | string
-    /** Defaults to the airline's name. */
+    /** Defaults to the airline's or alliance's name. */
     alt?: string
-    /** Rendered when the airline or the file doesn't exist; nothing by default. */
+    /** Rendered when the airline (or alliance) or the file doesn't exist; nothing by default. */
     fallback?: ReactNode
 }
 
+export interface AirlineLogoProps extends MarkProps<AssetType> {
+    /** An `Airline`, or any `getAirline()` query: IATA or ICAO code, slug or name. */
+    airline: Airline | string
+}
+
+export interface AllianceLogoProps extends MarkProps<AllianceAssetType> {
+    /** An `Alliance`, or its name ("Star Alliance") or slug. */
+    alliance: Alliance | string
+}
+
 export function AirlineLogo(props: AirlineLogoProps): ReactNode
+export function AllianceLogo(props: AllianceLogoProps): ReactNode

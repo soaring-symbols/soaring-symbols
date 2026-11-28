@@ -1,6 +1,6 @@
 # @soaring-symbols/react
 
-React component for [Soaring Symbols](https://github.com/soaring-symbols/soaring-symbols): an airline's logo, icon or tail by IATA or ICAO code, slug or name.
+React components for [Soaring Symbols](https://github.com/soaring-symbols/soaring-symbols): an airline's logo, icon or tail by IATA or ICAO code, slug or name, and an alliance's mark.
 
 ```sh
 npm install @soaring-symbols/react
@@ -35,6 +35,57 @@ import { AirlineLogo } from '@soaring-symbols/react'
 `fallback` (a React node) is rendered when the airline or the file does not exist; nothing by default. Any other attribute goes to the `<img>`.
 
 The component uses no hooks, so it renders in React Server Components as well as on the client.
+
+## Alliances
+
+`AllianceLogo` renders an alliance's mark the same way, with the same props, except that `alliance` (its name, as in "Star Alliance", its slug or an `Alliance` object) takes the place of `airline` and `type` is `'icon'` (the default) or `'logo'`.
+
+```jsx
+import { AllianceLogo } from '@soaring-symbols/react'
+
+<AllianceLogo alliance="SkyTeam" />
+<AllianceLogo alliance="star-alliance" size={32} />
+```
+
+## Several marks
+
+Each component renders one mark, so a page with several puts them side by side. Some places that need more than one:
+
+- **A connecting itinerary**, one mark for each leg's airline (HAN–CDG on Vietnam Airlines, then CDG–JFK on Air France).
+- **A codeshare**, the airline selling the flight and the one operating it ("VN 1234 operated by Pacific Airlines").
+- **An airline and its alliance**, the alliance's icon next to the airline's.
+
+```jsx
+import { AirlineLogo, AllianceLogo } from '@soaring-symbols/react'
+
+const row = { display: 'flex', alignItems: 'center', gap: 12 }
+const legs = [
+  { from: 'HAN', to: 'CDG', airline: 'VN' },
+  { from: 'CDG', to: 'JFK', airline: 'AF' },
+]
+
+<ol>
+  {legs.map((leg) => (
+    <li key={leg.from} style={row}>
+      <AirlineLogo airline={leg.airline} /> {leg.from}–{leg.to}
+    </li>
+  ))}
+</ol>
+
+<p style={row}>
+  <AirlineLogo airline="VN" /> VN 1234, operated by
+  <AirlineLogo airline="BL" alt="" /> Pacific Airlines
+</p>
+
+<p style={row}>
+  <AirlineLogo airline="VN" size={32} />
+  <AllianceLogo alliance="SkyTeam" size={32} />
+</p>
+```
+
+The components show each file as it is drawn: they add no background, crop or recolor nothing and never put one mark on another, so how marks sit together is up to your page. Airlines' brand guidelines often ask for clear space around a mark and a minimum size, and rule out overlapping it with another mark, cropping it (a `border-radius` on the `<img>` crops it too), or putting it on a background of your own. Keep marks apart, as above, and check the guidelines of the airlines you show; see the [disclaimer](https://github.com/soaring-symbols/soaring-symbols/blob/main/DISCLAIMER.md).
+
+On a page with a theme switch, give each component the same `lightClass` and `darkClass`.
 
 For everything else (listing airlines, alliances, the data model), use [`soaring-symbols`](https://github.com/soaring-symbols/soaring-symbols/blob/main/API.md) itself, which this package installs.
 

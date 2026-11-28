@@ -1,6 +1,8 @@
-// Renders AirlineLogo on the server against the soaring-symbols build in
-// the repo's dist/ (`npm test` at the root builds it first). Node can't
-// import a .svelte file, so the test compiles it next to mark.js first.
+// Renders AirlineLogo and AllianceLogo on the server against the
+// soaring-symbols build in the repo's dist/ (`npm test` at the root builds it
+// first). Node can't import a .svelte file, so the test compiles each one to
+// a .test-*.js file next to mark.js first, its .svelte imports pointed at
+// the compiled files.
 import { describe, it, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -8,25 +10,51 @@ import { fileURLToPath } from 'node:url'
 import { compile } from 'svelte/compiler'
 import { createRawSnippet } from 'svelte'
 import { render as renderServer } from 'svelte/server'
-import { getAirline, getAssetUrl } from 'soaring-symbols'
+import { getAirline, getAllianceAssetUrl, getAssetUrl } from 'soaring-symbols'
 
-const source = fileURLToPath(new URL('AirlineLogo.svelte', import.meta.url))
-const compiled = fileURLToPath(new URL('.AirlineLogo.test.js', import.meta.url))
+const COMPONENTS = ['Mark', 'AirlineLogo', 'AllianceLogo', 'Fixture']
+// A page using several marks at once: the legs of a connecting itinerary,
+// a codeshare and an airline next to its alliance
+const FIXTURE = `<script>
+    import AirlineLogo from './AirlineLogo.svelte'
+    import AllianceLogo from './AllianceLogo.svelte'
+    let { legs, themed } = $props()
+</script>
+<ol>{#each legs as code (code)}<li><AirlineLogo airline={code} {...themed} /></li>{/each}</ol>
+<p><AirlineLogo airline="VN" />VN 1234 operated by <AirlineLogo airline="BL" /></p>
+<span><AirlineLogo airline="VN" size={32} /><AllianceLogo alliance="SkyTeam" size={32} /></span>`
+const here = (file) => fileURLToPath(new URL(file, import.meta.url))
 let AirlineLogo
+let AllianceLogo
+let Fixture
 
 before(async () => {
-    const { js } = compile(readFileSync(source, 'utf8'), {
-        filename: source,
-        generate: 'server',
-    })
-    writeFileSync(compiled, js.code)
-    AirlineLogo = (await import(compiled)).default
+    for (const name of COMPONENTS) {
+        const source = here(`${name}.svelte`)
+        const code = name === 'Fixture' ? FIXTURE : readFileSync(source, 'utf8')
+        const { js } = compile(code, {
+            filename: source,
+            generate: 'server',
+        })
+        writeFileSync(
+            here(`.test-${name}.js`),
+            js.code.replace(/'\.\/(\w+)\.svelte'/g, "'./.test-$1.js'"),
+        )
+    }
+    AirlineLogo = (await import(here('.test-AirlineLogo.js'))).default
+    AllianceLogo = (await import(here('.test-AllianceLogo.js'))).default
+    Fixture = (await import(here('.test-Fixture.js'))).default
 })
-after(() => rmSync(compiled, { force: true }))
+after(() => {
+    for (const name of COMPONENTS) {
+        rmSync(here(`.test-${name}.js`), { force: true })
+    }
+})
 
 // The markup without Svelte's hydration comments
-const render = (props) =>
-    renderServer(AirlineLogo, { props }).body.replace(/<!--[^>]*-->/g, '')
+const renderWith = (component, props) =>
+    renderServer(component, { props }).body.replace(/<!--[^>]*-->/g, '')
+const render = (props) => renderWith(AirlineLogo, props)
 
 describe('AirlineLogo (Svelte)', () => {
     it('renders an img by IATA code, named after the airline', () => {
@@ -129,5 +157,73 @@ describe('AirlineLogo (Svelte)', () => {
             render({ airline: 'ZZZZ', fallback }).trim(),
             '<span>ZZ</span>',
         )
+    })
+})
+
+describe('AllianceLogo (Svelte)', () => {
+    it('renders the icon of an alliance by name or slug', () => {
+        const html = renderWith(AllianceLogo, { alliance: 'SkyTeam' })
+        assert.ok(
+            html.includes(`src="${getAllianceAssetUrl('SkyTeam', 'icon')}"`),
+        )
+        assert.ok(html.includes('alt="SkyTeam"'))
+        assert.equal(renderWith(AllianceLogo, { alliance: 'skyteam' }), html)
+    })
+
+    it('renders both files with lightClass and darkClass', () => {
+        const html = renderWith(AllianceLogo, {
+            alliance: 'Star Alliance',
+            lightClass: 'dark:hidden',
+            darkClass: 'hidden dark:block',
+        })
+        assert.equal(html.match(/<img/g).length, 2)
+        assert.ok(
+            html.includes(
+                `src="${getAllianceAssetUrl('Star Alliance', 'icon', { dark: true })}"`,
+            ),
+        )
+    })
+
+    it('renders the fallback for an alliance without the file', () => {
+        const fallback = createRawSnippet(() => ({
+            render: () => '<span>U</span>',
+        }))
+        assert.equal(
+            renderWith(AllianceLogo, {
+                alliance: 'U-FLY Alliance',
+                fallback,
+            }).trim(),
+            '<span>U</span>',
+        )
+        assert.equal(
+            renderWith(AllianceLogo, { alliance: 'Nowhere' }).trim(),
+            '',
+        )
+    })
+})
+
+describe('several marks in one tree (Svelte)', () => {
+    const srcs = (html) => [...html.matchAll(/src="([^"]+)"/g)].map((m) => m[1])
+
+    it('renders legs, a codeshare and an airline with its alliance in order', () => {
+        const html = renderWith(Fixture, {
+            // HAN-CDG on Vietnam Airlines, then CDG-JFK on Air France
+            legs: ['VN', 'AF'],
+            themed: {
+                lightClass: 'dark:hidden',
+                darkClass: 'hidden dark:block',
+            },
+        })
+        assert.deepEqual(srcs(html), [
+            getAssetUrl('VN', 'icon'),
+            getAssetUrl('VN', 'icon', { dark: true }),
+            getAssetUrl('AF', 'icon'),
+            getAssetUrl('AF', 'icon', { dark: true }),
+            getAssetUrl('VN', 'icon'),
+            getAssetUrl('BL', 'icon'),
+            getAssetUrl('VN', 'icon'),
+            getAllianceAssetUrl('SkyTeam', 'icon'),
+        ])
+        assert.ok(html.includes('alt="Pacific Airlines"'))
     })
 })

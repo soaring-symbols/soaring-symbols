@@ -1,6 +1,6 @@
 # @soaring-symbols/svelte
 
-Svelte component for [Soaring Symbols](https://github.com/soaring-symbols/soaring-symbols): an airline's logo, icon or tail by IATA or ICAO code, slug or name.
+Svelte components for [Soaring Symbols](https://github.com/soaring-symbols/soaring-symbols): an airline's logo, icon or tail by IATA or ICAO code, slug or name, and an alliance's mark.
 
 ```sh
 npm install @soaring-symbols/svelte
@@ -39,6 +39,62 @@ It needs Svelte 5 or later. Each release carries the version of the `soaring-sym
 The `fallback` snippet is rendered when the airline or the file does not exist; nothing by default. Any other attribute goes to the `<img>`.
 
 The package ships the `.svelte` source, which your Svelte toolchain (SvelteKit, `vite-plugin-svelte`) compiles.
+
+## Alliances
+
+`AllianceLogo` renders an alliance's mark the same way, with the same props, except that `alliance` (its name, as in "Star Alliance", its slug or an `Alliance` object) takes the place of `airline` and `type` is `'icon'` (the default) or `'logo'`.
+
+```svelte
+<AllianceLogo alliance="SkyTeam" />
+<AllianceLogo alliance="star-alliance" size={32} />
+```
+
+## Several marks
+
+Each component renders one mark, so a page with several puts them side by side. Some places that need more than one:
+
+- **A connecting itinerary**, one mark for each leg's airline (HAN–CDG on Vietnam Airlines, then CDG–JFK on Air France).
+- **A codeshare**, the airline selling the flight and the one operating it ("VN 1234 operated by Pacific Airlines").
+- **An airline and its alliance**, the alliance's icon next to the airline's.
+
+```svelte
+<script>
+  import { AirlineLogo, AllianceLogo } from '@soaring-symbols/svelte'
+
+  const legs = [
+    { from: 'HAN', to: 'CDG', airline: 'VN' },
+    { from: 'CDG', to: 'JFK', airline: 'AF' },
+  ]
+</script>
+
+<ol>
+  {#each legs as leg (leg.from)}
+    <li class="row"><AirlineLogo airline={leg.airline} /> {leg.from}–{leg.to}</li>
+  {/each}
+</ol>
+
+<p class="row">
+  <AirlineLogo airline="VN" /> VN 1234, operated by
+  <AirlineLogo airline="BL" alt="" /> Pacific Airlines
+</p>
+
+<p class="row">
+  <AirlineLogo airline="VN" size={32} />
+  <AllianceLogo alliance="SkyTeam" size={32} />
+</p>
+
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+</style>
+```
+
+The components show each file as it is drawn: they add no background, crop or recolor nothing and never put one mark on another, so how marks sit together is up to your page. Airlines' brand guidelines often ask for clear space around a mark and a minimum size, and rule out overlapping it with another mark, cropping it (a `border-radius` on the `<img>` crops it too), or putting it on a background of your own. Keep marks apart, as above, and check the guidelines of the airlines you show; see the [disclaimer](https://github.com/soaring-symbols/soaring-symbols/blob/main/DISCLAIMER.md).
+
+On a page with a theme switch, give each component the same `lightClass` and `darkClass`.
 
 For everything else (listing airlines, alliances, the data model), use [`soaring-symbols`](https://github.com/soaring-symbols/soaring-symbols/blob/main/API.md) itself, which this package installs.
 

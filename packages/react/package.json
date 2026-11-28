@@ -1,7 +1,7 @@
 {
   "name": "@soaring-symbols/react",
   "version": "0.6.1",
-  "description": "React component for Soaring Symbols airline logos, icons and tails.",
+  "description": "React components for Soaring Symbols airline logos, icons and tails, and alliance marks.",
   "license": "MIT",
   "author": {
     "name": "Anh Thang Bui",

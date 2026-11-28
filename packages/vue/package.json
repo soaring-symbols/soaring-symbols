@@ -1,7 +1,7 @@
 {
   "name": "@soaring-symbols/vue",
   "version": "0.6.1",
-  "description": "Vue component for Soaring Symbols airline logos, icons and tails.",
+  "description": "Vue components for Soaring Symbols airline logos, icons and tails, and alliance marks.",
   "license": "MIT",
   "author": {
     "name": "Anh Thang Bui",

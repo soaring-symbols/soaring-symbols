@@ -4,8 +4,8 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { getAirline, getAssetUrl } from 'soaring-symbols'
-import { AirlineLogo } from '@soaring-symbols/react'
+import { getAirline, getAllianceAssetUrl, getAssetUrl } from 'soaring-symbols'
+import { AirlineLogo, AllianceLogo } from '@soaring-symbols/react'
 
 const render = (props) =>
     renderToStaticMarkup(createElement(AirlineLogo, props))
@@ -129,5 +129,125 @@ describe('AirlineLogo (React)', () => {
             () => render({ airline: 'VN', variant: 'neon' }),
             TypeError,
         )
+    })
+})
+
+describe('AllianceLogo (React)', () => {
+    const renderAlliance = (props) =>
+        renderToStaticMarkup(createElement(AllianceLogo, props))
+
+    it('renders the icon of an alliance by name or slug', () => {
+        const html = renderAlliance({ alliance: 'SkyTeam' })
+        assert.ok(
+            html.includes(`src="${getAllianceAssetUrl('SkyTeam', 'icon')}"`),
+        )
+        assert.ok(html.includes('alt="SkyTeam"'))
+        assert.equal(renderAlliance({ alliance: 'skyteam' }), html)
+    })
+
+    it('renders both files with lightClass and darkClass', () => {
+        const html = renderAlliance({
+            alliance: 'Star Alliance',
+            lightClass: 'dark:hidden',
+            darkClass: 'hidden dark:block',
+        })
+        assert.equal(html.match(/<img/g).length, 2)
+        assert.ok(
+            html.includes(
+                `src="${getAllianceAssetUrl('Star Alliance', 'icon', { dark: true })}"`,
+            ),
+        )
+    })
+
+    it('renders the fallback for an alliance without the file', () => {
+        assert.equal(
+            renderAlliance({ alliance: 'U-FLY Alliance', fallback: 'U' }),
+            'U',
+        )
+        assert.equal(renderAlliance({ alliance: 'Nowhere' }), '')
+    })
+
+    it('refuses a type alliances have none of', () => {
+        assert.throws(
+            () => renderAlliance({ alliance: 'SkyTeam', type: 'tail' }),
+            TypeError,
+        )
+    })
+})
+
+describe('several marks in one tree (React)', () => {
+    const themed = { lightClass: 'dark:hidden', darkClass: 'hidden dark:block' }
+    const srcs = (html) => [...html.matchAll(/src="([^"]+)"/g)].map((m) => m[1])
+
+    it('renders each leg of a connecting itinerary', () => {
+        // HAN-CDG on Vietnam Airlines, then CDG-JFK on Air France
+        const html = renderToStaticMarkup(
+            createElement(
+                'ol',
+                null,
+                ['VN', 'AF'].map((code) =>
+                    createElement(
+                        'li',
+                        { key: code },
+                        createElement(AirlineLogo, {
+                            airline: code,
+                            ...themed,
+                        }),
+                    ),
+                ),
+            ),
+        )
+        assert.deepEqual(srcs(html), [
+            getAssetUrl('VN', 'icon'),
+            getAssetUrl('VN', 'icon', { dark: true }),
+            getAssetUrl('AF', 'icon'),
+            getAssetUrl('AF', 'icon', { dark: true }),
+        ])
+    })
+
+    it('renders a codeshare: the airline selling it, then the one flying it', () => {
+        const html = renderToStaticMarkup(
+            createElement(
+                'p',
+                null,
+                createElement(AirlineLogo, { airline: 'VN' }),
+                'VN 1234 operated by ',
+                createElement(AirlineLogo, { airline: 'BL' }),
+            ),
+        )
+        assert.deepEqual(srcs(html), [
+            getAssetUrl('VN', 'icon'),
+            getAssetUrl('BL', 'icon'),
+        ])
+        assert.ok(html.includes('alt="Pacific Airlines"'))
+    })
+
+    it('renders an airline and its alliance next to each other', () => {
+        const html = renderToStaticMarkup(
+            createElement(
+                'span',
+                null,
+                createElement(AirlineLogo, { airline: 'VN', size: 32 }),
+                createElement(AllianceLogo, { alliance: 'SkyTeam', size: 32 }),
+            ),
+        )
+        assert.deepEqual(srcs(html), [
+            getAssetUrl('VN', 'icon'),
+            getAllianceAssetUrl('SkyTeam', 'icon'),
+        ])
+        assert.equal(html.match(/width="32"/g).length, 2)
+    })
+
+    it('renders the same airline twice alike', () => {
+        const one = render({ airline: 'VN', ...themed })
+        const html = renderToStaticMarkup(
+            createElement(
+                'div',
+                null,
+                createElement(AirlineLogo, { airline: 'VN', ...themed }),
+                createElement(AirlineLogo, { airline: 'HVN', ...themed }),
+            ),
+        )
+        assert.equal(html, `<div>${one}${one}</div>`)
     })
 })

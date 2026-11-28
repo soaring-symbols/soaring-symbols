@@ -135,7 +135,7 @@ getAssetUrl('VN', 'logo') // 'https://cdn.jsdelivr.net/npm/soaring-symbols@<inst
 getAssetUrl('VN', 'logo', { baseUrl: '/static/soaring-symbols' }) // '/static/soaring-symbols/airlines/vietnam-airlines/logo.svg'
 ```
 
-The React, Vue and Svelte components ([`packages/`](packages)) render an airline's mark with it.
+The React, Vue and Svelte components ([`packages/`](packages)) render an airline's mark with it, and an alliance's with `getAllianceAssetUrl()`.
 
 ### `listAlliances()`
 
