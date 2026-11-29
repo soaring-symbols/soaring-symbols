@@ -108,6 +108,18 @@ describe('AirlineLogo (Vue)', () => {
         )
     })
 
+    it('escapes the URL in the mask', async () => {
+        const html = await render({
+            airline: 'VN',
+            variant: 'mono',
+            color: 'red',
+            baseUrl: 'https://cdn.example.com/a"b',
+        })
+        assert.ok(
+            html.includes('url(&quot;https://cdn.example.com/a\\&quot;b/'),
+        )
+    })
+
     it('links the files under baseUrl', async () => {
         const at = { baseUrl: '/marks/' }
         assert.ok(

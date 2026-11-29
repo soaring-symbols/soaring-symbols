@@ -101,7 +101,10 @@ export function maskMark(mark, { variant, color, size, alt = mark.name }) {
     if (!color || variant !== 'mono') return undefined
     const { pixels, css } = markSize(size)
     const length = css ?? (pixels === undefined ? '1em' : `${pixels}px`)
-    const mask = `url("${mark.src}") center / contain no-repeat`
+    // A quote, backslash or line break in the URL (from `baseUrl`) would
+    // end the CSS string early, dropping the mask
+    const src = mark.src.replace(/["\\]/g, '\\$&').replace(/\n/g, '\\a ')
+    const mask = `url("${src}") center / contain no-repeat`
 
     return {
         attrs:

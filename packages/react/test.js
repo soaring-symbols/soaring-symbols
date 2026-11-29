@@ -138,6 +138,18 @@ describe('AirlineLogo (React)', () => {
         )
     })
 
+    it('escapes the URL in the mask', () => {
+        const html = render({
+            airline: 'VN',
+            variant: 'mono',
+            color: 'red',
+            baseUrl: 'https://cdn.example.com/a"b',
+        })
+        assert.ok(
+            html.includes('url(&quot;https://cdn.example.com/a\\&quot;b/'),
+        )
+    })
+
     it('links the files under baseUrl', () => {
         const at = { baseUrl: '/marks/' }
         assert.ok(
