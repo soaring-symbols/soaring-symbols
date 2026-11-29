@@ -31,7 +31,7 @@ Soaring Symbols is an npm package (`soaring-symbols`) that ships a curated colle
 
 ## Commands
 
-Node ≥ 20.12 is required (`index.js` uses JSON import attributes, the release tooling `Dirent.parentPath`); CI uses Node 24. Dependencies are tracked in both `package-lock.json` and `bun.lock`; Husky hooks call `bunx`.
+Node ≥ 20.12 is required (`index.js` uses JSON import attributes, the release tooling `Dirent.parentPath`); CI uses Node 24. Dependencies are tracked in `package-lock.json` only (npm, not bun); Husky hooks call `npx`.
 
 - `npm run optimize -- <files>`: optimize SVGs in place with `svgo.config.mjs` at three decimals, or four or five when three would change the artwork (see Gotchas) (`scripts/optimize.js`, sharing `optimizeSvg` in `scripts/lint/optimize.js` with `--fix`; `optimize:check` uses its `savingOf` and `MAX_SAVING`). `-- --precision=4` (or `5`) keeps at least that many decimals, as for `--fix`. It prints any bounding box value that changed at three decimals (`bboxChanges`, which `--fix` lists too): report those to the maintainer and never commit optimized SVGs without having the results looked at.
 - `npm run optimize:check`: exit 1 if `svgo.config.mjs`, at the file's own precision (its longest decimals, three to five), would still make an SVG changed since `origin/main` (committed, uncommitted or untracked) more than 10% smaller, i.e. it was never optimized with SVGO or SVGOMG; a file kept at four decimals passes, though `npm run optimize` may write three. `-- --base <ref>` or file arguments pick other files. CI runs it on each PR's changed SVGs only, since many older SVGs are still over the limit (#54), and the pre-commit hook on the staged ones.
