@@ -115,6 +115,7 @@ describe('AirlineLogo (Svelte)', () => {
             html,
             /width: 24px; height: 24px; background-color: currentColor;/,
         )
+        assert.match(html, /; -webkit-mask: url\(/)
         assert.match(html, /; mask: url\(/)
         assert.ok(html.endsWith('opacity: 0.5"></span>'))
         assert.match(
@@ -201,6 +202,21 @@ describe('AirlineLogo (Svelte)', () => {
             html.includes('style="width: 4rem; height: 4rem; opacity: 0.5"'),
         )
         assert.ok(render({ airline: 'VN', size: '32' }).includes('width="32"'))
+    })
+
+    it('puts a fractional size in the style, in pixels', () => {
+        for (const size of [20.5, '20.5']) {
+            const html = render({ airline: 'VN', size })
+            assert.ok(!html.includes('width="'))
+            assert.ok(html.includes('style="width: 20.5px; height: 20.5px"'))
+        }
+    })
+
+    it('takes the year of an older mark as a number or a string', () => {
+        const props = { airline: 'sun-phuquoc-airways', type: 'logo' }
+        const html = render({ ...props, since: 2025 })
+        assert.ok(html.includes('/history/2025/logo.svg'))
+        assert.equal(render({ ...props, since: '2025' }), html)
     })
 
     it('renders the fallback snippet for an unknown airline', () => {

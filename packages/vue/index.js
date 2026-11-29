@@ -1,6 +1,18 @@
 import { defineComponent, h } from 'vue'
 import { markSize, maskMark, resolveMark } from './mark.js'
 
+// maskMark()'s style with vendor-prefixed properties hyphenated, since Vue's
+// server renderer writes `WebkitMask` as `webkit-mask`, which browsers drop
+const prefixed = (style) =>
+    Object.fromEntries(
+        Object.entries(style).map(([key, value]) => [
+            /^[A-Z]/.test(key)
+                ? key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
+                : key,
+            value,
+        ]),
+    )
+
 // A component rendering one mark of an airline or an alliance, found by its
 // `query` prop (`airline` or `alliance`)
 const defineMark = (name, kind, query) =>
@@ -11,7 +23,7 @@ const defineMark = (name, kind, query) =>
             [query]: { type: [String, Object], required: true },
             type: { type: String, default: 'icon' },
             variant: { type: String, default: 'color' },
-            since: { type: Number, default: undefined },
+            since: { type: [Number, String], default: undefined },
             size: { type: [Number, String], default: 24 },
             color: { type: String, default: undefined },
             baseUrl: { type: String, default: undefined },
@@ -31,7 +43,7 @@ const defineMark = (name, kind, query) =>
                     return h('span', {
                         ...masked.attrs,
                         ...rest,
-                        style: [masked.style, attrs.style],
+                        style: [prefixed(masked.style), attrs.style],
                     })
                 }
                 const { pixels, css } = markSize(props.size)

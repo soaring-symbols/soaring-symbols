@@ -48,6 +48,11 @@ export function resolveMark({
     baseUrl,
 }) {
     check('variant', variant, VARIANTS)
+    // A plain attribute (Svelte, or Vue without `:`) passes the year as a
+    // string, which the history's numbers would never match
+    if (typeof since === 'string' && /^\d+$/.test(since.trim())) {
+        since = Number(since)
+    }
     const { find, url } = KINDS[kind]
     const entry = typeof query === 'string' ? find(query) : query
     if (!entry) return undefined
@@ -71,14 +76,17 @@ export function resolveMark({
 
 /**
  * A component's `size` as `width` and `height` attributes when it is a
- * number of pixels (48 or '48'), else as a CSS length for its style
- * ('4rem'), since the attributes take pixels only.
+ * whole number of pixels (48 or '48'), else as a CSS length for its style:
+ * other numbers in pixels (20.5 or '20.5' as '20.5px'), since the
+ * attributes take whole pixels only, and anything else as given ('4rem').
  */
 export function markSize(size) {
     if (size === undefined || size === null || size === '') return {}
-    if (/^\d+$/.test(String(size))) return { pixels: Number(size) }
+    const text = String(size).trim()
+    if (/^\d+$/.test(text)) return { pixels: Number(text) }
+    if (/^\d*\.\d+$/.test(text)) return { css: `${Number(text)}px` }
 
-    return { css: String(size) }
+    return { css: text }
 }
 
 /**
@@ -105,6 +113,9 @@ export function maskMark(mark, { variant, color, size, alt = mark.name }) {
             width: length,
             height: length,
             backgroundColor: color,
+            // Prefixed too for Chromium before 120 and older Safari, which
+            // would otherwise show a box filled with the color
+            WebkitMask: mask,
             mask,
             // Kept in high contrast mode, which drops background colors
             // (currentColor still follows its text color), and in print

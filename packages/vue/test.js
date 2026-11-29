@@ -75,6 +75,7 @@ describe('AirlineLogo (Vue)', () => {
             html,
             /width:24px;height:24px;background-color:currentColor;/,
         )
+        assert.match(html, /;-webkit-mask:url\(/)
         assert.match(html, /;mask:url\(/)
         assert.ok(html.endsWith('opacity:0.5;"></span>'))
         assert.match(
@@ -168,6 +169,21 @@ describe('AirlineLogo (Vue)', () => {
                 'width="32"',
             ),
         )
+    })
+
+    it('puts a fractional size in the style, in pixels', async () => {
+        for (const size of [20.5, '20.5']) {
+            const html = await render({ airline: 'VN', size })
+            assert.ok(!html.includes('width="'))
+            assert.ok(html.includes('style="width:20.5px;height:20.5px;"'))
+        }
+    })
+
+    it('takes the year of an older mark as a number or a string', async () => {
+        const props = { airline: 'sun-phuquoc-airways', type: 'logo' }
+        const html = await render({ ...props, since: 2025 })
+        assert.ok(html.includes('/history/2025/logo.svg'))
+        assert.equal(await render({ ...props, since: '2025' }), html)
     })
 
     it('renders the fallback slot for an unknown airline', async () => {
