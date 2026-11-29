@@ -158,7 +158,29 @@ Copy `airlines/` and `alliances/` from the installed package into the folder you
 }
 ```
 
-Run it before your dev server too, and add `public/marks/` to `.gitignore`. Vite projects can use `vite-plugin-static-copy` instead, and Nuxt can serve them straight from `node_modules` with `nitro.publicAssets`.
+Run it before your dev server too, and add `public/marks/` to `.gitignore`. Vite projects can use `vite-plugin-static-copy` instead.
+
+Nuxt needs no copy: `nitro.publicAssets` serves the folders straight from the installed package, in development and in the build, here under `/marks` for `base-url="/marks"`:
+
+```ts
+// nuxt.config.ts
+import { createRequire } from 'node:module'
+import { dirname, resolve } from 'node:path'
+
+const dist = resolve(
+  dirname(createRequire(import.meta.url).resolve('soaring-symbols/package.json')),
+  'dist',
+)
+
+export default defineNuxtConfig({
+  nitro: {
+    publicAssets: [
+      { baseURL: '/marks/airlines', dir: resolve(dist, 'airlines') },
+      { baseURL: '/marks/alliances', dir: resolve(dist, 'alliances') },
+    ],
+  },
+})
+```
 
 ### One `baseUrl` for every mark
 
