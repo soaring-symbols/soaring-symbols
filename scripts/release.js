@@ -13,7 +13,7 @@
 // and assets, fixes, additions) and minor for breaking API or data changes.
 // Every release goes to the `latest` dist-tag; prereleases are not used.
 import { spawnSync } from 'child_process'
-import { readdirSync, readFileSync, writeFileSync } from 'fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'fs'
 import { parseArgs } from 'util'
 import { purgeRelease } from './purge-cdn.js'
 import { LINE_DOCS, releaseLine, updateLineDocs } from './release-line.js'
@@ -23,7 +23,9 @@ const REMOTE = 'origin'
 // The framework packages (packages/*), released with the same version and
 // depending on that version of soaring-symbols or a later patch (~), so an
 // app that installs a later one shares it
-const PACKAGES = readdirSync('packages').map((name) => `packages/${name}`)
+const PACKAGES = readdirSync('packages')
+    .map((name) => `packages/${name}`)
+    .filter((dir) => existsSync(`${dir}/package.json`))
 const RELEASE_FILES = [
     'package.json',
     'package-lock.json',
@@ -182,6 +184,19 @@ if (!run('npm', ['publish', '--tag', 'latest'], { allowFail: true })) {
     restoreReleaseFiles()
     fail('npm publish failed; the version bump was reverted.')
 }
+// --- Record the slugs this release shipped, so a later rename keeps their
+// links working (scripts/build.js copies files only to published slugs).
+// Done now, before the framework packages, so the release files hold them
+// even if one of those fails to publish ---
+const shipped = JSON.parse(readFileSync('dist/airlines.json', 'utf8')).map(
+    (airline) => airline.slug,
+)
+const known = JSON.parse(readFileSync('published-slugs.json', 'utf8'))
+writeFileSync(
+    'published-slugs.json',
+    `${JSON.stringify([...new Set([...known, ...shipped])].sort(), null, 4)}\n`,
+)
+
 // The framework packages after it, since they depend on this very version.
 // Scoped packages are private by default, hence --access public.
 step(`Publishing the framework packages ${version} to npm`)
@@ -198,17 +213,6 @@ if (
             `\n   then commit the release files and tag ${tag} by hand.`,
     )
 }
-
-// --- Record the slugs this release shipped, so a later rename keeps their
-// links working (scripts/build.js copies files only to published slugs) ---
-const shipped = JSON.parse(readFileSync('dist/airlines.json', 'utf8')).map(
-    (airline) => airline.slug,
-)
-const known = JSON.parse(readFileSync('published-slugs.json', 'utf8'))
-writeFileSync(
-    'published-slugs.json',
-    `${JSON.stringify([...new Set([...known, ...shipped])].sort(), null, 4)}\n`,
-)
 
 // --- Commit the bump (not pushed) ---
 step('Committing the version bump')

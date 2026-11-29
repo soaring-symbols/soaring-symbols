@@ -3195,7 +3195,9 @@ describe('svg-fixer', () => {
 
 describe('framework packages', () => {
     const packagesDir = fileURLToPath(new URL('../packages', import.meta.url))
-    const names = readdirSync(packagesDir)
+    const names = readdirSync(packagesDir).filter((name) =>
+        existsSync(join(packagesDir, name, 'package.json')),
+    )
     const root = JSON.parse(
         readFileSync(
             fileURLToPath(new URL('../package.json', import.meta.url)),
