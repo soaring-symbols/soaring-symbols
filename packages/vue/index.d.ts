@@ -25,6 +25,12 @@ export interface MarkProps<T extends string> {
      * CSS length (the style's); defaults to 24.
      */
     size?: number | string
+    /**
+     * With `variant="mono"` only: paints the mark in this CSS color
+     * (`currentColor` for the text's), rendering a `<span>` masked by the
+     * file instead of the `<img>`. Other variants ignore it.
+     */
+    color?: string
 }
 
 export interface AirlineLogoProps extends MarkProps<AssetType> {

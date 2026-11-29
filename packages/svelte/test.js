@@ -102,6 +102,52 @@ describe('AirlineLogo (Svelte)', () => {
         )
     })
 
+    it('paints a mono mark in a color as a masked span', () => {
+        const html = render({
+            airline: 'VN',
+            variant: 'mono',
+            color: 'currentColor',
+            style: 'opacity: 0.5',
+        })
+        assert.match(html, /^<span role="img" aria-label="Vietnam Airlines"/)
+        assert.ok(html.includes(getAssetUrl('VN', 'icon', { mono: true })))
+        assert.match(
+            html,
+            /width: 24px; height: 24px; background-color: currentColor;/,
+        )
+        assert.match(html, /; mask: url\(/)
+        assert.ok(html.endsWith('opacity: 0.5"></span>'))
+        assert.match(
+            render({ airline: 'VN', variant: 'mono', color: 'red', alt: '' }),
+            /^<span aria-hidden="true" style=/,
+        )
+    })
+
+    it('takes a color for mono marks only', () => {
+        assert.equal(
+            render({ airline: 'VN', color: 'red' }),
+            render({ airline: 'VN' }),
+        )
+        assert.equal(
+            render({ airline: 'VN', variant: 'dark', color: 'red' }),
+            render({ airline: 'VN', variant: 'dark' }),
+        )
+        // Bamboo Airways' logo has no mono file
+        const fallback = createRawSnippet(() => ({
+            render: () => '<span>QH</span>',
+        }))
+        assert.equal(
+            render({
+                airline: 'QH',
+                type: 'logo',
+                variant: 'mono',
+                color: 'red',
+                fallback,
+            }).trim(),
+            '<span>QH</span>',
+        )
+    })
+
     it('refuses an unknown variant', () => {
         assert.throws(
             () => render({ airline: 'VN', variant: 'neon' }),

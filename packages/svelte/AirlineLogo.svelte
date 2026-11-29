@@ -2,7 +2,7 @@
     An airline's mark as an <img> linking its SVG on jsDelivr, pinned to the
     soaring-symbols release this package came with: the `variant` file
     (`color`, `mono` or `dark`), which you pick for the background behind it.
-    Renders the `fallback` snippet (nothing by default) when the airline or
+    A `mono` mark with a `color` is a <span> painted in it instead. Renders the `fallback` snippet (nothing by default) when the airline or
     that file doesn't exist. Other props go to the <img>.
 -->
 <script>

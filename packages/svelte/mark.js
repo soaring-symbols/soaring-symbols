@@ -76,3 +76,36 @@ export function markSize(size) {
 
     return { css: String(size) }
 }
+
+/**
+ * How a component paints a `mono` mark in `color` (any CSS color,
+ * `currentColor` for the text's): a `<span>` masked by the file, its
+ * `attrs` (named `alt`, the mark's name unless given, or hidden for
+ * `alt=""`) and its `style`, as camelCase properties. Undefined for any
+ * other variant, which `color` doesn't change, so the component renders its
+ * `<img>`.
+ */
+export function maskMark(mark, { variant, color, size, alt = mark.name }) {
+    if (!color || variant !== 'mono') return undefined
+    const { pixels, css } = markSize(size)
+    const length = css ?? (pixels === undefined ? '1em' : `${pixels}px`)
+    const mask = `url("${mark.src}") center / contain no-repeat`
+
+    return {
+        attrs:
+            alt === ''
+                ? { 'aria-hidden': 'true' }
+                : { role: 'img', 'aria-label': alt },
+        style: {
+            display: 'inline-block',
+            width: length,
+            height: length,
+            backgroundColor: color,
+            mask,
+            // Kept in high contrast mode, which drops background colors
+            // (currentColor still follows its text color), and in print
+            forcedColorAdjust: 'none',
+            printColorAdjust: 'exact',
+        },
+    }
+}

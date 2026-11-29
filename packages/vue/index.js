@@ -1,5 +1,5 @@
 import { defineComponent, h } from 'vue'
-import { markSize, resolveMark } from './mark.js'
+import { markSize, maskMark, resolveMark } from './mark.js'
 
 // A component rendering one mark of an airline or an alliance, found by its
 // `query` prop (`airline` or `alliance`)
@@ -13,6 +13,7 @@ const defineMark = (name, kind, query) =>
             variant: { type: String, default: 'color' },
             since: { type: Number, default: undefined },
             size: { type: [Number, String], default: 24 },
+            color: { type: String, default: undefined },
         },
         setup(props, { attrs, slots }) {
             return () => {
@@ -22,6 +23,16 @@ const defineMark = (name, kind, query) =>
                     query: props[query],
                 })
                 if (!mark) return slots.fallback?.() ?? null
+                const masked = maskMark(mark, { ...props, alt: attrs.alt })
+                if (masked) {
+                    const { alt, ...rest } = attrs
+
+                    return h('span', {
+                        ...masked.attrs,
+                        ...rest,
+                        style: [masked.style, attrs.style],
+                    })
+                }
                 const { pixels, css } = markSize(props.size)
 
                 return h('img', {
@@ -42,7 +53,8 @@ const defineMark = (name, kind, query) =>
  * An airline's mark as an `<img>` linking its SVG on jsDelivr, pinned to
  * the soaring-symbols release this package came with: the `variant` file
  * (`color`, `mono` or `dark`), which you pick for the background behind it.
- * Renders the `fallback` slot (nothing by default) when the airline or that
+ * A `mono` mark with a `color` is a `<span>` painted in it instead. Renders
+ * the `fallback` slot (nothing by default) when the airline or that
  * file doesn't exist. Other attributes go to the `<img>`.
  */
 export const AirlineLogo = defineMark('AirlineLogo', 'airline', 'airline')

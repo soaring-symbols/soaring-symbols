@@ -31,6 +31,7 @@ It needs Svelte 5 or later. Each release carries the version of the `soaring-sym
 | `variant` | `'color'`  | Which file: `'color'`, `'mono'` (one color) or `'dark'` (the version for dark backgrounds, else the color file where a mark has none). Pick the one that suits the background behind the mark (see below). |
 | `since`   |            | Year an older mark from the airline's `history` was introduced, to show that one.                                                                                                                          |
 | `size`    | `24`       | Width and height: a number of pixels, for the `width` and `height` attributes, or any CSS length (`'4rem'`), for the style.                                                                                |
+| `color`   |            | With `variant="mono"` only: any CSS color to paint the mark in, `currentColor` for the text's (see below). Other variants ignore it.                                                                       |
 
 The `fallback` snippet is rendered when the airline or that file does not exist; nothing by default. Any other attribute goes to the `<img>`, `alt` included, which is the airline's name unless you give one (the name on the mark, for an older one): pass `alt=""` where the name is already written next to the mark.
 
@@ -90,7 +91,7 @@ Each component renders one mark, so a page with several puts them side by side. 
 </style>
 ```
 
-The components show each file as it is drawn: they add no background, crop or recolor nothing and never put one mark on another, so how marks sit together is up to your page. Airlines' brand guidelines often ask for clear space around a mark and a minimum size, and rule out overlapping it with another mark, cropping it (a `border-radius` on the `<img>` crops it too), or putting it on a background of your own. Keep marks apart, as above, and check the guidelines of the airlines you show; see the [disclaimer](https://github.com/soaring-symbols/soaring-symbols/blob/main/DISCLAIMER.md).
+The components show each file as it is drawn: they add no background, crop nothing, recolor only a mono mark you give a `color` and never put one mark on another, so how marks sit together is up to your page. Airlines' brand guidelines often ask for clear space around a mark and a minimum size, and rule out overlapping it with another mark, cropping it (a `border-radius` on the `<img>` crops it too), or putting it on a background of your own. Keep marks apart, as above, and check the guidelines of the airlines you show; see the [disclaimer](https://github.com/soaring-symbols/soaring-symbols/blob/main/DISCLAIMER.md).
 
 For everything else (listing airlines, alliances, the data model), use [`soaring-symbols`](https://github.com/soaring-symbols/soaring-symbols/blob/main/API.md) itself, which this package installs.
 
@@ -110,6 +111,16 @@ On a page with a theme switch, render the two files and let your CSS show one, h
 <AirlineLogo airline="VN" class="dark:hidden" />
 <AirlineLogo airline="VN" variant="dark" class="hidden dark:block" />
 ```
+
+## One color of your own
+
+A mono mark takes any `color`, like an icon font: `currentColor` paints it in the text's color, so it follows a link's hover or a theme without a second file.
+
+```svelte
+<AirlineLogo airline="VN" variant="mono" color="currentColor" />
+```
+
+The component then renders a `<span role="img">` masked by the mono file instead of the `<img>`, named by `aria-label` (your `alt`, or hidden for `alt=""`) and sized only by `size` or your style. Only mono marks take a color: the mask keeps a mark's shape, not its colors, and a mark without a mono file renders `fallback`. Airlines' guidelines usually allow one color only in black, white or their own color, so check them before using another.
 
 ## License
 
