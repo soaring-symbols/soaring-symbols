@@ -133,7 +133,16 @@ ensureCleanTree(
 
 // --- Version bump ---
 step(`Bumping version from ${currentVersion} (${bump})`)
-run('npm', ['version', bump, '--no-git-tag-version'])
+// Until the publish, a failed step puts the release files back as they were
+const runOrRevert = (cmd, args) => {
+    if (!run(cmd, args, { allowFail: true })) {
+        restoreReleaseFiles()
+        fail(
+            `Command failed: ${cmd} ${args.join(' ')}; the version bump was reverted.`,
+        )
+    }
+}
+runOrRevert('npm', ['version', bump, '--no-git-tag-version'])
 
 const version = readVersion()
 const tag = `v${version}`
@@ -145,7 +154,7 @@ for (const dir of PACKAGES) {
     writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`)
 }
 // Refresh the lockfile's copy of the workspaces' versions
-run('npm', ['install', '--package-lock-only', '--ignore-scripts'])
+runOrRevert('npm', ['install', '--package-lock-only', '--ignore-scripts'])
 // A minor release starts a new line: the docs' examples move to it before
 // publishing, so the README on npm shows it too
 const movedDocs = updateLineDocs(releaseLine(version))
