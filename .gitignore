@@ -218,3 +218,8 @@ $RECYCLE.BIN/
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,windows,linux,node,dotenv
 
+# Project-specific
+
+# npm only: package-lock.json is the lockfile
+bun.lock
+bun.lockb

@@ -43,6 +43,7 @@ import { findAirportProblems, normalizeAirports } from '../utils/airports.js'
 import { selectSvgs } from './lint/changed.js'
 import { groupCommits, renderNotes, REPO_URL } from './release-notes.js'
 import { LINE_DOCS, releaseLine, setLine, staleLines } from './release-line.js'
+import { checkPackageVersion, nextFix, releaseVersion } from './packages.js'
 import { EXCLUDE_FILES } from './lint/exclude.js'
 import { BROWSER_CHECKS, DOM_RULES, STRING_RULES } from './lint/rules.js'
 import { ruleFillPlacement } from './lint/rule-styling.js'
@@ -84,9 +85,11 @@ for (const [format, api] of [
         getAirline,
         findAirlines,
         getAssetPath,
+        getAssetUrl,
         listAlliances,
         getAlliance,
         getAllianceAssetPath,
+        getAllianceAssetUrl,
     } = api
 
     describe(`${format} build`, () => {
@@ -99,7 +102,9 @@ for (const [format, api] of [
                 'getAirline',
                 'getAlliance',
                 'getAllianceAssetPath',
+                'getAllianceAssetUrl',
                 'getAssetPath',
+                'getAssetUrl',
                 'listAirlines',
                 'listAlliances',
             ])
@@ -336,6 +341,52 @@ for (const [format, api] of [
                 for (const query of ['ZZZZ', '', '   ', undefined, null, 42]) {
                     assert.equal(getAirline(query), undefined, String(query))
                 }
+            })
+        })
+
+        describe('getAssetUrl', () => {
+            const { version } = JSON.parse(
+                readFileSync(
+                    fileURLToPath(new URL('../package.json', import.meta.url)),
+                    'utf8',
+                ),
+            )
+            const cdn = `https://cdn.jsdelivr.net/npm/soaring-symbols@${version}/dist`
+
+            it('links the file on jsDelivr, pinned to this release', () => {
+                assert.equal(
+                    getAssetUrl('VN', 'logo'),
+                    `${cdn}/airlines/vietnam-airlines/logo.svg`,
+                )
+                assert.equal(
+                    getAssetUrl('VN', 'icon', { dark: true }),
+                    `${cdn}/airlines/vietnam-airlines/icon-dark.svg`,
+                )
+            })
+
+            it('links it under another base URL', () => {
+                assert.equal(
+                    getAssetUrl('VN', 'logo', {
+                        mono: true,
+                        baseUrl: '/static/soaring-symbols/',
+                    }),
+                    '/static/soaring-symbols/airlines/vietnam-airlines/logo-mono.svg',
+                )
+            })
+
+            it('returns undefined where getAssetPath() does', () => {
+                assert.equal(getAssetUrl('VN', 'tail'), undefined)
+                assert.equal(getAssetUrl('ZZZZ', 'logo'), undefined)
+            })
+
+            it('links an alliance file', () => {
+                assert.equal(
+                    getAllianceAssetUrl('Star Alliance', 'logo'),
+                    getAllianceAssetPath('Star Alliance', 'logo')?.replace(
+                        'soaring-symbols/',
+                        `${cdn}/`,
+                    ),
+                )
             })
         })
 
@@ -3140,5 +3191,87 @@ describe('svg-fixer', () => {
             }
         }
         assert.deepEqual(differences, [])
+    })
+})
+
+describe('framework packages', () => {
+    const packagesDir = fileURLToPath(new URL('../packages', import.meta.url))
+    const names = readdirSync(packagesDir).filter((name) =>
+        existsSync(join(packagesDir, name, 'package.json')),
+    )
+    const root = JSON.parse(
+        readFileSync(
+            fileURLToPath(new URL('../package.json', import.meta.url)),
+        ),
+    )
+
+    it('share one copy of mark.js', () => {
+        const [first, ...rest] = names.map((name) =>
+            readFileSync(join(packagesDir, name, 'mark.js'), 'utf8'),
+        )
+        for (const [i, copy] of rest.entries()) {
+            assert.equal(copy, first, `packages/${names[i + 1]}/mark.js`)
+        }
+    })
+
+    it('carry the version of soaring-symbols or a beta, and take its later patches', () => {
+        for (const name of names) {
+            const pkg = JSON.parse(
+                readFileSync(join(packagesDir, name, 'package.json')),
+            )
+            assert.deepEqual(
+                checkPackageVersion(
+                    {
+                        version: pkg.version,
+                        dependency: pkg.dependencies['soaring-symbols'],
+                    },
+                    root.version,
+                ),
+                [],
+                name,
+            )
+        }
+    })
+
+    it('version them with each release, as its first beta until stable', () => {
+        assert.equal(releaseVersion('0.6.3', false), '0.6.3-beta.0')
+        assert.equal(releaseVersion('0.6.3', true), '0.6.3')
+    })
+
+    it('version a fix as a beta after the release it fixes', () => {
+        // In beta: the next beta of the release
+        assert.equal(
+            nextFix('0.6.3', ['0.6.2-beta.0', '0.6.3-beta.0'], false),
+            '0.6.3-beta.1',
+        )
+        assert.equal(
+            nextFix('0.6.3', ['0.6.3-beta.0', '0.6.3-beta.1'], false),
+            '0.6.3-beta.2',
+        )
+        // Stable: a beta of the next patch, after 0.6.3 and before 0.6.4
+        assert.equal(nextFix('0.6.3', ['0.6.3'], true), '0.6.4-beta.0')
+        assert.equal(
+            nextFix('0.6.3', ['0.6.3', '0.6.4-beta.0'], true),
+            '0.6.4-beta.1',
+        )
+        assert.equal(nextFix('0.6.9', ['0.6.9'], true), '0.6.10-beta.0')
+    })
+
+    it('check a version and its dependency against soaring-symbols', () => {
+        const check = (version, dependency, core) =>
+            checkPackageVersion({ version, dependency }, core)
+        // Before their first release, then in beta, then stable
+        assert.deepEqual(check('0.6.1', '~0.6.1', '0.6.1'), [])
+        assert.deepEqual(check('0.6.2-beta.0', '~0.6.2', '0.6.2'), [])
+        assert.deepEqual(check('0.6.2-beta.3', '~0.6.2', '0.6.2'), [])
+        assert.deepEqual(check('0.6.5', '~0.6.5', '0.6.5'), [])
+        assert.deepEqual(check('0.6.6-beta.0', '~0.6.5', '0.6.5'), [])
+        // Left behind by a release, or ahead of it
+        assert.ok(check('0.6.2-beta.0', '~0.6.2', '0.6.3').length)
+        assert.ok(check('0.6.1', '~0.6.1', '0.6.2').length)
+        assert.ok(check('0.6.4', '~0.6.4', '0.6.3').length)
+        assert.ok(check('0.6.2-rc.0', '~0.6.2', '0.6.2').length)
+        assert.ok(check('0.6.2-beta.0', '~0.6.1', '0.6.2').length)
+        assert.ok(check('0.6.2-beta.0', '^0.6.2', '0.6.2').length)
     })
 })

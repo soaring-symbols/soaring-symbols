@@ -1,0 +1,64 @@
+{
+  "name": "@soaring-symbols/svelte",
+  "version": "0.6.1",
+  "description": "Svelte components for Soaring Symbols airline logos, icons and tails, and alliance marks.",
+  "license": "MIT",
+  "author": {
+    "name": "Anh Thang Bui",
+    "email": "buianhthang89@gmail.com",
+    "url": "https://anhthang.org"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.svelte"
+  ],
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "svelte": "./index.js",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "mark.js",
+    "AirlineLogo.svelte",
+    "AllianceLogo.svelte",
+    "Mark.svelte",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test.js"
+  },
+  "dependencies": {
+    "soaring-symbols": "~0.6.1"
+  },
+  "peerDependencies": {
+    "svelte": ">=5"
+  },
+  "devDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "homepage": "https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/svelte",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/soaring-symbols/soaring-symbols.git",
+    "directory": "packages/svelte"
+  },
+  "bugs": {
+    "url": "https://github.com/soaring-symbols/soaring-symbols/issues"
+  },
+  "keywords": [
+    "aviation",
+    "airline",
+    "logo",
+    "icon",
+    "svg",
+    "svelte",
+    "component"
+  ],
+  "svelte": "./index.js"
+}

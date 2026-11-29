@@ -1,0 +1,57 @@
+{
+  "name": "@soaring-symbols/vue",
+  "version": "0.6.1",
+  "description": "Vue components for Soaring Symbols airline logos, icons and tails, and alliance marks.",
+  "license": "MIT",
+  "author": {
+    "name": "Anh Thang Bui",
+    "email": "buianhthang89@gmail.com",
+    "url": "https://anhthang.org"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "mark.js",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test.js"
+  },
+  "dependencies": {
+    "soaring-symbols": "~0.6.1"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3"
+  },
+  "devDependencies": {
+    "vue": "^3.5.0"
+  },
+  "homepage": "https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/vue",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/soaring-symbols/soaring-symbols.git",
+    "directory": "packages/vue"
+  },
+  "bugs": {
+    "url": "https://github.com/soaring-symbols/soaring-symbols/issues"
+  },
+  "keywords": [
+    "aviation",
+    "airline",
+    "logo",
+    "icon",
+    "svg",
+    "vue",
+    "component"
+  ]
+}
