@@ -14,6 +14,7 @@ const defineMark = (name, kind, query) =>
             since: { type: Number, default: undefined },
             size: { type: [Number, String], default: 24 },
             color: { type: String, default: undefined },
+            baseUrl: { type: String, default: undefined },
         },
         setup(props, { attrs, slots }) {
             return () => {
@@ -51,7 +52,8 @@ const defineMark = (name, kind, query) =>
 
 /**
  * An airline's mark as an `<img>` linking its SVG on jsDelivr, pinned to
- * the soaring-symbols release this package came with: the `variant` file
+ * the soaring-symbols release this package came with (or under `baseUrl`,
+ * to serve the files yourself): the `variant` file
  * (`color`, `mono` or `dark`), which you pick for the background behind it.
  * A `mono` mark with a `color` is a `<span>` painted in it instead. Renders
  * the `fallback` slot (nothing by default) when the airline or that

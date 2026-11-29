@@ -107,6 +107,47 @@ describe('AirlineLogo (Vue)', () => {
         )
     })
 
+    it('links the files under baseUrl', async () => {
+        const at = { baseUrl: '/marks/' }
+        assert.ok(
+            (await render({ airline: 'VN', ...at })).includes(
+                'src="/marks/airlines/vietnam-airlines/icon.svg"',
+            ),
+        )
+        // The color file stands in for a missing dark one there too
+        assert.ok(
+            (
+                await render({
+                    airline: 'QH',
+                    type: 'logo',
+                    variant: 'dark',
+                    ...at,
+                })
+            ).includes(`src="${getAssetUrl('QH', 'logo', at)}"`),
+        )
+        assert.ok(
+            (
+                await render({
+                    airline: 'VN',
+                    variant: 'mono',
+                    color: 'red',
+                    ...at,
+                })
+            ).includes(
+                `url(&quot;${getAssetUrl('VN', 'icon', { ...at, mono: true })}&quot;)`,
+            ),
+        )
+        // An empty one links them from the site's root
+        assert.ok(
+            (
+                await renderWith(AllianceLogo, {
+                    alliance: 'SkyTeam',
+                    baseUrl: '',
+                })
+            ).includes('src="/alliances/skyteam/icon.svg"'),
+        )
+    })
+
     it('refuses an unknown variant', async () => {
         await assert.rejects(
             () => render({ airline: 'VN', variant: 'neon' }),

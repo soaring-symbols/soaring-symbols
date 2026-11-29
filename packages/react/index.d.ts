@@ -34,6 +34,13 @@ export interface MarkProps<T extends string> extends Omit<
      * file instead of the `<img>`. Other variants ignore it.
      */
     color?: string
+    /**
+     * Where the files are, instead of jsDelivr: the folder holding
+     * `airlines/` and `alliances/`, like the package's `dist/` (`'/marks'`,
+     * or `https://unpkg.com/soaring-symbols@<version>/dist`). `''` links
+     * them from the site's root.
+     */
+    baseUrl?: string
     /** Rendered when the airline (or alliance) or that file doesn't exist; nothing by default. */
     fallback?: ReactNode
 }

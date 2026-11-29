@@ -12,6 +12,7 @@
         type = 'icon',
         variant = 'color',
         since,
+        baseUrl,
         size = 24,
         color,
         alt,
@@ -20,7 +21,9 @@
         ...rest
     } = $props()
 
-    const mark = $derived(resolveMark({ kind, query, type, variant, since }))
+    const mark = $derived(
+        resolveMark({ kind, query, type, variant, since, baseUrl }),
+    )
     const masked = $derived(
         mark && maskMark(mark, { variant, color, size, alt }),
     )

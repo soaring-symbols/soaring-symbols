@@ -32,10 +32,11 @@ It needs Svelte 5 or later. Each release carries the version of the `soaring-sym
 | `since`   |            | Year an older mark from the airline's `history` was introduced, to show that one.                                                                                                                          |
 | `size`    | `24`       | Width and height: a number of pixels, for the `width` and `height` attributes, or any CSS length (`'4rem'`), for the style.                                                                                |
 | `color`   |            | With `variant="mono"` only: any CSS color to paint the mark in, `currentColor` for the text's (see below). Other variants ignore it.                                                                       |
+| `baseUrl` |            | Where the files are, instead of jsDelivr: the folder holding `airlines/` and `alliances/` (see below).                                                                                                     |
 
 The `fallback` snippet is rendered when the airline or that file does not exist; nothing by default. Any other attribute goes to the `<img>`, `alt` included, which is the airline's name unless you give one (the name on the mark, for an older one): pass `alt=""` where the name is already written next to the mark.
 
-To serve the files yourself instead of from jsDelivr, render an `<img>` with `getAssetUrl(airline, type, { baseUrl })` from `soaring-symbols`.
+To load the files from elsewhere, give a `baseUrl` (see [Your own files](#your-own-files)).
 
 The package ships the `.svelte` source, which your Svelte toolchain (SvelteKit, `vite-plugin-svelte`) compiles.
 
@@ -121,6 +122,58 @@ A mono mark takes any `color`, like an icon font: `currentColor` paints it in th
 ```
 
 The component then renders a `<span role="img">` masked by the mono file instead of the `<img>`, named by `aria-label` (your `alt`, or hidden for `alt=""`) and sized only by `size` or your style. Only mono marks take a color: the mask keeps a mark's shape, not its colors, and a mark without a mono file renders `fallback`. Airlines' guidelines usually allow one color only in black, white or their own color, so check them before using another.
+
+## Your own files
+
+The files come from jsDelivr unless you give a `baseUrl`: the folder that holds `airlines/` and `alliances/`, as the package's `dist/` does. Use it to serve them yourself (a Content Security Policy that allows only your own images, no requests to a third party, an app without internet access) or to load them from another CDN.
+
+```svelte
+<script>
+  import { AirlineLogo } from '@soaring-symbols/svelte'
+</script>
+
+<!-- /marks/airlines/vietnam-airlines/icon.svg -->
+<AirlineLogo airline="VN" baseUrl="/marks" />
+<!-- https://unpkg.com/soaring-symbols@0.6/dist/airlines/vietnam-airlines/icon.svg -->
+<AirlineLogo airline="VN" baseUrl="https://unpkg.com/soaring-symbols@0.6/dist" />
+```
+
+Everything else works as before: `variant="dark"` still shows the color file where a mark has none, `color` masks the file from there, and a missing file renders `fallback`. `''` links the files from your site's root (`/airlines/…`), and a trailing `/` is dropped.
+
+On another CDN, name the release line you installed (`@0.6` for 0.6.x): it always serves that line's latest patch, so it never lags behind your catalog. Change it when you move to the next minor release; without a version, the CDN serves the latest release, which may not match your catalog.
+
+### Serving the files yourself
+
+Copy `airlines/` and `alliances/` from the installed package into the folder your app serves as is, before each build, so they always match its catalog:
+
+```json
+{
+  "scripts": {
+    "prebuild": "node -e \"for (const d of ['airlines', 'alliances']) require('fs').cpSync('node_modules/soaring-symbols/dist/' + d, 'static/marks/' + d, { recursive: true })\""
+  }
+}
+```
+
+Run it before your dev server too, and add `static/marks/` to `.gitignore`. Vite projects can use `vite-plugin-static-copy` instead.
+
+### One `baseUrl` for every mark
+
+The package has no app-wide setting: wrap the component in one of your own and use that instead (likewise for `AllianceLogo`).
+
+```svelte
+<!-- Mark.svelte -->
+<script>
+  import { AirlineLogo } from '@soaring-symbols/svelte'
+
+  let props = $props()
+</script>
+
+<AirlineLogo baseUrl="/marks" {...props} />
+```
+
+```svelte
+<Mark airline="VN" variant="dark" size={32} />
+```
 
 ## License
 

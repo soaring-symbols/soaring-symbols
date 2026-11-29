@@ -122,6 +122,43 @@ describe('AirlineLogo (React)', () => {
         )
     })
 
+    it('links the files under baseUrl', () => {
+        const at = { baseUrl: '/marks/' }
+        assert.ok(
+            render({ airline: 'VN', ...at }).includes(
+                'src="/marks/airlines/vietnam-airlines/icon.svg"',
+            ),
+        )
+        // The color file stands in for a missing dark one there too
+        assert.ok(
+            render({
+                airline: 'QH',
+                type: 'logo',
+                variant: 'dark',
+                ...at,
+            }).includes(`src="${getAssetUrl('QH', 'logo', at)}"`),
+        )
+        assert.ok(
+            render({
+                airline: 'VN',
+                variant: 'mono',
+                color: 'red',
+                ...at,
+            }).includes(
+                `url(&quot;${getAssetUrl('VN', 'icon', { ...at, mono: true })}&quot;)`,
+            ),
+        )
+        // An empty one links them from the site's root
+        assert.ok(
+            renderToStaticMarkup(
+                createElement(AllianceLogo, {
+                    alliance: 'SkyTeam',
+                    baseUrl: '',
+                }),
+            ).includes('src="/alliances/skyteam/icon.svg"'),
+        )
+    })
+
     it('refuses an unknown variant', () => {
         assert.throws(
             () => render({ airline: 'VN', variant: 'neon' }),

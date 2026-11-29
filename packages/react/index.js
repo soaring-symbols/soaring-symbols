@@ -5,9 +5,19 @@ import { markSize, maskMark, resolveMark } from './mark.js'
 function renderMark(
     kind,
     query,
-    { type, variant, since, size = 24, color, fallback = null, style, ...rest },
+    {
+        type,
+        variant,
+        since,
+        baseUrl,
+        size = 24,
+        color,
+        fallback = null,
+        style,
+        ...rest
+    },
 ) {
-    const mark = resolveMark({ kind, query, type, variant, since })
+    const mark = resolveMark({ kind, query, type, variant, since, baseUrl })
     if (!mark) return fallback
     const masked = maskMark(mark, { variant, color, size, alt: rest.alt })
     if (masked) {
@@ -35,7 +45,8 @@ function renderMark(
 
 /**
  * An airline's mark as an `<img>` linking its SVG on jsDelivr, pinned to
- * the soaring-symbols release this package came with: the `variant` file
+ * the soaring-symbols release this package came with (or under `baseUrl`,
+ * to serve the files yourself): the `variant` file
  * (`color`, `mono` or `dark`), which you pick for the background behind it.
  * A `mono` mark with a `color` is a `<span>` painted in it instead. Renders
  * `fallback` (nothing by default) when the airline or that file

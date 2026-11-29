@@ -34,8 +34,10 @@ const check = (name, value, values) => {
  * 'alliance'`) an alliance, found by `query` (any getAirline() or
  * getAlliance() query, or the entry itself): `src`, the `variant` file (the
  * color one for `dark` when the mark has no dark file), and `name`, the alt
- * text (a former name for an older mark used under it). Undefined when the
- * entry or the file doesn't exist.
+ * text (a former name for an older mark used under it). Files are linked
+ * on jsDelivr at the installed release, or under `baseUrl` (the folder
+ * holding `airlines/` and `alliances/`, like the package's `dist/`).
+ * Undefined when the entry or the file doesn't exist.
  */
 export function resolveMark({
     kind = 'airline',
@@ -43,6 +45,7 @@ export function resolveMark({
     type = 'icon',
     variant = 'color',
     since,
+    baseUrl,
 }) {
     check('variant', variant, VARIANTS)
     const { find, url } = KINDS[kind]
@@ -51,11 +54,12 @@ export function resolveMark({
     const src =
         url(entry, type, {
             since,
+            baseUrl,
             mono: variant === 'mono',
             dark: variant === 'dark',
         }) ||
         // Most marks have a dark file; the others keep their colors
-        (variant === 'dark' ? url(entry, type, { since }) : undefined)
+        (variant === 'dark' ? url(entry, type, { since, baseUrl }) : undefined)
     if (!src) return undefined
     const mark =
         since === undefined
