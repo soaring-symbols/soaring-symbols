@@ -32,7 +32,8 @@ export interface MarkProps<T extends string> extends Omit<
     /**
      * With `variant="mono"` only: paints the mark in this CSS color
      * (`currentColor` for the text's), rendering a `<span>` masked by the
-     * file instead of the `<img>`. Other variants ignore it.
+     * file instead of the `<img>`, so `<img>`-only attributes such as
+     * `loading` or `onload` do nothing there. Other variants ignore it.
      */
     color?: string
     /**
