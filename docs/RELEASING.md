@@ -18,7 +18,7 @@ Leaving beta is the maintainer's call (React and Svelte tried in a real app, Vue
 
 - [ ] Set `STABLE` to `true` in `scripts/packages.js`.
 - [ ] In each package's README: install without `@beta`, drop the "It is in beta" sentence and show a stable version (`0.6.3`) in the version sentence.
-- [ ] In the website: empty `PACKAGES_STATUS` (`app/utils/usage.ts`), drop `status: 'In development'` from the packages (`app/data/ecosystem.ts`) and any `@beta` from its install commands, and depend on the stable `@soaring-symbols/vue`.
+- [ ] In the website: set `PACKAGES_BETA` to `false` in `app/utils/usage.ts` (it drops the beta note, the Beta badges and `@beta` from the install commands), and depend on the stable `@soaring-symbols/vue`.
 - [ ] After the release, check that `npm dist-tag ls @soaring-symbols/<name>` shows it as `latest`; the `beta` tag can go (`npm dist-tag rm @soaring-symbols/<name> beta`).
 - [ ] Say in the release notes that the packages are stable, and add it to the website's ecosystem changelog.
 
