@@ -133,31 +133,38 @@ ensureCleanTree(
 
 // --- Version bump ---
 step(`Bumping version from ${currentVersion} (${bump})`)
-// Until the publish, a failed step puts the release files back as they were
-const runOrRevert = (cmd, args) => {
+const runOrThrow = (cmd, args) => {
     if (!run(cmd, args, { allowFail: true })) {
-        restoreReleaseFiles()
-        fail(
-            `Command failed: ${cmd} ${args.join(' ')}; the version bump was reverted.`,
-        )
+        throw new Error(`Command failed: ${cmd} ${args.join(' ')}`)
     }
 }
-runOrRevert('npm', ['version', bump, '--no-git-tag-version'])
+// Bumps every release file; returns the new version and the docs it moved
+const bumpReleaseFiles = () => {
+    runOrThrow('npm', ['version', bump, '--no-git-tag-version'])
+    const version = readVersion()
+    for (const dir of PACKAGES) {
+        const file = `${dir}/package.json`
+        const pkg = JSON.parse(readFileSync(file, 'utf8'))
+        pkg.version = version
+        pkg.dependencies['soaring-symbols'] = `~${version}`
+        writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`)
+    }
+    // Refresh the lockfile's copy of the workspaces' versions
+    runOrThrow('npm', ['install', '--package-lock-only', '--ignore-scripts'])
 
-const version = readVersion()
-const tag = `v${version}`
-for (const dir of PACKAGES) {
-    const file = `${dir}/package.json`
-    const pkg = JSON.parse(readFileSync(file, 'utf8'))
-    pkg.version = version
-    pkg.dependencies['soaring-symbols'] = `~${version}`
-    writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`)
+    // A minor release starts a new line: the docs' examples move to it
+    // before publishing, so the README on npm shows it too
+    return { version, movedDocs: updateLineDocs(releaseLine(version)) }
 }
-// Refresh the lockfile's copy of the workspaces' versions
-runOrRevert('npm', ['install', '--package-lock-only', '--ignore-scripts'])
-// A minor release starts a new line: the docs' examples move to it before
-// publishing, so the README on npm shows it too
-const movedDocs = updateLineDocs(releaseLine(version))
+// Until the publish, a failed step puts the release files back as they were
+let version, movedDocs
+try {
+    ;({ version, movedDocs } = bumpReleaseFiles())
+} catch (error) {
+    restoreReleaseFiles()
+    fail(`${error.message}\n   The release files were restored.`)
+}
+const tag = `v${version}`
 if (movedDocs.length) {
     console.log(
         `  Moved the release line links in ${movedDocs.join(' and ')} to @${releaseLine(version)}`,
