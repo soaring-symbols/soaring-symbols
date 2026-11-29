@@ -28,7 +28,7 @@ The one roadmap for the collection and every integration around it, including th
 - [ ] Figma plugin, to search airlines by name or IATA code and drop their marks into designs: built in [soaring-symbols/figma](https://github.com/soaring-symbols/figma), [in review on the Figma Community](https://www.figma.com/community/plugin/1701522206126108009)
 - [ ] Automatic patch releases, so a merged airline reaches npm, the CDNs, the website and the apps without a manual release
 - [ ] Tails on one shared fin shape, so they line up in a grid: each airline's livery placed on a common outline instead of the fin of the aircraft it was drawn from, with the outline as a template in the repository
-- [ ] React, Vue and Svelte packages (`@soaring-symbols/react`, `/vue`, `/svelte`), with one component per framework that renders an airline's mark by code, slug or name (`<AirlineLogo airline="VN" type="icon" />`), plus `<AllianceLogo>`, from jsDelivr, released with the same version as `soaring-symbols`: built in [`packages/`](packages), not published yet
+- [ ] React, Vue and Svelte packages (`@soaring-symbols/react`, `/vue`, `/svelte`), with one component per framework that renders an airline's mark by code, slug or name (`<AirlineLogo airline="VN" type="icon" />`), plus `<AllianceLogo>`, from jsDelivr, released with each release of `soaring-symbols` under its version: in beta until their props settle (`npm install @soaring-symbols/react@beta`), built in [`packages/`](packages)
 - [ ] Flutter package on pub.dev, with an `AirlineLogo` widget that finds an airline by slug or code and loads its mark from jsDelivr, pinned to a release line, rather than bundling marks that go stale (see Swift and Android under [Not planned](#not-planned))
 
 ### Not planned
