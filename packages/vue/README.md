@@ -3,10 +3,10 @@
 Vue components for [Soaring Symbols](https://github.com/soaring-symbols/soaring-symbols): an airline's logo, icon or tail by IATA or ICAO code, slug or name, and an alliance's mark.
 
 ```sh
-npm install @soaring-symbols/vue
+npm install @soaring-symbols/vue@beta
 ```
 
-It needs Vue 3.3 or later. Each release carries the version of the `soaring-symbols` release it came with and takes any later patch of it (`~0.6.2` for 0.6.2), so it shares the copy your app installs. The marks always match that copy's catalog, since their links name its version.
+It is in beta: its props may still change between betas, so pin the version you install. It needs Vue 3.3 or later. Each release carries the version of the `soaring-symbols` release it came with (`0.6.3-beta.0` for 0.6.3, then `0.6.3-beta.1` for a fix) and takes any later patch of it (`~0.6.3`), so it shares the copy your app installs. The marks always match that copy's catalog, since their links name its version.
 
 ## Usage
 

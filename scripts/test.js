@@ -43,6 +43,7 @@ import { findAirportProblems, normalizeAirports } from '../utils/airports.js'
 import { selectSvgs } from './lint/changed.js'
 import { groupCommits, renderNotes, REPO_URL } from './release-notes.js'
 import { LINE_DOCS, releaseLine, setLine, staleLines } from './release-line.js'
+import { checkPackageVersion, nextFix, releaseVersion } from './packages.js'
 import { EXCLUDE_FILES } from './lint/exclude.js'
 import { BROWSER_CHECKS, DOM_RULES, STRING_RULES } from './lint/rules.js'
 import { ruleFillPlacement } from './lint/rule-styling.js'
@@ -3213,17 +3214,64 @@ describe('framework packages', () => {
         }
     })
 
-    it('carry the version of soaring-symbols and take its later patches', () => {
+    it('carry the version of soaring-symbols or a beta, and take its later patches', () => {
         for (const name of names) {
             const pkg = JSON.parse(
                 readFileSync(join(packagesDir, name, 'package.json')),
             )
-            assert.equal(pkg.version, root.version, name)
-            assert.equal(
-                pkg.dependencies['soaring-symbols'],
-                `~${root.version}`,
+            assert.deepEqual(
+                checkPackageVersion(
+                    {
+                        version: pkg.version,
+                        dependency: pkg.dependencies['soaring-symbols'],
+                    },
+                    root.version,
+                ),
+                [],
                 name,
             )
         }
+    })
+
+    it('version them with each release, as its first beta until stable', () => {
+        assert.equal(releaseVersion('0.6.3', false), '0.6.3-beta.0')
+        assert.equal(releaseVersion('0.6.3', true), '0.6.3')
+    })
+
+    it('version a fix as a beta after the release it fixes', () => {
+        // In beta: the next beta of the release
+        assert.equal(
+            nextFix('0.6.3', ['0.6.2-beta.0', '0.6.3-beta.0'], false),
+            '0.6.3-beta.1',
+        )
+        assert.equal(
+            nextFix('0.6.3', ['0.6.3-beta.0', '0.6.3-beta.1'], false),
+            '0.6.3-beta.2',
+        )
+        // Stable: a beta of the next patch, after 0.6.3 and before 0.6.4
+        assert.equal(nextFix('0.6.3', ['0.6.3'], true), '0.6.4-beta.0')
+        assert.equal(
+            nextFix('0.6.3', ['0.6.3', '0.6.4-beta.0'], true),
+            '0.6.4-beta.1',
+        )
+        assert.equal(nextFix('0.6.9', ['0.6.9'], true), '0.6.10-beta.0')
+    })
+
+    it('check a version and its dependency against soaring-symbols', () => {
+        const check = (version, dependency, core) =>
+            checkPackageVersion({ version, dependency }, core)
+        // Before their first release, then in beta, then stable
+        assert.deepEqual(check('0.6.1', '~0.6.1', '0.6.1'), [])
+        assert.deepEqual(check('0.6.2-beta.0', '~0.6.2', '0.6.2'), [])
+        assert.deepEqual(check('0.6.2-beta.3', '~0.6.2', '0.6.2'), [])
+        assert.deepEqual(check('0.6.5', '~0.6.5', '0.6.5'), [])
+        assert.deepEqual(check('0.6.6-beta.0', '~0.6.5', '0.6.5'), [])
+        // Left behind by a release, or ahead of it
+        assert.ok(check('0.6.2-beta.0', '~0.6.2', '0.6.3').length)
+        assert.ok(check('0.6.1', '~0.6.1', '0.6.2').length)
+        assert.ok(check('0.6.4', '~0.6.4', '0.6.3').length)
+        assert.ok(check('0.6.2-rc.0', '~0.6.2', '0.6.2').length)
+        assert.ok(check('0.6.2-beta.0', '~0.6.1', '0.6.2').length)
+        assert.ok(check('0.6.2-beta.0', '^0.6.2', '0.6.2').length)
     })
 })

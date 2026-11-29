@@ -11,21 +11,30 @@
 //
 // While on 0.x, patch is for anything that keeps compatibility (new airlines
 // and assets, fixes, additions) and minor for breaking API or data changes.
-// Every release goes to the `latest` dist-tag; prereleases are not used.
-import { spawnSync } from 'child_process'
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'fs'
+// Every release goes to the `latest` dist-tag; prereleases are not used,
+// except for the framework packages while in beta (scripts/packages.js).
+import { readFileSync, writeFileSync } from 'fs'
 import { parseArgs } from 'util'
+import { BETA, PACKAGES, STABLE, releaseVersion } from './packages.js'
 import { purgeRelease } from './purge-cdn.js'
+import {
+    BRANCH,
+    REMOTE,
+    checkReadyToRelease,
+    fail,
+    read,
+    readVersion,
+    run,
+    runOrThrow,
+    step,
+} from './release-common.js'
 import { LINE_DOCS, releaseLine, updateLineDocs } from './release-line.js'
 
-const BRANCH = 'main'
-const REMOTE = 'origin'
-// The framework packages (packages/*), released with the same version and
+// The framework packages (packages/*) go out with it, under the same
+// version (its first beta, 0.6.3-beta.0, until they are stable) and
 // depending on that version of soaring-symbols or a later patch (~), so an
 // app that installs a later one shares it
-const PACKAGES = readdirSync('packages')
-    .map((name) => `packages/${name}`)
-    .filter((dir) => existsSync(`${dir}/package.json`))
+const PACKAGES_TAG = STABLE ? 'latest' : BETA
 const RELEASE_FILES = [
     'package.json',
     'package-lock.json',
@@ -45,46 +54,8 @@ const { values, positionals } = parseArgs({
 const bump = positionals[0] || 'patch'
 const dryRun = values['dry-run']
 
-const fail = (message) => {
-    console.error(`\n❌ ${message}`)
-    process.exit(1)
-}
-
-const step = (message) => console.log(`\n▶ ${message}`)
-
-// Run a command with inherited stdio (so npm can prompt for an OTP); exit on failure
-const run = (cmd, args, { allowFail = false } = {}) => {
-    console.log(`$ ${cmd} ${args.join(' ')}`)
-    const result = spawnSync(cmd, args, { stdio: 'inherit' })
-    if (result.status !== 0 && !allowFail) {
-        fail(`Command failed: ${cmd} ${args.join(' ')}`)
-    }
-
-    return result.status === 0
-}
-
-// Run a command and return its trimmed stdout
-const read = (cmd, args) => {
-    const result = spawnSync(cmd, args, { encoding: 'utf8' })
-    if (result.status !== 0) {
-        fail(`Command failed: ${cmd} ${args.join(' ')}\n${result.stderr}`)
-    }
-
-    return result.stdout.trim()
-}
-
-const readVersion = () =>
-    JSON.parse(readFileSync('package.json', 'utf8')).version
-
 const restoreReleaseFiles = () =>
     run('git', ['checkout', '--', ...RELEASE_FILES])
-
-const ensureCleanTree = (hint) => {
-    if (read('git', ['status', '--porcelain'])) {
-        run('git', ['status', '--short'])
-        fail(`Working tree is not clean. ${hint}`)
-    }
-}
 
 // --- Preflight ---
 if (
@@ -105,39 +76,10 @@ if (currentVersion.includes('-') && !/^\d/.test(bump)) {
     )
 }
 
-step('Checking repository state')
-
-const branch = read('git', ['rev-parse', '--abbrev-ref', 'HEAD'])
-if (branch !== BRANCH)
-    fail(`Releases are cut from "${BRANCH}", not "${branch}".`)
-
-ensureCleanTree('Commit or stash your changes first.')
-
-run('git', ['fetch', REMOTE, BRANCH])
-const behind = read('git', ['rev-list', '--count', `HEAD..${REMOTE}/${BRANCH}`])
-if (behind !== '0') fail(`"${BRANCH}" is ${behind} commit(s) behind ${REMOTE}.`)
-
-run('git', ['fetch', '--tags', REMOTE])
-
-if (!dryRun) {
-    const user = read('npm', ['whoami'])
-    console.log(`Logged in to npm as ${user}`)
-}
-
-// --- Test (also lints SVGs and tidies airlines.json) ---
-step('Running tests')
-run('npm', ['test'])
-ensureCleanTree(
-    'The build regenerated tracked files; review and commit them before releasing.',
-)
+checkReadyToRelease({ dryRun })
 
 // --- Version bump ---
 step(`Bumping version from ${currentVersion} (${bump})`)
-const runOrThrow = (cmd, args) => {
-    if (!run(cmd, args, { allowFail: true })) {
-        throw new Error(`Command failed: ${cmd} ${args.join(' ')}`)
-    }
-}
 // Bumps every release file; returns the new version and the docs it moved
 const bumpReleaseFiles = () => {
     runOrThrow('npm', ['version', bump, '--no-git-tag-version'])
@@ -145,7 +87,7 @@ const bumpReleaseFiles = () => {
     for (const dir of PACKAGES) {
         const file = `${dir}/package.json`
         const pkg = JSON.parse(readFileSync(file, 'utf8'))
-        pkg.version = version
+        pkg.version = releaseVersion(version)
         pkg.dependencies['soaring-symbols'] = `~${version}`
         writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`)
     }
@@ -171,7 +113,7 @@ if (movedDocs.length) {
     )
 }
 console.log(
-    `\n  version:   ${version}\n  dist-tag:  latest\n  tag:       ${tag}`,
+    `\n  version:   ${version}\n  dist-tag:  latest\n  packages:  ${releaseVersion(version)} (${PACKAGES_TAG})\n  tag:       ${tag}`,
 )
 if (read('git', ['tag', '--list', tag])) {
     restoreReleaseFiles()
@@ -215,17 +157,26 @@ writeFileSync(
 
 // The framework packages after it, since they depend on this very version.
 // Scoped packages are private by default, hence --access public.
-step(`Publishing the framework packages ${version} to npm`)
+step(
+    `Publishing the framework packages ${releaseVersion(version)} to npm under "${PACKAGES_TAG}"`,
+)
 if (
     !run(
         'npm',
-        ['publish', '--workspaces', '--tag', 'latest', '--access', 'public'],
+        [
+            'publish',
+            '--workspaces',
+            '--tag',
+            PACKAGES_TAG,
+            '--access',
+            'public',
+        ],
         { allowFail: true },
     )
 ) {
     fail(
         `soaring-symbols@${version} is published but a framework package is not.` +
-            `\n   Publish the rest with "npm publish --workspace packages/<name> --access public",` +
+            `\n   Publish the rest with "npm publish --workspace packages/<name> --tag ${PACKAGES_TAG} --access public",` +
             `\n   then commit the release files and tag ${tag} by hand.`,
     )
 }
@@ -240,7 +191,7 @@ step(`Tagging ${tag}`)
 run('git', ['tag', '--annotate', '--message', tag, tag])
 
 console.log(
-    `\n✅ Published soaring-symbols@${version} (and ${PACKAGES.map((dir) => `@soaring-symbols/${dir.split('/')[1]}`).join(', ')}) and tagged ${tag}.` +
+    `\n✅ Published soaring-symbols@${version} (and ${PACKAGES.map((dir) => `@soaring-symbols/${dir.split('/')[1]}`).join(', ')} @${releaseVersion(version)}) and tagged ${tag}.` +
         `\n   Push both with "git push --atomic ${REMOTE} ${BRANCH} ${tag}"; the release workflow` +
         `\n   then publishes the GitHub release, ready for its notes, and purges jsDelivr.`,
 )

@@ -86,6 +86,7 @@
     "format": "prettier --write \"**/*.{js,ts}\"",
     "format:check": "prettier --check \"**/*.{js,ts}\"",
     "release": "node scripts/release.js",
+    "release:packages": "node scripts/release-packages.js",
     "sync:data": "node scripts/sync-data.js",
     "optimize": "node scripts/optimize.js",
     "optimize:check": "node scripts/check-optimized.js"
