@@ -1,0 +1,46 @@
+{
+  "name": "@soaring-symbols/drawio",
+  "version": "0.6.2",
+  "description": "draw.io (diagrams.net) libraries of the Soaring Symbols airline logos, icons and tails.",
+  "license": "MIT",
+  "author": {
+    "name": "Anh Thang Bui",
+    "url": "https://anhthang.org"
+  },
+  "type": "module",
+  "homepage": "https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/drawio",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/soaring-symbols/soaring-symbols.git",
+    "directory": "packages/drawio"
+  },
+  "bugs": {
+    "url": "https://github.com/soaring-symbols/soaring-symbols/issues"
+  },
+  "keywords": [
+    "drawio",
+    "diagrams.net",
+    "drawio-libs",
+    "airline",
+    "logo",
+    "icon",
+    "aviation",
+    "soaring-symbols"
+  ],
+  "files": [
+    "dist/",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test test/drawio.test.js"
+  },
+  "devDependencies": {
+    "soaring-symbols": "0.6.2"
+  }
+}

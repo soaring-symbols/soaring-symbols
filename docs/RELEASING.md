@@ -22,7 +22,7 @@ Leaving beta is the maintainer's call (React and Svelte tried in a real app, Vue
 - [ ] After the release, check that `npm dist-tag ls @soaring-symbols/<name>` shows it as `latest`; the `beta` tag can go (`npm dist-tag rm @soaring-symbols/<name> beta`).
 - [ ] Say in the release notes that the packages are stable, and add it to the website's ecosystem changelog.
 
-Then release the draw.io libraries ([soaring-symbols/drawio](https://github.com/soaring-symbols/drawio)) from the version just published: `npm run release -- <version>` there publishes `@soaring-symbols/drawio` under the same version. It is done by hand for now; whether this workflow should trigger it, or a schedule there, is not decided ("Releasing automatically" in its README).
+The draw.io libraries in `packages/drawio` (`@soaring-symbols/drawio`) go out in the same run too, built from the release's `dist/` and always under its own version on `latest`, with an exact devDependency on it; the release workflow purges their release line on jsDelivr (`packages/drawio/scripts/purge-cdn.js`). A fix to them alone waits for the next release.
 
 The release notes are written afterwards, when the maintainer asks. Start from the draft `node scripts/release-notes.js --to v<version>` prints (the commits since the previous tag, grouped into breaking changes, features, airlines and fixes) and rewrite it for readers of the package, the way the existing releases read:
 

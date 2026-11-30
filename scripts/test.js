@@ -43,7 +43,13 @@ import { findAirportProblems, normalizeAirports } from '../utils/airports.js'
 import { selectSvgs } from './lint/changed.js'
 import { groupCommits, renderNotes, REPO_URL } from './release-notes.js'
 import { LINE_DOCS, releaseLine, setLine, staleLines } from './release-line.js'
-import { checkPackageVersion, nextFix, releaseVersion } from './packages.js'
+import {
+    FRAMEWORK_PACKAGES,
+    checkPackageVersion,
+    nextFix,
+    packageRelease,
+    releaseVersion,
+} from './packages.js'
 import { EXCLUDE_FILES } from './lint/exclude.js'
 import { BROWSER_CHECKS, DOM_RULES, STRING_RULES } from './lint/rules.js'
 import { ruleFillPlacement } from './lint/rule-styling.js'
@@ -3194,11 +3200,9 @@ describe('svg-fixer', () => {
     })
 })
 
-describe('framework packages', () => {
+describe('packages', () => {
     const packagesDir = fileURLToPath(new URL('../packages', import.meta.url))
-    const names = readdirSync(packagesDir).filter((name) =>
-        existsSync(join(packagesDir, name, 'package.json')),
-    )
+    const names = FRAMEWORK_PACKAGES.map((dir) => dir.split('/')[1])
     const root = JSON.parse(
         readFileSync(
             fileURLToPath(new URL('../package.json', import.meta.url)),
@@ -3231,6 +3235,28 @@ describe('framework packages', () => {
                 name,
             )
         }
+    })
+
+    it('keep the draw.io libraries on the release they build from', () => {
+        const dir = 'packages/drawio'
+        const pkg = JSON.parse(
+            readFileSync(join(packagesDir, 'drawio/package.json')),
+        )
+        const { version, field, range } = packageRelease(dir, root.version)
+        assert.equal(pkg.version, version, dir)
+        assert.equal(pkg[field]['soaring-symbols'], range, dir)
+    })
+
+    it('give each package its version and dist-tag in a release', () => {
+        assert.deepEqual(packageRelease('packages/drawio', '0.6.3'), {
+            version: '0.6.3',
+            tag: 'latest',
+            field: 'devDependencies',
+            range: '0.6.3',
+        })
+        assert.equal(packageRelease('packages/vue', '0.6.3').range, '~0.6.3')
+        assert.ok(FRAMEWORK_PACKAGES.includes('packages/vue'))
+        assert.ok(!FRAMEWORK_PACKAGES.includes('packages/drawio'))
     })
 
     it('version them with each release, as its first beta until stable', () => {

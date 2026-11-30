@@ -1,7 +1,11 @@
-// The framework packages (packages/*) and how their versions follow
-// soaring-symbols (docs/RELEASING.md).
+// The packages in packages/ (npm workspaces) and how their versions follow
+// soaring-symbols (docs/RELEASING.md). Each release of soaring-symbols
+// carries every one of them, under its own version, and each depends on the
+// release it came with: the draw.io libraries (packages/drawio) build from
+// it, and the framework packages (AirlineLogo, AllianceLogo) depend on it or
+// a later patch.
 //
-// Each release of soaring-symbols carries them too: under its version once
+// The framework packages are in beta until STABLE. Each release carries them: under its version once
 // they are stable (0.6.3), as its first beta until then (0.6.3-beta.0). A
 // fix between two releases goes out alone as the next beta: of that
 // version while in beta (0.6.3-beta.1), of the next patch once stable
@@ -12,8 +16,9 @@
 import { existsSync, readdirSync } from 'fs'
 import { fileURLToPath } from 'url'
 
-// False while they are in beta. Set it to true once they are stable, so
-// releases of soaring-symbols give them its version without a suffix.
+// False while the framework packages are in beta. Set it to true once they
+// are stable, so releases of soaring-symbols give them its version without
+// a suffix.
 export const STABLE = false
 
 // The label in a beta's version and the dist-tag it goes out under
@@ -25,6 +30,30 @@ const packagesDir = fileURLToPath(new URL('../packages', import.meta.url))
 export const PACKAGES = readdirSync(packagesDir)
     .filter((name) => existsSync(`${packagesDir}/${name}/package.json`))
     .map((name) => `packages/${name}`)
+
+// The framework packages, which share mark.js and the beta rules below
+export const FRAMEWORK_PACKAGES = PACKAGES.filter((dir) =>
+    existsSync(`${packagesDir}/${dir.split('/')[1]}/mark.js`),
+)
+
+// A package's version and dist-tag in the release of soaring-symbols
+// `core`, and how its package.json names that release: a framework
+// package's dependency on it or a later patch, the draw.io libraries' exact
+// devDependency, since they only build from it
+export const packageRelease = (dir, core) =>
+    FRAMEWORK_PACKAGES.includes(dir)
+        ? {
+              version: releaseVersion(core),
+              tag: STABLE ? 'latest' : BETA,
+              field: 'dependencies',
+              range: `~${core}`,
+          }
+        : {
+              version: core,
+              tag: 'latest',
+              field: 'devDependencies',
+              range: core,
+          }
 
 export const nextPatch = (version) => {
     const [major, minor, patch] = version.split('.').map(Number)

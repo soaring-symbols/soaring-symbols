@@ -19,13 +19,12 @@ import { tmpdir } from 'os'
 import { join, relative } from 'path'
 import { fileURLToPath } from 'url'
 import { parseArgs } from 'util'
+import { releaseLine } from './release-line.js'
 
 const PACKAGE = 'soaring-symbols'
 const DIST = 'dist'
-const RESOLVE_URL = `https://data.jsdelivr.com/v1/packages/npm/${PACKAGE}/resolved?specifier=`
-const PURGE_URL = `https://purge.jsdelivr.net/npm/${PACKAGE}`
 // jsDelivr has taken six to seven minutes to resolve a new release line
-const WAIT_MINUTES = 20
+export const WAIT_MINUTES = 20
 const POLL_MS = 15 * 1000
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -77,9 +76,11 @@ export function changedFiles(previous, { version, distDir } = {}) {
     }
 }
 
-const resolvesTo = async (specifier, version) => {
+const resolvesTo = async (pkg, specifier, version) => {
     try {
-        const res = await fetch(`${RESOLVE_URL}${specifier}`)
+        const res = await fetch(
+            `https://data.jsdelivr.com/v1/packages/npm/${pkg}/resolved?specifier=${specifier}`,
+        )
 
         return res.ok && (await res.json()).version === version
     } catch {
@@ -90,14 +91,14 @@ const resolvesTo = async (specifier, version) => {
 // Wait until jsDelivr resolves the release line and the bare package
 // (`latest`) to `version`; purging before that would only cache the previous
 // release's files again
-async function waitForRelease(line, version, minutes) {
+async function waitForRelease(pkg, line, version, minutes) {
     const start = Date.now()
     const deadline = start + minutes * 60 * 1000
     let reported = 0
     while (Date.now() < deadline) {
         if (
-            (await resolvesTo(line, version)) &&
-            (await resolvesTo('latest', version))
+            (await resolvesTo(pkg, line, version)) &&
+            (await resolvesTo(pkg, 'latest', version))
         ) {
             return true
         }
@@ -112,14 +113,54 @@ async function waitForRelease(line, version, minutes) {
     return false
 }
 
-const purge = async (path) => {
+const purge = async (pkg, path) => {
     try {
-        const res = await fetch(`${PURGE_URL}${path}`)
+        const res = await fetch(`https://purge.jsdelivr.net/npm/${pkg}${path}`)
 
         return res.ok && (await res.json()).status === 'finished'
     } catch {
         return false
     }
+}
+
+// Purge `paths` of the package `pkg` (each following its name: /dist/...
+// or @0.<minor>/dist/...) once jsDelivr resolves its release line and bare
+// package to `version`; a failure says to run `rerun` again. Returns whether
+// every purge succeeded.
+export async function purgePaths({
+    pkg,
+    version,
+    paths,
+    rerun,
+    wait = WAIT_MINUTES,
+}) {
+    const line = releaseLine(version)
+    console.log(
+        `Waiting up to ${wait} min for jsDelivr to resolve ${pkg}@${line} and ${pkg} to ${version}…`,
+    )
+    if (!(await waitForRelease(pkg, line, version, wait))) {
+        console.log(
+            `⚠️  jsDelivr still doesn't resolve @${line} to ${version}; nothing was purged. Rerun "${rerun}" later.`,
+        )
+
+        return false
+    }
+
+    const failed = []
+    for (const path of paths) {
+        if (!(await purge(pkg, path))) failed.push(path)
+    }
+    if (failed.length) {
+        console.log(
+            `⚠️  ${failed.length} of ${paths.length} purge(s) failed; rerun "${rerun}":`,
+        )
+        failed.forEach((path) => console.log(`  ${path}`))
+
+        return false
+    }
+    console.log(`✅ Purged ${paths.length} path(s) from jsDelivr.`)
+
+    return true
 }
 
 // Purge every file `version` changed since `previous`, under the release
@@ -133,7 +174,7 @@ export async function purgeRelease({
     dryRun = false,
     wait = WAIT_MINUTES,
 }) {
-    const line = version.split('.').slice(0, 2).join('.')
+    const line = releaseLine(version)
     const changed = changedFiles(previous, { version, distDir })
     // Without both releases to compare, purge the file every consumer reads
     // first
@@ -156,32 +197,13 @@ export async function purgeRelease({
         return true
     }
 
-    console.log(
-        `Waiting up to ${wait} min for jsDelivr to resolve ${PACKAGE}@${line} and ${PACKAGE} to ${version}…`,
-    )
-    if (!(await waitForRelease(line, version, wait))) {
-        console.log(
-            `⚠️  jsDelivr still doesn't resolve @${line} to ${version}; nothing was purged. Rerun "node scripts/purge-cdn.js --since ${previous} --version ${version}" later.`,
-        )
-
-        return false
-    }
-
-    const failed = []
-    for (const path of paths) {
-        if (!(await purge(path))) failed.push(path)
-    }
-    if (failed.length) {
-        console.log(
-            `⚠️  ${failed.length} of ${paths.length} purge(s) failed; rerun "node scripts/purge-cdn.js --since ${previous} --version ${version}":`,
-        )
-        failed.forEach((path) => console.log(`  ${path}`))
-
-        return false
-    }
-    console.log(`✅ Purged ${paths.length} path(s) from jsDelivr.`)
-
-    return true
+    return purgePaths({
+        pkg: PACKAGE,
+        version,
+        paths,
+        wait,
+        rerun: `node scripts/purge-cdn.js --since ${previous} --version ${version}`,
+    })
 }
 
 // Run on its own (see the top of this file)
