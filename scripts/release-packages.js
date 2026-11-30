@@ -1,4 +1,4 @@
-// Release a fix of the framework packages (packages/*) on its own,
+// Release a fix of the framework packages (scripts/packages.js) on its own,
 // between two releases of soaring-symbols, which carry them too: test, set
 // their version to the next beta after the release (0.6.3-beta.1 after
 // 0.6.3-beta.0 while in beta, 0.6.4-beta.0 after 0.6.3 once stable;
@@ -12,7 +12,7 @@
 import { spawnSync } from 'child_process'
 import { readFileSync, writeFileSync } from 'fs'
 import { parseArgs } from 'util'
-import { BETA, PACKAGES, nextFix } from './packages.js'
+import { BETA, FRAMEWORK_PACKAGES as PACKAGES, nextFix } from './packages.js'
 import {
     BRANCH,
     REMOTE,
@@ -96,7 +96,11 @@ try {
 
 if (dryRun) {
     step('Dry run: showing the package contents')
-    run('npm', ['pack', '--dry-run', '--workspaces'])
+    run('npm', [
+        'pack',
+        '--dry-run',
+        ...PACKAGES.flatMap((dir) => ['--workspace', dir]),
+    ])
     restoreReleaseFiles()
     console.log('\n✅ Dry run finished; no changes were kept.')
     process.exit(0)
@@ -107,7 +111,14 @@ step(`Publishing ${version} to npm under "${BETA}"`)
 if (
     !run(
         'npm',
-        ['publish', '--workspaces', '--tag', BETA, '--access', 'public'],
+        [
+            'publish',
+            ...PACKAGES.flatMap((dir) => ['--workspace', dir]),
+            '--tag',
+            BETA,
+            '--access',
+            'public',
+        ],
         { allowFail: true },
     )
 ) {
