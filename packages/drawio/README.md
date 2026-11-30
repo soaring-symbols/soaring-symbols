@@ -7,34 +7,49 @@
 
 ## Libraries
 
-| Library                                      | File                | Holds                                                   |
-| :------------------------------------------- | :------------------ | :------------------------------------------------------ |
-| Soaring Symbols / Airline Icons              | `icons.xml`         | Every airline's icon                                    |
-| Soaring Symbols / Airline Logos              | `logos.xml`         | Every airline's logo, and stacked logo where it has one |
-| Soaring Symbols / Airline Tails              | `tails.xml`         | Every tail                                              |
-| Soaring Symbols / Alliances                  | `alliances.xml`     | The alliance marks                                      |
-| Soaring Symbols / Airline Icons (Mono), etc. | `icons-mono.xml`, … | The monochrome version of each, which you can recolor   |
+Each type of mark comes as two libraries: one in color, and one in mono that you can recolor. The links open a library in app.diagrams.net:
+
+| Library                         | Holds                                                   | Color                               | Mono                                          |
+| :------------------------------ | :------------------------------------------------------ | :---------------------------------- | :-------------------------------------------- |
+| Soaring Symbols / Airline Icons | Every airline's icon                                    | [Open][icons] (`icons.xml`)         | [Open][icons-mono] (`icons-mono.xml`)         |
+| Soaring Symbols / Airline Logos | Every airline's logo, and stacked logo where it has one | [Open][logos] (`logos.xml`)         | [Open][logos-mono] (`logos-mono.xml`)         |
+| Soaring Symbols / Airline Tails | Every tail                                              | [Open][tails] (`tails.xml`)         | [Open][tails-mono] (`tails-mono.xml`)         |
+| Soaring Symbols / Alliances     | The alliance marks                                      | [Open][alliances] (`alliances.xml`) | [Open][alliances-mono] (`alliances-mono.xml`) |
+
+[Open the four color libraries at once][color].
 
 Each entry is titled with the airline's name. Once a library is open, draw.io's shape search finds an airline by its name, IATA or ICAO code (`VN`, `HVN`), shorter name (SWISS) or former name.
+
+[icons]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/icons.xml
+[icons-mono]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/icons-mono.xml
+[logos]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/logos.xml
+[logos-mono]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/logos-mono.xml
+[tails]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/tails.xml
+[tails-mono]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/tails-mono.xml
+[alliances]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/alliances.xml
+[alliances-mono]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/alliances-mono.xml
+[color]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/icons.xml;Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/logos.xml;Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/tails.xml;Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/alliances.xml
 
 ## Usage
 
 ### app.diagrams.net
 
-Choose **File > Open Library from > URL** and paste one of these:
+Open a library from its link above, or, with a diagram already open, choose **File > Open Library from > URL** and paste its URL:
 
 ```text
 https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/icons.xml
+https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/icons-mono.xml
 https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/logos.xml
+https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/logos-mono.xml
 https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/tails.xml
+https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/tails-mono.xml
 https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/alliances.xml
+https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/alliances-mono.xml
 ```
-
-For the mono libraries, add `-mono` before `.xml` (`icons-mono.xml`). Or open the four color libraries at once with [this link](https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/icons.xml;Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/logos.xml;Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/tails.xml;Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/alliances.xml).
 
 ### draw.io desktop
 
-Download a library from one of the links above and open it with **File > Open Library**.
+Download a library from its URL above and open it with **File > Open Library**.
 
 ### Mono marks
 
