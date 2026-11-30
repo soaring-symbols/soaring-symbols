@@ -150,10 +150,4 @@ const drawioLibrary = (marks, { title, labels = {}, mono = false } = {}) =>
         ),
     )}</mxlibrary>`
 
-export {
-    DRAWIO_LIBRARIES,
-    DRAWIO_SIZES,
-    drawioLibrary,
-    drawioTags,
-    recolorableMono,
-}
+export { DRAWIO_LIBRARIES, drawioLibrary, drawioTags, recolorableMono }

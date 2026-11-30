@@ -36,14 +36,12 @@ export const FRAMEWORK_PACKAGES = PACKAGES.filter((dir) =>
     existsSync(`${packagesDir}/${dir.split('/')[1]}/mark.js`),
 )
 
-const isFramework = (dir) => FRAMEWORK_PACKAGES.includes(dir)
-
 // A package's version and dist-tag in the release of soaring-symbols
 // `core`, and how its package.json names that release: a framework
 // package's dependency on it or a later patch, the draw.io libraries' exact
 // devDependency, since they only build from it
 export const packageRelease = (dir, core) =>
-    isFramework(dir)
+    FRAMEWORK_PACKAGES.includes(dir)
         ? {
               version: releaseVersion(core),
               tag: STABLE ? 'latest' : BETA,

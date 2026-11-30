@@ -5,7 +5,7 @@
 // derived -mono.svg files and the catalogs with each entry's `assets`. Its
 // devDependency names the release they come with, set by the root's
 // scripts/release.js.
-import { existsSync, promises as fs } from 'fs'
+import { promises as fs } from 'fs'
 import { createRequire } from 'module'
 import path from 'path'
 import { DRAWIO_LIBRARIES, drawioLibrary, drawioTags } from '../src/drawio.js'
@@ -38,14 +38,16 @@ async function build() {
             const { name, slug } = entry
             const tags = drawioTags(entry)
             for (const type of types) {
-                const svgPath = path.join(
-                    SOURCE,
-                    root,
-                    slug,
-                    `${type}${mono ? '-mono' : ''}.svg`,
+                if (!entry.assets[type]?.[mono ? 'mono' : 'color']) continue
+                const svg = await fs.readFile(
+                    path.join(
+                        SOURCE,
+                        root,
+                        slug,
+                        `${type}${mono ? '-mono' : ''}.svg`,
+                    ),
+                    'utf-8',
                 )
-                if (!existsSync(svgPath)) continue
-                const svg = await fs.readFile(svgPath, 'utf-8')
                 marks.push({ name, type, svg, tags })
             }
         }

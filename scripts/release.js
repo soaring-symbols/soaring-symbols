@@ -33,7 +33,14 @@ import { LINE_DOCS, releaseLine, updateLineDocs } from './release-line.js'
 // The packages in packages/ go out with it, under its version (the
 // framework packages as its first beta, 0.6.3-beta.0, until they are
 // stable) and naming this very release (scripts/packages.js)
-const packageName = (dir) => `@soaring-symbols/${dir.split('/')[1]}`
+// Each package's folder, npm name, and version, dist-tag and soaring-symbols
+// range in the release `version`
+const packageReleases = (version) =>
+    PACKAGES.map((dir) => ({
+        dir,
+        name: `@soaring-symbols/${dir.split('/')[1]}`,
+        ...packageRelease(dir, version),
+    }))
 const RELEASE_FILES = [
     'package.json',
     'package-lock.json',
@@ -83,10 +90,9 @@ step(`Bumping version from ${currentVersion} (${bump})`)
 const bumpReleaseFiles = () => {
     runOrThrow('npm', ['version', bump, '--no-git-tag-version'])
     const version = readVersion()
-    for (const dir of PACKAGES) {
+    for (const { dir, ...release } of packageReleases(version)) {
         const file = `${dir}/package.json`
         const pkg = JSON.parse(readFileSync(file, 'utf8'))
-        const release = packageRelease(dir, version)
         pkg.version = release.version
         pkg[release.field]['soaring-symbols'] = release.range
         writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`)
@@ -107,6 +113,7 @@ try {
     fail(`${error.message}\n   The release files were restored.`)
 }
 const tag = `v${version}`
+const packages = packageReleases(version)
 if (movedDocs.length) {
     console.log(
         `  Moved the release line links in ${movedDocs.join(' and ')} to @${releaseLine(version)}`,
@@ -114,11 +121,9 @@ if (movedDocs.length) {
 }
 console.log(
     `\n  version:   ${version}\n  dist-tag:  latest` +
-        PACKAGES.map((dir) => {
-            const { version: v, tag: t } = packageRelease(dir, version)
-
-            return `\n  ${packageName(dir)}: ${v} (${t})`
-        }).join('') +
+        packages
+            .map((pkg) => `\n  ${pkg.name}: ${pkg.version} (${pkg.tag})`)
+            .join('') +
         `\n  tag:       ${tag}`,
 )
 if (read('git', ['tag', '--list', tag])) {
@@ -166,16 +171,23 @@ writeFileSync(
 // hence --access public.
 step('Publishing the packages to npm')
 const unpublished = []
-for (const dir of PACKAGES) {
-    const { version: v, tag: t } = packageRelease(dir, version)
+for (const pkg of packages) {
     const ok =
         !unpublished.length &&
         run(
             'npm',
-            ['publish', '--workspace', dir, '--tag', t, '--access', 'public'],
+            [
+                'publish',
+                '--workspace',
+                pkg.dir,
+                '--tag',
+                pkg.tag,
+                '--access',
+                'public',
+            ],
             { allowFail: true },
         )
-    if (!ok) unpublished.push(`${packageName(dir)}@${v} (--tag ${t})`)
+    if (!ok) unpublished.push(`${pkg.name}@${pkg.version} (--tag ${pkg.tag})`)
 }
 if (unpublished.length) {
     fail(
@@ -195,7 +207,7 @@ step(`Tagging ${tag}`)
 run('git', ['tag', '--annotate', '--message', tag, tag])
 
 console.log(
-    `\n✅ Published soaring-symbols@${version} (and ${PACKAGES.map((dir) => `${packageName(dir)}@${packageRelease(dir, version).version}`).join(', ')}) and tagged ${tag}.` +
+    `\n✅ Published soaring-symbols@${version} (and ${packages.map((pkg) => `${pkg.name}@${pkg.version}`).join(', ')}) and tagged ${tag}.` +
         `\n   Push both with "git push --atomic ${REMOTE} ${BRANCH} ${tag}"; the release workflow` +
         `\n   then publishes the GitHub release, ready for its notes, and purges jsDelivr.`,
 )

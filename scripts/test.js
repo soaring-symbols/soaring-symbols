@@ -45,7 +45,6 @@ import { groupCommits, renderNotes, REPO_URL } from './release-notes.js'
 import { LINE_DOCS, releaseLine, setLine, staleLines } from './release-line.js'
 import {
     FRAMEWORK_PACKAGES,
-    PACKAGES,
     checkPackageVersion,
     nextFix,
     packageRelease,
@@ -3238,24 +3237,14 @@ describe('packages', () => {
         }
     })
 
-    it('keep the draw.io libraries on the version they build from', () => {
-        for (const dir of PACKAGES.filter(
-            (d) => !FRAMEWORK_PACKAGES.includes(d),
-        )) {
-            const pkg = JSON.parse(
-                readFileSync(
-                    fileURLToPath(
-                        new URL(`../${dir}/package.json`, import.meta.url),
-                    ),
-                ),
-            )
-            assert.equal(pkg.version, root.version, dir)
-            assert.equal(
-                pkg.devDependencies['soaring-symbols'],
-                root.version,
-                dir,
-            )
-        }
+    it('keep the draw.io libraries on the release they build from', () => {
+        const dir = 'packages/drawio'
+        const pkg = JSON.parse(
+            readFileSync(join(packagesDir, 'drawio/package.json')),
+        )
+        const { version, field, range } = packageRelease(dir, root.version)
+        assert.equal(pkg.version, version, dir)
+        assert.equal(pkg[field]['soaring-symbols'], range, dir)
     })
 
     it('give each package its version and dist-tag in a release', () => {
