@@ -2844,6 +2844,26 @@
         }
     },
     {
+        "name": "RwandAir",
+        "slug": "rwandair",
+        "iata": "WB",
+        "icao": "RWD",
+        "callsign": "RWANDAIR",
+        "country": "RW",
+        "flag_carrier": true,
+        "website": "https://www.rwandair.com",
+        "hubs": [
+            "KGL"
+        ],
+        "founded": 2002,
+        "branding": {
+            "primary_color": "#005399",
+            "dark_color": [
+                "icon"
+            ]
+        }
+    },
+    {
         "name": "Ryanair",
         "slug": "ryanair",
         "iata": "FR",
