@@ -2558,6 +2558,23 @@
         }
     },
     {
+        "name": "Olympic Air",
+        "slug": "olympic-air",
+        "iata": "OA",
+        "icao": "OAL",
+        "callsign": "OLYMPIC",
+        "country": "GR",
+        "website": "https://www.olympicair.com",
+        "parent": "aegean-airlines",
+        "hubs": [
+            "ATH"
+        ],
+        "founded": 2006,
+        "branding": {
+            "primary_color": "#0f1248"
+        }
+    },
+    {
         "name": "Oman Air",
         "slug": "oman-air",
         "iata": "WY",

@@ -795,7 +795,13 @@ describe('airlines.json schema', () => {
         const source = JSON.parse(
             readFileSync(new URL('../airlines.json', import.meta.url)),
         )
-        const [first, second, ...rest] = source
+        // Two airlines no other one points at, so renaming them breaks no
+        // parent, marks or successor
+        const referenced = new Set(
+            source.flatMap((a) => [a.parent, a.marks, a.successor]),
+        )
+        const [first, second] = source.filter((a) => !referenced.has(a.slug))
+        const rest = source.filter((a) => a !== first && a !== second)
         const { slug, ...unslugged } = first
         assert.notDeepEqual(validateAirlines([unslugged, second, ...rest]), [])
         assert.deepEqual(
