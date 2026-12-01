@@ -800,7 +800,9 @@
         ],
         "founded": 1992,
         "branding": {
-            "primary_color": "#082e6a"
+            "primary_color": "#082e6a",
+            "guidelines": "https://www.azal.az/_next/static/media/pdf/press_room123.pdf",
+            "since": 2015
         }
     },
     {
