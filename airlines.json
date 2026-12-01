@@ -1980,7 +1980,30 @@
         ],
         "founded": 1977,
         "branding": {
-            "primary_color": "#ed1c24"
+            "primary_color": "#ed1c24",
+            "tagline": "The Pride of Africa"
+        }
+    },
+    {
+        "name": "Kenya Airways Cargo",
+        "slug": "kenya-airways-cargo",
+        "iata": "KQ",
+        "icao": "KQA",
+        "callsign": "KENYA",
+        "country": "KE",
+        "cargo": true,
+        "website": "https://www.kqcargo.com",
+        "parent": "kenya-airways",
+        "marks": "kenya-airways",
+        "marks_types": [
+            "icon"
+        ],
+        "hubs": [
+            "NBO"
+        ],
+        "branding": {
+            "primary_color": "#ed1c24",
+            "tagline": "Africa’s Manifest to the World"
         }
     },
     {
