@@ -550,24 +550,13 @@
         "iata": "AZ",
         "icao": "AZA",
         "callsign": "ALITALIA",
-        "former": [
-            {
-                "name": "Alitalia – Linee Aeree Italiane",
-                "until": 2009
-            },
-            {
-                "name": "Alitalia – Compagnia Aerea Italiana",
-                "until": 2015
-            }
-        ],
         "country": "IT",
         "flag_carrier": true,
         "website": "https://www.alitalia.com",
         "alliance": "SkyTeam",
         "hubs": [
-            "LIN",
-            "MXP",
-            "FCO"
+            "FCO",
+            "LIN"
         ],
         "founded": 1946,
         "defunct": true,
@@ -1393,7 +1382,6 @@
         "hubs": [
             "AUH"
         ],
-        "founded": 2003,
         "branding": {
             "primary_color": "#c4921b"
         }
@@ -1635,7 +1623,7 @@
         "hubs": [
             "BAH"
         ],
-        "founded": 1974,
+        "founded": 1950,
         "branding": {
             "primary_color": "#a18f63",
             "guidelines": "https://bahrainlibrary.com/wp-content/uploads/bl/guides/gulf-air-brand-guidelines.pdf",
@@ -2005,7 +1993,6 @@
         "country": "KE",
         "cargo": true,
         "website": "https://www.kqcargo.com",
-        "alliance": "SkyTeam",
         "parent": "kenya-airways",
         "marks": "kenya-airways",
         "marks_types": [
@@ -2014,7 +2001,6 @@
         "hubs": [
             "NBO"
         ],
-        "founded": 1977,
         "branding": {
             "primary_color": "#ed1c24",
             "tagline": "Africa’s Manifest to the World"
@@ -2222,7 +2208,7 @@
         "slug": "latam-airlines-ecuador",
         "iata": "XL",
         "icao": "LNE",
-        "callsign": "LAN ECUADOR",
+        "callsign": "AEROLANE",
         "former": [
             {
                 "name": "LAN Ecuador",
@@ -2581,9 +2567,7 @@
         "website": "https://www.olympicair.com",
         "parent": "aegean-airlines",
         "hubs": [
-            "ATH",
-            "RHO",
-            "SKG"
+            "ATH"
         ],
         "founded": 2006,
         "branding": {
@@ -2794,7 +2778,6 @@
         "country": "QA",
         "cargo": true,
         "website": "https://www.qrcargo.com",
-        "alliance": "oneworld",
         "parent": "qatar-airways",
         "marks": "qatar-airways",
         "marks_types": [
@@ -2803,7 +2786,6 @@
         "hubs": [
             "DOH"
         ],
-        "founded": 1993,
         "branding": {
             "primary_color": "#662046"
         }
@@ -3566,7 +3548,7 @@
         "slug": "turkish-cargo",
         "iata": "TK",
         "icao": "THY",
-        "callsign": "TURKAIR",
+        "callsign": "TURKISH",
         "country": "TR",
         "cargo": true,
         "website": "https://www.turkishcargo.com",
@@ -3578,7 +3560,6 @@
         "hubs": [
             "IST"
         ],
-        "founded": 1933,
         "branding": {
             "primary_color": "#c90019"
         }
