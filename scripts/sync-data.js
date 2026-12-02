@@ -79,7 +79,8 @@ const IGNORE = {
     'American Airlines': { former: ['a union of more than 80 airlines'] },
     // Founded as Gulf Aviation in 1950 (in former); 1974 is the rename
     'Gulf Air': { founded: 1974 },
-    // ICAO's callsign for LNE is AEROLANE, as Wikipedia's code lists give it
+    // LNE's callsign is AEROLANE (FAA JO 7340.2, from ICAO Doc 8585); LAN
+    // Ecuador was its brand name, never a callsign
     'LATAM Airlines Ecuador': { callsign: 'LAN ECUADOR' },
     // Malaysia-Singapore Airlines split in two in 1972: neither carried on
     // the name alone
