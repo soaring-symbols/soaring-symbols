@@ -48,6 +48,11 @@ const PAGE_TITLES = {
 // trademark or website instead: not checked, so they aren't reported as
 // missing an infobox every month
 const NO_PAGE = new Set([
+    // Divisions whose title redirects to their parent's page, so its infobox
+    // would give the parent's founding year, alliance and hubs
+    'Etihad Cargo',
+    'Kenya Airways Cargo',
+    'Qatar Airways Cargo',
     // A division of Southwest Airlines, flying under its codes
     'Southwest Cargo',
 ])
@@ -62,7 +67,21 @@ const IGNORE = {
     // Air India's passenger aircraft under the name, so it isn't defunct;
     // 1932 is when Air India itself began
     'Air India Cargo': { founded: 1932, defunct: true, ceased: 2012 },
+    // Left as it is for now: Wikipedia lists the hubs it had at different
+    // times, and the company names it flew under
+    Alitalia: {
+        hubs: ['LIN', 'MXP', 'FCO'],
+        former: [
+            'Alitalia – Linee Aeree Italiane',
+            'Alitalia – Compagnia Aerea Italiana',
+        ],
+    },
     'American Airlines': { former: ['a union of more than 80 airlines'] },
+    // Founded as Gulf Aviation in 1950 (in former); 1974 is the rename
+    'Gulf Air': { founded: 1974 },
+    // LNE's callsign is AEROLANE (FAA JO 7340.2, from ICAO Doc 8585); LAN
+    // Ecuador was its brand name, never a callsign
+    'LATAM Airlines Ecuador': { callsign: 'LAN ECUADOR' },
     // Malaysia-Singapore Airlines split in two in 1972: neither carried on
     // the name alone
     'Malaysia Airlines': { former: ['Malayan Airways'] },
@@ -83,6 +102,13 @@ const IGNORE = {
     SpiceJet: { founded: 1994, former: ['ModiLuft'] },
     // A trucking company before it flew as Charter One Airlines
     'Spirit Airlines': { former: ['Clippert Trucking Company'] },
+    // It flies under Turkish Airlines' codes and callsign (TURKISH); 1933 and
+    // "state airlines" are Turkish Airlines' own founding
+    'Turkish Cargo': {
+        callsign: 'TURKAIR',
+        founded: 1933,
+        former: ['state airlines'],
+    },
 }
 
 const args = process.argv.slice(2)
@@ -191,9 +217,13 @@ for (const airline of checked) {
     } else if (airline.defunct && !airline.ceased) {
         note('defunct, but Wikipedia gives no year it ceased')
     }
-    // An infobox without an alliance says nothing: it is often left empty
+    // An infobox without an alliance says nothing: it is often left empty.
+    // A cargo airline is never a member of a passenger alliance itself, even
+    // when its page names its parent's
     const alliance = allianceOf(params.alliance, ALLIANCES)
-    if (alliance && alliance !== airline.alliance) propose('alliance', alliance)
+    if (alliance && alliance !== airline.alliance && !airline.cargo) {
+        propose('alliance', alliance)
+    }
 
     // The first date in the infobox: when it was founded, or else when it
     // started flying
