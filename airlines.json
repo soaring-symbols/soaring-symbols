@@ -2567,7 +2567,9 @@
         "website": "https://www.olympicair.com",
         "parent": "aegean-airlines",
         "hubs": [
-            "ATH"
+            "ATH",
+            "RHO",
+            "SKG"
         ],
         "founded": 2006,
         "branding": {
