@@ -2482,6 +2482,29 @@
         }
     },
     {
+        "name": "Middle East Airlines",
+        "slug": "middle-east-airlines",
+        "aliases": [
+            {
+                "name": "MEA"
+            }
+        ],
+        "iata": "ME",
+        "icao": "MEA",
+        "callsign": "CEDAR JET",
+        "country": "LB",
+        "flag_carrier": true,
+        "website": "https://www.mea.com.lb",
+        "alliance": "SkyTeam",
+        "hubs": [
+            "BEY"
+        ],
+        "founded": 1945,
+        "branding": {
+            "primary_color": "#187358"
+        }
+    },
+    {
         "name": "Myanmar National Airlines",
         "slug": "myanmar-national-airlines",
         "iata": "UB",
