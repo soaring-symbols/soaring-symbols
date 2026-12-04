@@ -2103,6 +2103,23 @@
         }
     },
     {
+        "name": "KM Malta Airlines",
+        "slug": "km-malta-airlines",
+        "iata": "KM",
+        "icao": "KMM",
+        "callsign": "SKY KNIGHT",
+        "country": "MT",
+        "flag_carrier": true,
+        "website": "https://kmmaltairlines.com",
+        "hubs": [
+            "MLA"
+        ],
+        "founded": 2023,
+        "branding": {
+            "primary_color": "#c8102e"
+        }
+    },
+    {
         "name": "Korean Air",
         "slug": "korean-air",
         "iata": "KE",
