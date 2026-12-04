@@ -591,6 +591,19 @@
         }
     },
     {
+        "name": "Allegiant Air",
+        "slug": "allegiant-air",
+        "iata": "G4",
+        "icao": "AAY",
+        "callsign": "ALLEGIANT",
+        "country": "US",
+        "website": "https://www.allegiantair.com",
+        "founded": 1997,
+        "branding": {
+            "primary_color": "#01579b"
+        }
+    },
+    {
         "name": "American Airlines",
         "slug": "american-airlines",
         "iata": "AA",
