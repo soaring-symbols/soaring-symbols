@@ -1029,7 +1029,11 @@
         ],
         "founded": 2002,
         "branding": {
-            "primary_color": "#e31d25"
+            "primary_color": "#e31d25",
+            "dark_color": [
+                "logo",
+                "icon"
+            ]
         }
     },
     {
