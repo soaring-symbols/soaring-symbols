@@ -3463,6 +3463,23 @@
         }
     },
     {
+        "name": "Surinam Airways",
+        "slug": "surinam-airways",
+        "iata": "PY",
+        "icao": "SLM",
+        "callsign": "SURINAM",
+        "country": "SR",
+        "flag_carrier": true,
+        "website": "https://www.flyslm.com",
+        "hubs": [
+            "PBM"
+        ],
+        "founded": 1953,
+        "branding": {
+            "primary_color": "#ef4035"
+        }
+    },
+    {
         "name": "Swiss International Air Lines",
         "slug": "swiss-international-air-lines",
         "aliases": [
