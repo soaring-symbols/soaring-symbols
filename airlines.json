@@ -558,6 +558,30 @@
         }
     },
     {
+        "name": "Air Tanzania",
+        "slug": "air-tanzania",
+        "iata": "TC",
+        "icao": "ATC",
+        "callsign": "TANZANIA",
+        "former": [
+            {
+                "name": "Air Tanzania Corporation",
+                "until": 2002
+            }
+        ],
+        "country": "TZ",
+        "flag_carrier": true,
+        "website": "https://www.airtanzania.co.tz",
+        "hubs": [
+            "DAR"
+        ],
+        "founded": 1977,
+        "branding": {
+            "primary_color": "#006fb9",
+            "tagline": "The Wings of Kilimanjaro"
+        }
+    },
+    {
         "name": "Air Transat",
         "slug": "air-transat",
         "iata": "TS",
