@@ -2801,6 +2801,35 @@
         }
     },
     {
+        "name": "Pakistan International Airlines",
+        "slug": "pakistan-international-airlines",
+        "aliases": [
+            {
+                "name": "PIA"
+            }
+        ],
+        "iata": "PK",
+        "icao": "PIA",
+        "callsign": "PAKISTAN",
+        "former": [
+            {
+                "name": "Orient Airways",
+                "until": 1955
+            }
+        ],
+        "country": "PK",
+        "flag_carrier": true,
+        "website": "https://www.piac.com.pk",
+        "hubs": [
+            "KHI"
+        ],
+        "founded": 1946,
+        "branding": {
+            "primary_color": "#006937",
+            "tagline": "Great People to Fly With"
+        }
+    },
+    {
         "name": "Paranair",
         "slug": "paranair",
         "iata": "ZP",
