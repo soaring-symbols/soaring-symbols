@@ -516,6 +516,23 @@
         }
     },
     {
+        "name": "Air Niugini",
+        "slug": "air-niugini",
+        "iata": "PX",
+        "icao": "ANG",
+        "callsign": "NIUGINI",
+        "country": "PG",
+        "flag_carrier": true,
+        "website": "https://www.airniugini.com.pg",
+        "hubs": [
+            "POM"
+        ],
+        "founded": 1973,
+        "branding": {
+            "primary_color": "#740054"
+        }
+    },
+    {
         "name": "Air Serbia",
         "slug": "air-serbia",
         "iata": "JU",
