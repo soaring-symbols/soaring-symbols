@@ -395,6 +395,35 @@
         }
     },
     {
+        "name": "Air Madagascar",
+        "slug": "air-madagascar",
+        "iata": "MD",
+        "icao": "MGY",
+        "callsign": "AIR MADAGASCAR",
+        "former": [
+            {
+                "icao": "MDG",
+                "until": 2023
+            },
+            {
+                "name": "Madagascar Airlines",
+                "until": 2026
+            }
+        ],
+        "country": "MG",
+        "flag_carrier": true,
+        "website": "https://www.airmadagascar.com",
+        "alliance": "Vanilla Alliance",
+        "hubs": [
+            "TNR"
+        ],
+        "founded": 1947,
+        "branding": {
+            "primary_color": "#025b31",
+            "since": 2026
+        }
+    },
+    {
         "name": "Air Mauritius",
         "slug": "air-mauritius",
         "iata": "MK",
