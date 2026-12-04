@@ -462,6 +462,34 @@
         }
     },
     {
+        "name": "Air Mozambique",
+        "slug": "air-mozambique",
+        "iata": "TM",
+        "icao": "LAM",
+        "callsign": "MOZAMBIQUE",
+        "former": [
+            {
+                "name": "DETA – Direcção de Exploração de Transportes Aéreos",
+                "until": 1980
+            },
+            {
+                "name": "LAM Mozambique Airlines",
+                "until": 2026
+            }
+        ],
+        "country": "MZ",
+        "flag_carrier": true,
+        "website": "https://www.lam.co.mz",
+        "hubs": [
+            "MPM"
+        ],
+        "founded": 1936,
+        "branding": {
+            "primary_color": "#e4002b",
+            "since": 2026
+        }
+    },
+    {
         "name": "Air New Zealand",
         "slug": "air-new-zealand",
         "iata": "NZ",
