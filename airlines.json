@@ -424,6 +424,26 @@
         }
     },
     {
+        "name": "Air Malta",
+        "slug": "air-malta",
+        "iata": "KM",
+        "icao": "AMC",
+        "callsign": "AIR MALTA",
+        "country": "MT",
+        "flag_carrier": true,
+        "website": "https://www.airmalta.com",
+        "hubs": [
+            "MLA"
+        ],
+        "founded": 1973,
+        "defunct": true,
+        "ceased": 2024,
+        "successor": "km-malta-airlines",
+        "branding": {
+            "primary_color": "#aa0000"
+        }
+    },
+    {
         "name": "Air Mauritius",
         "slug": "air-mauritius",
         "iata": "MK",
