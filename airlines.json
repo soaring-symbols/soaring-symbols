@@ -3322,6 +3322,26 @@
         }
     },
     {
+        "name": "Solomon Airlines",
+        "slug": "solomon-airlines",
+        "iata": "IE",
+        "icao": "SOL",
+        "callsign": "SOLOMON",
+        "country": "SB",
+        "flag_carrier": true,
+        "website": "https://www.flysolomons.com",
+        "hubs": [
+            "HIR"
+        ],
+        "founded": 1962,
+        "branding": {
+            "primary_color": "#212061",
+            "dark_color": [
+                "icon"
+            ]
+        }
+    },
+    {
         "name": "Southwest Airlines",
         "slug": "southwest-airlines",
         "iata": "WN",
