@@ -3503,6 +3503,40 @@
         }
     },
     {
+        "name": "Syrian Airlines",
+        "slug": "syrian-airlines",
+        "aliases": [
+            {
+                "name": "Syrian Air"
+            }
+        ],
+        "iata": "RB",
+        "icao": "SYR",
+        "callsign": "SYRIANAIR",
+        "former": [
+            {
+                "name": "Syrian Airways",
+                "until": 1958
+            },
+            {
+                "name": "Syrian Arab Airlines",
+                "until": 2020
+            }
+        ],
+        "country": "SY",
+        "flag_carrier": true,
+        "website": "https://syrian-airlines.net",
+        "hubs": [
+            "DAM",
+            "ALP"
+        ],
+        "founded": 1946,
+        "branding": {
+            "primary_color": "#032f24",
+            "since": 2026
+        }
+    },
+    {
         "name": "TAAG Angola Airlines",
         "slug": "taag-angola-airlines",
         "iata": "DT",
