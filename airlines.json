@@ -966,6 +966,19 @@
         }
     },
     {
+        "name": "Breeze Airways",
+        "slug": "breeze-airways",
+        "iata": "MX",
+        "icao": "MXY",
+        "callsign": "MOXY",
+        "country": "US",
+        "website": "https://www.flybreeze.com",
+        "founded": 2018,
+        "branding": {
+            "primary_color": "#051833"
+        }
+    },
+    {
         "name": "British Airways",
         "slug": "british-airways",
         "iata": "BA",
