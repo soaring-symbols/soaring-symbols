@@ -86,6 +86,25 @@
         }
     },
     {
+        "name": "Afriqiyah Airways",
+        "slug": "afriqiyah-airways",
+        "iata": "8U",
+        "icao": "AAW",
+        "callsign": "AFRIQIYAH",
+        "country": "LY",
+        "website": "https://afriqiyah.aero",
+        "hubs": [
+            "MJI",
+            "BEN",
+            "MRA",
+            "SEB"
+        ],
+        "founded": 2001,
+        "branding": {
+            "primary_color": "#3e96d9"
+        }
+    },
+    {
         "name": "Air Albania",
         "slug": "air-albania",
         "iata": "ZB",
