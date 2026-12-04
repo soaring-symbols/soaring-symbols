@@ -3327,7 +3327,10 @@
         ],
         "founded": 1945,
         "branding": {
-            "primary_color": "#bfd730"
+            "primary_color": "#bfd730",
+            "dark_color": [
+                "icon"
+            ]
         }
     },
     {
