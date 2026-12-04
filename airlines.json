@@ -2507,6 +2507,23 @@
         }
     },
     {
+        "name": "Luxair",
+        "slug": "luxair",
+        "iata": "LG",
+        "icao": "LGL",
+        "callsign": "LUXAIR",
+        "country": "LU",
+        "flag_carrier": true,
+        "website": "https://www.luxair.lu",
+        "hubs": [
+            "LUX"
+        ],
+        "founded": 1948,
+        "branding": {
+            "primary_color": "#00a3e0"
+        }
+    },
+    {
         "name": "Malaysia Airlines",
         "slug": "malaysia-airlines",
         "iata": "MH",
