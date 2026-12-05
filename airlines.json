@@ -4010,6 +4010,27 @@
         }
     },
     {
+        "name": "Virgin Atlantic Cargo",
+        "slug": "virgin-atlantic-cargo",
+        "iata": "VS",
+        "icao": "VIR",
+        "callsign": "VIRGIN",
+        "country": "GB",
+        "cargo": true,
+        "website": "https://www.virginatlanticcargo.com",
+        "parent": "virgin-atlantic",
+        "marks": "virgin-atlantic",
+        "marks_types": [
+            "icon"
+        ],
+        "hubs": [
+            "LHR"
+        ],
+        "branding": {
+            "primary_color": "#da0530"
+        }
+    },
+    {
         "name": "Virgin Australia",
         "slug": "virgin-australia",
         "iata": "VA",
