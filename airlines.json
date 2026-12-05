@@ -348,7 +348,8 @@
         ],
         "founded": 1933,
         "branding": {
-            "primary_color": "#051039"
+            "primary_color": "#051039",
+            "guidelines": "https://design.airfrance.com/"
         }
     },
     {
@@ -554,7 +555,8 @@
         ],
         "founded": 1927,
         "branding": {
-            "primary_color": "#0e203f"
+            "primary_color": "#0e203f",
+            "guidelines": "https://blog.airserbia.com/Documents/air-serbia-brand-book.pdf"
         }
     },
     {
@@ -595,7 +597,8 @@
         ],
         "founded": 1986,
         "branding": {
-            "primary_color": "#172b54"
+            "primary_color": "#172b54",
+            "guidelines": "https://www.airtransat.com/en-CA/legal-notice/website-trademark-guidelines"
         }
     },
     {
@@ -678,7 +681,8 @@
         "founded": 1932,
         "branding": {
             "primary_color": "#01426a",
-            "tagline": "Fly smart. Land happy"
+            "tagline": "Fly smart. Land happy",
+            "guidelines": "https://relayto.com/explore/alaska-airlines-brand-book-4o336xkz1krid"
         }
     },
     {
@@ -1251,7 +1255,8 @@
         ],
         "founded": 1946,
         "branding": {
-            "primary_color": "#005d63"
+            "primary_color": "#005d63",
+            "guidelines": "https://www.cxagents.com/content/dam/cathay-agents/media-library/nl/logo/Logo%20usage%20guidelines%20-%20Please%20read.pdf"
         }
     },
     {
@@ -1431,7 +1436,8 @@
         ],
         "founded": 1925,
         "branding": {
-            "primary_color": "#e31837"
+            "primary_color": "#e31837",
+            "guidelines": "https://news.delta.com/delta-air-lines-logos-and-brand-guidelines"
         }
     },
     {
@@ -1444,7 +1450,8 @@
         "website": "https://www.easyjet.com",
         "founded": 1995,
         "branding": {
-            "primary_color": "#ff6600"
+            "primary_color": "#ff6600",
+            "guidelines": "https://easy.com/easygroup_brand_manual_mar_2022.pdf"
         }
     },
     {
@@ -1640,7 +1647,8 @@
         ],
         "founded": 1923,
         "branding": {
-            "primary_color": "#0c0243"
+            "primary_color": "#0c0243",
+            "guidelines": "https://web.archive.org/web/20260118112610/https://brand.finnair.com/en"
         }
     },
     {
@@ -2003,7 +2011,8 @@
         "website": "https://www.jet2.com",
         "founded": 2003,
         "branding": {
-            "primary_color": "#d71920"
+            "primary_color": "#d71920",
+            "guidelines": "https://www.jet2holidays.com/-/media/pdfs/brand-guides/trade_marketing_brand_guidelines_2024.pdf"
         }
     },
     {
@@ -2188,7 +2197,8 @@
         ],
         "founded": 1919,
         "branding": {
-            "primary_color": "#009fd9"
+            "primary_color": "#009fd9",
+            "guidelines": "https://design.klm.com/latest"
         }
     },
     {
@@ -2610,7 +2620,8 @@
         "founded": 1953,
         "branding": {
             "primary_color": "#05164d",
-            "since": 2018
+            "since": 2018,
+            "guidelines": "https://frontify.lufthansa.com/d/jKOh3AHXtyml/en/guidelines"
         }
     },
     {
@@ -3060,7 +3071,8 @@
         ],
         "founded": 2023,
         "branding": {
-            "primary_color": "#240852"
+            "primary_color": "#240852",
+            "guidelines": "https://www.riyadhair.com/en/toolkit"
         }
     },
     {
@@ -3095,7 +3107,8 @@
         ],
         "founded": 1974,
         "branding": {
-            "primary_color": "#ffe600"
+            "primary_color": "#ffe600",
+            "guidelines": "https://www.flyroyalbrunei.com/wp-content/uploads/2025/12/1.0-Visual-System.pdf"
         }
     },
     {
