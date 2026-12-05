@@ -1,6 +1,6 @@
 {
   "name": "@soaring-symbols/drawio",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "draw.io (diagrams.net) libraries of the Soaring Symbols airline logos, icons and tails.",
   "license": "MIT",
   "author": {
@@ -41,6 +41,6 @@
     "test": "npm run build && node --test test/drawio.test.js"
   },
   "devDependencies": {
-    "soaring-symbols": "0.6.2"
+    "soaring-symbols": "0.6.3"
   }
 }
