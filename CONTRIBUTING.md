@@ -90,6 +90,8 @@ airlines/
 
 - **One Path per Color**: Draw each color in one `<path>`: a single-color SVG (every `-mono` file included) has one `<path>`, a multi-color SVG one per color. The experimental `node scripts/lint-svg.js --fix --merge-paths` joins neighbouring `<path>`s of the same color, in single- and multi-color SVGs alike, only when the result renders the same, and leaves them apart (still warning) when overlapping shapes would leave a hole; open and check the result before committing. Otherwise combine the shapes in your editor (e.g. Inkscape's _Path → Combine_), checking that overlaps leave no holes. Only combine shapes drawn one after another: merging two shapes of the same color with another color between them would change which is drawn on top, so they stay apart. `npm run lint:svg` warns about shapes that could join the one before them.
 
+- **Overlapping Colors**: In a color file, a shape may lie on top of another color, its path drawn after the one it covers (a white detail over a blue fin); don't cut it out of the shape beneath. SVG draws paths in document order in every renderer and tool, and an overlap keeps the file smaller than exact cut-outs and leaves no thin seam where two shapes only touch. Cut a hole only where the top shape stands for the background showing through rather than a color of the mark, since it would show as a patch of its color on a dark or colored background. A `-mono` file is one path, so every detail in it is a real hole. Older files that already cut their shapes out stay as they are.
+
 - **ViewBox Dimensions**:
   - **Logos** (`logo.svg` and `logo-stacked.svg`): `viewBox` of `0 0 64 64`.
   - **Icons and tails** (`icon.svg`, `tail.svg`): `viewBox` of `0 0 24 24`.
