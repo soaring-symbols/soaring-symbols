@@ -4101,7 +4101,43 @@
         "website": "https://www.volaris.com",
         "founded": 2005,
         "branding": {
-            "primary_color": "#5b2d82"
+            "primary_color": "#080206"
+        }
+    },
+    {
+        "name": "Volaris Costa Rica",
+        "slug": "volaris-costa-rica",
+        "iata": "Q6",
+        "icao": "VOC",
+        "callsign": "COSTA RICAN",
+        "country": "CR",
+        "website": "https://www.volaris.com",
+        "parent": "volaris",
+        "marks": "volaris",
+        "hubs": [
+            "SJO"
+        ],
+        "founded": 2016,
+        "branding": {
+            "primary_color": "#080206"
+        }
+    },
+    {
+        "name": "Volaris El Salvador",
+        "slug": "volaris-el-salvador",
+        "iata": "N3",
+        "icao": "VOS",
+        "callsign": "JETSAL",
+        "country": "SV",
+        "website": "https://www.volaris.com",
+        "parent": "volaris",
+        "marks": "volaris",
+        "hubs": [
+            "SAL"
+        ],
+        "founded": 2019,
+        "branding": {
+            "primary_color": "#080206"
         }
     },
     {
