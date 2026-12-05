@@ -46,8 +46,11 @@ import { LINE_DOCS, releaseLine, setLine, staleLines } from './release-line.js'
 import {
     FRAMEWORK_PACKAGES,
     checkPackageVersion,
+    fixTags,
+    isStaleBeta,
     nextFix,
     packageRelease,
+    releaseTags,
     releaseVersion,
 } from './packages.js'
 import { EXCLUDE_FILES } from './lint/exclude.js'
@@ -3256,9 +3259,25 @@ describe('packages', () => {
     it('give each package its version and dist-tag in a release', () => {
         assert.deepEqual(packageRelease('packages/drawio', '0.6.3'), {
             version: '0.6.3',
-            tag: 'latest',
+            tags: ['latest'],
+            dropStaleBeta: false,
             field: 'devDependencies',
             range: '0.6.3',
+        })
+        // A framework package: in beta, then stable
+        assert.deepEqual(packageRelease('packages/vue', '0.6.3', false), {
+            version: '0.6.3-beta.0',
+            tags: ['latest', 'beta'],
+            dropStaleBeta: false,
+            field: 'dependencies',
+            range: '~0.6.3',
+        })
+        assert.deepEqual(packageRelease('packages/vue', '1.0.0', true), {
+            version: '1.0.0',
+            tags: ['latest'],
+            dropStaleBeta: true,
+            field: 'dependencies',
+            range: '~1.0.0',
         })
         assert.equal(packageRelease('packages/vue', '0.6.3').range, '~0.6.3')
         assert.ok(FRAMEWORK_PACKAGES.includes('packages/vue'))
@@ -3268,6 +3287,28 @@ describe('packages', () => {
     it('version them with each release, as its first beta until stable', () => {
         assert.equal(releaseVersion('0.6.3', false), '0.6.3-beta.0')
         assert.equal(releaseVersion('0.6.3', true), '0.6.3')
+    })
+
+    it('tag every version latest in beta, and only releases once stable', () => {
+        // In beta: a release and a fix both go to latest, and beta with them
+        assert.deepEqual(releaseTags(false), ['latest', 'beta'])
+        assert.deepEqual(fixTags(false), ['latest', 'beta'])
+        // Stable: a release to latest, a fix to beta alone
+        assert.deepEqual(releaseTags(true), ['latest'])
+        assert.deepEqual(fixTags(true), ['beta'])
+    })
+
+    it('find a beta dist-tag a stable release has overtaken', () => {
+        // The last beta before 1.0.0, and a fix's beta of the release
+        assert.equal(isStaleBeta('0.6.3-beta.0', '1.0.0'), true)
+        assert.equal(isStaleBeta('1.0.1-beta.2', '1.0.1'), true)
+        assert.equal(isStaleBeta('1.0.0', '1.0.1'), true)
+        // A beta of a later version, or a later minor or major
+        assert.equal(isStaleBeta('1.0.2-beta.0', '1.0.1'), false)
+        assert.equal(isStaleBeta('1.1.0-beta.0', '1.0.9'), false)
+        assert.equal(isStaleBeta('2.0.0-beta.0', '1.0.9'), false)
+        // Numbers compare as numbers, not text
+        assert.equal(isStaleBeta('0.6.9-beta.0', '0.6.10'), true)
     })
 
     it('version a fix as a beta after the release it fixes', () => {

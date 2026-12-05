@@ -2,6 +2,7 @@
 // commands and checking the repository is ready for a release
 import { spawnSync } from 'child_process'
 import { readFileSync } from 'fs'
+import { BETA, isStaleBeta } from './packages.js'
 
 export const BRANCH = 'main'
 export const REMOTE = 'origin'
@@ -84,4 +85,38 @@ export const checkReadyToRelease = ({ dryRun }) => {
     ensureCleanTree(
         'The build regenerated tracked files; review and commit them before releasing.',
     )
+}
+
+// After `npm publish --tag <first tag>` of `name@version`: add its other
+// dist-tags and, when asked, remove a `beta` it has overtaken
+// (scripts/packages.js). The version is out by then, so a failure doesn't
+// stop the release: returns the commands to run by hand instead.
+export const applyDistTags = ({ name, version, tags, dropStaleBeta }) => {
+    const todo = []
+    for (const tag of tags.slice(1)) {
+        const args = ['dist-tag', 'add', `${name}@${version}`, tag]
+        if (!run('npm', args, { allowFail: true })) {
+            todo.push(`npm ${args.join(' ')}`)
+        }
+    }
+    if (dropStaleBeta) {
+        const args = ['dist-tag', 'rm', name, BETA]
+        const result = spawnSync('npm', ['view', name, 'dist-tags', '--json'], {
+            encoding: 'utf8',
+        })
+        const beta =
+            result.status === 0 ? JSON.parse(result.stdout)[BETA] : undefined
+        if (result.status !== 0) {
+            todo.push(
+                `npm ${args.join(' ')} (if its ${BETA} is behind ${version})`,
+            )
+        } else if (beta && isStaleBeta(beta, version)) {
+            console.log(`  ${name}@${BETA} is ${beta}, behind ${version}`)
+            if (!run('npm', args, { allowFail: true })) {
+                todo.push(`npm ${args.join(' ')}`)
+            }
+        }
+    }
+
+    return todo
 }

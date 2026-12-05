@@ -12,7 +12,8 @@
 // While on 0.x, patch is for anything that keeps compatibility (new airlines
 // and assets, fixes, additions) and minor for breaking API or data changes.
 // Every release goes to the `latest` dist-tag; prereleases are not used,
-// except for the framework packages while in beta (scripts/packages.js).
+// except for the framework packages while in beta, which go out under
+// `beta` too (their dist-tags are in scripts/packages.js).
 import { readFileSync, writeFileSync } from 'fs'
 import { parseArgs } from 'util'
 import { PACKAGES, packageRelease } from './packages.js'
@@ -20,6 +21,7 @@ import { purgeRelease } from './purge-cdn.js'
 import {
     BRANCH,
     REMOTE,
+    applyDistTags,
     checkReadyToRelease,
     fail,
     read,
@@ -122,7 +124,11 @@ if (movedDocs.length) {
 console.log(
     `\n  version:   ${version}\n  dist-tag:  latest` +
         packages
-            .map((pkg) => `\n  ${pkg.name}: ${pkg.version} (${pkg.tag})`)
+            .map(
+                (pkg) =>
+                    `\n  ${pkg.name}: ${pkg.version} (${pkg.tags.join(', ')}` +
+                    `${pkg.dropStaleBeta ? `, drops an older beta` : ''})`,
+            )
             .join('') +
         `\n  tag:       ${tag}`,
 )
@@ -181,13 +187,14 @@ for (const pkg of packages) {
                 '--workspace',
                 pkg.dir,
                 '--tag',
-                pkg.tag,
+                pkg.tags[0],
                 '--access',
                 'public',
             ],
             { allowFail: true },
         )
-    if (!ok) unpublished.push(`${pkg.name}@${pkg.version} (--tag ${pkg.tag})`)
+    if (!ok)
+        unpublished.push(`${pkg.name}@${pkg.version} (--tag ${pkg.tags[0]})`)
 }
 if (unpublished.length) {
     fail(
@@ -196,6 +203,11 @@ if (unpublished.length) {
             `\n   then commit the release files and tag ${tag} by hand.`,
     )
 }
+
+// Their other dist-tags, and a stale `beta` removed once they are stable;
+// what fails is left for the end, the versions being out
+step('Setting the dist-tags')
+const tagsTodo = packages.flatMap(applyDistTags)
 
 // --- Commit the bump (not pushed) ---
 step('Committing the version bump')
@@ -211,3 +223,8 @@ console.log(
         `\n   Push both with "git push --atomic ${REMOTE} ${BRANCH} ${tag}"; the release workflow` +
         `\n   then publishes the GitHub release, ready for its notes, and purges jsDelivr.`,
 )
+if (tagsTodo.length) {
+    console.log(
+        `\n⚠️  Some dist-tags were not set; run these by hand:\n   ${tagsTodo.join('\n   ')}`,
+    )
+}
