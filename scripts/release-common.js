@@ -2,7 +2,6 @@
 // commands and checking the repository is ready for a release
 import { spawnSync } from 'child_process'
 import { readFileSync } from 'fs'
-import { BETA, isStaleBeta } from './packages.js'
 
 export const BRANCH = 'main'
 export const REMOTE = 'origin'
@@ -87,36 +86,36 @@ export const checkReadyToRelease = ({ dryRun }) => {
     )
 }
 
-// After `npm publish --tag <first tag>` of `name@version`: add its other
-// dist-tags and, when asked, remove a `beta` it has overtaken
-// (scripts/packages.js). The version is out by then, so a failure doesn't
-// stop the release: returns the commands to run by hand instead.
-export const applyDistTags = ({ name, version, tags, dropStaleBeta }) => {
-    const todo = []
-    for (const tag of tags.slice(1)) {
-        const args = ['dist-tag', 'add', `${name}@${version}`, tag]
-        if (!run('npm', args, { allowFail: true })) {
-            todo.push(`npm ${args.join(' ')}`)
-        }
-    }
-    if (dropStaleBeta) {
-        const args = ['dist-tag', 'rm', name, BETA]
-        const result = spawnSync('npm', ['view', name, 'dist-tags', '--json'], {
-            encoding: 'utf8',
-        })
-        const beta =
-            result.status === 0 ? JSON.parse(result.stdout)[BETA] : undefined
-        if (result.status !== 0) {
-            todo.push(
-                `npm ${args.join(' ')} (if its ${BETA} is behind ${version})`,
-            )
-        } else if (beta && isStaleBeta(beta, version)) {
-            console.log(`  ${name}@${BETA} is ${beta}, behind ${version}`)
-            if (!run('npm', args, { allowFail: true })) {
-                todo.push(`npm ${args.join(' ')}`)
-            }
-        }
+// A field of a package on npm (npm view <name> <field> --json), or
+// undefined before its first publish
+export const npmView = (name, field) => {
+    const result = spawnSync('npm', ['view', name, field, '--json'], {
+        encoding: 'utf8',
+    })
+    if (result.status !== 0) {
+        if (/E404/.test(result.stderr + result.stdout)) return undefined
+        fail(`Could not read ${name}'s ${field} on npm.\n${result.stderr}`)
     }
 
-    return todo
+    return JSON.parse(result.stdout)
+}
+
+// After `npm publish --tag`, add and remove the other dist-tags of
+// `name@version` (distTags in scripts/packages.js). The version is out by
+// then, so a failure doesn't stop the release: returns the commands to run
+// by hand instead, for reportDistTags.
+export const applyDistTags = (name, version, { add, remove }) =>
+    [
+        ...add.map((tag) => ['dist-tag', 'add', `${name}@${version}`, tag]),
+        ...remove.map((tag) => ['dist-tag', 'rm', name, tag]),
+    ]
+        .filter((args) => !run('npm', args, { allowFail: true }))
+        .map((args) => `npm ${args.join(' ')}`)
+
+export const reportDistTags = (todo) => {
+    if (todo.length) {
+        console.log(
+            `\n⚠️  Some dist-tags were not set; run these by hand:\n   ${todo.join('\n   ')}`,
+        )
+    }
 }

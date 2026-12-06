@@ -2,26 +2,30 @@
 // between two releases of soaring-symbols, which carry them too: test, set
 // their version to the next beta after the release (0.6.3-beta.1 after
 // 0.6.3-beta.0 while in beta, 0.6.4-beta.0 after 0.6.3 once stable;
-// scripts/packages.js), publish them under their dist-tags (`latest` and
-// `beta` while in beta, `beta` alone once stable; fixTags), then commit
-// that and tag it packages-v<version>. Nothing is pushed, and the
+// scripts/packages.js), publish them under their dist-tags (distTags),
+// then commit that and tag it packages-v<version>. Nothing is pushed, and the
 // tag starts no workflow: release.yml runs on v* tags only.
 //
 // Usage: npm run release:packages -- [--dry-run]
 //
 // See docs/RELEASING.md for when fixes go out.
-import { spawnSync } from 'child_process'
 import { readFileSync, writeFileSync } from 'fs'
 import { parseArgs } from 'util'
-import { FRAMEWORK_PACKAGES as PACKAGES, fixTags, nextFix } from './packages.js'
+import {
+    FRAMEWORK_PACKAGES as PACKAGES,
+    distTags,
+    nextFix,
+} from './packages.js'
 import {
     BRANCH,
     REMOTE,
     applyDistTags,
     checkReadyToRelease,
     fail,
+    npmView,
     read,
     readVersion,
+    reportDistTags,
     run,
     runOrThrow,
     step,
@@ -46,17 +50,7 @@ const nameOf = (dir) =>
     JSON.parse(readFileSync(`${dir}/package.json`, 'utf8')).name
 
 // Every version a package has on npm; none before its first release
-const publishedVersions = (name) => {
-    const result = spawnSync('npm', ['view', name, 'versions', '--json'], {
-        encoding: 'utf8',
-    })
-    if (result.status !== 0) {
-        if (/E404/.test(result.stderr + result.stdout)) return []
-        fail(`Could not read ${name}'s versions on npm.\n${result.stderr}`)
-    }
-
-    return [JSON.parse(result.stdout)].flat()
-}
+const publishedVersions = (name) => [npmView(name, 'versions') ?? []].flat()
 
 checkReadyToRelease({ dryRun })
 
@@ -72,11 +66,12 @@ if (!published.length) {
     )
 }
 const version = nextFix(core, published)
-const tags = fixTags()
+// The same for every package: they are all framework packages
+const tags = distTags({ dir: PACKAGES[0], version, fix: true })
 const tag = `packages-v${version}`
 console.log(
     `\n  packages:  ${names.join(', ')}\n  version:   ${version}` +
-        `\n  needs:     soaring-symbols@~${core}\n  dist-tags: ${tags.join(', ')}\n  tag:       ${tag}`,
+        `\n  needs:     soaring-symbols@~${core}\n  dist-tags: ${[tags.publish, ...tags.add].join(', ')}\n  tag:       ${tag}`,
 )
 if (read('git', ['tag', '--list', tag])) fail(`Tag ${tag} already exists.`)
 
@@ -110,7 +105,7 @@ if (dryRun) {
 }
 
 // Scoped packages are private by default, hence --access public
-step(`Publishing ${version} to npm under "${tags[0]}"`)
+step(`Publishing ${version} to npm under "${tags.publish}"`)
 if (
     !run(
         'npm',
@@ -118,7 +113,7 @@ if (
             'publish',
             ...PACKAGES.flatMap((dir) => ['--workspace', dir]),
             '--tag',
-            tags[0],
+            tags.publish,
             '--access',
             'public',
         ],
@@ -127,7 +122,7 @@ if (
 ) {
     fail(
         `Not every package was published. Publish the rest with` +
-            `\n   "npm publish --workspace packages/<name> --tag ${tags[0]} --access public",` +
+            `\n   "npm publish --workspace packages/<name> --tag ${tags.publish} --access public",` +
             `\n   or, if none was, "git checkout -- ${RELEASE_FILES.join(' ')}" and try again;` +
             `\n   then commit the release files and tag ${tag} by hand.`,
     )
@@ -135,15 +130,8 @@ if (
 
 // Their other dist-tags; what fails is left for the end, the versions
 // being out
-const tagsTodo = []
-if (tags.length > 1) {
-    step('Setting the dist-tags')
-    for (const name of names) {
-        tagsTodo.push(
-            ...applyDistTags({ name, version, tags, dropStaleBeta: false }),
-        )
-    }
-}
+step('Setting the dist-tags')
+const tagsTodo = names.flatMap((name) => applyDistTags(name, version, tags))
 
 step('Committing the version')
 run('git', ['add', ...RELEASE_FILES])
@@ -156,8 +144,4 @@ console.log(
     `\n✅ Published ${names.map((name) => `${name}@${version}`).join(', ')} and tagged ${tag}.` +
         `\n   Push both with "git push --atomic ${REMOTE} ${BRANCH} ${tag}".`,
 )
-if (tagsTodo.length) {
-    console.log(
-        `\n⚠️  Some dist-tags were not set; run these by hand:\n   ${tagsTodo.join('\n   ')}`,
-    )
-}
+reportDistTags(tagsTodo)
