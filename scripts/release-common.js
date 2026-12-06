@@ -85,3 +85,37 @@ export const checkReadyToRelease = ({ dryRun }) => {
         'The build regenerated tracked files; review and commit them before releasing.',
     )
 }
+
+// A field of a package on npm (npm view <name> <field> --json), or
+// undefined before its first publish
+export const npmView = (name, field) => {
+    const result = spawnSync('npm', ['view', name, field, '--json'], {
+        encoding: 'utf8',
+    })
+    if (result.status !== 0) {
+        if (/E404/.test(result.stderr + result.stdout)) return undefined
+        fail(`Could not read ${name}'s ${field} on npm.\n${result.stderr}`)
+    }
+
+    return JSON.parse(result.stdout)
+}
+
+// After `npm publish --tag`, add and remove the other dist-tags of
+// `name@version` (distTags in scripts/packages.js). The version is out by
+// then, so a failure doesn't stop the release: returns the commands to run
+// by hand instead, for reportDistTags.
+export const applyDistTags = (name, version, { add, remove }) =>
+    [
+        ...add.map((tag) => ['dist-tag', 'add', `${name}@${version}`, tag]),
+        ...remove.map((tag) => ['dist-tag', 'rm', name, tag]),
+    ]
+        .filter((args) => !run('npm', args, { allowFail: true }))
+        .map((args) => `npm ${args.join(' ')}`)
+
+export const reportDistTags = (todo) => {
+    if (todo.length) {
+        console.log(
+            `\n⚠️  Some dist-tags were not set; run these by hand:\n   ${todo.join('\n   ')}`,
+        )
+    }
+}

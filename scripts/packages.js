@@ -13,6 +13,13 @@
 // next one. They always depend on the soaring-symbols release they came
 // with or a later patch (~0.6.3), so an app with a later patch installed
 // gets one copy of the catalog.
+//
+// Their dist-tags (distTags): in beta, every version they get, a
+// release's or a fix's, goes out under both `latest` and `beta`, since
+// there is no steadier version to keep `latest` on. Once stable, a release
+// goes out under `latest` alone and a fix under `beta` alone, and each
+// release removes a `beta` it has overtaken, so `npm install <name>@beta`
+// never gets a version older than `latest`.
 import { existsSync, readdirSync } from 'fs'
 import { fileURLToPath } from 'url'
 
@@ -36,27 +43,45 @@ export const FRAMEWORK_PACKAGES = PACKAGES.filter((dir) =>
     existsSync(`${packagesDir}/${dir.split('/')[1]}/mark.js`),
 )
 
-// A package's version and dist-tag in the release of soaring-symbols
-// `core`, and how its package.json names that release: a framework
-// package's dependency on it or a later patch, the draw.io libraries' exact
-// devDependency, since they only build from it
-export const packageRelease = (dir, core) =>
+// A package's version in the release of soaring-symbols `core`, and how
+// its package.json names that release: a framework package's dependency on
+// it or a later patch, the draw.io libraries' exact devDependency, since
+// they only build from it
+export const packageRelease = (dir, core, stable = STABLE) =>
     FRAMEWORK_PACKAGES.includes(dir)
         ? {
-              version: releaseVersion(core),
-              tag: STABLE ? 'latest' : BETA,
+              version: releaseVersion(core, stable),
               field: 'dependencies',
               range: `~${core}`,
           }
-        : {
-              version: core,
-              tag: 'latest',
-              field: 'devDependencies',
-              range: core,
-          }
+        : { version: core, field: 'devDependencies', range: core }
+
+// The dist-tags of the package in `dir` once `version` is out: `publish`
+// for `npm publish --tag`, then the ones to `add` and `remove`. `fix`: a
+// fix between two releases (npm run release:packages); `current`: the
+// dist-tags it has now (npm view <name> dist-tags), for a release to drop
+// a `beta` it has overtaken.
+export function distTags({
+    dir,
+    version,
+    fix = false,
+    current = {},
+    stable = STABLE,
+}) {
+    const tags = (publish, add = [], remove = []) => ({ publish, add, remove })
+    if (!FRAMEWORK_PACKAGES.includes(dir)) return tags('latest')
+    if (!stable) return tags('latest', [BETA])
+    if (fix) return tags(BETA)
+    const beta = current[BETA]
+
+    return tags('latest', [], beta && isStaleBeta(beta, version) ? [BETA] : [])
+}
+
+// The x.y.z numbers of a version, without any prerelease
+const numbersOf = (version) => version.split('-')[0].split('.').map(Number)
 
 export const nextPatch = (version) => {
-    const [major, minor, patch] = version.split('.').map(Number)
+    const [major, minor, patch] = numbersOf(version)
 
     return `${major}.${minor}.${patch + 1}`
 }
@@ -82,6 +107,18 @@ export function nextFix(core, published, stable = STABLE) {
         .map((match) => Number(match[2]))
 
     return `${base}-${BETA}.${taken.length ? Math.max(...taken) + 1 : 0}`
+}
+
+// Whether a `beta` dist-tag on `tagged` is behind the stable `released`:
+// a beta of it or of an earlier version (1.0.1-beta.2 for 1.0.1), or an
+// earlier version itself. A beta of a later one (1.0.2-beta.0) is not.
+export const isStaleBeta = (tagged, released) => {
+    const a = numbersOf(tagged)
+    const b = numbersOf(released)
+    const i = a.findIndex((n, j) => n !== b[j])
+
+    // Same x.y.z: its beta is behind it, and so is the version itself
+    return i === -1 || a[i] < b[i]
 }
 
 // What is wrong with a package's version and its soaring-symbols

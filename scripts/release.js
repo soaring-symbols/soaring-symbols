@@ -12,18 +12,22 @@
 // While on 0.x, patch is for anything that keeps compatibility (new airlines
 // and assets, fixes, additions) and minor for breaking API or data changes.
 // Every release goes to the `latest` dist-tag; prereleases are not used,
-// except for the framework packages while in beta (scripts/packages.js).
+// except for the framework packages while in beta (their versions and
+// dist-tags are in scripts/packages.js).
 import { readFileSync, writeFileSync } from 'fs'
 import { parseArgs } from 'util'
-import { PACKAGES, packageRelease } from './packages.js'
+import { PACKAGES, distTags, packageRelease } from './packages.js'
 import { purgeRelease } from './purge-cdn.js'
 import {
     BRANCH,
     REMOTE,
+    applyDistTags,
     checkReadyToRelease,
     fail,
+    npmView,
     read,
     readVersion,
+    reportDistTags,
     run,
     runOrThrow,
     step,
@@ -33,14 +37,24 @@ import { LINE_DOCS, releaseLine, updateLineDocs } from './release-line.js'
 // The packages in packages/ go out with it, under its version (the
 // framework packages as its first beta, 0.6.3-beta.0, until they are
 // stable) and naming this very release (scripts/packages.js)
-// Each package's folder, npm name, and version, dist-tag and soaring-symbols
-// range in the release `version`
-const packageReleases = (version) =>
-    PACKAGES.map((dir) => ({
-        dir,
-        name: `@soaring-symbols/${dir.split('/')[1]}`,
-        ...packageRelease(dir, version),
-    }))
+// Each package's folder and npm name, then its version, soaring-symbols
+// range and dist-tags in the release `version`, given the dist-tags it has
+// now (`current`)
+const PACKAGE_NAMES = PACKAGES.map((dir) => ({
+    dir,
+    name: `@soaring-symbols/${dir.split('/')[1]}`,
+}))
+const packageReleases = (version, current) =>
+    PACKAGE_NAMES.map(({ dir, name }) => {
+        const release = packageRelease(dir, version)
+        const tags = distTags({
+            dir,
+            version: release.version,
+            current: current.get(name),
+        })
+
+        return { dir, name, ...release, tags }
+    })
 const RELEASE_FILES = [
     'package.json',
     'package-lock.json',
@@ -84,13 +98,19 @@ if (currentVersion.includes('-') && !/^\d/.test(bump)) {
 
 checkReadyToRelease({ dryRun })
 
+// The packages' dist-tags now, read before anything changes: a stable
+// release drops a `beta` it overtakes
+const currentTags = new Map(
+    PACKAGE_NAMES.map(({ name }) => [name, npmView(name, 'dist-tags') ?? {}]),
+)
+
 // --- Version bump ---
 step(`Bumping version from ${currentVersion} (${bump})`)
 // Bumps every release file; returns the new version and the docs it moved
 const bumpReleaseFiles = () => {
     runOrThrow('npm', ['version', bump, '--no-git-tag-version'])
     const version = readVersion()
-    for (const { dir, ...release } of packageReleases(version)) {
+    for (const { dir, ...release } of packageReleases(version, currentTags)) {
         const file = `${dir}/package.json`
         const pkg = JSON.parse(readFileSync(file, 'utf8'))
         pkg.version = release.version
@@ -113,7 +133,7 @@ try {
     fail(`${error.message}\n   The release files were restored.`)
 }
 const tag = `v${version}`
-const packages = packageReleases(version)
+const packages = packageReleases(version, currentTags)
 if (movedDocs.length) {
     console.log(
         `  Moved the release line links in ${movedDocs.join(' and ')} to @${releaseLine(version)}`,
@@ -122,7 +142,11 @@ if (movedDocs.length) {
 console.log(
     `\n  version:   ${version}\n  dist-tag:  latest` +
         packages
-            .map((pkg) => `\n  ${pkg.name}: ${pkg.version} (${pkg.tag})`)
+            .map(
+                ({ name, version, tags: { publish, add, remove } }) =>
+                    `\n  ${name}: ${version} (${[publish, ...add].join(', ')}` +
+                    `${remove.length ? `; removes ${remove.join(', ')}` : ''})`,
+            )
             .join('') +
         `\n  tag:       ${tag}`,
 )
@@ -181,13 +205,16 @@ for (const pkg of packages) {
                 '--workspace',
                 pkg.dir,
                 '--tag',
-                pkg.tag,
+                pkg.tags.publish,
                 '--access',
                 'public',
             ],
             { allowFail: true },
         )
-    if (!ok) unpublished.push(`${pkg.name}@${pkg.version} (--tag ${pkg.tag})`)
+    if (!ok)
+        unpublished.push(
+            `${pkg.name}@${pkg.version} (--tag ${pkg.tags.publish})`,
+        )
 }
 if (unpublished.length) {
     fail(
@@ -196,6 +223,13 @@ if (unpublished.length) {
             `\n   then commit the release files and tag ${tag} by hand.`,
     )
 }
+
+// Their other dist-tags; what fails is left for the end, the versions
+// being out
+step('Setting the dist-tags')
+const tagsTodo = packages.flatMap((pkg) =>
+    applyDistTags(pkg.name, pkg.version, pkg.tags),
+)
 
 // --- Commit the bump (not pushed) ---
 step('Committing the version bump')
@@ -211,3 +245,4 @@ console.log(
         `\n   Push both with "git push --atomic ${REMOTE} ${BRANCH} ${tag}"; the release workflow` +
         `\n   then publishes the GitHub release, ready for its notes, and purges jsDelivr.`,
 )
+reportDistTags(tagsTodo)

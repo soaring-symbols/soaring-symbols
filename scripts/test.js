@@ -46,6 +46,8 @@ import { LINE_DOCS, releaseLine, setLine, staleLines } from './release-line.js'
 import {
     FRAMEWORK_PACKAGES,
     checkPackageVersion,
+    distTags,
+    isStaleBeta,
     nextFix,
     packageRelease,
     releaseVersion,
@@ -3256,9 +3258,19 @@ describe('packages', () => {
     it('give each package its version and dist-tag in a release', () => {
         assert.deepEqual(packageRelease('packages/drawio', '0.6.3'), {
             version: '0.6.3',
-            tag: 'latest',
             field: 'devDependencies',
             range: '0.6.3',
+        })
+        // A framework package: in beta, then stable
+        assert.deepEqual(packageRelease('packages/vue', '0.6.3', false), {
+            version: '0.6.3-beta.0',
+            field: 'dependencies',
+            range: '~0.6.3',
+        })
+        assert.deepEqual(packageRelease('packages/vue', '1.0.0', true), {
+            version: '1.0.0',
+            field: 'dependencies',
+            range: '~1.0.0',
         })
         assert.equal(packageRelease('packages/vue', '0.6.3').range, '~0.6.3')
         assert.ok(FRAMEWORK_PACKAGES.includes('packages/vue'))
@@ -3268,6 +3280,59 @@ describe('packages', () => {
     it('version them with each release, as its first beta until stable', () => {
         assert.equal(releaseVersion('0.6.3', false), '0.6.3-beta.0')
         assert.equal(releaseVersion('0.6.3', true), '0.6.3')
+    })
+
+    it('tag every version latest in beta, and only releases once stable', () => {
+        const tags = (publish, add = [], remove = []) => ({
+            publish,
+            add,
+            remove,
+        })
+        const vue = (fields) => distTags({ dir: 'packages/vue', ...fields })
+        // In beta: a release and a fix both go to latest, and beta with them
+        const inBeta = { version: '0.6.4-beta.0', stable: false }
+        assert.deepEqual(vue(inBeta), tags('latest', ['beta']))
+        assert.deepEqual(
+            vue({ ...inBeta, fix: true }),
+            tags('latest', ['beta']),
+        )
+        // Stable: a fix to beta alone, a release to latest, dropping a beta
+        // it has overtaken but not a later one
+        assert.deepEqual(
+            vue({ version: '1.0.1-beta.0', fix: true, stable: true }),
+            tags('beta'),
+        )
+        const release = (beta) =>
+            vue({
+                version: '1.0.1',
+                current: { latest: '1.0.0', beta },
+                stable: true,
+            })
+        assert.deepEqual(release('1.0.1-beta.2'), tags('latest', [], ['beta']))
+        assert.deepEqual(release('1.0.2-beta.0'), tags('latest'))
+        assert.deepEqual(release(undefined), tags('latest'))
+        // The draw.io libraries: latest alone
+        assert.deepEqual(
+            distTags({
+                dir: 'packages/drawio',
+                version: '0.6.4',
+                stable: false,
+            }),
+            tags('latest'),
+        )
+    })
+
+    it('find a beta dist-tag a stable release has overtaken', () => {
+        // The last beta before 1.0.0, and a fix's beta of the release
+        assert.equal(isStaleBeta('0.6.3-beta.0', '1.0.0'), true)
+        assert.equal(isStaleBeta('1.0.1-beta.2', '1.0.1'), true)
+        assert.equal(isStaleBeta('1.0.0', '1.0.1'), true)
+        // A beta of a later version, or a later minor or major
+        assert.equal(isStaleBeta('1.0.2-beta.0', '1.0.1'), false)
+        assert.equal(isStaleBeta('1.1.0-beta.0', '1.0.9'), false)
+        assert.equal(isStaleBeta('2.0.0-beta.0', '1.0.9'), false)
+        // Numbers compare as numbers, not text
+        assert.equal(isStaleBeta('0.6.9-beta.0', '0.6.10'), true)
     })
 
     it('version a fix as a beta after the release it fixes', () => {
