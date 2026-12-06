@@ -349,7 +349,7 @@
         "founded": 1933,
         "branding": {
             "primary_color": "#051039",
-            "guidelines": "https://design.airfrance.com/"
+            "guidelines": "https://design.airfrance.com"
         }
     },
     {
@@ -2197,7 +2197,7 @@
         ],
         "founded": 1919,
         "branding": {
-            "primary_color": "#009fd9",
+            "primary_color": "#00a1de",
             "guidelines": "https://design.klm.com/latest"
         }
     },
