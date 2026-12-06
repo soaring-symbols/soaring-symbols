@@ -254,6 +254,23 @@
         }
     },
     {
+        "name": "Air Busan",
+        "slug": "air-busan",
+        "iata": "BX",
+        "icao": "ABL",
+        "callsign": "AIR BUSAN",
+        "country": "KR",
+        "website": "https://www.airbusan.com",
+        "parent": "asiana-airlines",
+        "hubs": [
+            "PUS"
+        ],
+        "founded": 2007,
+        "branding": {
+            "primary_color": "#1e409a"
+        }
+    },
+    {
         "name": "Air Canada",
         "slug": "air-canada",
         "iata": "AC",
@@ -531,6 +548,24 @@
         "founded": 1973,
         "branding": {
             "primary_color": "#740054"
+        }
+    },
+    {
+        "name": "Air Seoul",
+        "slug": "air-seoul",
+        "iata": "RS",
+        "icao": "ASV",
+        "callsign": "AIR SEOUL",
+        "country": "KR",
+        "website": "https://flyairseoul.com",
+        "parent": "asiana-airlines",
+        "hubs": [
+            "ICN"
+        ],
+        "founded": 2015,
+        "branding": {
+            "primary_color": "#1db898",
+            "guidelines": "https://flyairseoul.com/CW/en/ci.do"
         }
     },
     {
