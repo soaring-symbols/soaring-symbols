@@ -304,7 +304,7 @@
         "country": "KR",
         "business_model": "low-cost",
         "website": "https://www.airbusan.com",
-        "parent": "asiana-airlines",
+        "parent": "korean-air",
         "hubs": [
             "PUS"
         ],
@@ -678,7 +678,7 @@
         "country": "KR",
         "business_model": "low-cost",
         "website": "https://flyairseoul.com",
-        "parent": "asiana-airlines",
+        "parent": "korean-air",
         "hubs": [
             "ICN"
         ],
