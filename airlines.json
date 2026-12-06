@@ -2002,6 +2002,23 @@
         }
     },
     {
+        "name": "Jazeera Airways",
+        "slug": "jazeera-airways",
+        "iata": "J9",
+        "icao": "JZR",
+        "callsign": "JAZEERA",
+        "country": "KW",
+        "website": "https://www.jazeeraairways.com",
+        "hubs": [
+            "KWI"
+        ],
+        "founded": 2004,
+        "branding": {
+            "primary_color": "#0085ca",
+            "guidelines": "https://www.jazeeraairways.com/content/dam/jazeeraairwaysprogram/media-library/arabic/brand-kit/Brand-Toolkit-Jan-2024.pdf"
+        }
+    },
+    {
         "name": "Jet2.com",
         "slug": "jet2com",
         "iata": "LS",
