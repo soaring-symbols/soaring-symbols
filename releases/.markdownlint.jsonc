@@ -1,0 +1,6 @@
+// Release notes open with their one-sentence summary, not a heading: the
+// release's title is its version
+{
+  "extends": "../.markdownlint.jsonc",
+  "MD041": false
+}

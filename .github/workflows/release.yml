@@ -2,10 +2,11 @@
 # to the maintainer): publish a GitHub release and purge jsDelivr's cache of
 # the files the release changed, and of the draw.io libraries.
 #
-# The release starts with only a compare link to the previous tag: its notes
-# are written afterwards and set with `gh release edit` ("Releasing" in
-# AGENTS.md). A tag that already has a release is left alone, so its notes are
-# never overwritten.
+# The release's notes are releases/v<version>.md at the tag, which `npm run
+# release` writes from the notes drafted before it; a tag without one (a
+# release cut by hand) gets only a compare link to the previous tag. A tag
+# that already has a release is left alone: later edits of the file reach it
+# through release-notes.yml.
 #
 # The purge waits for jsDelivr to resolve the release line to the new version,
 # which takes several minutes, so it runs here rather than in `npm run
@@ -42,12 +43,16 @@ jobs:
             echo "$TAG already has a release."
             exit 0
           fi
-          if previous=$(git describe --tags --abbrev=0 --match 'v*' "$TAG^" 2> /dev/null); then
-            link="$REPO_URL/compare/$previous...$TAG"
+          if [ -f "releases/$TAG.md" ]; then
+            cp "releases/$TAG.md" "$RUNNER_TEMP/notes.md"
           else
-            link="$REPO_URL/commits/$TAG"
+            if previous=$(git describe --tags --abbrev=0 --match 'v*' "$TAG^" 2> /dev/null); then
+              link="$REPO_URL/compare/$previous...$TAG"
+            else
+              link="$REPO_URL/commits/$TAG"
+            fi
+            printf '**Full Changelog**: <%s>\n' "$link" > "$RUNNER_TEMP/notes.md"
           fi
-          printf '**Full Changelog**: <%s>\n' "$link" > "$RUNNER_TEMP/notes.md"
           gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
 
   purge-cdn:

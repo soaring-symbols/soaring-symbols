@@ -41,7 +41,15 @@ import {
 } from '../utils/schema.js'
 import { findAirportProblems, normalizeAirports } from '../utils/airports.js'
 import { selectSvgs } from './lint/changed.js'
-import { groupCommits, renderNotes, REPO_URL } from './release-notes.js'
+import {
+    finishNotes,
+    groupCommits,
+    notesProblem,
+    releaseFile,
+    renderNotes,
+    REPO_URL,
+    RELEASES_DIR,
+} from './release-notes.js'
 import { LINE_DOCS, releaseLine, setLine, staleLines } from './release-line.js'
 import {
     FRAMEWORK_PACKAGES,
@@ -2217,6 +2225,54 @@ describe('release notes (release-notes.js)', () => {
         })
         assert.match(notes, /^Maintenance release/)
         assert.match(notes, /\/commits\/v1\.0\.0>\n$/)
+    })
+
+    it('takes hand-written notes only with their summary first', () => {
+        assert.equal(
+            notesProblem('Two new airlines.\n\n### Airlines\n'),
+            undefined,
+        )
+        assert.match(notesProblem(' \n'), /empty/)
+        assert.match(
+            notesProblem('### Airlines\n\n- Add SpiceJet\n'),
+            /summary/,
+        )
+        assert.match(notesProblem('- Add SpiceJet\n'), /summary/)
+        assert.match(
+            notesProblem('One airline.\n\n**Full Changelog**: <x>\n'),
+            /compare link/,
+        )
+    })
+
+    it('ends the released notes with the compare link', () => {
+        assert.equal(
+            finishNotes('One airline.\n\n### Airlines\n\n- Add SpiceJet\n\n', {
+                from: 'v0.3.0',
+                version: '0.3.1',
+            }),
+            `One airline.\n\n### Airlines\n\n- Add SpiceJet\n\n**Full Changelog**: <${REPO_URL}/compare/v0.3.0...v0.3.1>\n`,
+        )
+    })
+
+    it('keeps the notes of every release in its file, summary first', () => {
+        const dir = new URL(`../${RELEASES_DIR}/`, import.meta.url)
+        const files = readdirSync(dir).filter((file) =>
+            /^v\d+\.\d+\.\d+\.md$/.test(file),
+        )
+        assert.ok(files.length > 0)
+        for (const file of files) {
+            const version = file.slice(1, -3)
+            const notes = readFileSync(
+                new URL(`../${releaseFile(version)}`, import.meta.url),
+                'utf8',
+            )
+            const [body, compare] = notes.split('\n\n**Full Changelog**: ')
+            assert.ok(
+                compare?.endsWith(`v${version}>\n`),
+                `${file}: compare link`,
+            )
+            assert.equal(notesProblem(body), undefined, file)
+        }
     })
 })
 
