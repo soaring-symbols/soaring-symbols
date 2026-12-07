@@ -205,6 +205,17 @@ defineOptions({ inheritAttrs: false })
 <Mark airline="VN" variant="dark" :size="32" />
 ```
 
+## Beyond the components
+
+The components show a mark on a web page. Where you need the file itself, a PNG, or the data behind it, [soaringsymbols.org](https://soaringsymbols.org) serves the same marks, open to any site and with no key needed:
+
+- **Images**: `https://soaringsymbols.org/api/airlines/<code>/<file>`, such as [`/api/airlines/VN/icon.png`](https://soaringsymbols.org/api/airlines/VN/icon.png), where file is `icon`, `logo`, `logo-stacked` or `tail`, with `-mono` or `-dark`, as `.svg` or `.png`, in any size (`?size=`) and, for a mono mark, any color (`?color=`). Alliances at `/api/alliances/<slug>/<file>`.
+- **Wallet passes**: `?preset=` gives the PNG logos Apple Wallet and Google Wallet ask for, neither of which takes SVG. `apple-wallet`, `apple-wallet@2x` and `apple-wallet@3x` are a pass's `logo.png`, `logo@2x.png` and `logo@3x.png`, cropped to the drawing within 160 × 50 points; `google-wallet` is a pass's 660 px logo, clear of the circle Google cuts it to, best with an `icon`. Fetch them once, when you build the pass: [`/api/airlines/LH/logo-mono.png?color=ffffff&preset=apple-wallet@2x`](https://soaringsymbols.org/api/airlines/LH/logo-mono.png?color=ffffff&preset=apple-wallet@2x).
+- **Data**: [`/api/airlines/VN`](https://soaringsymbols.org/api/airlines/VN) for an airline's entry and links to its marks, [`/api/airlines?code=SL`](https://soaringsymbols.org/api/airlines?code=SL) for every airline holding a code, [`/api/alliances`](https://soaringsymbols.org/api/alliances) for alliances.
+- **AI assistants**: the MCP server at `https://soaringsymbols.org/mcp` (Streamable HTTP) lets an assistant search airlines and fetch a mark as SVG source or PNG, for instance to write a component like the ones above for you. In Claude Code: `claude mcp add --transport http soaring-symbols https://soaringsymbols.org/mcp`.
+
+The [image API docs](https://soaringsymbols.org/docs/api) list every parameter, with recipes for both wallets, and the [MCP docs](https://soaringsymbols.org/docs/mcp) cover each tool and the setup in other clients.
+
 ## License
 
 MIT for the code. The marks are trademarks of their owners; see the [disclaimer](https://github.com/soaring-symbols/soaring-symbols/blob/main/DISCLAIMER.md).

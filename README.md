@@ -19,7 +19,11 @@ A curated collection of airline logos, icons and tail designs in SVG, for travel
 
 Browse the collection, download any airline's or alliance's marks from its page, and check new SVGs against the contribution guidelines at <https://soaringsymbols.org>. The site's source is in [soaring-symbols/website](https://github.com/soaring-symbols/website).
 
-The site also serves a JSON and image API, no key needed: [`/api/airlines/VN`](https://soaringsymbols.org/api/airlines/VN) for an airline's data and links to its marks, [`/api/airlines/VN/icon.png`](https://soaringsymbols.org/api/airlines/VN/icon.png) for a mark as SVG, or PNG for apps that can't render SVG, with monochrome marks in any color and `?viewbox=auto` to crop a mark to its drawing, [`/api/airlines?code=SL`](https://soaringsymbols.org/api/airlines?code=SL) for every airline holding a code, and alliances at [`/api/alliances`](https://soaringsymbols.org/api/alliances) and [`/api/alliances/skyteam/icon.png`](https://soaringsymbols.org/api/alliances/skyteam/icon.png). The [ecosystem page](https://soaringsymbols.org/ecosystem) lists every parameter.
+The site also serves a JSON and image API, no key needed: [`/api/airlines/VN`](https://soaringsymbols.org/api/airlines/VN) for an airline's data and links to its marks, [`/api/airlines/VN/icon.png`](https://soaringsymbols.org/api/airlines/VN/icon.png) for a mark as SVG, or PNG for apps that can't render SVG, with monochrome marks in any color and `?viewbox=auto` to crop a mark to its drawing, [`/api/airlines?code=SL`](https://soaringsymbols.org/api/airlines?code=SL) for every airline holding a code, and alliances at [`/api/alliances`](https://soaringsymbols.org/api/alliances) and [`/api/alliances/skyteam/icon.png`](https://soaringsymbols.org/api/alliances/skyteam/icon.png). The [API docs](https://soaringsymbols.org/docs/api) list every parameter.
+
+For digital wallet passes, which take PNG only, `?preset=` gives the logos they ask for: `apple-wallet`, `apple-wallet@2x` and `apple-wallet@3x` for an Apple Wallet pass's `logo.png`, `logo@2x.png` and `logo@3x.png`, cropped to the drawing within 160 × 50 points, and `google-wallet` for a Google Wallet pass's 660 px logo, clear of the circle Google cuts it to ([`/api/airlines/LH/logo-mono.png?color=ffffff&preset=apple-wallet@2x`](https://soaringsymbols.org/api/airlines/LH/logo-mono.png?color=ffffff&preset=apple-wallet@2x)). The API docs have a recipe for each wallet.
+
+AI assistants can use the collection through the MCP server at `https://soaringsymbols.org/mcp` (Streamable HTTP, no key needed): its tools search airlines, return an airline's or alliance's entry, and fetch a mark as SVG source or PNG. In Claude Code, `claude mcp add --transport http soaring-symbols https://soaringsymbols.org/mcp`; the [MCP docs](https://soaringsymbols.org/docs/mcp) cover each tool and the setup in other clients.
 
 ## Roadmap
 
@@ -150,6 +154,25 @@ getAllianceAssetPath('SkyTeam', 'icon') // 'soaring-symbols/alliances/skyteam/ic
 ```
 
 For every function and the data it returns, see the [API Reference](./API.md). Upgrading from `0.1.0-alpha.14` or earlier, which had `getAssets()` and `getAssetContent()`? See its [migration guide](./API.md#migrating-from-the-old-api).
+
+### Components
+
+To show a mark in a React, Vue or Svelte app, the framework packages render it as an image from jsDelivr, pinned to the `soaring-symbols` release they install, so your bundle gets the catalog but none of the SVGs. They are in beta: pin the version you install.
+
+```bash
+npm install @soaring-symbols/react@beta # or @soaring-symbols/vue@beta, @soaring-symbols/svelte@beta
+```
+
+```jsx
+import { AirlineLogo, AllianceLogo } from '@soaring-symbols/react'
+
+<AirlineLogo airline="VN" />
+<AirlineLogo airline="vietnam-airlines" type="logo" variant="dark" size={64} />
+<AirlineLogo airline="VN" variant="mono" color="currentColor" />
+<AllianceLogo alliance="SkyTeam" />
+```
+
+`airline` takes an IATA or ICAO code, slug, name, alias or former name. The props are `type` (`icon`, `logo`, `logo-stacked` or `tail`), `variant` (`color`, `mono` or `dark`), `size`, `color` (mono marks only), `since` (an older mark) and `baseUrl` (files served from your own site or another CDN), with a `fallback` when the airline or file is missing. Each package's README covers them in full: [React](packages/react#readme), [Vue](packages/vue#readme), [Svelte](packages/svelte#readme).
 
 ## Contributing
 
