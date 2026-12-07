@@ -1,5 +1,5 @@
 name: 'Update Existing Airline'
-description: Report a change to an airline already in the collection, such as a new logo, a rename, new codes, a merger or a shutdown, or a mistake in its marks or data.
+description: Report a change to an airline already in the collection, such as a rename, new codes, a merger or a shutdown, or a mistake in its marks or data.
 title: 'Update: [Name of Airline] (e.g., Vietnam Airlines)'
 labels: ['update airline']
 body:
@@ -8,7 +8,7 @@ body:
       value: |
         This form is for **changes** to an airline already in the collection. Earlier logos and names are kept, not replaced: an old logo moves to the airline's history and an old name or code to its former names, so please say **when** the change happened. "When an airline changes" in the [Contribution Guidelines](https://github.com/soaring-symbols/soaring-symbols/blob/main/CONTRIBUTING.md#when-an-airline-changes) shows what each kind of change becomes.
 
-        To have an airline removed, use the "Remove Airline" form instead.
+        For a new logo, icon or tail, use the "Report a Rebrand" form. To have an airline removed, use the "Remove Airline" form instead.
 
   - type: input
     id: airline_name
@@ -24,7 +24,6 @@ body:
     attributes:
       label: Kind of Change
       options:
-        - New logo, icon or tail (rebrand)
         - New name
         - New IATA or ICAO code or callsign
         - Merged into another airline, joined a group's brand, or refounded
@@ -41,8 +40,8 @@ body:
     attributes:
       label: 📝 Describe the Change
       description: |
-        **Required:** What changed, and when (the year a new logo was introduced, or the date of a rename, merger or shutdown).
-      placeholder: e.g., The airline introduced a new logo and tail design in 2024, with a darker blue.
+        **Required:** What changed, and when (the date of a rename, merger or shutdown, or the release where a mistake appeared).
+      placeholder: e.g., The airline was renamed Example Airways on 1 March 2024 and took the IATA code EX.
     validations:
       required: true
 
@@ -60,7 +59,7 @@ body:
     attributes:
       label: Source for the Change
       description: |
-        For new marks, a direct link to the **new** SVG or the official brand page showing them; if the airline publishes no SVG, the logo's file page on Wikimedia Commons or Wikipedia (never a third-party logo site). For other changes, a press release or news article.
+        For a mistake in its marks, a direct link to the correct SVG or the official brand page showing it; if the airline publishes no SVG, the logo's file page on Wikimedia Commons or Wikipedia (never a third-party logo site). For other changes, a press release or news article.
       placeholder: |
         https://www.airline.com/assets/new-logo.svg
         OR

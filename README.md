@@ -180,6 +180,8 @@ Contributions are welcome!
 
 Add new logos, improve existing ones or suggest features: see the [Contribution Guidelines](https://github.com/soaring-symbols/soaring-symbols/blob/main/CONTRIBUTING.md) for how.
 
+Missing an airline, or seen one rebrand? [Request an airline](https://github.com/soaring-symbols/soaring-symbols/issues/new?template=new-airline.yml) or [report a rebrand](https://github.com/soaring-symbols/soaring-symbols/issues/new?template=rebrand.yml) with a link to its marks, and someone can add them.
+
 ## License
 
 The source code and the catalog data (`airlines.json`, `alliances.json`, `airports.json`) are MIT licensed, see [LICENSE](./LICENSE). The logos, icons and tail designs are not: they belong to their airlines and alliances, and the [Disclaimer](./DISCLAIMER.md) explains what that means for using them and how an owner can ask for a mark's removal.

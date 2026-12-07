@@ -1,4 +1,4 @@
-name: 'Add New Airline'
+name: 'Request an Airline'
 description: Ask for an airline that isn't in the collection yet to be added, with its logo, icon or tail.
 title: 'Add: [Name of Airline] (e.g., Vietnam Airlines)'
 labels: ['new airline']
@@ -6,9 +6,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping grow Soaring Symbols! This form is for airlines **not yet in the collection**: search [soaringsymbols.org](https://soaringsymbols.org) first, including former names. For an airline already there, such as a new logo or a rename, use the "Update Existing Airline" form.
+        Thanks for helping grow Soaring Symbols! This form is for airlines **not yet in the collection**: search [soaringsymbols.org](https://soaringsymbols.org) first, including former names. For an airline already there, use the "Report a Rebrand" form for a new logo, icon or tail, or the "Update Existing Airline" form for anything else, such as a rename.
 
         Want to add it yourself? Follow the [Contribution Guidelines](https://github.com/soaring-symbols/soaring-symbols/blob/main/CONTRIBUTING.md) and open a pull request instead; no issue needed.
+
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Not in the Collection Yet
+      options:
+        - label: I searched [soaringsymbols.org](https://soaringsymbols.org) for its name, former names and codes, and it isn't there.
+          required: true
 
   - type: input
     id: airline_name
@@ -63,6 +71,17 @@ body:
         https://en.wikipedia.org/wiki/File:Airline_logo.svg
     validations:
       required: true
+
+  - type: checkboxes
+    id: marks
+    attributes:
+      label: Marks the Sources Show
+      description: Tick each one the links above show. The logo is the one most asked for; the others are welcome when the airline uses them.
+      options:
+        - label: Logo (the name beside the mark)
+        - label: Stacked logo (the name under the mark), only when the airline itself uses one
+        - label: Icon (the symbol alone)
+        - label: Tail (the fin design)
 
   - type: checkboxes
     id: vector_status

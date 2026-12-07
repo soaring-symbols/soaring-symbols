@@ -1,0 +1,97 @@
+name: 'Report a Rebrand'
+description: Report a new logo, icon or tail for an airline already in the collection.
+title: 'Rebrand: [Name of Airline] (e.g., Vietnam Airlines)'
+labels: ['rebrand']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is for an airline in the collection that has **new marks**: a new logo, icon or tail. Its current marks are not thrown away: they move to the airline's history under the year they came in, and the new ones take their place, so everyone linking the airline gets the new logo. See [Older Marks](https://github.com/soaring-symbols/soaring-symbols/blob/main/CONTRIBUTING.md#older-marks-logo-history) in the Contribution Guidelines.
+
+        - **New name only, same logo?** Use the "Update Existing Airline" form.
+        - **An airline not in the collection yet?** Use the "Request an Airline" form.
+        - **Want to add the new marks yourself?** Follow the [Contribution Guidelines](https://github.com/soaring-symbols/soaring-symbols/blob/main/CONTRIBUTING.md) and open a pull request instead; no issue needed.
+
+  - type: input
+    id: airline_name
+    attributes:
+      label: Airline Name
+      description: Its name as shown on [soaringsymbols.org](https://soaringsymbols.org).
+      placeholder: e.g., Vietnam Airlines
+    validations:
+      required: true
+
+  - type: input
+    id: since
+    attributes:
+      label: Year the New Marks Were Introduced
+      description: The year the airline unveiled them (its press release or Wikipedia article says). It names the year the current marks were used until.
+      placeholder: e.g., 2025
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: marks
+    attributes:
+      label: What Changed
+      description: Tick each mark the airline replaced; the others stay as they are.
+      options:
+        - label: Logo (the name beside the mark)
+        - label: Stacked logo (the name under the mark)
+        - label: Icon (the symbol alone)
+        - label: Tail (the fin design)
+        - label: Brand color
+
+  - type: input
+    id: new_name
+    attributes:
+      label: New Name
+      description: Only if the airline was renamed along with the new marks. The old name is kept as a former name, with its marks in the history.
+      placeholder: e.g., Example Airways
+    validations:
+      required: false
+
+  - type: textarea
+    id: source_file_link
+    attributes:
+      label: Source of the New Marks
+      description: |
+        **Required:** Link the source of every new mark, in this order of preference:
+        1. An SVG on the airline's own website, or its **brand guideline** or **press kit** page (make sure that page offers a downloadable SVG).
+        2. If the airline publishes no SVG: the logo's file page on Wikimedia Commons or Wikipedia (e.g. `https://en.wikipedia.org/wiki/File:...svg`). Never a third-party logo site.
+        3. If no SVG exists anywhere: a high-quality PNG or JPG, which will need to be vectorized by hand.
+      placeholder: |
+        https://www.airline.com/assets/new-logo.svg
+        OR
+        https://www.airline.com/about/brand-guide-download-page
+        OR
+        https://en.wikipedia.org/wiki/File:Airline_logo_2025.svg
+    validations:
+      required: true
+
+  - type: input
+    id: announcement
+    attributes:
+      label: Announcement
+      description: The airline's press release or a news article about the rebrand, to confirm the year.
+      placeholder: https://www.airline.com/newsroom/2025-new-brand
+    validations:
+      required: false
+
+  - type: textarea
+    id: dark_source
+    attributes:
+      label: On Dark Backgrounds (optional)
+      description: |
+        Where the airline shows the new marks on a dark background (a dark website header, its app, its brand guidelines), and whether it keeps their colors, shows them all in white, or changes only part of them. Say if your only source is a background in the brand's own color.
+      placeholder: |
+        https://www.airline.com/about/brand-guide (page 12): white lettering, the symbol keeps its red.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: vector_status
+    attributes:
+      label: Vector File Status
+      options:
+        - label: No SVG is available, only a PNG or JPG (a maintainer will add the **needs vectorization** label).
