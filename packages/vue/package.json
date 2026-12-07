@@ -1,6 +1,6 @@
 {
   "name": "@soaring-symbols/vue",
-  "version": "0.6.3-beta.0",
+  "version": "0.6.4-beta.0",
   "description": "Vue components for Soaring Symbols airline logos, icons and tails, and alliance marks.",
   "license": "MIT",
   "author": {
@@ -28,7 +28,7 @@
     "test": "node --test test.js"
   },
   "dependencies": {
-    "soaring-symbols": "~0.6.3"
+    "soaring-symbols": "~0.6.4"
   },
   "peerDependencies": {
     "vue": ">=3.3"
