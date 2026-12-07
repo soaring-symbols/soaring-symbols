@@ -129,13 +129,11 @@ function authorsBlock(frontmatter) {
 }
 
 // What keeps hand-written notes from being released, if anything: they need
-// a title, their one-sentence summary first, before any section, and leave
-// the compare link to the release
+// their one-sentence summary first, before any section, and leave the
+// compare link to the release. A title is optional
 export function notesProblem(text) {
-    const { frontmatter, body } = splitNotesFile(text)
+    const { body } = splitNotesFile(text)
     const notes = body.trim()
-    if (!frontmatterField(frontmatter, 'title'))
-        return 'They have no title: name the release in the frontmatter.'
     if (!notes) return 'They are empty.'
     if (/^(#|[-*] )/.test(notes))
         return 'They start with a section: write the one-sentence summary first.'
@@ -143,11 +141,12 @@ export function notesProblem(text) {
         return 'They have a compare link: the release adds it.'
 }
 
-// The released file: the title and authors of the hand-written notes (the
-// given ones when they have none), the release's date, the notes and the
-// compare link
+// The released file: the title, if any, and the authors of the hand-written
+// notes (the given ones when they have none), the release's date, the notes
+// and the compare link
 export function finishNotes(text, { from, version, date, authors = [] }) {
     const { frontmatter, body } = splitNotesFile(text)
+    const title = frontmatterField(frontmatter, 'title')
     const authorLines =
         authorsBlock(frontmatter)?.split('\n') ??
         (authors.length
@@ -156,7 +155,7 @@ export function finishNotes(text, { from, version, date, authors = [] }) {
 
     return [
         '---',
-        `title: ${JSON.stringify(frontmatterField(frontmatter, 'title'))}`,
+        ...(title ? [`title: ${JSON.stringify(title)}`] : []),
         `date: ${date}`,
         ...authorLines,
         '---',
@@ -255,14 +254,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         }
         const groups = groupCommits(readCommits(from, values.to))
         const user = githubUser()
-        const authors = user ? `authors:\n  - ${user}\n` : ''
-        writeFileSync(
-            UNRELEASED,
-            `---\ntitle:\n${authors}---\n\n${renderSections(groups)}\n`,
-        )
+        const frontmatter = user ? `---\nauthors:\n  - ${user}\n---\n\n` : ''
+        writeFileSync(UNRELEASED, `${frontmatter}${renderSections(groups)}\n`)
         console.log(
             `Wrote ${UNRELEASED} from the commits since ${from ?? 'the start'}.` +
-                '\nName the release, write its one-sentence summary first and rewrite each line for readers.',
+                '\nWrite its one-sentence summary first and rewrite each line for readers.',
         )
     } else {
         process.stdout.write(releaseNotes({ from, to: values.to, version }))

@@ -2230,15 +2230,14 @@ describe('release notes (release-notes.js)', () => {
         assert.match(notes, /\/commits\/v1\.0\.0>\n$/)
     })
 
-    it('takes hand-written notes only with a title and their summary first', () => {
-        const draft = (body, title = 'Clear Skies') =>
-            `---\ntitle: ${title}\n---\n\n${body}`
+    it('takes hand-written notes only with their summary first', () => {
+        const draft = (body) => `---\nauthors:\n  - anhthang\n---\n\n${body}`
         assert.equal(
             notesProblem(draft('Two new airlines.\n\n### Airlines\n')),
             undefined,
         )
-        assert.match(notesProblem(draft('Two new airlines.\n', '')), /title/)
-        assert.match(notesProblem('Two new airlines.\n'), /title/)
+        // A title is optional, and so is the frontmatter
+        assert.equal(notesProblem('Two new airlines.\n'), undefined)
         assert.match(notesProblem(draft(' \n')), /empty/)
         assert.match(
             notesProblem(draft('### Airlines\n\n- Add SpiceJet\n')),
@@ -2272,6 +2271,12 @@ describe('release notes (release-notes.js)', () => {
                 `---\ntitle: Clear Skies\n${authors}\n---\n\n${notes}`,
                 options,
             ).includes(`date: 2026-12-07\n${authors}\n---\n`),
+        )
+        // Without a title, the release is known by its version alone
+        assert.ok(
+            finishNotes(notes, options).startsWith(
+                '---\ndate: 2026-12-07\nauthors:\n  - someone\n---\n\nOne airline.',
+            ),
         )
     })
 
@@ -2308,12 +2313,7 @@ describe('release notes (release-notes.js)', () => {
                 compare?.endsWith(`v${version}>\n`),
                 `${file}: compare link`,
             )
-            // Released before titles, the first releases have none
-            assert.equal(
-                notesProblem(`---\ntitle: Any\n---\n${notes}`),
-                undefined,
-                file,
-            )
+            assert.equal(notesProblem(notes), undefined, file)
         }
     })
 })

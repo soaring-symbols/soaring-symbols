@@ -73,7 +73,7 @@ For a new logo under the same name, the new SVGs replace the files in `airlines/
 
 ## Releasing
 
-Never run `npm run release` or `npm run release:packages` unless the maintainer asks for a release, and leave pushing the tag to the maintainer. Each release's notes are `releases/v<version>.md` (frontmatter `title`, `date`, `authors`), written in `releases/unreleased.md` before the release (`npm run release` stops without them) and copied to its GitHub release by the workflows, and the website reads them at build time: edit the file, never the release on GitHub. How releases are cut, when they go out, the release notes and the CDN purge are in [`docs/RELEASING.md`](docs/RELEASING.md); read it before releasing or writing release notes.
+Never run `npm run release` or `npm run release:packages` unless the maintainer asks for a release, and leave pushing the tag to the maintainer. Each release's notes are `releases/v<version>.md` (frontmatter `date`, `authors`, optional `title`), written in `releases/unreleased.md` before the release (`npm run release` stops without them) and copied to its GitHub release by the workflows, and the website reads them at build time: edit the file, never the release on GitHub. How releases are cut, when they go out, the release notes and the CDN purge are in [`docs/RELEASING.md`](docs/RELEASING.md); read it before releasing or writing release notes.
 
 ### Keeping releases compatible
 
