@@ -91,7 +91,7 @@ https://cdn.jsdelivr.net/npm/soaring-symbols/dist/alliances/skyteam/icon.svg
 ```
 
 > [!NOTE]
-> Until 0.6, airline marks were in `dist/assets/`: links to an earlier release keep that path, and [Changes in 0.6](API.md#changes-in-06) says what to update.
+> Until 0.6, airline marks were in `dist/assets/`: links to an earlier release keep that path, and [Changes in 0.6](UPGRADING.md#changes-in-06) says what to update.
 
 Both serve any release: add a release line (`soaring-symbols@0.6`) for fixes without breaking changes, or an exact release (`soaring-symbols@0.4.0`) to freeze the files. jsDelivr caches a release line for up to 12 hours, so each release purges the files it changed there; unpkg redirects a release line to the exact release and caches that redirect only a few minutes.
 
@@ -153,7 +153,7 @@ getAlliance(vna.alliance).slug // 'skyteam'
 getAllianceAssetPath('SkyTeam', 'icon') // 'soaring-symbols/alliances/skyteam/icon.svg'
 ```
 
-For every function and the data it returns, see the [API Reference](./API.md). Upgrading from `0.1.0-alpha.14` or earlier, which had `getAssets()` and `getAssetContent()`? See its [migration guide](./API.md#migrating-from-the-old-api).
+For every function and the data it returns, see the [API Reference](./API.md). Upgrading from `0.1.0-alpha.14` or earlier, which had `getAssets()` and `getAssetContent()`? See its [migration guide](./UPGRADING.md#migrating-from-the-old-api).
 
 ### Components
 

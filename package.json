@@ -65,6 +65,7 @@
   "files": [
     "dist/",
     "API.md",
+    "UPGRADING.md",
     "DISCLAIMER.md",
     "LICENSE",
     "README.md"
