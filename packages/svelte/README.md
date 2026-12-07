@@ -24,15 +24,15 @@ It is in beta: its props may still change between betas, so pin the version you 
 
 `AirlineLogo` renders an `<img>` linking the SVG on jsDelivr, pinned to that `soaring-symbols` release, so your bundle gets the catalog (about 15 kB gzipped) but none of the marks. It renders on the server as it does in the browser.
 
-| Prop      | Default    | Description                                                                                                                                                                                                |
-| :-------- | :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `airline` | (required) | An `Airline` from `soaring-symbols`, or anything `getAirline()` finds: IATA or ICAO code, slug, name, alias or former name.                                                                                |
-| `type`    | `'icon'`   | `'icon'`, `'logo'`, `'logo-stacked'` or `'tail'`.                                                                                                                                                          |
-| `variant` | `'color'`  | Which file: `'color'`, `'mono'` (one color) or `'dark'` (the version for dark backgrounds, else the color file where a mark has none). Pick the one that suits the background behind the mark (see below). |
-| `since`   |            | Year an older mark from the airline's `history` was introduced, to show that one.                                                                                                                          |
-| `size`    | `24`       | Width and height: a number of pixels, for the `width` and `height` attributes, or any CSS length (`'4rem'`), for the style.                                                                                |
-| `color`   |            | With `variant="mono"` only: any CSS color to paint the mark in, `currentColor` for the text's (see below). Other variants ignore it.                                                                       |
-| `baseUrl` |            | Where the files are, instead of jsDelivr: the folder holding `airlines/` and `alliances/` (see below).                                                                                                     |
+| Prop | Default | Description |
+| :--- | :--- | :--- |
+| `airline` | (required) | An `Airline` from `soaring-symbols`, or anything `getAirline()` finds: IATA or ICAO code, slug, name, alias or former name. |
+| `type` | `'icon'` | `'icon'`, `'logo'`, `'logo-stacked'` or `'tail'`. |
+| `variant` | `'color'` | Which file: `'color'`, `'mono'` (one color) or `'dark'` (the version for dark backgrounds, else the color file where a mark has none). Pick the one that suits the background behind the mark (see below). |
+| `since` | | Year an older mark from the airline's `history` was introduced, to show that one. |
+| `size` | `24` | Width and height: a number of pixels, for the `width` and `height` attributes, or any CSS length (`'4rem'`), for the style. |
+| `color` | | With `variant="mono"` only: any CSS color to paint the mark in, `currentColor` for the text's (see below). Other variants ignore it. |
+| `baseUrl` | | Where the files are, instead of jsDelivr: the folder holding `airlines/` and `alliances/` (see below). |
 
 The `fallback` snippet is rendered when the airline or that file does not exist; nothing by default. Any other attribute goes to the `<img>`, `alt` included, which is the airline's name unless you give one (the name on the mark, for an older one): pass `alt=""` where the name is already written next to the mark.
 

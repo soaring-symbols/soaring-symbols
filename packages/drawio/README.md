@@ -9,12 +9,12 @@
 
 Each type of mark comes as two libraries: one in color, and one in mono that you can recolor. The links open a library in app.diagrams.net:
 
-| Library                         | Holds                                                   | Color                               | Mono                                          |
-| :------------------------------ | :------------------------------------------------------ | :---------------------------------- | :-------------------------------------------- |
-| Soaring Symbols / Airline Icons | Every airline's icon                                    | [Open][icons] (`icons.xml`)         | [Open][icons-mono] (`icons-mono.xml`)         |
-| Soaring Symbols / Airline Logos | Every airline's logo, and stacked logo where it has one | [Open][logos] (`logos.xml`)         | [Open][logos-mono] (`logos-mono.xml`)         |
-| Soaring Symbols / Airline Tails | Every tail                                              | [Open][tails] (`tails.xml`)         | [Open][tails-mono] (`tails-mono.xml`)         |
-| Soaring Symbols / Alliances     | The alliance marks                                      | [Open][alliances] (`alliances.xml`) | [Open][alliances-mono] (`alliances-mono.xml`) |
+| Library | Holds | Color | Mono |
+| :--- | :--- | :--- | :--- |
+| Soaring Symbols / Airline Icons | Every airline's icon | [Open][icons] (`icons.xml`) | [Open][icons-mono] (`icons-mono.xml`) |
+| Soaring Symbols / Airline Logos | Every airline's logo, and stacked logo where it has one | [Open][logos] (`logos.xml`) | [Open][logos-mono] (`logos-mono.xml`) |
+| Soaring Symbols / Airline Tails | Every tail | [Open][tails] (`tails.xml`) | [Open][tails-mono] (`tails-mono.xml`) |
+| Soaring Symbols / Alliances | The alliance marks | [Open][alliances] (`alliances.xml`) | [Open][alliances-mono] (`alliances-mono.xml`) |
 
 [Open the four color libraries at once][color].
 

@@ -139,32 +139,32 @@ IATA and ICAO codes must be unique among active airlines, with three exceptions:
 
 #### Information to Add Manually
 
-| Field Name               | Required | Description                                                                                                                                                                     |
-| :----------------------- | :------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `name`                   |   Yes    | Full name of the airline. **Keep the array sorted alphabetically by this field.**                                                                                               |
-| `slug`                   |   Yes    | The name slugified, e.g. "vietnam-airlines"; also the `airlines/<slug>/` folder name.                                                                                           |
-| `aliases`                |    No    | Other names the airline uses now beside its full one, e.g. `[{ "name": "SWISS" }]` for Swiss International Air Lines ([Aliases](#aliases)).                                     |
-| `iata`                   |   Yes    | Two-character IATA code.                                                                                                                                                        |
-| `iata_duplicate`         |    No    | `true` when the IATA code is a controlled duplicate shown with an asterisk on IATA's code search, e.g. `SL*` for SAS Connect.                                                   |
-| `icao`                   |   Yes    | Three-character ICAO code.                                                                                                                                                      |
-| `country`                |   Yes    | The one country the airline is based in, as an [ISO country code](https://countrycode.org).                                                                                     |
-| `website`                |   Yes    | Official website.                                                                                                                                                               |
-| `callsign`               |    No    | ICAO radiotelephony callsign in uppercase, e.g. "VIET NAM AIRLINES".                                                                                                            |
-| `former`                 |    No    | Names and codes it used before, oldest first, each with the year it stopped ([Renames and mergers](#renames-and-mergers)).                                                      |
-| `flag_carrier`           |    No    | `true` or `false`; `true` makes it the flag carrier of its `country`.                                                                                                           |
-| `flag_carrier_countries` |    No    | Joint flag carriers only: all its countries' codes, its own `country` included, e.g. `["DK", "NO", "SE"]` for Scandinavian Airlines. Needs `flag_carrier: true`.                |
-| `cargo`                  |    No    | `true` for an airline that flies only freight, or a passenger airline's cargo brand ([Cargo airlines](#cargo-airlines)).                                                        |
-| `alliance`               |    No    | One of the schema's alliances, e.g. "oneworld", "SkyTeam", "Star Alliance", when the airline is a member itself; an affiliate flying under its parent's membership has none.    |
-| `alliance_history`       |    No    | Former alliances, oldest first, each with the year it left (`until`) and, when known, joined (`since`), e.g. `[{ "alliance": "Star Alliance", "since": 1997, "until": 2024 }]`. |
-| `parent`                 |    No    | Slug of the airline group it is a subsidiary of, e.g. "airasia".                                                                                                                |
-| `marks`                  |    No    | Slug of the airline whose SVGs it uses, when it has none of its own (see below).                                                                                                |
-| `marks_types`            |    No    | With `marks`, only these types come from that airline, e.g. `["icon"]`; the others are in its own folder (see below).                                                           |
-| `hubs`                   |    No    | IATA codes of its hub airports, e.g. `["HAN", "SGN"]`. Each needs coordinates in `airports.json`: `npm run sync:data -- --write` adds them from Wikidata, else by hand.         |
-| `founded`                |    No    | Year founded, as the first date in the airline's Wikipedia infobox.                                                                                                             |
-| `defunct`                |    No    | `true` if the airline has ceased operations.                                                                                                                                    |
-| `ceased`                 |    No    | Year a defunct airline ceased operations; requires `defunct`.                                                                                                                   |
-| `successor`              |    No    | Slug of the airline that carried on a defunct one (a merger, refounding or brand move).                                                                                         |
-| `branding`               |   Yes    | `primary_color` (six-digit lowercase hex), and optionally `tagline`, `guidelines`, `since` and `dark_color`.                                                                    |
+| Field Name | Required | Description |
+| :--- | :---: | :--- |
+| `name` | Yes | Full name of the airline. **Keep the array sorted alphabetically by this field.** |
+| `slug` | Yes | The name slugified, e.g. "vietnam-airlines"; also the `airlines/<slug>/` folder name. |
+| `aliases` | No | Other names the airline uses now beside its full one, e.g. `[{ "name": "SWISS" }]` for Swiss International Air Lines ([Aliases](#aliases)). |
+| `iata` | Yes | Two-character IATA code. |
+| `iata_duplicate` | No | `true` when the IATA code is a controlled duplicate shown with an asterisk on IATA's code search, e.g. `SL*` for SAS Connect. |
+| `icao` | Yes | Three-character ICAO code. |
+| `country` | Yes | The one country the airline is based in, as an [ISO country code](https://countrycode.org). |
+| `website` | Yes | Official website. |
+| `callsign` | No | ICAO radiotelephony callsign in uppercase, e.g. "VIET NAM AIRLINES". |
+| `former` | No | Names and codes it used before, oldest first, each with the year it stopped ([Renames and mergers](#renames-and-mergers)). |
+| `flag_carrier` | No | `true` or `false`; `true` makes it the flag carrier of its `country`. |
+| `flag_carrier_countries` | No | Joint flag carriers only: all its countries' codes, its own `country` included, e.g. `["DK", "NO", "SE"]` for Scandinavian Airlines. Needs `flag_carrier: true`. |
+| `cargo` | No | `true` for an airline that flies only freight, or a passenger airline's cargo brand ([Cargo airlines](#cargo-airlines)). |
+| `alliance` | No | One of the schema's alliances, e.g. "oneworld", "SkyTeam", "Star Alliance", when the airline is a member itself; an affiliate flying under its parent's membership has none. |
+| `alliance_history` | No | Former alliances, oldest first, each with the year it left (`until`) and, when known, joined (`since`), e.g. `[{ "alliance": "Star Alliance", "since": 1997, "until": 2024 }]`. |
+| `parent` | No | Slug of the airline group it is a subsidiary of, e.g. "airasia". |
+| `marks` | No | Slug of the airline whose SVGs it uses, when it has none of its own (see below). |
+| `marks_types` | No | With `marks`, only these types come from that airline, e.g. `["icon"]`; the others are in its own folder (see below). |
+| `hubs` | No | IATA codes of its hub airports, e.g. `["HAN", "SGN"]`. Each needs coordinates in `airports.json`: `npm run sync:data -- --write` adds them from Wikidata, else by hand. |
+| `founded` | No | Year founded, as the first date in the airline's Wikipedia infobox. |
+| `defunct` | No | `true` if the airline has ceased operations. |
+| `ceased` | No | Year a defunct airline ceased operations; requires `defunct`. |
+| `successor` | No | Slug of the airline that carried on a defunct one (a merger, refounding or brand move). |
+| `branding` | Yes | `primary_color` (six-digit lowercase hex), and optionally `tagline`, `guidelines`, `since` and `dark_color`. |
 
 #### Alliance Marks
 
@@ -189,12 +189,12 @@ alliances/
 
 In the published package (`dist/airlines.json`), each airline also has an `assets` object with one entry per available asset type (`icon`, `logo`, `logo-stacked`, `tail`):
 
-| Field Name | Description                                                                               |
-| :--------- | :---------------------------------------------------------------------------------------- |
-| `color`    | `true` if the full-color `<type>.svg` exists.                                             |
-| `mono`     | `true` if a `-mono.svg` variant exists; always `true` for single-color assets.            |
-| `dark`     | `true` if a `-dark.svg` variant for dark backgrounds exists, hand-made or from the build. |
-| `colors`   | The hex colors the color SVG paints with (fills, strokes, gradient stops); may be empty.  |
+| Field Name | Description |
+| :--- | :--- |
+| `color` | `true` if the full-color `<type>.svg` exists. |
+| `mono` | `true` if a `-mono.svg` variant exists; always `true` for single-color assets. |
+| `dark` | `true` if a `-dark.svg` variant for dark backgrounds exists, hand-made or from the build. |
+| `colors` | The hex colors the color SVG paints with (fills, strokes, gradient stops); may be empty. |
 
 Don't add `assets` to `airlines.json`: `npm run generate` removes it, as it does the other fields the build adds: `history` (from `airlines/<slug>/history/`), the `slug` of each name in `aliases` and `former`, and `predecessors` (the slugs of the airlines whose `successor` is this one).
 
@@ -328,20 +328,20 @@ Nothing breaks, so it ships as a patch release: the build adds each old name's s
 
 #### When an airline changes
 
-| What changed                                    | What to do                                                                                                           |
-| :---------------------------------------------- | :------------------------------------------------------------------------------------------------------------------- |
-| The logo, not the name                          | New SVGs in `airlines/<slug>/`, old ones in `history/<year introduced>/` ([Older Marks](#older-marks-logo-history)). |
-| The name, with or without the logo              | Rename in place with `former` and the new slug ([Renames and mergers](#renames-and-mergers)).                        |
-| Goes by a short name beside its full one        | Full name in `name`, the short one in `aliases` ([Aliases](#aliases)).                                               |
-| Moves into or out of a group's brand            | New entry; the old one defunct with `successor`.                                                                     |
-| Merged into another airline, or refounded       | The old airline defunct with `successor` set to the one that carried on.                                             |
-| Shut down                                       | `defunct` and `ceased`, keeping the entry and its SVGs.                                                              |
-| Should not be in the collection at all          | Open a pull request removing it; it waits for the next minor release ([Removing an airline](#removing-an-airline)).  |
-| A code or callsign                              | Edit the entry and add the old one to `former`; `npm run sync:data` suggests code changes from Wikipedia.            |
-| A website, hub, alliance or color               | Edit the entry; `npm run sync:data` suggests hub and alliance changes from Wikipedia.                                |
-| Flies under its parent's codes, keeps its brand | Take the parent's codes, set `parent`, and add its own old codes to `former` (Hawaiian Airlines).                    |
-| Becomes another airline's subsidiary            | Set `parent`, and `marks` if it now flies the parent's logo ([Subsidiaries](#subsidiaries-and-shared-logos)).        |
-| A name an unrelated airline used (Pan Am)       | Not decided yet, since two airlines can't share a slug: ask in an issue or discussion first.                         |
+| What changed | What to do |
+| :--- | :--- |
+| The logo, not the name | New SVGs in `airlines/<slug>/`, old ones in `history/<year introduced>/` ([Older Marks](#older-marks-logo-history)). |
+| The name, with or without the logo | Rename in place with `former` and the new slug ([Renames and mergers](#renames-and-mergers)). |
+| Goes by a short name beside its full one | Full name in `name`, the short one in `aliases` ([Aliases](#aliases)). |
+| Moves into or out of a group's brand | New entry; the old one defunct with `successor`. |
+| Merged into another airline, or refounded | The old airline defunct with `successor` set to the one that carried on. |
+| Shut down | `defunct` and `ceased`, keeping the entry and its SVGs. |
+| Should not be in the collection at all | Open a pull request removing it; it waits for the next minor release ([Removing an airline](#removing-an-airline)). |
+| A code or callsign | Edit the entry and add the old one to `former`; `npm run sync:data` suggests code changes from Wikipedia. |
+| A website, hub, alliance or color | Edit the entry; `npm run sync:data` suggests hub and alliance changes from Wikipedia. |
+| Flies under its parent's codes, keeps its brand | Take the parent's codes, set `parent`, and add its own old codes to `former` (Hawaiian Airlines). |
+| Becomes another airline's subsidiary | Set `parent`, and `marks` if it now flies the parent's logo ([Subsidiaries](#subsidiaries-and-shared-logos)). |
+| A name an unrelated airline used (Pan Am) | Not decided yet, since two airlines can't share a slug: ask in an issue or discussion first. |
 
 #### Removing an airline
 

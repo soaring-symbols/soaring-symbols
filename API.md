@@ -233,46 +233,46 @@ Returned by `getAirline()` and in `listAirlines()`'s array.
 }
 ```
 
-| Field                    | Type        | Description                                                                                                                                                                                    |
-| :----------------------- | :---------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`                   | `string`    | Full airline name.                                                                                                                                                                             |
-| `slug`                   | `string`    | URL-friendly name and asset folder name; the same in the repo's `airlines.json`. Follows the current name.                                                                                     |
-| `aliases`                | `object[]?` | Other names the airline uses now, e.g. `SWISS` (see [Aliases](#aliases)). No key when there are none.                                                                                          |
-| `iata`                   | `string`    | 2-character IATA code.                                                                                                                                                                         |
-| `iata_duplicate`         | `true?`     | `true` when IATA gave the code to another airline too and marks this one with an asterisk (`"SL*"`); `getAirline()` finds the other by the code.                                               |
-| `icao`                   | `string`    | 3-letter ICAO code.                                                                                                                                                                            |
-| `callsign`               | `string?`   | ICAO radiotelephony callsign, uppercase, e.g. `"VIET NAM AIRLINES"`.                                                                                                                           |
-| `former`                 | `object[]?` | Names and codes it used before, oldest first (see [Renames and mergers](#renames-and-mergers)). No key when there are none.                                                                    |
-| `country`                | `string`    | ISO 3166-1 alpha-2 code of the country the airline is based in, e.g. `"SE"` for Scandinavian Airlines.                                                                                         |
-| `website`                | `string?`   | Official website.                                                                                                                                                                              |
-| `flag_carrier`           | `boolean?`  | `true` for a national flag carrier: of its `country`, or of each in `flag_carrier_countries`.                                                                                                  |
-| `flag_carrier_countries` | `string[]?` | Only on a joint flag carrier: its countries, including its own `country`, e.g. `["DK", "NO", "SE"]` for Scandinavian Airlines.                                                                 |
-| `cargo`                  | `true?`     | `true` for a freight-only airline, such as Cargolux, or a passenger airline's cargo brand. Filter on it to list them.                                                                          |
-| `alliance`               | `string?`   | `"oneworld"`, `"SkyTeam"` or `"Star Alliance"`: its alliance now, or when it ceased. An affiliate flying under another member's membership has none.                                           |
-| `alliance_history`       | `object[]?` | Earlier alliances, oldest first: `{ alliance, since?, until }`, e.g. `{ "alliance": "Star Alliance", "since": 1997, "until": 2024 }` for Scandinavian Airlines. No key when there are none.    |
-| `parent`                 | `string?`   | Slug of the group this airline is a subsidiary of, e.g. `"airasia"` for Thai AirAsia; filter on it to list a group's airlines.                                                                 |
-| `marks`                  | `string?`   | Slug of the airline whose logos this one uses (its older ones, for an airline that ceased before the current ones). Its files are still published under its own slug, so nothing else changes. |
-| `marks_types`            | `string[]?` | With `marks`, the only types taken from that airline, e.g. `["icon"]`; the rest are its own. `assets` lists both.                                                                              |
-| `hubs`                   | `string[]?` | IATA codes of its hubs, e.g. `["HAN", "SGN"]`.                                                                                                                                                 |
-| `founded`                | `number?`   | Year founded, counting from the predecessor its history starts with (e.g. 1956 for Vietnam Airlines).                                                                                          |
-| `defunct`                | `boolean?`  | `true` if the airline has ceased operations.                                                                                                                                                   |
-| `ceased`                 | `number?`   | Year a defunct airline ceased operations.                                                                                                                                                      |
-| `successor`              | `string?`   | Slug of the airline that carried on a defunct one after a merger, refounding or brand move (see [Renames and mergers](#renames-and-mergers)).                                                  |
-| `predecessors`           | `string[]?` | Slugs of defunct airlines whose `successor` is this one, earliest ceased first. No key when there are none.                                                                                    |
-| `branding`               | `object?`   | `primary_color`, `tagline`, `guidelines` (brand guidelines link), `since` (year the current marks came in) and `dark_color` (types kept in color on dark backgrounds), all optional.           |
-| `assets`                 | `object`    | One [`AssetInfo`](#assetinfo) per available type (`icon`, `logo`, `logo-stacked`, `tail`). Missing types have no key.                                                                          |
-| `history`                | `object[]?` | Marks used before the current ones, oldest first (see [History](#history)). No key when there are none.                                                                                        |
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `name` | `string` | Full airline name. |
+| `slug` | `string` | URL-friendly name and asset folder name; the same in the repo's `airlines.json`. Follows the current name. |
+| `aliases` | `object[]?` | Other names the airline uses now, e.g. `SWISS` (see [Aliases](#aliases)). No key when there are none. |
+| `iata` | `string` | 2-character IATA code. |
+| `iata_duplicate` | `true?` | `true` when IATA gave the code to another airline too and marks this one with an asterisk (`"SL*"`); `getAirline()` finds the other by the code. |
+| `icao` | `string` | 3-letter ICAO code. |
+| `callsign` | `string?` | ICAO radiotelephony callsign, uppercase, e.g. `"VIET NAM AIRLINES"`. |
+| `former` | `object[]?` | Names and codes it used before, oldest first (see [Renames and mergers](#renames-and-mergers)). No key when there are none. |
+| `country` | `string` | ISO 3166-1 alpha-2 code of the country the airline is based in, e.g. `"SE"` for Scandinavian Airlines. |
+| `website` | `string?` | Official website. |
+| `flag_carrier` | `boolean?` | `true` for a national flag carrier: of its `country`, or of each in `flag_carrier_countries`. |
+| `flag_carrier_countries` | `string[]?` | Only on a joint flag carrier: its countries, including its own `country`, e.g. `["DK", "NO", "SE"]` for Scandinavian Airlines. |
+| `cargo` | `true?` | `true` for a freight-only airline, such as Cargolux, or a passenger airline's cargo brand. Filter on it to list them. |
+| `alliance` | `string?` | `"oneworld"`, `"SkyTeam"` or `"Star Alliance"`: its alliance now, or when it ceased. An affiliate flying under another member's membership has none. |
+| `alliance_history` | `object[]?` | Earlier alliances, oldest first: `{ alliance, since?, until }`, e.g. `{ "alliance": "Star Alliance", "since": 1997, "until": 2024 }` for Scandinavian Airlines. No key when there are none. |
+| `parent` | `string?` | Slug of the group this airline is a subsidiary of, e.g. `"airasia"` for Thai AirAsia; filter on it to list a group's airlines. |
+| `marks` | `string?` | Slug of the airline whose logos this one uses (its older ones, for an airline that ceased before the current ones). Its files are still published under its own slug, so nothing else changes. |
+| `marks_types` | `string[]?` | With `marks`, the only types taken from that airline, e.g. `["icon"]`; the rest are its own. `assets` lists both. |
+| `hubs` | `string[]?` | IATA codes of its hubs, e.g. `["HAN", "SGN"]`. |
+| `founded` | `number?` | Year founded, counting from the predecessor its history starts with (e.g. 1956 for Vietnam Airlines). |
+| `defunct` | `boolean?` | `true` if the airline has ceased operations. |
+| `ceased` | `number?` | Year a defunct airline ceased operations. |
+| `successor` | `string?` | Slug of the airline that carried on a defunct one after a merger, refounding or brand move (see [Renames and mergers](#renames-and-mergers)). |
+| `predecessors` | `string[]?` | Slugs of defunct airlines whose `successor` is this one, earliest ceased first. No key when there are none. |
+| `branding` | `object?` | `primary_color`, `tagline`, `guidelines` (brand guidelines link), `since` (year the current marks came in) and `dark_color` (types kept in color on dark backgrounds), all optional. |
+| `assets` | `object` | One [`AssetInfo`](#assetinfo) per available type (`icon`, `logo`, `logo-stacked`, `tail`). Missing types have no key. |
+| `history` | `object[]?` | Marks used before the current ones, oldest first (see [History](#history)). No key when there are none. |
 
 ### AssetInfo
 
 Which files exist for one asset type.
 
-| Field    | Type       | Description                                                                                                 |
-| :------- | :--------- | :---------------------------------------------------------------------------------------------------------- |
-| `color`  | `boolean`  | `<type>.svg`, the full-color version, exists.                                                               |
-| `mono`   | `boolean`  | `<type>-mono.svg`, the monochrome version in `currentColor`, exists. Always `true` for single-color assets. |
-| `dark`   | `boolean`  | `<type>-dark.svg`, the version for dark backgrounds, exists (see [Dark backgrounds](#dark-backgrounds)).    |
-| `colors` | `string[]` | Lowercase hex colors in the color file: fills, strokes and gradient stops. Empty without a color file.      |
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `color` | `boolean` | `<type>.svg`, the full-color version, exists. |
+| `mono` | `boolean` | `<type>-mono.svg`, the monochrome version in `currentColor`, exists. Always `true` for single-color assets. |
+| `dark` | `boolean` | `<type>-dark.svg`, the version for dark backgrounds, exists (see [Dark backgrounds](#dark-backgrounds)). |
+| `colors` | `string[]` | Lowercase hex colors in the color file: fills, strokes and gradient stops. Empty without a color file. |
 
 Every single-color asset ships a `-mono.svg` generated from its color file; a multi-color one only when drawn by hand, so check `mono` (or whether `getAssetPath(..., { mono: true })` returns a path) before offering a monochrome version.
 
@@ -303,12 +303,12 @@ An asset with none of these (a multi-color mark with dark parts and no `-mono.sv
 
 An airline that changed its logo may list its older marks in `history`, oldest first, each used from `since` until `until`. The current marks in `assets` came in the year in `branding.since`, when the last older mark ended. Airlines that borrow another's marks (`marks`) have no history: their `assets` are the marks they flew with.
 
-| Field    | Type     | Description                                                                                                               |
-| :------- | :------- | :------------------------------------------------------------------------------------------------------------------------ |
-| `since`  | `number` | Year the mark came in; also its folder name.                                                                              |
-| `until`  | `number` | Year the next mark replaced it.                                                                                           |
-| `name`   | `string` | The airline's name on the mark: its current name, or a former one (a `name` in `former`) for a mark from before a rename. |
-| `assets` | `object` | One [`AssetInfo`](#assetinfo) per type the mark has, like the airline's `assets`.                                         |
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `since` | `number` | Year the mark came in; also its folder name. |
+| `until` | `number` | Year the next mark replaced it. |
+| `name` | `string` | The airline's name on the mark: its current name, or a former one (a `name` in `former`) for a mark from before a rename. |
+| `assets` | `object` | One [`AssetInfo`](#assetinfo) per type the mark has, like the airline's `assets`. |
 
 ```json
 "branding": { "primary_color": "#686058", "since": 2026 },
@@ -353,25 +353,25 @@ Every hub in the catalog has an entry, and only hubs do. Coordinates come from W
 
 `dist/alliances.json`, which `listAlliances()` returns, has one entry per alliance, its marks in `alliances/<slug>/`, laid out like an airline's.
 
-| Field      | Type        | Description                                                                                                     |
-| :--------- | :---------- | :-------------------------------------------------------------------------------------------------------------- |
-| `name`     | `string`    | As airlines write it in `alliance`, e.g. `"Star Alliance"`.                                                     |
-| `slug`     | `string`    | The slugified name, e.g. `"star-alliance"`, and its marks' folder.                                              |
-| `website`  | `string?`   | Official website.                                                                                               |
-| `founded`  | `number?`   | Year founded.                                                                                                   |
-| `defunct`  | `boolean?`  | The alliance was dissolved.                                                                                     |
-| `ceased`   | `number?`   | Year a defunct alliance was dissolved.                                                                          |
-| `branding` | `object?`   | As for an airline, e.g. `tagline` (its slogan); `primary_color` is missing only while it has no SVGs.           |
-| `assets`   | `object`    | One [`AssetInfo`](#assetinfo) per available type (`icon`, `logo`). Empty until its logos are in the collection. |
-| `history`  | `object[]?` | Its older marks, as for an airline ([History](#history)). No key when there are none.                           |
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `name` | `string` | As airlines write it in `alliance`, e.g. `"Star Alliance"`. |
+| `slug` | `string` | The slugified name, e.g. `"star-alliance"`, and its marks' folder. |
+| `website` | `string?` | Official website. |
+| `founded` | `number?` | Year founded. |
+| `defunct` | `boolean?` | The alliance was dissolved. |
+| `ceased` | `number?` | Year a defunct alliance was dissolved. |
+| `branding` | `object?` | As for an airline, e.g. `tagline` (its slogan); `primary_color` is missing only while it has no SVGs. |
+| `assets` | `object` | One [`AssetInfo`](#assetinfo) per available type (`icon`, `logo`). Empty until its logos are in the collection. |
+| `history` | `object[]?` | Its older marks, as for an airline ([History](#history)). No key when there are none. |
 
 ### Aliases
 
 `name` is the full name. Other names the airline goes by, such as the short name on its logo, are in `aliases`, each with:
 
-| Field  | Type      | Description                                                                          |
-| :----- | :-------- | :----------------------------------------------------------------------------------- |
-| `name` | `string`  | Another name the airline uses now.                                                   |
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `name` | `string` | Another name the airline uses now. |
 | `slug` | `string?` | That name's slug, when it differs from the airline's. `getAirline()` finds it by it. |
 
 `getAirline()` finds the airline by an alias or its slug, as by its name. When an alias's slug was the airline's own in a release (before it took its full name), its files ship there too, as for a [former name](#renames-and-mergers).
@@ -387,14 +387,14 @@ getAssetPath('swiss', 'logo') // 'soaring-symbols/airlines/swiss-international-a
 
 Each entry is one airline. A renamed airline takes the new name and its slug and lists the old name in `former`; changed codes, with or without a new name, go there too. Each `former` item holds what the airline used before and the year it stopped:
 
-| Field      | Type      | Description                                                                          |
-| :--------- | :-------- | :----------------------------------------------------------------------------------- |
-| `name`     | `string?` | A name it flew under before.                                                         |
-| `slug`     | `string?` | That name's slug, when it differs from the airline's. `getAirline()` finds it by it. |
-| `iata`     | `string?` | A former IATA code.                                                                  |
-| `icao`     | `string?` | A former ICAO code.                                                                  |
-| `callsign` | `string?` | A former callsign.                                                                   |
-| `until`    | `number`  | Year it stopped using them.                                                          |
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `name` | `string?` | A name it flew under before. |
+| `slug` | `string?` | That name's slug, when it differs from the airline's. `getAirline()` finds it by it. |
+| `iata` | `string?` | A former IATA code. |
+| `icao` | `string?` | A former ICAO code. |
+| `callsign` | `string?` | A former callsign. |
+| `until` | `number` | Year it stopped using them. |
 
 An item has at least one of `name`, `iata`, `icao` and `callsign`, and only what changed then. Old slugs stay valid: `getAirline()` finds the airline by them or an old name, and by an old code no airline holds now. When an old slug shipped in a release, the package also ships the airline's files at `airlines/<old slug>/`, so links keep working.
 
@@ -484,10 +484,10 @@ Nothing else changes for 0.4 code: the marks for dark backgrounds (`<type>-dark.
 
 0.4.1 gives every airline one `country`. Scandinavian Airlines, the only entry with several, is now `"SE"`, where it is based, and lists the three countries it is flag carrier of in the new `flag_carrier_countries`:
 
-| Up to 0.4.0                   | From 0.4.1                                                                          |
-| :---------------------------- | :---------------------------------------------------------------------------------- |
-| `country: "DK,NO,SE"`         | `country: "SE"`, `flag_carrier_countries: ["DK", "NO", "SE"]`                       |
-| `airline.country.split(',')`  | `[airline.country]`                                                                 |
+| Up to 0.4.0 | From 0.4.1 |
+| :--- | :--- |
+| `country: "DK,NO,SE"` | `country: "SE"`, `flag_carrier_countries: ["DK", "NO", "SE"]` |
+| `airline.country.split(',')` | `[airline.country]` |
 | Flag carrier of which nations | `airline.flag_carrier_countries ?? (airline.flag_carrier ? [airline.country] : [])` |
 
 ## Changes in 0.4
@@ -500,8 +500,8 @@ Nothing else changes for 0.4 code: the marks for dark backgrounds (`<type>-dark.
 
 0.3.2 adds `former`, holding an airline's former names together with its former codes. `previous_names` and `previous_slugs` stayed in 0.3 with the same values and are removed in 0.4:
 
-| Up to 0.3.1              | From 0.3.2                                              |
-| :----------------------- | :------------------------------------------------------ |
+| Up to 0.3.1 | From 0.3.2 |
+| :--- | :--- |
 | `airline.previous_names` | `airline.former.flatMap((f) => f.name ? [f.name] : [])` |
 | `airline.previous_slugs` | `airline.former.flatMap((f) => f.slug ? [f.slug] : [])` |
 
@@ -516,28 +516,28 @@ Nothing else changes for 0.4 code: the marks for dark backgrounds (`<type>-dark.
 
 `0.2.2` drops the `subsidiaries` field, in a patch release since nothing known read it. Each airline listed there is now its own entry, with its own codes, country, website and callsign, returned by `listAirlines()` and `getAirline()`. Its `parent` holds the slug of the airline that owns it.
 
-| Up to 0.2.1                              | From 0.2.2                                                         |
-| :--------------------------------------- | :----------------------------------------------------------------- |
-| `getAirline('AK').subsidiaries`          | `listAirlines().filter((a) => a.parent === 'airasia')`             |
-| `getAirline('FD')` returns `undefined`   | Returns Thai AirAsia; `getAssetPath('FD', 'logo')` gives its logo. |
-| A subsidiary used its parent's SVG files | It has files under its own slug: `assets/thai-airasia/logo.svg`.   |
+| Up to 0.2.1 | From 0.2.2 |
+| :--- | :--- |
+| `getAirline('AK').subsidiaries` | `listAirlines().filter((a) => a.parent === 'airasia')` |
+| `getAirline('FD')` returns `undefined` | Returns Thai AirAsia; `getAssetPath('FD', 'logo')` gives its logo. |
+| A subsidiary used its parent's SVG files | It has files under its own slug: `assets/thai-airasia/logo.svg`. |
 
 ## Migrating from the old API
 
 Versions up to `0.1.0-alpha.14` exported `getAssets()`, `getAssetContent()`, a default export and a `soaring-symbols/utils` subpath. They are gone: asset information now ships precomputed in each airline's `assets`, so the library no longer touches the file system.
 
-| Old                                              | New                                                                        |
-| :----------------------------------------------- | :------------------------------------------------------------------------- |
-| `getAirline(key)` returns `null` when missing    | Returns `undefined`.                                                       |
-| `airline.branding.colors.logo`                   | `airline.assets.logo.colors`                                               |
-| `getAssets(key)`                                 | `getAirline(key).assets` for metadata, `getAssetPath()` for paths.         |
-| `getAssets(key).logo.color`                      | `getAssetPath(key, 'logo')`                                                |
-| `getAssets(key).logo.monochrome`                 | `getAssetPath(key, 'logo', { mono: true })`                                |
-| `getAssets(key).logo.colors`                     | `getAirline(key).assets.logo.colors`                                       |
-| `getAssets(key).logo.color_model`                | `assets.logo.colors.length > 1 ? 'multi' : 'single'`                       |
-| `getAssetContent(key).logo.color`                | Read the file: see [Using the path](#using-the-path).                      |
-| `import soaringSymbols from 'soaring-symbols'`   | `import { listAirlines, getAirline, getAssetPath } from 'soaring-symbols'` |
-| `import { toSlug } from 'soaring-symbols/utils'` | Use `airline.slug`; look an airline up by name with `getAirline(name)`.    |
+| Old | New |
+| :--- | :--- |
+| `getAirline(key)` returns `null` when missing | Returns `undefined`. |
+| `airline.branding.colors.logo` | `airline.assets.logo.colors` |
+| `getAssets(key)` | `getAirline(key).assets` for metadata, `getAssetPath()` for paths. |
+| `getAssets(key).logo.color` | `getAssetPath(key, 'logo')` |
+| `getAssets(key).logo.monochrome` | `getAssetPath(key, 'logo', { mono: true })` |
+| `getAssets(key).logo.colors` | `getAirline(key).assets.logo.colors` |
+| `getAssets(key).logo.color_model` | `assets.logo.colors.length > 1 ? 'multi' : 'single'` |
+| `getAssetContent(key).logo.color` | Read the file: see [Using the path](#using-the-path). |
+| `import soaringSymbols from 'soaring-symbols'` | `import { listAirlines, getAirline, getAssetPath } from 'soaring-symbols'` |
+| `import { toSlug } from 'soaring-symbols/utils'` | Use `airline.slug`; look an airline up by name with `getAirline(name)`. |
 
 Two behaviors changed:
 
