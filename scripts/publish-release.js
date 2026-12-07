@@ -15,6 +15,7 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { parseArgs } from 'util'
+import { run } from './release-common.js'
 import {
     compareLine,
     frontmatterField,
@@ -35,9 +36,6 @@ if (!/^v\d+\.\d+\.\d+$/.test(tag ?? '')) {
 }
 const version = tag.slice(1)
 
-const gh = (args, options = {}) =>
-    spawnSync('gh', args, { encoding: 'utf8', ...options })
-
 let title, notes
 if (existsSync(releaseFile(version))) {
     const { frontmatter, body } = splitNotesFile(
@@ -50,46 +48,40 @@ if (existsSync(releaseFile(version))) {
     notes = compareLine({ from: previousTag(tag), version })
 }
 
-const current = gh(['release', 'view', tag, '--json', 'name,body'])
+const current = spawnSync(
+    'gh',
+    ['release', 'view', tag, '--json', 'name,body'],
+    {
+        encoding: 'utf8',
+    },
+)
 if (current.status !== 0 && !values.create) {
     console.log(`${tag} has no release yet: release.yml creates it.`)
     process.exit(0)
 }
 
+const exists = current.status === 0
+if (exists) {
+    const release = JSON.parse(current.stdout)
+    if (
+        release.name === title &&
+        release.body.replaceAll('\r', '').trim() === notes
+    ) {
+        console.log(`${tag} is up to date.`)
+        process.exit(0)
+    }
+}
+
 const notesFile = join(mkdtempSync(join(tmpdir(), 'release-')), 'notes.md')
 writeFileSync(notesFile, `${notes}\n`)
-
-if (current.status !== 0) {
-    const result = gh(
-        [
-            'release',
-            'create',
-            tag,
-            '--verify-tag',
-            '--title',
-            title,
-            '--notes-file',
-            notesFile,
-        ],
-        { stdio: 'inherit' },
-    )
-    if (result.status !== 0) process.exit(1)
-    console.log(`Published the release ${title}.`)
-    process.exit(0)
-}
-
-const release = JSON.parse(current.stdout)
-if (
-    release.name === title &&
-    release.body.replaceAll('\r', '').trim() === notes
-) {
-    console.log(`${tag} is up to date.`)
-    process.exit(0)
-}
-
-const result = gh(
-    ['release', 'edit', tag, '--title', title, '--notes-file', notesFile],
-    { stdio: 'inherit' },
-)
-if (result.status !== 0) process.exit(1)
-console.log(`Updated the release ${title}.`)
+run('gh', [
+    'release',
+    exists ? 'edit' : 'create',
+    tag,
+    ...(exists ? [] : ['--verify-tag']),
+    '--title',
+    title,
+    '--notes-file',
+    notesFile,
+])
+console.log(`${exists ? 'Updated' : 'Published'} the release ${title}.`)

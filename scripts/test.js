@@ -46,7 +46,6 @@ import {
     frontmatterField,
     groupCommits,
     notesProblem,
-    releaseFile,
     releaseTitle,
     renderNotes,
     REPO_URL,
@@ -2256,7 +2255,7 @@ describe('release notes (release-notes.js)', () => {
             from: 'v0.3.0',
             version: '0.3.1',
             date: '2026-12-07',
-            authors: ['someone'],
+            author: 'someone',
         }
         const compare = `**Full Changelog**: <${REPO_URL}/compare/v0.3.0...v0.3.1>\n`
         assert.equal(
@@ -2297,10 +2296,7 @@ describe('release notes (release-notes.js)', () => {
         for (const file of files) {
             const version = file.slice(1, -3)
             const { frontmatter, body } = splitNotesFile(
-                readFileSync(
-                    new URL(`../${releaseFile(version)}`, import.meta.url),
-                    'utf8',
-                ),
+                readFileSync(new URL(file, dir), 'utf8'),
             )
             assert.match(
                 frontmatterField(frontmatter, 'date') ?? '',

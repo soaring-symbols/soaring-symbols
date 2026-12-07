@@ -128,6 +128,11 @@ function authorsBlock(frontmatter) {
     return /^authors:.*(?:\n[ \t].*)*/m.exec(frontmatter)?.[0]
 }
 
+// The frontmatter lines crediting one GitHub user, none without one
+function authorsLines(login) {
+    return login ? ['authors:', `  - ${login}`] : []
+}
+
 // What keeps hand-written notes from being released, if anything: they need
 // their one-sentence summary first, before any section, and leave the
 // compare link to the release. A title is optional
@@ -144,14 +149,11 @@ export function notesProblem(text) {
 // The released file: the title, if any, and the authors of the hand-written
 // notes (the given ones when they have none), the release's date, the notes
 // and the compare link
-export function finishNotes(text, { from, version, date, authors = [] }) {
+export function finishNotes(text, { from, version, date, author }) {
     const { frontmatter, body } = splitNotesFile(text)
     const title = frontmatterField(frontmatter, 'title')
     const authorLines =
-        authorsBlock(frontmatter)?.split('\n') ??
-        (authors.length
-            ? ['authors:', ...authors.map((login) => `  - ${login}`)]
-            : [])
+        authorsBlock(frontmatter)?.split('\n') ?? authorsLines(author)
 
     return [
         '---',
@@ -253,8 +255,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
             process.exit(1)
         }
         const groups = groupCommits(readCommits(from, values.to))
-        const user = githubUser()
-        const frontmatter = user ? `---\nauthors:\n  - ${user}\n---\n\n` : ''
+        const authors = authorsLines(githubUser())
+        const frontmatter = authors.length
+            ? `${['---', ...authors, '---'].join('\n')}\n\n`
+            : ''
         writeFileSync(UNRELEASED, `${frontmatter}${renderSections(groups)}\n`)
         console.log(
             `Wrote ${UNRELEASED} from the commits since ${from ?? 'the start'}.` +

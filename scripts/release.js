@@ -107,10 +107,13 @@ if (currentVersion.includes('-') && !/^\d/.test(bump)) {
 // a dry run only warns, to preview a release before writing them. Checked
 // first, before the tests take their time
 step(`Checking the notes in ${UNRELEASED}`)
-const notes = existsSync(UNRELEASED) ? readFileSync(UNRELEASED, 'utf8') : ''
-const notesError = existsSync(UNRELEASED)
-    ? notesProblem(notes)
-    : `${UNRELEASED} doesn't exist: start it with "node scripts/release-notes.js --write".`
+const notes = existsSync(UNRELEASED)
+    ? readFileSync(UNRELEASED, 'utf8')
+    : undefined
+const notesError =
+    notes === undefined
+        ? `${UNRELEASED} doesn't exist: start it with "node scripts/release-notes.js --write".`
+        : notesProblem(notes)
 if (notesError && !dryRun) fail(`The release needs its notes. ${notesError}`)
 if (notesError) console.warn(`⚠️  ${notesError} The release would stop here.`)
 
@@ -253,20 +256,15 @@ const tagsTodo = packages.flatMap((pkg) =>
 step(`Moving the notes to ${releaseFile(version)}`)
 // Dated by the local day, so a release cut late in the evening keeps it, and
 // credited to the GitHub CLI's user when the notes name no author
-const today = new Date()
-const date = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, '0'),
-    String(today.getDate()).padStart(2, '0'),
-].join('-')
-const user = githubUser()
+// (Sweden's locale writes dates as YYYY-MM-DD)
+const date = new Date().toLocaleDateString('sv')
 writeFileSync(
     releaseFile(version),
     finishNotes(notes, {
         from: `v${currentVersion}`,
         version,
         date,
-        authors: user ? [user] : [],
+        author: githubUser(),
     }),
 )
 run('git', ['rm', '--quiet', UNRELEASED])
