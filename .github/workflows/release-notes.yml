@@ -1,8 +1,8 @@
-# Keep each GitHub release's notes a copy of its releases/v<version>.md: a
-# push to main that changes one sets the notes of its release, if it has one
-# yet (release.yml creates a release from its file when its tag is pushed).
-# Editing a release's notes notifies no one, so a fixed typo stays quiet.
-# Run it by hand to compare every file with its release.
+# Keep each GitHub release a copy of its releases/v<version>.md: a push to
+# main that changes one sets its release's title and notes, if it has a
+# release yet (release.yml creates it when its tag is pushed). Editing a
+# release notifies no one, so a fixed typo stays quiet. Run it by hand to
+# compare every file with its release.
 name: Release notes
 
 on:
@@ -25,8 +25,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # The pushed commits, to find the files they changed
+          # The pushed commits, to find the files they changed, and the tags
           fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
 
       - name: Copy the notes to their releases
         env:
@@ -39,15 +43,5 @@ jobs:
             files=$(ls releases/v*.md)
           fi
           for file in $files; do
-            tag=$(basename "$file" .md)
-            if ! notes=$(gh release view "$tag" --json body --jq .body 2> /dev/null); then
-              echo "$tag has no release yet: release.yml creates it from $file."
-              continue
-            fi
-            if [ "$(printf '%s' "$notes" | tr -d '\r')" = "$(cat "$file")" ]; then
-              echo "$tag is up to date."
-              continue
-            fi
-            gh release edit "$tag" --notes-file "$file"
-            echo "Updated the notes of $tag."
+            node scripts/publish-release.js "$(basename "$file" .md)"
           done

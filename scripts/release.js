@@ -36,6 +36,7 @@ import { LINE_DOCS, releaseLine, updateLineDocs } from './release-line.js'
 import {
     UNRELEASED,
     finishNotes,
+    githubUser,
     notesProblem,
     releaseFile,
 } from './release-notes.js'
@@ -250,9 +251,23 @@ const tagsTodo = packages.flatMap((pkg) =>
 
 // --- The notes become the release's own file, with the compare link ---
 step(`Moving the notes to ${releaseFile(version)}`)
+// Dated by the local day, so a release cut late in the evening keeps it, and
+// credited to the GitHub CLI's user when the notes name no author
+const today = new Date()
+const date = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, '0'),
+    String(today.getDate()).padStart(2, '0'),
+].join('-')
+const user = githubUser()
 writeFileSync(
     releaseFile(version),
-    finishNotes(notes, { from: `v${currentVersion}`, version }),
+    finishNotes(notes, {
+        from: `v${currentVersion}`,
+        version,
+        date,
+        authors: user ? [user] : [],
+    }),
 )
 run('git', ['rm', '--quiet', UNRELEASED])
 

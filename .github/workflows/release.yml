@@ -2,11 +2,11 @@
 # to the maintainer): publish a GitHub release and purge jsDelivr's cache of
 # the files the release changed, and of the draw.io libraries.
 #
-# The release's notes are releases/v<version>.md at the tag, which `npm run
-# release` writes from the notes drafted before it; a tag without one (a
-# release cut by hand) gets only a compare link to the previous tag. A tag
-# that already has a release is left alone: later edits of the file reach it
-# through release-notes.yml.
+# The release is a copy of releases/v<version>.md at the tag, which `npm run
+# release` writes from the notes drafted before it (scripts/publish-release.js:
+# titled v<version> - <title>, the notes without the frontmatter); a tag
+# without one (a release cut by hand) gets only a compare link to the
+# previous tag. Later edits of the file reach it through release-notes.yml.
 #
 # The purge waits for jsDelivr to resolve the release line to the new version,
 # which takes several minutes, so it runs here rather than in `npm run
@@ -33,27 +33,15 @@ jobs:
           # Every tag, to find the previous release
           fetch-depth: 0
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
-        run: |
-          if gh release view "$TAG" > /dev/null 2>&1; then
-            echo "$TAG already has a release."
-            exit 0
-          fi
-          if [ -f "releases/$TAG.md" ]; then
-            cp "releases/$TAG.md" "$RUNNER_TEMP/notes.md"
-          else
-            if previous=$(git describe --tags --abbrev=0 --match 'v*' "$TAG^" 2> /dev/null); then
-              link="$REPO_URL/compare/$previous...$TAG"
-            else
-              link="$REPO_URL/commits/$TAG"
-            fi
-            printf '**Full Changelog**: <%s>\n' "$link" > "$RUNNER_TEMP/notes.md"
-          fi
-          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+        run: node scripts/publish-release.js "$TAG" --create
 
   purge-cdn:
     runs-on: ubuntu-latest

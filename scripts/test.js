@@ -43,12 +43,15 @@ import { findAirportProblems, normalizeAirports } from '../utils/airports.js'
 import { selectSvgs } from './lint/changed.js'
 import {
     finishNotes,
+    frontmatterField,
     groupCommits,
     notesProblem,
     releaseFile,
+    releaseTitle,
     renderNotes,
     REPO_URL,
     RELEASES_DIR,
+    splitNotesFile,
 } from './release-notes.js'
 import { LINE_DOCS, releaseLine, setLine, staleLines } from './release-line.js'
 import {
@@ -2227,34 +2230,60 @@ describe('release notes (release-notes.js)', () => {
         assert.match(notes, /\/commits\/v1\.0\.0>\n$/)
     })
 
-    it('takes hand-written notes only with their summary first', () => {
+    it('takes hand-written notes only with a title and their summary first', () => {
+        const draft = (body, title = 'Clear Skies') =>
+            `---\ntitle: ${title}\n---\n\n${body}`
         assert.equal(
-            notesProblem('Two new airlines.\n\n### Airlines\n'),
+            notesProblem(draft('Two new airlines.\n\n### Airlines\n')),
             undefined,
         )
-        assert.match(notesProblem(' \n'), /empty/)
+        assert.match(notesProblem(draft('Two new airlines.\n', '')), /title/)
+        assert.match(notesProblem('Two new airlines.\n'), /title/)
+        assert.match(notesProblem(draft(' \n')), /empty/)
         assert.match(
-            notesProblem('### Airlines\n\n- Add SpiceJet\n'),
+            notesProblem(draft('### Airlines\n\n- Add SpiceJet\n')),
             /summary/,
         )
-        assert.match(notesProblem('- Add SpiceJet\n'), /summary/)
+        assert.match(notesProblem(draft('- Add SpiceJet\n')), /summary/)
         assert.match(
-            notesProblem('One airline.\n\n**Full Changelog**: <x>\n'),
+            notesProblem(draft('One airline.\n\n**Full Changelog**: <x>\n')),
             /compare link/,
         )
     })
 
-    it('ends the released notes with the compare link', () => {
+    it('dates and credits the released notes and adds the compare link', () => {
+        const notes = 'One airline.\n\n### Airlines\n\n- Add SpiceJet\n\n'
+        const options = {
+            from: 'v0.3.0',
+            version: '0.3.1',
+            date: '2026-12-07',
+            authors: ['someone'],
+        }
+        const compare = `**Full Changelog**: <${REPO_URL}/compare/v0.3.0...v0.3.1>\n`
         assert.equal(
-            finishNotes('One airline.\n\n### Airlines\n\n- Add SpiceJet\n\n', {
-                from: 'v0.3.0',
-                version: '0.3.1',
-            }),
-            `One airline.\n\n### Airlines\n\n- Add SpiceJet\n\n**Full Changelog**: <${REPO_URL}/compare/v0.3.0...v0.3.1>\n`,
+            finishNotes(`---\ntitle: 'Clear Skies'\n---\n\n${notes}`, options),
+            `---\ntitle: "Clear Skies"\ndate: 2026-12-07\nauthors:\n  - someone\n---\n\n${notes.trim()}\n\n${compare}`,
+        )
+        // The draft's own authors, co-authors included, stay as written
+        const authors =
+            'authors:\n  - anhthang\n  - name: Claude\n    icon: simple-icons:claude'
+        assert.ok(
+            finishNotes(
+                `---\ntitle: Clear Skies\n${authors}\n---\n\n${notes}`,
+                options,
+            ).includes(`date: 2026-12-07\n${authors}\n---\n`),
         )
     })
 
-    it('keeps the notes of every release in its file, summary first', () => {
+    it('titles a GitHub release with its version and name', () => {
+        assert.equal(
+            releaseTitle('0.7.0', 'Clear Skies'),
+            'v0.7.0 - Clear Skies',
+        )
+        assert.equal(releaseTitle('0.6.3'), 'v0.6.3')
+    })
+
+    it('keeps the notes of every release in its file, dated, summary first', () => {
         const dir = new URL(`../${RELEASES_DIR}/`, import.meta.url)
         const files = readdirSync(dir).filter((file) =>
             /^v\d+\.\d+\.\d+\.md$/.test(file),
@@ -2262,16 +2291,29 @@ describe('release notes (release-notes.js)', () => {
         assert.ok(files.length > 0)
         for (const file of files) {
             const version = file.slice(1, -3)
-            const notes = readFileSync(
-                new URL(`../${releaseFile(version)}`, import.meta.url),
-                'utf8',
+            const { frontmatter, body } = splitNotesFile(
+                readFileSync(
+                    new URL(`../${releaseFile(version)}`, import.meta.url),
+                    'utf8',
+                ),
             )
-            const [body, compare] = notes.split('\n\n**Full Changelog**: ')
+            assert.match(
+                frontmatterField(frontmatter, 'date') ?? '',
+                /^\d{4}-\d{2}-\d{2}$/,
+                `${file}: date`,
+            )
+            assert.match(frontmatter, /^authors:\n {2}- /m, `${file}: authors`)
+            const [notes, compare] = body.split('\n\n**Full Changelog**: ')
             assert.ok(
                 compare?.endsWith(`v${version}>\n`),
                 `${file}: compare link`,
             )
-            assert.equal(notesProblem(body), undefined, file)
+            // Released before titles, the first releases have none
+            assert.equal(
+                notesProblem(`---\ntitle: Any\n---\n${notes}`),
+                undefined,
+                file,
+            )
         }
     })
 })

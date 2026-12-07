@@ -87,7 +87,7 @@ function renderSections(groups) {
 }
 
 // The line that ends every release's notes
-function compareLine({ from, version }) {
+export function compareLine({ from, version }) {
     const compare = from
         ? `${REPO_URL}/compare/${from}...v${version}`
         : `${REPO_URL}/commits/v${version}`
@@ -100,21 +100,78 @@ export function renderNotes(groups, { from, version }) {
     return `${renderSections(groups)}\n\n${compareLine({ from, version })}\n`
 }
 
+// A notes file: its frontmatter (the release's `title`, its `date` once
+// released and its `authors`, GitHub usernames or `{ name, icon, color, to }`
+// for those without one) as YAML lines, and the notes
+export function splitNotesFile(text) {
+    const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text)
+
+    return match
+        ? { frontmatter: match[1], body: match[2] }
+        : { frontmatter: '', body: text }
+}
+
+// A plain or quoted scalar from the frontmatter, or undefined when empty
+export function frontmatterField(frontmatter, key) {
+    const value = new RegExp(`^${key}:[ \\t]*(.*)$`, 'm')
+        .exec(frontmatter)?.[1]
+        ?.trim()
+    if (!value) return undefined
+    if (value.startsWith('"')) return JSON.parse(value)
+    if (value.startsWith("'")) return value.slice(1, -1).replaceAll("''", "'")
+
+    return value
+}
+
+// The `authors` block of the frontmatter, its lines as written
+function authorsBlock(frontmatter) {
+    return /^authors:.*(?:\n[ \t].*)*/m.exec(frontmatter)?.[0]
+}
+
 // What keeps hand-written notes from being released, if anything: they need
-// their one-sentence summary first, before any section, and leave the
-// compare link to the release
-export function notesProblem(notes) {
-    const text = notes.trim()
-    if (!text) return 'They are empty.'
-    if (/^(#|[-*] )/.test(text))
+// a title, their one-sentence summary first, before any section, and leave
+// the compare link to the release
+export function notesProblem(text) {
+    const { frontmatter, body } = splitNotesFile(text)
+    const notes = body.trim()
+    if (!frontmatterField(frontmatter, 'title'))
+        return 'They have no title: name the release in the frontmatter.'
+    if (!notes) return 'They are empty.'
+    if (/^(#|[-*] )/.test(notes))
         return 'They start with a section: write the one-sentence summary first.'
-    if (text.includes('**Full Changelog**'))
+    if (notes.includes('**Full Changelog**'))
         return 'They have a compare link: the release adds it.'
 }
 
-// The released notes: the hand-written ones and the compare link
-export function finishNotes(notes, { from, version }) {
-    return `${notes.trim()}\n\n${compareLine({ from, version })}\n`
+// The released file: the title and authors of the hand-written notes (the
+// given ones when they have none), the release's date, the notes and the
+// compare link
+export function finishNotes(text, { from, version, date, authors = [] }) {
+    const { frontmatter, body } = splitNotesFile(text)
+    const authorLines =
+        authorsBlock(frontmatter)?.split('\n') ??
+        (authors.length
+            ? ['authors:', ...authors.map((login) => `  - ${login}`)]
+            : [])
+
+    return [
+        '---',
+        `title: ${JSON.stringify(frontmatterField(frontmatter, 'title'))}`,
+        `date: ${date}`,
+        ...authorLines,
+        '---',
+        '',
+        body.trim(),
+        '',
+        compareLine({ from, version }),
+        '',
+    ].join('\n')
+}
+
+// A GitHub release's title: the version, and the release's name when it has
+// one (v0.7.0 - Name)
+export function releaseTitle(version, title) {
+    return title ? `v${version} - ${title}` : `v${version}`
 }
 
 const git = (args) => {
@@ -124,6 +181,16 @@ const git = (args) => {
     }
 
     return result.stdout
+}
+
+// The GitHub CLI's user, who is credited for a release whose notes name no
+// author, or undefined without one
+export function githubUser() {
+    const result = spawnSync('gh', ['api', 'user', '--jq', '.login'], {
+        encoding: 'utf8',
+    })
+
+    return result.status === 0 ? result.stdout.trim() || undefined : undefined
 }
 
 // The latest v* tag before `to` (so `to` may be a tagged release), or
@@ -187,10 +254,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
             process.exit(1)
         }
         const groups = groupCommits(readCommits(from, values.to))
-        writeFileSync(UNRELEASED, `${renderSections(groups)}\n`)
+        const user = githubUser()
+        const authors = user ? `authors:\n  - ${user}\n` : ''
+        writeFileSync(
+            UNRELEASED,
+            `---\ntitle:\n${authors}---\n\n${renderSections(groups)}\n`,
+        )
         console.log(
             `Wrote ${UNRELEASED} from the commits since ${from ?? 'the start'}.` +
-                '\nWrite its one-sentence summary first and rewrite each line for readers.',
+                '\nName the release, write its one-sentence summary first and rewrite each line for readers.',
         )
     } else {
         process.stdout.write(releaseNotes({ from, to: values.to, version }))
