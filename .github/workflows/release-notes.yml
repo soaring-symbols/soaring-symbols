@@ -1,0 +1,47 @@
+# Keep each GitHub release a copy of its releases/v<version>.md: a push to
+# main that changes one sets its release's title and notes, if it has a
+# release yet (release.yml creates it when its tag is pushed). Editing a
+# release notifies no one, so a fixed typo stays quiet. Run it by hand to
+# compare every file with its release.
+name: Release notes
+
+on:
+  push:
+    branches: [main]
+    paths: ['releases/v*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-notes
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The pushed commits, to find the files they changed, and the tags
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Copy the notes to their releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] && git cat-file -e "$BEFORE^{commit}" 2> /dev/null; then
+            files=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'releases/v*.md')
+          else
+            files=$(ls releases/v*.md)
+          fi
+          for file in $files; do
+            node scripts/publish-release.js "$(basename "$file" .md)"
+          done

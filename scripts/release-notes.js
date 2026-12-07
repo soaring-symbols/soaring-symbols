@@ -1,12 +1,15 @@
 // Draft a release's notes from the Conventional Commits since the previous
-// tag. Nothing publishes the draft: it is the starting point for the notes
-// written by hand on the GitHub release once `npm run release` has tagged it
-// ("Releasing" in AGENTS.md).
+// tag. The draft is the starting point for the notes written by hand in
+// releases/unreleased.md before the release, which `npm run release` refuses
+// to run without and turns into releases/v<version>.md ("Releasing" in
+// docs/RELEASING.md). The GitHub releases are copies of those files.
 //
-// Usage: node scripts/release-notes.js [--from <ref>] [--to <ref>] [--version <x.y.z>]
+// Usage: node scripts/release-notes.js [--from <ref>] [--to <ref>] [--version <x.y.z>] [--write]
 //   --from:    the previous release (default: the latest v* tag before --to)
 //   --to:      the release commit (default: HEAD)
 //   --version: the release the notes are for (default: package.json's)
+//   --write:   start releases/unreleased.md from the draft's sections, for
+//              the summary and the rewording; never over an existing one
 //
 // Commits are grouped by type: breaking changes (`!` or a `BREAKING CHANGE:`
 // footer), airlines (commits that touch only the catalog and the SVGs),
@@ -14,7 +17,7 @@
 // commits are left out. The draft lists every commit, so a change made and
 // undone within the release still shows up: rewrite it for the net result.
 import { spawnSync } from 'child_process'
-import { readFileSync } from 'fs'
+import { existsSync, readFileSync, writeFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { parseArgs } from 'util'
 
@@ -65,8 +68,14 @@ export function groupCommits(commits) {
     return groups
 }
 
-// Markdown for a GitHub release body
-export function renderNotes(groups, { from, version }) {
+// Each release's notes, as published on its GitHub release, and the notes
+// for the next one, written before it is cut
+export const RELEASES_DIR = 'releases'
+export const UNRELEASED = `${RELEASES_DIR}/unreleased.md`
+export const releaseFile = (version) => `${RELEASES_DIR}/v${version}.md`
+
+// The sections of the notes, without the compare link
+function renderSections(groups) {
     const sections = SECTIONS.filter(([key]) => groups[key].length).map(
         ([key, title]) =>
             `### ${title}\n\n${groups[key].map((entry) => `- ${entry}`).join('\n')}`,
@@ -74,11 +83,96 @@ export function renderNotes(groups, { from, version }) {
     if (!sections.length)
         sections.push('Maintenance release with no user-facing changes.')
 
+    return sections.join('\n\n')
+}
+
+// The line that ends every release's notes
+export function compareLine({ from, version }) {
     const compare = from
         ? `${REPO_URL}/compare/${from}...v${version}`
         : `${REPO_URL}/commits/v${version}`
 
-    return `${sections.join('\n\n')}\n\n**Full Changelog**: <${compare}>\n`
+    return `**Full Changelog**: <${compare}>`
+}
+
+// Markdown for a GitHub release body
+export function renderNotes(groups, { from, version }) {
+    return `${renderSections(groups)}\n\n${compareLine({ from, version })}\n`
+}
+
+// A notes file: its frontmatter (the release's `title`, its `date` once
+// released and its `authors`, GitHub usernames or `{ name, icon, color, to }`
+// for those without one) as YAML lines, and the notes
+export function splitNotesFile(text) {
+    const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text)
+
+    return match
+        ? { frontmatter: match[1], body: match[2] }
+        : { frontmatter: '', body: text }
+}
+
+// A plain or quoted scalar from the frontmatter, or undefined when empty
+export function frontmatterField(frontmatter, key) {
+    const value = new RegExp(`^${key}:[ \\t]*(.*)$`, 'm')
+        .exec(frontmatter)?.[1]
+        ?.trim()
+    if (!value) return undefined
+    if (value.startsWith('"')) return JSON.parse(value)
+    if (value.startsWith("'")) return value.slice(1, -1).replaceAll("''", "'")
+
+    return value
+}
+
+// The `authors` block of the frontmatter, its lines as written
+function authorsBlock(frontmatter) {
+    return /^authors:.*(?:\n[ \t].*)*/m.exec(frontmatter)?.[0]
+}
+
+// The frontmatter lines crediting one GitHub user, none without one
+function authorsLines(login) {
+    return login ? ['authors:', `  - ${login}`] : []
+}
+
+// What keeps hand-written notes from being released, if anything: they need
+// their one-sentence summary first, before any section, and leave the
+// compare link to the release. A title is optional
+export function notesProblem(text) {
+    const { body } = splitNotesFile(text)
+    const notes = body.trim()
+    if (!notes) return 'They are empty.'
+    if (/^(#|[-*] )/.test(notes))
+        return 'They start with a section: write the one-sentence summary first.'
+    if (notes.includes('**Full Changelog**'))
+        return 'They have a compare link: the release adds it.'
+}
+
+// The released file: the title, if any, and the authors of the hand-written
+// notes (the given ones when they have none), the release's date, the notes
+// and the compare link
+export function finishNotes(text, { from, version, date, author }) {
+    const { frontmatter, body } = splitNotesFile(text)
+    const title = frontmatterField(frontmatter, 'title')
+    const authorLines =
+        authorsBlock(frontmatter)?.split('\n') ?? authorsLines(author)
+
+    return [
+        '---',
+        ...(title ? [`title: ${JSON.stringify(title)}`] : []),
+        `date: ${date}`,
+        ...authorLines,
+        '---',
+        '',
+        body.trim(),
+        '',
+        compareLine({ from, version }),
+        '',
+    ].join('\n')
+}
+
+// A GitHub release's title: the version, and the release's name when it has
+// one (v0.7.0 - Name)
+export function releaseTitle(version, title) {
+    return title ? `v${version} - ${title}` : `v${version}`
 }
 
 const git = (args) => {
@@ -88,6 +182,16 @@ const git = (args) => {
     }
 
     return result.stdout
+}
+
+// The GitHub CLI's user, who is credited for a release whose notes name no
+// author, or undefined without one
+export function githubUser() {
+    const result = spawnSync('gh', ['api', 'user', '--jq', '.login'], {
+        encoding: 'utf8',
+    })
+
+    return result.status === 0 ? result.stdout.trim() || undefined : undefined
 }
 
 // The latest v* tag before `to` (so `to` may be a tagged release), or
@@ -138,11 +242,29 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
             from: { type: 'string' },
             to: { type: 'string', default: 'HEAD' },
             version: { type: 'string' },
+            write: { type: 'boolean', default: false },
         },
     })
     const version =
         values.version ??
         JSON.parse(readFileSync('package.json', 'utf8')).version
     const from = values.from ?? previousTag(values.to)
-    process.stdout.write(releaseNotes({ from, to: values.to, version }))
+    if (values.write) {
+        if (existsSync(UNRELEASED)) {
+            console.error(`${UNRELEASED} exists already; edit it instead.`)
+            process.exit(1)
+        }
+        const groups = groupCommits(readCommits(from, values.to))
+        const authors = authorsLines(githubUser())
+        const frontmatter = authors.length
+            ? `${['---', ...authors, '---'].join('\n')}\n\n`
+            : ''
+        writeFileSync(UNRELEASED, `${frontmatter}${renderSections(groups)}\n`)
+        console.log(
+            `Wrote ${UNRELEASED} from the commits since ${from ?? 'the start'}.` +
+                '\nWrite its one-sentence summary first and rewrite each line for readers.',
+        )
+    } else {
+        process.stdout.write(releaseNotes({ from, to: values.to, version }))
+    }
 }

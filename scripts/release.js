@@ -1,10 +1,10 @@
 // Release to npm: test, bump the version in package.json, publish, then
 // commit the bump (with the docs' release line links, moved on a minor
-// release) and tag it v<version>. Nothing is pushed: pushing the tag
-// makes the release workflow publish a GitHub release, whose notes are
-// written afterwards (see scripts/release-notes.js and "Releasing" in
-// AGENTS.md), and purge jsDelivr's cache of the changed files
-// (scripts/purge-cdn.js).
+// release, and the notes written in releases/unreleased.md, which it
+// refuses to run without, moved to releases/v<version>.md) and tag it
+// v<version>. Nothing is pushed: pushing the tag makes the release workflow
+// publish a GitHub release with those notes and purge jsDelivr's cache of
+// the changed files (scripts/purge-cdn.js). See docs/RELEASING.md.
 //
 // Usage: npm run release -- [bump] [--dry-run]
 //   bump: patch (default), minor, major or an exact version such as 0.2.0.
@@ -14,7 +14,7 @@
 // Every release goes to the `latest` dist-tag; prereleases are not used,
 // except for the framework packages while in beta (their versions and
 // dist-tags are in scripts/packages.js).
-import { readFileSync, writeFileSync } from 'fs'
+import { existsSync, readFileSync, writeFileSync } from 'fs'
 import { parseArgs } from 'util'
 import { PACKAGES, distTags, packageRelease } from './packages.js'
 import { purgeRelease } from './purge-cdn.js'
@@ -33,6 +33,13 @@ import {
     step,
 } from './release-common.js'
 import { LINE_DOCS, releaseLine, updateLineDocs } from './release-line.js'
+import {
+    UNRELEASED,
+    finishNotes,
+    githubUser,
+    notesProblem,
+    releaseFile,
+} from './release-notes.js'
 
 // The packages in packages/ go out with it, under its version (the
 // framework packages as its first beta, 0.6.3-beta.0, until they are
@@ -95,6 +102,20 @@ if (currentVersion.includes('-') && !/^\d/.test(bump)) {
         `${currentVersion} is a prerelease; pass the version to release, e.g. "npm run release -- 0.2.0".`,
     )
 }
+
+// The notes are written before the release, so none goes out without them;
+// a dry run only warns, to preview a release before writing them. Checked
+// first, before the tests take their time
+step(`Checking the notes in ${UNRELEASED}`)
+const notes = existsSync(UNRELEASED)
+    ? readFileSync(UNRELEASED, 'utf8')
+    : undefined
+const notesError =
+    notes === undefined
+        ? `${UNRELEASED} doesn't exist: start it with "node scripts/release-notes.js --write".`
+        : notesProblem(notes)
+if (notesError && !dryRun) fail(`The release needs its notes. ${notesError}`)
+if (notesError) console.warn(`⚠️  ${notesError} The release would stop here.`)
 
 checkReadyToRelease({ dryRun })
 
@@ -231,9 +252,26 @@ const tagsTodo = packages.flatMap((pkg) =>
     applyDistTags(pkg.name, pkg.version, pkg.tags),
 )
 
+// --- The notes become the release's own file, with the compare link ---
+step(`Moving the notes to ${releaseFile(version)}`)
+// Dated by the local day, so a release cut late in the evening keeps it, and
+// credited to the GitHub CLI's user when the notes name no author
+// (Sweden's locale writes dates as YYYY-MM-DD)
+const date = new Date().toLocaleDateString('sv')
+writeFileSync(
+    releaseFile(version),
+    finishNotes(notes, {
+        from: `v${currentVersion}`,
+        version,
+        date,
+        author: githubUser(),
+    }),
+)
+run('git', ['rm', '--quiet', UNRELEASED])
+
 // --- Commit the bump (not pushed) ---
 step('Committing the version bump')
-run('git', ['add', ...RELEASE_FILES])
+run('git', ['add', ...RELEASE_FILES, releaseFile(version)])
 run('git', ['commit', '-m', `chore(release): ${tag}`])
 
 // --- Tag the release commit ---
@@ -243,6 +281,6 @@ run('git', ['tag', '--annotate', '--message', tag, tag])
 console.log(
     `\n✅ Published soaring-symbols@${version} (and ${packages.map((pkg) => `${pkg.name}@${pkg.version}`).join(', ')}) and tagged ${tag}.` +
         `\n   Push both with "git push --atomic ${REMOTE} ${BRANCH} ${tag}"; the release workflow` +
-        `\n   then publishes the GitHub release, ready for its notes, and purges jsDelivr.`,
+        `\n   then publishes the GitHub release with its notes and purges jsDelivr.`,
 )
 reportDistTags(tagsTodo)
