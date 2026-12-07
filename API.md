@@ -2,6 +2,10 @@
 
 The functions the `soaring-symbols` package exports and the data they return. Upgrading from `0.1.0-alpha.14` or earlier? See [Migrating from the old API](#migrating-from-the-old-api).
 
+```sh
+npm install soaring-symbols
+```
+
 ```js
 import { listAirlines, getAirline, findAirlines, getAssetPath, getAssetUrl } from 'soaring-symbols'
 ```
