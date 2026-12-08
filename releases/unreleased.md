@@ -20,6 +20,7 @@ Airlines that fly several tail designs at once can now ship each of them, new ta
 ### Airlines
 
 - Add Air Burkina (2J, VBW)
+- Add Air Tahiti Nui (TN, THT)
 - Add Boliviana de Aviación (OB, BOV)
 - Add SriLankan Airlines (UL, ALK): Sri Lanka is the collection's 100th country
 - Keep AirAsia's red logo on dark backgrounds, as its brand guidelines show it, and link them

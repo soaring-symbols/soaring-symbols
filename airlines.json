@@ -618,6 +618,24 @@
         }
     },
     {
+        "name": "Air Tahiti Nui",
+        "slug": "air-tahiti-nui",
+        "iata": "TN",
+        "icao": "THT",
+        "callsign": "TAHITI AIRLINES",
+        "country": "PF",
+        "flag_carrier": true,
+        "website": "https://www.airtahitinui.com",
+        "hubs": [
+            "PPT"
+        ],
+        "founded": 1996,
+        "branding": {
+            "primary_color": "#003865",
+            "since": 2018
+        }
+    },
+    {
         "name": "Air Tanzania",
         "slug": "air-tanzania",
         "iata": "TC",
