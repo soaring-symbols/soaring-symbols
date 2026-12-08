@@ -254,6 +254,29 @@
         }
     },
     {
+        "name": "Air Burkina",
+        "slug": "air-burkina",
+        "iata": "2J",
+        "icao": "VBW",
+        "callsign": "BURKINA",
+        "former": [
+            {
+                "name": "Air Volta",
+                "until": 1984
+            }
+        ],
+        "country": "BF",
+        "flag_carrier": true,
+        "website": "https://air-burkina.com",
+        "hubs": [
+            "OUA"
+        ],
+        "founded": 1967,
+        "branding": {
+            "primary_color": "#543218"
+        }
+    },
+    {
         "name": "Air Busan",
         "slug": "air-busan",
         "iata": "BX",

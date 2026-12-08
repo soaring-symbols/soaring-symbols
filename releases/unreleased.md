@@ -19,5 +19,6 @@ Airlines that fly several tail designs at once can now ship each of them, new ta
 
 ### Airlines
 
+- Add Air Burkina (2J, VBW), Burkina Faso's flag carrier
 - Add Boliviana de Aviación (OB, BOV), Bolivia's flag carrier
 - Keep AirAsia's red logo on dark backgrounds, as its brand guidelines show it, and link them
