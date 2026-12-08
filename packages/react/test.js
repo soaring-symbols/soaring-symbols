@@ -86,6 +86,35 @@ describe('AirlineLogo (React)', () => {
         assert.equal(render({ ...props, since: '2025' }), html)
     })
 
+    it('shows one of the other tails by its slug', () => {
+        // No airline has other tails yet: one made up on TAROM's files
+        const tarom = getAirline('tarom')
+        const airline = {
+            ...tarom,
+            tails: [
+                {
+                    name: 'Test',
+                    slug: 'test',
+                    assets: { tail: tarom.assets.tail },
+                },
+            ],
+        }
+        const options = { tail: 'test' }
+        assert.ok(
+            render({ airline, type: 'tail', tail: 'test' }).includes(
+                `src="${getAssetUrl(airline, 'tail', options)}"`,
+            ),
+        )
+        assert.ok(
+            render({
+                airline,
+                type: 'tail',
+                tail: 'test',
+                variant: 'dark',
+            }).includes('/tails/test/tail-dark.svg'),
+        )
+    })
+
     it('renders the fallback for an unknown airline or a missing file', () => {
         assert.equal(render({ airline: 'ZZZZ' }), '')
         assert.equal(

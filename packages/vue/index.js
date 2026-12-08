@@ -24,6 +24,7 @@ const defineMark = (name, kind, query) =>
             type: { type: String, default: 'icon' },
             variant: { type: String, default: 'color' },
             since: { type: [Number, String], default: undefined },
+            tail: { type: String, default: undefined },
             size: { type: [Number, String], default: 24 },
             color: { type: String, default: undefined },
             baseUrl: { type: String, default: undefined },

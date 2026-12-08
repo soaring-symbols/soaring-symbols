@@ -32,6 +32,7 @@ import { AirlineLogo } from '@soaring-symbols/vue'
 | `type` | `'icon'` | `'icon'`, `'logo'`, `'logo-stacked'` or `'tail'`. |
 | `variant` | `'color'` | Which file: `'color'`, `'mono'` (one color) or `'dark'` (the version for dark backgrounds, else the color file where a mark has none). Pick the one that suits the background behind the mark (see below). |
 | `since` | | Year an older mark from the airline's `history` was introduced, to show that one. |
+| `tail` | | With `type` `tail`, the slug of one of the airline's other tails, from its `tails` (`dots`), to show that one instead of its usual tail. `AirlineLogo` only. |
 | `size` | `24` | Width and height: a number of pixels, for the `width` and `height` attributes, or any CSS length (`'4rem'`), for the style. |
 | `color` | | With `variant="mono"` only: any CSS color to paint the mark in, `currentColor` for the text's (see below). Other variants ignore it. |
 | `baseUrl` | | Where the files are, instead of jsDelivr: the folder holding `airlines/` and `alliances/` (see below). |

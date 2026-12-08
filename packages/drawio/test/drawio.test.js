@@ -68,30 +68,46 @@ describe('draw.io libraries', () => {
             )
             assert.equal(parse(xml).getAttribute('title'), title)
             const entries = entriesOf(xml)
+            const has = (assets, type) =>
+                assets[type]?.[mono ? 'mono' : 'color']
+            // Each mark, then for a tail each of the airline's other tails
             const expected = catalogs[root].flatMap((entry) =>
-                types
-                    .filter(
-                        (type) => entry.assets[type]?.[mono ? 'mono' : 'color'],
-                    )
-                    .map((type) => ({ ...entry, type })),
+                types.flatMap((type) => [
+                    ...(has(entry.assets, type)
+                        ? [
+                              {
+                                  title: labels[type]
+                                      ? `${entry.name} (${labels[type]})`
+                                      : entry.name,
+                                  tags: drawioTags(entry) || undefined,
+                                  dir: entry.slug,
+                                  type,
+                              },
+                          ]
+                        : []),
+                    ...(type === 'tail' ? (entry.tails ?? []) : [])
+                        .filter((tail) => has(tail.assets, type))
+                        .map((tail) => ({
+                            title: `${entry.name} (${tail.name})`,
+                            tags: [drawioTags(entry), tail.name]
+                                .filter(Boolean)
+                                .join(' '),
+                            dir: `${entry.slug}/tails/${tail.slug}`,
+                            type,
+                        })),
+                ]),
             )
             assert.deepEqual(
                 entries.map((e) => e.title),
-                expected.map(({ name, type }) =>
-                    labels[type] ? `${name} (${labels[type]})` : name,
-                ),
+                expected.map(({ title }) => title),
                 file,
             )
             entries.forEach((entry, i) => {
-                const { slug, type } = expected[i]
-                assert.equal(
-                    entry.tags,
-                    drawioTags(expected[i]) || undefined,
-                    `${file}: ${entry.title}`,
-                )
+                const { dir, type, tags } = expected[i]
+                assert.equal(entry.tags, tags, `${file}: ${entry.title}`)
                 const svg = readFileSync(
                     new URL(
-                        `dist/${root}/${slug}/${type}${mono ? '-mono' : ''}.svg`,
+                        `dist/${root}/${dir}/${type}${mono ? '-mono' : ''}.svg`,
                         SOURCE,
                     ),
                     'utf-8',

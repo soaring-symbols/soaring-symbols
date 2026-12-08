@@ -24,8 +24,8 @@ const readJson = async (file) =>
 
 // Each airline's or alliance's current color (or, for a mono library, mono)
 // marks of the library's types, by name and tagged with its codes and other
-// names for draw.io's search (never the history/ folders or the copies at
-// alias and former slugs)
+// names for draw.io's search, an airline's other tails after its tail (never
+// the history/ folders or the copies at alias and former slugs)
 async function build() {
     const entriesByRoot = {
         airlines: await readJson('airlines.json'),
@@ -38,17 +38,32 @@ async function build() {
             const { name, slug } = entry
             const tags = drawioTags(entry)
             for (const type of types) {
-                if (!entry.assets[type]?.[mono ? 'mono' : 'color']) continue
-                const svg = await fs.readFile(
-                    path.join(
-                        SOURCE,
-                        root,
-                        slug,
-                        `${type}${mono ? '-mono' : ''}.svg`,
+                // The airline's own mark, then for a tail each of its other
+                // tails, titled with that tail's name too
+                const sets = [
+                    { dir: slug, assets: entry.assets, name, tags },
+                    ...(type === 'tail' ? (entry.tails ?? []) : []).map(
+                        (tail) => ({
+                            dir: path.join(slug, 'tails', tail.slug),
+                            assets: tail.assets,
+                            name: `${name} (${tail.name})`,
+                            tags: [tags, tail.name].filter(Boolean).join(' '),
+                        }),
                     ),
-                    'utf-8',
-                )
-                marks.push({ name, type, svg, tags })
+                ]
+                for (const set of sets) {
+                    if (!set.assets[type]?.[mono ? 'mono' : 'color']) continue
+                    const svg = await fs.readFile(
+                        path.join(
+                            SOURCE,
+                            root,
+                            set.dir,
+                            `${type}${mono ? '-mono' : ''}.svg`,
+                        ),
+                        'utf-8',
+                    )
+                    marks.push({ name: set.name, type, svg, tags: set.tags })
+                }
             }
         }
         await fs.writeFile(

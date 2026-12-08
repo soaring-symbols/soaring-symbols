@@ -33,7 +33,9 @@ const check = (name, value, values) => {
  * What a component renders for one mark of an airline or (`kind:
  * 'alliance'`) an alliance, found by `query` (any getAirline() or
  * getAlliance() query, or the entry itself): `src`, the `variant` file (the
- * color one for `dark` when the mark has no dark file), and `name`, the alt
+ * color one for `dark` when the mark has no dark file) of its current
+ * marks, the older ones introduced in `since`, or (an airline's `tail` type
+ * only) the other tail whose slug is `tail`, and `name`, the alt
  * text (a former name for an older mark used under it). Files are linked
  * on jsDelivr at the installed release, or under `baseUrl` (the folder
  * holding `airlines/` and `alliances/`, like the package's `dist/`).
@@ -45,6 +47,7 @@ export function resolveMark({
     type = 'icon',
     variant = 'color',
     since,
+    tail,
     baseUrl,
 }) {
     check('variant', variant, VARIANTS)
@@ -59,12 +62,15 @@ export function resolveMark({
     const src =
         url(entry, type, {
             since,
+            tail,
             baseUrl,
             mono: variant === 'mono',
             dark: variant === 'dark',
         }) ||
         // Most marks have a dark file; the others keep their colors
-        (variant === 'dark' ? url(entry, type, { since, baseUrl }) : undefined)
+        (variant === 'dark'
+            ? url(entry, type, { since, tail, baseUrl })
+            : undefined)
     if (!src) return undefined
     const mark =
         since === undefined
