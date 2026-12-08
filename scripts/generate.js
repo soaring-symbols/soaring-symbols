@@ -1,7 +1,7 @@
 // Tidy airlines.json and check it before it is committed: sort it, order each
 // entry's keys, fill in a missing slug, drop the fields only the build adds,
 // validate the catalog as it would be published, check every slug has its
-// asset folder and well-formed history folders, check hand-made -dark.svg
+// asset folder and well-formed history and tails folders, check hand-made -dark.svg
 // files, and delete committed -mono.svg files the build derives.
 // airports.json gets the same: sorted, trimmed to the hubs the catalog lists,
 // and checked that each has its coordinates. alliances.json and alliances/
@@ -22,7 +22,9 @@ import {
     findAllianceFileProblems,
     findDarkProblems,
     findHistoryProblems,
+    findTailFolderProblems,
     getAssetDirs,
+    isHistoryDir,
     hasOwnMarks,
     markFile,
     removeDerivedMonos,
@@ -90,9 +92,9 @@ const darkWarnings = [
 
 // Stop on a hand-made -dark.svg that is out of place; collect its warnings
 const checkDarks = (where, dirs, assetsDir, keepColor) => {
-    // branding.dark_color is about the current marks, the first folder
-    const found = dirs.map((dir, i) =>
-        findDarkProblems(dir, assetsDir, i === 0 ? keepColor : []),
+    // branding.dark_color is about the current marks, other tails included
+    const found = dirs.map((dir) =>
+        findDarkProblems(dir, assetsDir, isHistoryDir(dir) ? [] : keepColor),
     )
     const darkProblems = found.flatMap((f) => f.problems)
     darkWarnings.push(...found.flatMap((f) => f.warnings))
@@ -141,6 +143,12 @@ for (const airline of airlines) {
     if (historyProblems.length) {
         console.error(`❌ ${name} has a malformed airlines/${slug}/history:`)
         historyProblems.forEach((problem) => console.error(`  - ${problem}`))
+        process.exit(1)
+    }
+    const tailProblems = findTailFolderProblems(airline)
+    if (tailProblems.length) {
+        console.error(`❌ ${name} has a malformed airlines/${slug}/tails:`)
+        tailProblems.forEach((problem) => console.error(`  - ${problem}`))
         process.exit(1)
     }
     const dirs = getAssetDirs(slug)

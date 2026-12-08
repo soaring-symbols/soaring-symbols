@@ -80,7 +80,8 @@ Returns the package path of one SVG, ready for `require.resolve`, `import.meta.r
   - `options.mono` (boolean, default `false`): return the `-mono.svg` variant
   - `options.dark` (boolean, default `false`): return the `-dark.svg` variant for dark backgrounds (see [Dark backgrounds](#dark-backgrounds)); combined with `mono` it throws a `TypeError`
   - `options.since` (number, optional): return the file of the older mark introduced that year, from the airline's [`history`](#history)
-- **Returns:** `string`, or `undefined` if the airline is unknown, has no older mark from `since`, or the file doesn't exist.
+  - `options.tail` (string, optional): with `type` `'tail'`, return the file of one of the airline's [other tails](#other-tails), by its `slug`; with another type or with `since` it throws a `TypeError`
+- **Returns:** `string`, or `undefined` if the airline is unknown, has no older mark from `since` or other tail `tail`, or the file doesn't exist.
 
 ```js
 getAssetPath('VN', 'logo') // 'soaring-symbols/airlines/vietnam-airlines/logo.svg'
@@ -93,6 +94,9 @@ getAssetPath('VN', 'logo-stacked') ?? getAssetPath('VN', 'logo')
 
 // An older mark, once the airline has one in its history
 getAssetPath('9G', 'logo', { since: 2025 }) // 'soaring-symbols/airlines/sun-phuquoc-airways/history/2025/logo.svg'
+
+// One of the other tails, once the airline has some
+getAssetPath('B6', 'tail', { tail: 'dots' }) // 'soaring-symbols/airlines/jetblue/tails/dots/tail.svg'
 ```
 
 #### Using the path
@@ -265,6 +269,7 @@ Returned by `getAirline()` and in `listAirlines()`'s array.
 | `predecessors` | `string[]?` | Slugs of defunct airlines whose `successor` is this one, earliest ceased first. No key when there are none. |
 | `branding` | `object?` | `primary_color`, `tagline`, `guidelines` (brand guidelines link), `since` (year the current marks came in) and `dark_color` (types kept in color on dark backgrounds), all optional. |
 | `assets` | `object` | One [`AssetInfo`](#assetinfo) per available type (`icon`, `logo`, `logo-stacked`, `tail`). Missing types have no key. |
+| `tails` | `object[]?` | Other tail designs flown beside the one in `assets.tail`, in the airline's order (see [Other tails](#other-tails)). No key when there are none. |
 | `history` | `object[]?` | Marks used before the current ones, oldest first (see [History](#history)). No key when there are none. |
 
 ### AssetInfo
@@ -339,6 +344,37 @@ airlines/<slug>/history/<since>/
 ```
 
 On jsDelivr: `https://cdn.jsdelivr.net/npm/soaring-symbols/dist/airlines/${airline.slug}/history/${mark.since}/logo.svg`; on unpkg, the same path after `https://unpkg.com/soaring-symbols/`.
+
+### Other tails
+
+An airline that flies several tail designs at once across its fleet (JetBlue's patterns, Frontier Airlines' animals) has its usual one in `assets.tail` and the others in `tails`, in the airline's order. They are current marks: a tail it stopped flying is in `history`.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `name` | `string` | The name the airline gives the design. |
+| `slug` | `string` | The name slugified, also its folder; pass it as `tail` to `getAssetPath()`. |
+| `assets` | `object` | Only `tail`, an [`AssetInfo`](#assetinfo). |
+
+```json
+"tails": [
+    {
+        "name": "Dots",
+        "slug": "dots",
+        "assets": {
+            "tail": { "color": true, "mono": true, "dark": true, "colors": ["#003876"] }
+        }
+    }
+]
+```
+
+The files sit under `tails/<slug>/` next to the current ones; `getAssetPath(airline, 'tail', { tail: slug })` returns their path:
+
+```plaintext
+airlines/<slug>/tails/<tail slug>/
+├── tail.svg
+├── tail-mono.svg
+└── tail-dark.svg
+```
 
 ### Hub coordinates
 

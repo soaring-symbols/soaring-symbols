@@ -47,6 +47,30 @@ airlines/
     └── logo-stacked.svg # Vertical lockup (optional, only beside logo.svg)
 ```
 
+#### Other Tails
+
+Some airlines fly several tail designs at the same time across their fleet: JetBlue's tail patterns, Frontier Airlines' animals. Keep the one the airline shows most (its brand guidelines, its website, most of its fleet) in `tail.svg`, and each other one in `airlines/<slug>/tails/<tail slug>/`, with the same file names as `tail.svg`:
+
+```plaintext
+airlines/
+└── jetblue/
+    ├── icon.svg
+    ├── logo.svg
+    ├── tail.svg         # the usual tail
+    └── tails/
+        ├── dots/
+        │   └── tail.svg
+        └── prism/
+            ├── tail.svg
+            └── tail-mono.svg
+```
+
+- **Name each one in `tails`** in `airlines.json`, in the order to show them, with the name the airline gives it: `"tails": [{ "name": "Dots" }, { "name": "Prism" }]`. Its folder is the name slugified, as for an airline (Grizwald the Bear → `grizwald-the-bear`).
+- **Only fleet-wide sets** the airline keeps flying, never a one-off special livery (a retro jet, a sports team, an anniversary): those come and go with a single aircraft.
+- **A tail the airline stopped flying** goes in `history/<year>/` with the other old marks, not in `tails/`.
+- **Same rules as `tail.svg`:** the SVG specifications below, `viewBox="0 0 24 24"`, `<title>` set to the airline's name, `-mono.svg` and `-dark.svg` as for any mark, and `branding.dark_color` with `tail` covers them too.
+- `npm run generate` stops on a folder no name in `tails` slugifies to (or a name without its folder), a file other than `tail.svg`, `tail-mono.svg` and `tail-dark.svg` in one, other tails without a `tail.svg` of the airline's own, a name listed twice, or `tails` on an airline that takes its tail from another (`marks`).
+
 #### Older Marks (Logo History)
 
 When an airline changes its logo but keeps its name (e.g. Sun PhuQuoc Airways' 2026 logo), the new marks replace the files in `airlines/<slug>/`, so everyone linking them gets the current logo. Old marks are welcome too: put them in `airlines/<slug>/history/<year>/`, where `<year>` is the year that mark was **introduced**, with the same file names as the current ones.
@@ -165,6 +189,7 @@ IATA and ICAO codes must be unique among active airlines, with three exceptions:
 | `ceased` | No | Year a defunct airline ceased operations; requires `defunct`. |
 | `successor` | No | Slug of the airline that carried on a defunct one (a merger, refounding or brand move). |
 | `branding` | Yes | `primary_color` (six-digit lowercase hex), and optionally `tagline`, `guidelines`, `since` and `dark_color`. |
+| `tails` | No | The other tail designs it flies beside `tail.svg`, e.g. `[{ "name": "Dots" }]`, each in `airlines/<slug>/tails/<tail slug>/` ([Other Tails](#other-tails)). |
 
 #### Alliance Marks
 

@@ -1,7 +1,8 @@
 // The two shapes of the airline catalog. The repo keeps only the fields people
 // write, `slug` included (normalizeCatalog); the build adds `assets` and
 // `history`, which come from the SVGs on disk, the slugs of aliases and
-// former names (in `aliases` and `former`), and `predecessors`, the reverse of `successor`, to the copy it publishes
+// former names (in `aliases` and `former`), the slug and assets of each other
+// tail (in `tails`), and `predecessors`, the reverse of `successor`, to the copy it publishes
 // (publishCatalog).
 // Keeping generated fields out of the repo means a pull request that adds an
 // airline only touches its own entry.
@@ -13,6 +14,7 @@ import {
     borrowedTypes,
     borrowedEra,
     getAirlineAssets,
+    getAirlineTails,
     hasOwnMarks,
     getAirlineHistory,
     toFullHex,
@@ -68,6 +70,9 @@ const normalizeEntries = (entries, fields) =>
             if (Array.isArray(entry[field]))
                 entry[field] = withoutSlugs(entry[field])
         }
+        // Each of `tails` is only its name in the repo
+        if (Array.isArray(entry.tails))
+            entry.tails = entry.tails.map(({ name }) => ({ name }))
         if (entry.branding?.primary_color) {
             entry.branding = {
                 ...entry.branding,
@@ -185,6 +190,18 @@ const publishCatalog = (airlines, assetsDir = AIRLINES_DIR) => {
 
         const history = historyOf.get(airline.slug) ?? []
 
+        // Only an airline whose tail is its own has other tails, which
+        // validation checks
+        const tails =
+            Array.isArray(airline.tails) &&
+            (hasOwnMarks(airline)
+                ? getAirlineTails(
+                      airline,
+                      assetsDir,
+                      airline.branding?.dark_color,
+                  )
+                : airline.tails)
+
         const predecessors = predecessorsOf.get(airline.slug)
 
         return orderKeys(
@@ -197,6 +214,7 @@ const publishCatalog = (airlines, assetsDir = AIRLINES_DIR) => {
                     former: withSlugs(airline.former, airline, FORMER_FIELDS),
                 }),
                 ...(predecessors && { predecessors }),
+                ...(tails && { tails }),
                 assets,
                 ...(history.length && { history }),
             },

@@ -9,6 +9,7 @@ import {
     borrowedTypes,
     getAssetDirs,
     HISTORY_DIR,
+    isHistoryDir,
     hasOwnMarks,
     markFile,
     writeDerivedDarks,
@@ -119,12 +120,12 @@ async function copyFiles() {
         await copyDir(dir.src, path.join(distDir, dir.dest))
     }
 
-    // Every folder of marks, older marks included (an alliance without SVGs
-    // yet has no folder, which finds nothing): single-color assets get their
-    // -mono.svg here, not in the repo; then every asset without a hand-made
-    // -dark.svg gets one, from its mono in white or its color file where
-    // branding.dark_color keeps it (current marks only) or it has no mono
-    // but reads on dark
+    // Every folder of marks, older marks and other tails included (an
+    // alliance without SVGs yet has no folder, which finds nothing):
+    // single-color assets get their -mono.svg here, not in the repo; then
+    // every asset without a hand-made -dark.svg gets one, from its mono in
+    // white or its color file where branding.dark_color keeps it (current
+    // marks and other tails only) or it has no mono but reads on dark
     const sources = [
         {
             entries: catalog.filter(hasOwnMarks),
@@ -135,10 +136,15 @@ async function copyFiles() {
     for (const { entries, root } of sources) {
         const dest = path.join(distDir, root)
         for (const entry of entries) {
-            const [current, ...older] = getAssetDirs(entry.slug, root)
-            for (const dir of [current, ...older]) writeDerivedMonos(dir, dest)
-            writeDerivedDarks(current, dest, entry.branding?.dark_color)
-            for (const dir of older) writeDerivedDarks(dir, dest)
+            const dirs = getAssetDirs(entry.slug, root)
+            for (const dir of dirs) writeDerivedMonos(dir, dest)
+            for (const dir of dirs) {
+                writeDerivedDarks(
+                    dir,
+                    dest,
+                    isHistoryDir(dir) ? [] : entry.branding?.dark_color,
+                )
+            }
         }
     }
     // After the monos and darks, so airlines sharing marks get those too, and after

@@ -63,6 +63,20 @@ export interface HistoricalMarks {
     readonly assets: AssetMap
 }
 
+/**
+ * One of the other tail designs an airline flies beside the one in its
+ * `assets.tail`, at the same time (JetBlue's patterns, Frontier's animals).
+ * Its files are at `airlines/<slug>/tails/<tail slug>/`.
+ */
+export interface OtherTail {
+    /** The name the airline gives it (e.g. "Dots"). */
+    readonly name: string
+    /** The slugified name, also its folder; pass it as `tail`. */
+    readonly slug: string
+    /** Only `tail`. */
+    readonly assets: AssetMap
+}
+
 /** The brand details of an airline or an alliance. */
 export interface Branding {
     readonly primary_color?: string
@@ -209,6 +223,12 @@ export interface Airline {
      */
     readonly predecessors?: readonly string[]
     readonly branding?: Branding
+    /**
+     * Other tail designs the airline flies beside the one in `assets.tail`,
+     * in the airline's order; absent when there are none. Each one's files
+     * come from getAssetPath(airline, 'tail', { tail: slug }).
+     */
+    readonly tails?: readonly OtherTail[]
     readonly assets: AssetMap
     /**
      * Marks the airline used before its current ones, oldest first; absent
@@ -262,6 +282,12 @@ export interface AssetPathOptions {
      * airline's `history`, instead of the current one.
      */
     since?: number
+    /**
+     * Return the file of one of the airline's other tails, by the slug of
+     * one of its `tails`, for type 'tail' only. Throws a TypeError for
+     * another type or together with `since`. Alliances have none.
+     */
+    tail?: string
 }
 
 export interface AssetUrlOptions extends AssetPathOptions {

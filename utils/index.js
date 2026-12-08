@@ -321,12 +321,43 @@ const getHistoryYears = (slug, assetsDir = AIRLINES_DIR) => {
     )
 }
 
+// An airline that flies several tail designs at once (Frontier's animals,
+// JetBlue's patterns) keeps its usual one in tail.svg and each other one in
+// airlines/<slug>/tails/<tail slug>/, with the same file names as tail.svg
+// (tail-mono.svg, tail-dark.svg). Each folder is named after the slug of
+// a name in the airline's `tails`; alliances have none.
+const TAILS_DIR = 'tails'
+
+// The folders in <slug>/tails/, sorted; anything else in there is reported
+// by findTailFolderProblems
+const getTailSlugs = (slug, assetsDir = AIRLINES_DIR) => {
+    const tailsDir = join(assetsDir, slug, TAILS_DIR)
+    if (!existsSync(tailsDir)) return []
+
+    return readdirSync(tailsDir, { withFileTypes: true })
+        .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
+        .map((d) => d.name)
+        .sort()
+}
+
+// The folder of one of an airline's other tails, relative to `assetsDir`
+const tailDir = (slug, tail) => join(slug, TAILS_DIR, tail)
+
+// Every folder of marks an airline or alliance has, relative to `assetsDir`:
+// its own, one per history year (oldest first), then one per other tail.
+// The linter, the derived monos and darks, and the checks of -dark.svg files
+// run on each.
 const getAssetDirs = (slug, assetsDir = AIRLINES_DIR) => [
     slug,
     ...getHistoryYears(slug, assetsDir).map((year) =>
         join(slug, HISTORY_DIR, year),
     ),
+    ...getTailSlugs(slug, assetsDir).map((tail) => tailDir(slug, tail)),
 ]
+
+// Whether one of getAssetDirs holds older marks: branding.dark_color is
+// about the current ones, which an airline's other tails are too
+const isHistoryDir = (dir) => dir.split(/[\\/]/)[1] === HISTORY_DIR
 
 // The marks an airline used before its current ones, oldest first:
 // [{ since: 1984, assets: { logo: { color, mono, colors } } }]. Each entry
@@ -422,7 +453,94 @@ const findHistoryProblems = (
         })
 }
 
+// What is wrong with an airline's tails/ folder, as readable messages: a
+// file in tails/ itself, a folder no name in `tails` slugifies to (or a
+// name with no folder), a folder with a file other than tail.svg,
+// tail-mono.svg and tail-dark.svg or without tail.svg, and other tails
+// beside no tail.svg of the airline's own
+const findTailFolderProblems = (airline, assetsDir = AIRLINES_DIR) => {
+    const { slug } = airline
+    const tailsDir = join(assetsDir, slug, TAILS_DIR)
+    const listed = (airline.tails ?? []).map(({ name }) => toSlug(name))
+    if (!existsSync(tailsDir)) {
+        return listed.map(
+            (tail) =>
+                `${tailsDir}/${tail}/ is missing: tails lists it, so it needs its tail.svg there`,
+        )
+    }
+    const file = markFile(['tail'])
+    const entries = readdirSync(tailsDir, { withFileTypes: true }).filter(
+        (d) => !d.name.startsWith('.'),
+    )
+    const folders = entries.filter((d) => d.isDirectory()).map((d) => d.name)
+
+    return [
+        ...entries
+            .filter((d) => !d.isDirectory())
+            .map(
+                (d) =>
+                    `${tailsDir}/${d.name} must be in a folder named after the tail, e.g. ${tailsDir}/<tail slug>/tail.svg`,
+            ),
+        ...listed
+            .filter((tail) => !folders.includes(tail))
+            .map(
+                (tail) =>
+                    `${tailsDir}/${tail}/ is missing: tails lists it, so it needs its tail.svg there`,
+            ),
+        ...folders.flatMap((tail) => {
+            const where = `${tailsDir}/${tail}`
+            if (!listed.includes(tail)) {
+                return [
+                    `${where}/ matches no name in ${airline.name}'s tails; its folder is the slugified name`,
+                ]
+            }
+            const files = readdirSync(join(tailsDir, tail)).filter(
+                (f) => !f.startsWith('.'),
+            )
+
+            return [
+                ...files
+                    .filter((f) => !file.test(f))
+                    .map(
+                        (f) =>
+                            `${where}/${f} is not tail.svg, tail-mono.svg or tail-dark.svg`,
+                    ),
+                ...(files.includes('tail.svg')
+                    ? []
+                    : [`${where}/ has no tail.svg`]),
+            ]
+        }),
+        ...(folders.length && !existsSync(markFilePath(assetsDir, slug, 'tail'))
+            ? [
+                  `${join(assetsDir, slug)}/ has other tails but no tail.svg: the airline's usual tail goes there`,
+              ]
+            : []),
+    ]
+}
+
+// The other tails an airline flies, in the order of its `tails`, as the
+// build publishes them: [{ name, slug, assets: { tail: { color, ... } } }],
+// with branding.dark_color applying to them as to its tail.svg (`keepColor`)
+const getAirlineTails = (airline, assetsDir = AIRLINES_DIR, keepColor = []) =>
+    (airline.tails ?? []).map(({ name }) => {
+        const slug = toSlug(name)
+
+        return {
+            name,
+            slug,
+            assets: getAirlineAssets(
+                tailDir(airline.slug, slug),
+                assetsDir,
+                keepColor,
+            ),
+        }
+    })
+
 export {
+    TAILS_DIR,
+    isHistoryDir,
+    findTailFolderProblems,
+    getAirlineTails,
     borrowedTypes,
     hasOwnMarks,
     markFile,

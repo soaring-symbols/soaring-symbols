@@ -198,11 +198,19 @@ const markPath = (root, types, entry, type, options) => {
             `Unknown asset type "${type}", expected one of: ${types.join(', ')}`,
         )
     }
-    const { since } = options
+    const { since, tail } = options
+    if (tail !== undefined && type !== 'tail') {
+        throw new TypeError('`tail` picks one of the tails, for type "tail"')
+    }
+    if (tail !== undefined && since !== undefined) {
+        throw new TypeError('Pass either `since` or `tail`, not both')
+    }
     const assets =
-        since === undefined
-            ? entry?.assets
-            : entry?.history?.find((mark) => mark.since === since)?.assets
+        tail !== undefined
+            ? entry?.tails?.find((other) => other.slug === tail)?.assets
+            : since === undefined
+              ? entry?.assets
+              : entry?.history?.find((mark) => mark.since === since)?.assets
     const asset = assets?.[type]
     const mono = Boolean(options.mono)
     const dark = Boolean(options.dark)
@@ -212,7 +220,11 @@ const markPath = (root, types, entry, type, options) => {
     const variant = mono ? 'mono' : dark ? 'dark' : 'color'
     if (!asset?.[variant]) return undefined
     const dir =
-        since === undefined ? entry.slug : `${entry.slug}/history/${since}`
+        tail !== undefined
+            ? `${entry.slug}/tails/${tail}`
+            : since === undefined
+              ? entry.slug
+              : `${entry.slug}/history/${since}`
     const suffix = variant === 'color' ? '' : `-${variant}`
 
     return `soaring-symbols/${root}/${dir}/${type}${suffix}.svg`
@@ -225,6 +237,9 @@ const markPath = (root, types, entry, type, options) => {
  * ('.../logo-dark.svg'); never both. With `since`, the file
  * of an older mark from the airline's `history`, e.g.
  * 'soaring-symbols/airlines/sun-phuquoc-airways/history/2025/logo.svg'.
+ * With `tail`, the slug of one of the airline's `tails`, the file of that
+ * other tail design, for type 'tail' only and never with `since`, e.g.
+ * 'soaring-symbols/airlines/jetblue/tails/dots/tail.svg'.
  * Returns undefined when the airline, that mark or that file does not exist.
  */
 function getAssetPath(airline, type, options = {}) {
@@ -260,8 +275,8 @@ const markUrl = (path, options) => {
  * jsDelivr, pinned to this release, e.g.
  * 'https://cdn.jsdelivr.net/npm/soaring-symbols@0.6.2/dist/airlines/vietnam-airlines/logo.svg'.
  * `options.baseUrl` puts it under another copy of the package's dist/
- * folder (a self-hosted one, say). `mono`, `dark` and `since` work as in
- * getAssetPath(). Returns undefined when that file does not exist.
+ * folder (a self-hosted one, say). `mono`, `dark`, `since` and `tail` work
+ * as in getAssetPath(). Returns undefined when that file does not exist.
  */
 function getAssetUrl(airline, type, options = {}) {
     return markUrl(getAssetPath(airline, type, options), options)
