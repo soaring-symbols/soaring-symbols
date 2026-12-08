@@ -647,7 +647,11 @@
         "founded": 1993,
         "branding": {
             "primary_color": "#ff0000",
-            "tagline": "Now Everyone Can Fly"
+            "tagline": "Now Everyone Can Fly",
+            "guidelines": "https://static1.squarespace.com/static/5a5dbe4632601eb31977f947/t/5dcbc4558471b34943a228ed/1573635280142/AirAsia+Style+Guideline+2018_shared_compressed.pdf",
+            "dark_color": [
+                "logo"
+            ]
         }
     },
     {
