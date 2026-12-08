@@ -316,9 +316,49 @@ const validateAirlines = (airlines, { published = false } = {}) => {
         ...findBrokenReferences(airlines),
         ...findDarkColorProblems(airlines),
         ...findLoneStackedLogos(airlines),
+        ...findTailProblems(airlines, { published }),
         ...(published ? findMissingEras(airlines) : []),
     ]
 }
+
+// `tails` lists the other tail designs an airline flies beside its own
+// tail.svg: each name once (by its slug, its folder's name), and only for an
+// airline whose tail is its own, not one it takes from `marks`. In the
+// published copy, each has its tail.svg and the airline its own.
+const findTailProblems = (airlines, { published = false } = {}) =>
+    airlines
+        .filter((a) => a.tails)
+        .flatMap((a) => {
+            if (borrowedTypes(a).includes('tail')) {
+                return [
+                    `${a.name}: takes its tail from "${a.marks}", so it has no tails of its own; list them on "${a.marks}"`,
+                ]
+            }
+            const slugs = a.tails.map(({ name }) => toSlug(name))
+            const twice = a.tails
+                .map(({ name }, i) => ({ name, slug: slugs[i], i }))
+                .filter(({ slug, i }) => slugs.indexOf(slug) < i)
+                .map(
+                    ({ name, slug }) =>
+                        `${a.name}: tails lists "${name}" twice (slug ${slug})`,
+                )
+            if (!published) return twice
+
+            return [
+                ...twice,
+                ...(a.assets?.tail
+                    ? []
+                    : [
+                          `${a.name}: has tails but no tail.svg; its usual tail goes there`,
+                      ]),
+                ...a.tails
+                    .filter((tail) => !tail.assets?.tail)
+                    .map(
+                        ({ name, slug }) =>
+                            `${a.name}: tails/${slug}/ has no tail.svg for "${name}"`,
+                    ),
+            ]
+        })
 
 // logo-stacked.svg is the vertical lockup of an airline that also has the
 // horizontal one; an airline with only a vertical lockup keeps it in

@@ -26,6 +26,8 @@ import {
     getAirlineAssets,
     getAirlineHistory,
     getAssetDirs,
+    findTailFolderProblems,
+    isHistoryDir,
     toSlug,
 } from '../utils/index.js'
 import {
@@ -525,6 +527,61 @@ for (const [format, api] of [
                 )
             })
 
+            it('returns one of the other tails with tail', () => {
+                const airline = {
+                    ...getAirline('VN'),
+                    tails: [
+                        {
+                            name: 'Dots',
+                            slug: 'dots',
+                            assets: {
+                                tail: {
+                                    color: true,
+                                    mono: false,
+                                    dark: true,
+                                    colors: ['#00579c', '#d99e09'],
+                                },
+                            },
+                        },
+                    ],
+                }
+                assert.equal(
+                    getAssetPath(airline, 'tail', { tail: 'dots' }),
+                    'soaring-symbols/airlines/vietnam-airlines/tails/dots/tail.svg',
+                )
+                assert.equal(
+                    getAssetPath(airline, 'tail', { tail: 'dots', dark: true }),
+                    'soaring-symbols/airlines/vietnam-airlines/tails/dots/tail-dark.svg',
+                )
+                assert.equal(
+                    getAssetPath(airline, 'tail', { tail: 'dots', mono: true }),
+                    undefined,
+                )
+                assert.equal(
+                    getAssetPath(airline, 'tail', { tail: 'prism' }),
+                    undefined,
+                )
+                assert.equal(
+                    getAssetUrl(airline, 'tail', {
+                        tail: 'dots',
+                        baseUrl: 'https://example.com/ss/',
+                    }),
+                    'https://example.com/ss/airlines/vietnam-airlines/tails/dots/tail.svg',
+                )
+                assert.throws(
+                    () => getAssetPath(airline, 'logo', { tail: 'dots' }),
+                    TypeError,
+                )
+                assert.throws(
+                    () =>
+                        getAssetPath(airline, 'tail', {
+                            tail: 'dots',
+                            since: 1989,
+                        }),
+                    TypeError,
+                )
+            })
+
             it('returns undefined for an unknown airline', () => {
                 assert.equal(getAssetPath('ZZZZ', 'logo'), undefined)
             })
@@ -535,13 +592,21 @@ for (const [format, api] of [
 
             it('returns a resolvable SVG for every listed asset', () => {
                 for (const a of listAirlines()) {
-                    const marks = [{ assets: a.assets }, ...(a.history ?? [])]
-                    for (const { since, assets } of marks) {
+                    const marks = [
+                        { assets: a.assets },
+                        ...(a.history ?? []),
+                        ...(a.tails ?? []).map(({ slug, assets }) => ({
+                            tail: slug,
+                            assets,
+                        })),
+                    ]
+                    for (const { since, tail, assets } of marks) {
                         for (const [type, info] of Object.entries(assets)) {
                             for (const mono of [false, true]) {
                                 const path = getAssetPath(a, type, {
                                     mono,
                                     since,
+                                    tail,
                                 })
                                 const listed = mono ? info.mono : info.color
                                 assert.equal(
@@ -1818,6 +1883,143 @@ describe('asset history (airlines/<slug>/history/<year>/)', () => {
             `${dir}/x/history/2000/tail.svg is not icon or logo (.svg, -mono.svg or -dark.svg)`,
             `${dir}/x/history/2000/ has no icon.svg or logo.svg`,
         ])
+    })
+})
+
+describe('other tails (airlines/<slug>/tails/<tail slug>/)', () => {
+    const svg = (color) =>
+        `<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24"><title>JetBlue</title><path fill="${color}" d="M0 0h24v24H0z"/></svg>`
+    const jetblue = {
+        name: 'JetBlue',
+        slug: 'jetblue',
+        iata: 'B6',
+        icao: 'JBU',
+        country: 'US',
+        website: 'https://www.jetblue.com',
+        branding: {
+            primary_color: '#003876',
+            since: 2023,
+            dark_color: ['tail'],
+        },
+        tails: [{ name: 'Dots' }, { name: 'Prism' }],
+    }
+    let assetsDir
+    const write = (file, content = svg('#003876')) => {
+        mkdirSync(join(assetsDir, file, '..'), { recursive: true })
+        writeFileSync(join(assetsDir, file), content)
+    }
+
+    before(() => {
+        assetsDir = mkdtempSync(join(tmpdir(), 'tails-'))
+        write('jetblue/tail.svg')
+        write('jetblue/history/2000/tail.svg')
+        write('jetblue/tails/prism/tail.svg', svg('#0033a0'))
+        write('jetblue/tails/dots/tail.svg')
+    })
+    after(() => rmSync(assetsDir, { recursive: true, force: true }))
+
+    it('lists their folders after the history, sorted', () => {
+        assert.deepEqual(getAssetDirs('jetblue', assetsDir), [
+            'jetblue',
+            join('jetblue', 'history', '2000'),
+            join('jetblue', 'tails', 'dots'),
+            join('jetblue', 'tails', 'prism'),
+        ])
+        assert.deepEqual(getAssetDirs('jetblue', assetsDir).map(isHistoryDir), [
+            false,
+            true,
+            false,
+            false,
+        ])
+        assert.deepEqual(findTailFolderProblems(jetblue, assetsDir), [])
+    })
+
+    it('publishes each in the order of tails, with its slug and assets', () => {
+        const [published] = publishCatalog([jetblue], assetsDir)
+        const tail = (color) => ({
+            tail: { color: true, mono: true, dark: true, colors: [color] },
+        })
+        assert.deepEqual(published.tails, [
+            { name: 'Dots', slug: 'dots', assets: tail('#003876') },
+            { name: 'Prism', slug: 'prism', assets: tail('#0033a0') },
+        ])
+        assert.deepEqual(Object.keys(published).slice(-3), [
+            'tails',
+            'assets',
+            'history',
+        ])
+        assert.deepEqual(validateAirlines([published], { published: true }), [])
+        // The repo keeps only the names
+        assert.deepEqual(normalizeCatalog([published])[0].tails, jetblue.tails)
+    })
+
+    it('reports names and folders that don’t match', () => {
+        const problems = findTailFolderProblems(
+            { ...jetblue, tails: [{ name: 'Dots' }, { name: 'Bricks' }] },
+            assetsDir,
+        )
+        assert.deepEqual(problems, [
+            `${assetsDir}/jetblue/tails/bricks/ is missing: tails lists it, so it needs its tail.svg there`,
+            `${assetsDir}/jetblue/tails/prism/ matches no name in JetBlue's tails; its folder is the slugified name`,
+        ])
+        // A listed tail without its files fails the published check too
+        const [published] = publishCatalog(
+            [{ ...jetblue, tails: [{ name: 'Bricks' }] }],
+            assetsDir,
+        )
+        assert.deepEqual(validateAirlines([published], { published: true }), [
+            'JetBlue: tails/bricks/ has no tail.svg for "Bricks"',
+        ])
+    })
+
+    it('reports files out of place in tails/', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'tails-bad-'))
+        const put = (file) => {
+            mkdirSync(join(dir, file, '..'), { recursive: true })
+            writeFileSync(join(dir, file), svg('#000000'))
+        }
+        put('x/tails/dots.svg')
+        put('x/tails/dots/logo.svg')
+        const problems = findTailFolderProblems(
+            { name: 'X', slug: 'x', tails: [{ name: 'Dots' }] },
+            dir,
+        )
+        rmSync(dir, { recursive: true, force: true })
+        assert.deepEqual(problems, [
+            `${dir}/x/tails/dots.svg must be in a folder named after the tail, e.g. ${dir}/x/tails/<tail slug>/tail.svg`,
+            `${dir}/x/tails/dots/logo.svg is not tail.svg, tail-mono.svg or tail-dark.svg`,
+            `${dir}/x/tails/dots/ has no tail.svg`,
+            `${dir}/x/ has other tails but no tail.svg: the airline's usual tail goes there`,
+        ])
+    })
+
+    it('rejects a name twice and tails on a borrowed tail', () => {
+        const { tails, ...lender } = jetblue
+        assert.deepEqual(
+            validateAirlines([
+                { ...jetblue, tails: [{ name: 'Dots' }, { name: 'dots' }] },
+            ]),
+            ['JetBlue: tails lists "dots" twice (slug dots)'],
+        )
+        assert.deepEqual(
+            validateAirlines([
+                {
+                    ...jetblue,
+                    marks: 'jetblue-x',
+                    marks_types: ['tail'],
+                },
+                {
+                    ...lender,
+                    name: 'JetBlue X',
+                    slug: 'jetblue-x',
+                    iata: 'B7',
+                    icao: 'JBX',
+                },
+            ]).filter((p) => p.includes('tails')),
+            [
+                'JetBlue: takes its tail from "jetblue-x", so it has no tails of its own; list them on "jetblue-x"',
+            ],
+        )
     })
 })
 

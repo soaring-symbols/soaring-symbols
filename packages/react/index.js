@@ -9,6 +9,7 @@ function renderMark(
         type,
         variant,
         since,
+        tail,
         baseUrl,
         size = 24,
         color,
@@ -17,7 +18,15 @@ function renderMark(
         ...rest
     },
 ) {
-    const mark = resolveMark({ kind, query, type, variant, since, baseUrl })
+    const mark = resolveMark({
+        kind,
+        query,
+        type,
+        variant,
+        since,
+        tail,
+        baseUrl,
+    })
     if (!mark) return fallback
     const masked = maskMark(mark, { variant, color, size, alt: rest.alt })
     if (masked) {

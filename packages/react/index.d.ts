@@ -49,6 +49,11 @@ export interface MarkProps<T extends string> extends Omit<
 export interface AirlineLogoProps extends MarkProps<AssetType> {
     /** An `Airline`, or any `getAirline()` query: IATA or ICAO code, slug or name. */
     airline: Airline | string
+    /**
+     * With `type="tail"` only: the slug of one of the airline's other tails,
+     * from its `tails` (`'dots'`), instead of its usual one. Not with `since`.
+     */
+    tail?: string
 }
 
 export interface AllianceLogoProps extends MarkProps<AllianceAssetType> {

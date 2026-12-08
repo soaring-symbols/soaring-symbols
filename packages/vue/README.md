@@ -32,6 +32,7 @@ import { AirlineLogo } from '@soaring-symbols/vue'
 | `type` | `'icon'` | `'icon'`, `'logo'`, `'logo-stacked'` or `'tail'`. |
 | `variant` | `'color'` | Which file: `'color'`, `'mono'` (one color) or `'dark'` (the version for dark backgrounds, else the color file where a mark has none). Pick the one that suits the background behind the mark (see below). |
 | `since` | | Year an older mark from the airline's `history` was introduced, to show that one. |
+| `tail` | | With `type` `tail`, the slug of one of the airline's other tails, from its `tails` (`dots`), to show that one instead of its usual tail. `AirlineLogo` only. |
 | `size` | `24` | Width and height: a number of pixels, for the `width` and `height` attributes, or any CSS length (`'4rem'`), for the style. |
 | `color` | | With `variant="mono"` only: any CSS color to paint the mark in, `currentColor` for the text's (see below). Other variants ignore it. |
 | `baseUrl` | | Where the files are, instead of jsDelivr: the folder holding `airlines/` and `alliances/` (see below). |
@@ -39,6 +40,35 @@ import { AirlineLogo } from '@soaring-symbols/vue'
 The `fallback` slot is rendered when the airline or that file does not exist; nothing by default. Any other attribute goes to the `<img>`, `alt` included, which is the airline's name unless you give one (the name on the mark, for an older one): pass `alt=""` where the name is already written next to the mark.
 
 To load the files from elsewhere, give a `baseUrl` (see [Your own files](#your-own-files)).
+
+## Other tails
+
+An airline that flies several tail designs at once keeps its usual one as its tail and lists the others in `tails` ([Other tails](https://github.com/soaring-symbols/soaring-symbols/blob/main/API.md#other-tails)), each with a `name` and a `slug`. `type="tail"` shows the usual one; add `tail` with a slug to show that one instead. `variant` and `color` work as for any mark.
+
+```vue
+<script setup>
+import { getAirline } from 'soaring-symbols'
+import { AirlineLogo } from '@soaring-symbols/vue'
+
+const airline = getAirline('B6')
+</script>
+
+<template>
+  <AirlineLogo airline="B6" type="tail" />
+  <AirlineLogo airline="B6" type="tail" tail="dots" />
+  <AirlineLogo airline="B6" type="tail" tail="dots" variant="mono" color="currentColor" />
+
+  <!-- Every tail it flies: the usual one, then each other one, named -->
+  <ul>
+    <li><AirlineLogo :airline="airline" type="tail" :size="48" /> Tail</li>
+    <li v-for="tail in airline.tails ?? []" :key="tail.slug">
+      <AirlineLogo :airline="airline" type="tail" :tail="tail.slug" :size="48" alt="" /> {{ tail.name }}
+    </li>
+  </ul>
+</template>
+```
+
+A slug the airline doesn't have renders the fallback; `tail` with another `type`, or with `since`, throws a `TypeError`. JetBlue Airways (`B6`) stands in for an airline with other tails here: none is in the collection yet.
 
 ## Alliances
 

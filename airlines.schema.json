@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://github.com/soaring-symbols/soaring-symbols/airlines.schema.json",
     "title": "Soaring Symbols airlines",
-    "description": "The airline catalog in airlines.json, as kept in the repo. The build adds `assets` to every entry of the copy it publishes, `history` to those with older marks, `slug` to each name in `aliases` and `former` with another slug and `predecessors` to those that carried on a defunct airline (see $defs/published); leave them out of the repo.",
+    "description": "The airline catalog in airlines.json, as kept in the repo. The build adds `assets` to every entry of the copy it publishes, `history` to those with older marks, `slug` to each name in `aliases` and `former` with another slug, `slug` and `assets` to each of `tails` and `predecessors` to those that carried on a defunct airline (see $defs/published); leave them out of the repo.",
     "type": "array",
     "items": { "$ref": "#/$defs/airline" },
     "$defs": {
@@ -11,7 +11,7 @@
             "enum": ["icon", "logo", "logo-stacked", "tail"]
         },
         "published": {
-            "description": "The catalog the package ships in dist/airlines.json: every entry also has `assets`, `history` when it has older marks, a `slug` on each name in `aliases` and `former` with another slug, and `predecessors` when it carried on a defunct airline.",
+            "description": "The catalog the package ships in dist/airlines.json: every entry also has `assets`, `history` when it has older marks, a `slug` on each name in `aliases` and `former` with another slug, `slug` and `assets` on each of `tails`, and `predecessors` when it carried on a defunct airline.",
             "type": "array",
             "items": {
                 "allOf": [
@@ -104,6 +104,26 @@
                 "slug": {
                     "$ref": "#/$defs/slug",
                     "description": "Added by the build when the name's slug differs from the airline's: getAirline() finds the airline by it. Only in the published catalog."
+                }
+            }
+        },
+        "tail": {
+            "description": "One of the airline's other tail designs.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+                "name": {
+                    "$ref": "#/$defs/name",
+                    "description": "The name the airline gives the design, e.g. \"Dots\" for JetBlue or \"Grizwald the Bear\" for Frontier Airlines."
+                },
+                "slug": {
+                    "$ref": "#/$defs/slug",
+                    "description": "Added by the build: the slugified name, also its folder in airlines/<slug>/tails/. Only in the published catalog."
+                },
+                "assets": {
+                    "description": "Added by the build from airlines/<slug>/tails/<tail slug>/: only `tail`. Only in the published catalog.",
+                    "$ref": "#/$defs/assets"
                 }
             }
         },
@@ -267,6 +287,12 @@
                     "items": { "$ref": "#/$defs/slug" }
                 },
                 "branding": { "$ref": "#/$defs/branding" },
+                "tails": {
+                    "description": "Other tail designs the airline flies beside the one in tail.svg, at the same time rather than one after another (those go in history/), e.g. [{ \"name\": \"Dots\" }, { \"name\": \"Prism\" }] for JetBlue. Each one's files are in airlines/<slug>/tails/<tail slug>/, the slugified name. Only fleet-wide sets, never one-off special liveries.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "$ref": "#/$defs/tail" }
+                },
                 "assets": {
                     "description": "Added by the build from the SVGs; only in the published catalog.",
                     "$ref": "#/$defs/assets"

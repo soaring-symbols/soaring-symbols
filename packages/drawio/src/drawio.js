@@ -61,17 +61,37 @@ const escapeXml = (text) =>
 
 // The words draw.io's shape search finds an airline by besides its name (it
 // searches each entry's title and tags): its IATA and ICAO codes, the shorter
-// names in `aliases`, and its former names and codes, each once
-const drawioTags = ({ iata, icao, aliases = [], former = [] }) => {
+// names in `aliases`, and its former names and codes, each once, then any
+// other words given
+const drawioTags = ({ iata, icao, aliases = [], former = [] }, extra = []) => {
     const words = [
         iata,
         icao,
         ...aliases.map((alias) => alias.name),
         ...former.flatMap((item) => [item.name, item.iata, item.icao]),
+        ...extra,
     ]
 
     return [...new Set(words.filter(Boolean))].join(' ')
 }
+
+// The sets of files an entry adds to a library, by their folder under the
+// entry's root: its own marks, then each of an airline's other tails, titled
+// and tagged with the tail's name too
+const drawioSets = (entry) => [
+    {
+        dir: entry.slug,
+        assets: entry.assets,
+        name: entry.name,
+        tags: drawioTags(entry),
+    },
+    ...(entry.tails ?? []).map((tail) => ({
+        dir: `${entry.slug}/tails/${tail.slug}`,
+        assets: tail.assets,
+        name: `${entry.name} (${tail.name})`,
+        tags: drawioTags(entry, [tail.name]),
+    })),
+]
 
 // A mono SVG draw.io can recolor: its fill="currentColor", which draw.io
 // would paint black, becomes a style rule (editableCssRules in the entry lets
@@ -150,4 +170,10 @@ const drawioLibrary = (marks, { title, labels = {}, mono = false } = {}) =>
         ),
     )}</mxlibrary>`
 
-export { DRAWIO_LIBRARIES, drawioLibrary, drawioTags, recolorableMono }
+export {
+    DRAWIO_LIBRARIES,
+    drawioLibrary,
+    drawioSets,
+    drawioTags,
+    recolorableMono,
+}

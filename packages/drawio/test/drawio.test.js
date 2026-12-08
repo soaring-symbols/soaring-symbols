@@ -8,6 +8,7 @@ import { JSDOM } from 'jsdom'
 import {
     DRAWIO_LIBRARIES,
     drawioLibrary,
+    drawioSets,
     drawioTags,
     recolorableMono,
 } from '../src/drawio.js'
@@ -68,30 +69,31 @@ describe('draw.io libraries', () => {
             )
             assert.equal(parse(xml).getAttribute('title'), title)
             const entries = entriesOf(xml)
-            const expected = catalogs[root].flatMap((entry) =>
+            const variant = mono ? 'mono' : 'color'
+            // Each entry's marks, then an airline's other tails
+            const expected = catalogs[root].flatMap(drawioSets).flatMap((set) =>
                 types
-                    .filter(
-                        (type) => entry.assets[type]?.[mono ? 'mono' : 'color'],
-                    )
-                    .map((type) => ({ ...entry, type })),
+                    .filter((type) => set.assets[type]?.[variant])
+                    .map((type) => ({
+                        title: labels[type]
+                            ? `${set.name} (${labels[type]})`
+                            : set.name,
+                        tags: set.tags || undefined,
+                        dir: set.dir,
+                        type,
+                    })),
             )
             assert.deepEqual(
                 entries.map((e) => e.title),
-                expected.map(({ name, type }) =>
-                    labels[type] ? `${name} (${labels[type]})` : name,
-                ),
+                expected.map(({ title }) => title),
                 file,
             )
             entries.forEach((entry, i) => {
-                const { slug, type } = expected[i]
-                assert.equal(
-                    entry.tags,
-                    drawioTags(expected[i]) || undefined,
-                    `${file}: ${entry.title}`,
-                )
+                const { dir, type, tags } = expected[i]
+                assert.equal(entry.tags, tags, `${file}: ${entry.title}`)
                 const svg = readFileSync(
                     new URL(
-                        `dist/${root}/${slug}/${type}${mono ? '-mono' : ''}.svg`,
+                        `dist/${root}/${dir}/${type}${mono ? '-mono' : ''}.svg`,
                         SOURCE,
                     ),
                     'utf-8',

@@ -198,6 +198,36 @@ describe('AirlineLogo (Vue)', () => {
         assert.equal(await render({ ...props, since: '2025' }), html)
     })
 
+    it('shows one of the other tails by its slug', async () => {
+        // No airline has other tails yet: one made up on TAROM's files
+        const tarom = getAirline('tarom')
+        const airline = {
+            ...tarom,
+            tails: [
+                {
+                    name: 'Test',
+                    slug: 'test',
+                    assets: { tail: tarom.assets.tail },
+                },
+            ],
+        }
+        assert.ok(
+            (await render({ airline, type: 'tail', tail: 'test' })).includes(
+                `src="${getAssetUrl(airline, 'tail', { tail: 'test' })}"`,
+            ),
+        )
+        assert.ok(
+            (
+                await render({
+                    airline,
+                    type: 'tail',
+                    tail: 'test',
+                    variant: 'dark',
+                })
+            ).includes('/tails/test/tail-dark.svg'),
+        )
+    })
+
     it('renders the fallback slot for an unknown airline', async () => {
         assert.equal(await render({ airline: 'ZZZZ' }), '<!---->')
         assert.equal(

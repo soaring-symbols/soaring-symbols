@@ -1,7 +1,7 @@
 // Tidy airlines.json and check it before it is committed: sort it, order each
 // entry's keys, fill in a missing slug, drop the fields only the build adds,
 // validate the catalog as it would be published, check every slug has its
-// asset folder and well-formed history folders, check hand-made -dark.svg
+// asset folder and well-formed history and tails folders, check hand-made -dark.svg
 // files, and delete committed -mono.svg files the build derives.
 // airports.json gets the same: sorted, trimmed to the hubs the catalog lists,
 // and checked that each has its coordinates. alliances.json and alliances/
@@ -22,7 +22,9 @@ import {
     findAllianceFileProblems,
     findDarkProblems,
     findHistoryProblems,
+    findTailFolderProblems,
     getAssetDirs,
+    keepColorIn,
     hasOwnMarks,
     markFile,
     removeDerivedMonos,
@@ -89,10 +91,9 @@ const darkWarnings = [
 ]
 
 // Stop on a hand-made -dark.svg that is out of place; collect its warnings
-const checkDarks = (where, dirs, assetsDir, keepColor) => {
-    // branding.dark_color is about the current marks, the first folder
-    const found = dirs.map((dir, i) =>
-        findDarkProblems(dir, assetsDir, i === 0 ? keepColor : []),
+const checkDarks = (where, entry, dirs, assetsDir) => {
+    const found = dirs.map((dir) =>
+        findDarkProblems(dir, assetsDir, keepColorIn(entry, dir)),
     )
     const darkProblems = found.flatMap((f) => f.problems)
     darkWarnings.push(...found.flatMap((f) => f.warnings))
@@ -104,7 +105,7 @@ const checkDarks = (where, dirs, assetsDir, keepColor) => {
 }
 
 for (const airline of airlines) {
-    const { name, slug, marks, branding } = airline
+    const { name, slug, marks } = airline
     // An airline with `marks` alone has no SVGs of its own: the build copies
     // the files of the airline it names to its slug. With `marks_types` it
     // copies only those types, and the others are the airline's own.
@@ -143,8 +144,14 @@ for (const airline of airlines) {
         historyProblems.forEach((problem) => console.error(`  - ${problem}`))
         process.exit(1)
     }
+    const tailProblems = findTailFolderProblems(airline)
+    if (tailProblems.length) {
+        console.error(`❌ ${name} has a malformed airlines/${slug}/tails:`)
+        tailProblems.forEach((problem) => console.error(`  - ${problem}`))
+        process.exit(1)
+    }
     const dirs = getAssetDirs(slug)
-    checkDarks(name, dirs, AIRLINES_DIR, branding?.dark_color)
+    checkDarks(name, airline, dirs, AIRLINES_DIR)
     monoFolders.push(...dirs.map((dir) => [dir, AIRLINES_DIR]))
 }
 
@@ -175,9 +182,9 @@ for (const slug of allianceDirs) {
     const dirs = getAssetDirs(slug, ALLIANCES_DIR)
     checkDarks(
         `${ALLIANCES_DIR}/${slug}`,
+        alliancesBySlug.get(slug),
         dirs,
         ALLIANCES_DIR,
-        alliancesBySlug.get(slug).branding?.dark_color,
     )
     monoFolders.push(...dirs.map((dir) => [dir, ALLIANCES_DIR]))
 }

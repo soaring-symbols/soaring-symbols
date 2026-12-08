@@ -8,7 +8,7 @@
 import { promises as fs } from 'fs'
 import { createRequire } from 'module'
 import path from 'path'
-import { DRAWIO_LIBRARIES, drawioLibrary, drawioTags } from '../src/drawio.js'
+import { DRAWIO_LIBRARIES, drawioLibrary, drawioSets } from '../src/drawio.js'
 
 const require = createRequire(import.meta.url)
 // The package exports only its library and marks, so read its dist/ from the
@@ -24,8 +24,8 @@ const readJson = async (file) =>
 
 // Each airline's or alliance's current color (or, for a mono library, mono)
 // marks of the library's types, by name and tagged with its codes and other
-// names for draw.io's search (never the history/ folders or the copies at
-// alias and former slugs)
+// names for draw.io's search, an airline's other tails after its tail (never
+// the history/ folders or the copies at alias and former slugs)
 async function build() {
     const entriesByRoot = {
         airlines: await readJson('airlines.json'),
@@ -34,21 +34,22 @@ async function build() {
     await fs.mkdir(DIST, { recursive: true })
     for (const { file, title, types, root, labels, mono } of DRAWIO_LIBRARIES) {
         const marks = []
-        for (const entry of entriesByRoot[root]) {
-            const { name, slug } = entry
-            const tags = drawioTags(entry)
+        const variant = mono ? 'mono' : 'color'
+        // Each entry's marks, then an airline's other tails, which hold only
+        // a tail and so add to the tail libraries alone
+        for (const set of entriesByRoot[root].flatMap(drawioSets)) {
             for (const type of types) {
-                if (!entry.assets[type]?.[mono ? 'mono' : 'color']) continue
+                if (!set.assets[type]?.[variant]) continue
                 const svg = await fs.readFile(
                     path.join(
                         SOURCE,
                         root,
-                        slug,
+                        set.dir,
                         `${type}${mono ? '-mono' : ''}.svg`,
                     ),
                     'utf-8',
                 )
-                marks.push({ name, type, svg, tags })
+                marks.push({ name: set.name, type, svg, tags: set.tags })
             }
         }
         await fs.writeFile(

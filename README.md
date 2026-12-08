@@ -10,6 +10,7 @@ A curated collection of airline logos, icons and tail designs in SVG, for travel
 - Airline logos, icons and tail designs as SVG, drawn to one set of rules ([CONTRIBUTING.md](CONTRIBUTING.md)), with a stacked logo beside the horizontal one where the airline has its own, a monochrome version in `currentColor` for every single-color mark and many multi-color ones, and a dark-background version wherever one can be made.
 - A catalog of every airline with its IATA and ICAO codes, callsign, country, hubs, alliance, founding year, brand color, shorter names (SWISS, THAI) and whether it flies only cargo, plus a small JS API to look airlines up by code, slug or name ([API.md](API.md)).
 - Earlier logos, by the year each came in, in `airlines/<slug>/history/<year>/` ([Older marks](CONTRIBUTING.md#older-marks-logo-history)).
+- Other tail designs an airline flies beside its usual one, by name, in `airlines/<slug>/tails/<tail slug>/` ([Other Tails](CONTRIBUTING.md#other-tails)).
 - Renames and mergers: an old name or slug still finds the airline and its files, and a merged airline points to its `successor` ([Renames and mergers](CONTRIBUTING.md#renames-and-mergers)).
 - Alliance marks, starting with the oneworld, SkyTeam and Star Alliance icons, in `alliances/<slug>/` ([Alliance marks](CONTRIBUTING.md#alliance-marks)).
 - Hub coordinates in `airports.json`, for maps.
