@@ -1,0 +1,239 @@
+// Draft a tail.svg from an airline's icon or logo placed on a fin:
+//
+//   node scripts/tail-from-icon.js <slug> [options]
+//
+// The fin (templates/tail-fin.svg by default, or any SVG: every shape in it
+// makes up the outline) is painted in the airline's branding.primary_color,
+// and each shape of the mark is placed on it and cut to the fin's outline
+// with a boolean intersection, so the file has no <clipPath> or <mask> and
+// nothing drawn outside the fin. Curves stay curves.
+//
+// Placement, in the fin's 24×24 units:
+//   --at x,y       where the center of the mark's viewBox goes (default: the
+//                  fin's centroid, its center of area: on a swept fin it
+//                  sits behind the center of its bounding box)
+//   --size n       the size of the mark's viewBox, its larger side (default 12)
+//   --rotate deg   turns the mark around its center, clockwise (default 0)
+//
+// Other options:
+//   --from icon|logo|<file.svg>   the mark to place (default icon)
+//   --fin <file.svg>              another fin outline
+//   --fin-color #hex              the fin's color (default the primary color)
+//   --color #hex                  paint every shape of the mark in one color,
+//                                 e.g. #ffffff for a white mark on the fin
+//   --skip 1,3                    leave out these shapes of the mark (counted
+//                                 from 1 in document order), e.g. a ring or
+//                                 the background square of an icon
+//   --out <file.svg>              write here instead of airlines/<slug>/tail.svg
+//   --force                       overwrite an existing file
+//
+// It writes an unoptimized draft: open it next to a photo of the tail, adjust
+// the placement, then run `npm run optimize` and
+// `node scripts/lint-svg.js --fix` on it as for any SVG. The command that
+// made it is printed, for the pull request's description.
+import { existsSync, readFileSync, writeFileSync } from 'fs'
+import paper from 'paper'
+
+const FIN = 'templates/tail-fin.svg'
+const SIZE = 24
+
+const fail = (message) => {
+    console.error(`❌ ${message}`)
+    process.exit(1)
+}
+
+function parseArgs(argv) {
+    const options = {}
+    const rest = []
+    for (let i = 0; i < argv.length; i++) {
+        const arg = argv[i]
+        if (!arg.startsWith('--')) {
+            rest.push(arg)
+            continue
+        }
+        const [key, inline] = arg.slice(2).split(/=(.*)/s)
+        if (key === 'force') options.force = true
+        else options[key] = inline ?? argv[++i]
+    }
+
+    return { options, rest }
+}
+
+const number = (value, name) => {
+    const n = Number(value)
+    if (value === undefined || !Number.isFinite(n))
+        fail(`--${name} needs a number, got ${value}`)
+
+    return n
+}
+
+const hex = (value, name) => {
+    if (!/^#[0-9a-f]{6}$/.test(value ?? ''))
+        fail(`--${name} needs a six-digit lowercase hex color, got ${value}`)
+
+    return value
+}
+
+// The shapes an SVG draws, each a PathItem with its own fill, in document
+// order. Anything the result couldn't keep without <clipPath>, <mask> or
+// transparency stops the script rather than being dropped.
+function shapesOf(file) {
+    if (!existsSync(file)) fail(`${file} doesn't exist`)
+    const svg = readFileSync(file, 'utf8')
+    if (/<(clipPath|mask|linearGradient|radialGradient)\b/i.test(svg))
+        fail(
+            `${file} uses a clip, mask or gradient, which this script can't cut yet`,
+        )
+    const root = paper.project.importSVG(svg, {
+        insert: false,
+        expandShapes: true,
+    })
+    const viewBox = svg.match(/viewBox="([^"]+)"/)?.[1].split(/[\s,]+/)
+    if (!viewBox) fail(`${file} has no viewBox`)
+    const shapes = root
+        .getItems({ class: paper.PathItem })
+        .filter((item) => !(item.parent instanceof paper.CompoundPath))
+    for (const shape of shapes) {
+        if (shape.strokeColor && shape.strokeWidth > 0)
+            fail(`${file} has a stroke: outline it first`)
+        if (shape.opacity < 1 || shape.fillColor?.alpha < 1)
+            fail(`${file} has transparency, which a cut shape can't keep`)
+    }
+
+    return {
+        shapes: shapes.filter((shape) => shape.fillColor),
+        viewBox: viewBox.map(Number),
+    }
+}
+
+const { options, rest } = parseArgs(process.argv.slice(2))
+const [slug] = rest
+if (!slug) {
+    console.log(
+        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--at x,y] [--size n] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
+    )
+    process.exit(1)
+}
+
+const airlines = JSON.parse(readFileSync('airlines.json', 'utf8'))
+const airline = airlines.find((entry) => entry.slug === slug)
+if (!airline) fail(`no airline with the slug ${slug} in airlines.json`)
+
+const from = options.from ?? 'icon'
+const markFile = from.endsWith('.svg') ? from : `airlines/${slug}/${from}.svg`
+const finFile = options.fin ?? FIN
+const finColor = options['fin-color']
+    ? hex(options['fin-color'], 'fin-color')
+    : airline.branding?.primary_color
+if (!finColor) fail(`${slug} has no branding.primary_color: pass --fin-color`)
+const color = options.color && hex(options.color, 'color')
+const size = options.size === undefined ? 12 : number(options.size, 'size')
+const rotate =
+    options.rotate === undefined ? 0 : number(options.rotate, 'rotate')
+const skip = new Set(
+    (options.skip ?? '')
+        .split(',')
+        .filter(Boolean)
+        .map((n) => number(n, 'skip')),
+)
+const out = options.out ?? `airlines/${slug}/tail.svg`
+if (existsSync(out) && !options.force)
+    fail(`${out} already exists: pass --force to overwrite it`)
+
+paper.setup(new paper.Size(SIZE, SIZE))
+
+// The fin: every shape of its file united into one outline
+const finShapes = shapesOf(finFile).shapes
+if (!finShapes.length) fail(`${finFile} draws nothing`)
+const fin = finShapes
+    .slice(1)
+    .reduce((all, shape) => all.unite(shape, { insert: false }), finShapes[0])
+
+// The centroid of the fin's outline, flattened to a polygon
+function centroidOf(path) {
+    const flat = path.clone({ insert: false })
+    flat.flatten(0.01)
+    let area = 0
+    let x = 0
+    let y = 0
+    for (const child of flat.children ?? [flat]) {
+        const points = child.segments.map((segment) => segment.point)
+        points.forEach((a, i) => {
+            const b = points[(i + 1) % points.length]
+            const cross = a.x * b.y - b.x * a.y
+            area += cross
+            x += (a.x + b.x) * cross
+            y += (a.y + b.y) * cross
+        })
+    }
+
+    return [x / (3 * area), y / (3 * area)]
+}
+
+const at = options.at
+    ? options.at.split(',').map((n) => number(n, 'at'))
+    : centroidOf(fin)
+if (at.length !== 2) fail(`--at needs x,y, got ${options.at}`)
+
+// The mark, moved so its viewBox's center lands on `at` with its larger side
+// `size` long, then turned around that point
+const mark = shapesOf(markFile)
+const [vx, vy, vw, vh] = mark.viewBox
+const scale = size / Math.max(vw, vh)
+const placement = new paper.Matrix()
+    .translate(at[0], at[1])
+    .rotate(rotate)
+    .scale(scale)
+    .translate(-(vx + vw / 2), -(vy + vh / 2))
+
+const unknown = [...skip].filter((n) => n < 1 || n > mark.shapes.length)
+if (unknown.length)
+    fail(
+        `--skip ${unknown} is out of range: the mark has ${mark.shapes.length} shapes`,
+    )
+
+const pathOf = (fill, d) => `<path fill="${fill}" d="${d}"/>`
+const paths = [pathOf(finColor, fin.pathData)]
+let cut = 0
+mark.shapes.forEach((shape, i) => {
+    if (skip.has(i + 1)) return
+    const placed = shape.clone({ insert: false })
+    // The placed copy keeps its parents' transforms: bake them in first
+    placed.transform(shape.parent?.globalMatrix ?? new paper.Matrix())
+    placed.transform(placement)
+    const inside = placed.intersect(fin, { insert: false })
+    if (!inside.pathData) return
+    // Whatever lies outside the fin is what the cut took off
+    if (Math.abs(placed.subtract(fin, { insert: false }).area) > 1e-4) cut++
+    paths.push(
+        pathOf(
+            color ?? shape.fillColor.toCSS(true).toLowerCase(),
+            inside.pathData,
+        ),
+    )
+})
+
+const svg = `<svg role="img" viewBox="0 0 ${SIZE} ${SIZE}" xmlns="http://www.w3.org/2000/svg"><title>${airline.name}</title>${paths.join('')}</svg>\n`
+writeFileSync(out, svg)
+
+const command = [
+    'node scripts/tail-from-icon.js',
+    slug,
+    from !== 'icon' && `--from ${from}`,
+    options.fin && `--fin ${finFile}`,
+    `--at ${at.map((n) => +n.toFixed(3)).join(',')}`,
+    `--size ${size}`,
+    rotate && `--rotate ${rotate}`,
+    options['fin-color'] && `--fin-color ${finColor}`,
+    color && `--color ${color}`,
+    skip.size && `--skip ${[...skip].join(',')}`,
+]
+    .filter(Boolean)
+    .join(' ')
+console.log(
+    `✅ Wrote ${out}: ${paths.length - 1} shapes of ${markFile} on the fin, ${cut} of them cut to its outline.`,
+)
+console.log(`   Made with: ${command}`)
+console.log(
+    `   Next: compare it with a photo of the tail, then npm run optimize -- ${out} and node scripts/lint-svg.js --fix ${out}`,
+)
