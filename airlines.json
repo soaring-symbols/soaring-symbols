@@ -1864,6 +1864,29 @@
         }
     },
     {
+        "name": "Georgian Airways",
+        "slug": "georgian-airways",
+        "iata": "A9",
+        "icao": "TGZ",
+        "callsign": "TAMAZI",
+        "former": [
+            {
+                "name": "Airzena",
+                "until": 2004
+            }
+        ],
+        "country": "GE",
+        "flag_carrier": true,
+        "website": "https://georgian-airways.com",
+        "hubs": [
+            "TBS"
+        ],
+        "founded": 1993,
+        "branding": {
+            "primary_color": "#ea3544"
+        }
+    },
+    {
         "name": "Gol Linhas Aéreas",
         "slug": "gol-linhas-aereas",
         "iata": "G3",
