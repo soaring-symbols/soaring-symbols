@@ -41,13 +41,15 @@ const SECTIONS = [
     ['fixes', 'Fixes'],
 ]
 
-// An airline's line names its codes, as the notes always do: each airline
-// that "Add …" names (by name or alias, joined by commas or "and") gets its
-// IATA and ICAO codes after it, "Add Air Busan (BX, ABL) and Air Seoul
-// (RS, ASV)", unless the line gives them already
-export function withCodes(entry, airlines) {
+// An airline's lines, as the notes write them: each airline that "Add …"
+// names (by name or alias, joined by commas or "and") gets its IATA and ICAO
+// codes after it, unless the line gives them already, and a line that only
+// lists airlines becomes one line each, "Add Air Busan (BX, ABL)" then "Add
+// Air Seoul (RS, ASV)". A line with more to say, such as the marks they
+// share, stays one line
+export function airlineLines(entry, airlines) {
     const match = /^Add (.+)$/.exec(entry)
-    if (!match) return entry
+    if (!match) return [entry]
     const byName = new Map(
         airlines.flatMap((airline) =>
             [
@@ -56,21 +58,28 @@ export function withCodes(entry, airlines) {
             ].map((name) => [name.toLowerCase(), airline]),
         ),
     )
-    const parts = match[1].split(/(, | and )/)
+    // The names and what joins them, never splitting inside parentheses
+    const parts = match[1].split(/(, | and )(?![^(]*\))/)
     const named = parts.map((part, i) => {
-        const airline = byName.get(part.toLowerCase())
-        if (!airline || parts[i + 1]?.startsWith(' (')) return part
+        if (i % 2) return { part }
+        const name = part.replace(/ \([^)]*\)$/, '')
+        const airline = byName.get(name.toLowerCase())
+        if (!airline || name !== part) return { part, airline }
         const codes = [airline.iata, airline.icao].filter(Boolean).join(', ')
 
-        return codes ? `${part} (${codes})` : part
+        return { part: codes ? `${part} (${codes})` : part, airline }
     })
+    const names = named.filter((_, i) => i % 2 === 0)
+    if (names.length > 1 && names.every(({ airline }) => airline)) {
+        return names.map(({ part }) => `Add ${part}`)
+    }
 
-    return `Add ${named.join('')}`
+    return [`Add ${named.map(({ part }) => part).join('')}`]
 }
 
 // Sort commits into the release notes' sections, oldest first.
 // Each commit is { subject, body, files }; with `airlines`, the catalog,
-// each airline added gets its codes (withCodes).
+// each airline added gets its codes and a line of its own (airlineLines).
 export function groupCommits(commits, { airlines = [] } = {}) {
     const groups = Object.fromEntries(SECTIONS.map(([key]) => [key, []]))
     for (const { subject, body = '', files = [] } of commits) {
@@ -88,7 +97,9 @@ export function groupCommits(commits, { airlines = [] } = {}) {
         // An airline's line drops its pull request: one that also brought a
         // feature or a fix is linked there already, so it would show twice
         else if (dataOnly && ['feat', 'fix', 'chore'].includes(type))
-            groups.airlines.push(withCodes(entry.replace(PR_REF, ''), airlines))
+            groups.airlines.push(
+                ...airlineLines(entry.replace(PR_REF, ''), airlines),
+            )
         else if (type === 'feat') groups.features.push(entry)
         else if (type === 'fix' || type === 'perf') groups.fixes.push(entry)
     }

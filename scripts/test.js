@@ -47,7 +47,7 @@ import {
     finishNotes,
     frontmatterField,
     groupCommits,
-    withCodes,
+    airlineLines,
     notesProblem,
     releaseTitle,
     renderNotes,
@@ -2397,7 +2397,7 @@ describe('release notes (release-notes.js)', () => {
         })
     })
 
-    it('gives each airline added its codes', () => {
+    it('gives each airline added its codes and a line of its own', () => {
         const airlines = [
             { name: 'Air Busan', iata: 'BX', icao: 'ABL' },
             { name: 'Air Seoul', iata: 'RS', icao: 'ASV' },
@@ -2411,11 +2411,14 @@ describe('release notes (release-notes.js)', () => {
         assert.deepEqual(
             groupCommits(
                 [
-                    commit('feat: add Air Busan and Air Seoul', [
+                    commit('feat: add Air Busan, SWISS and Air Seoul', [
                         'airlines.json',
                     ]),
-                    commit('feat: add SWISS', ['airlines.json']),
                     commit('feat: add Air Busan (BX, ABL)', ['airlines.json']),
+                    commit(
+                        "feat: add Air Busan and Air Seoul, with Asiana's marks",
+                        ['airlines.json'],
+                    ),
                     commit("feat: add Air Busan's stacked logo", [
                         'airlines/air-busan/logo-stacked.svg',
                     ]),
@@ -2423,16 +2426,17 @@ describe('release notes (release-notes.js)', () => {
                 { airlines },
             ).airlines,
             [
-                'Add Air Busan (BX, ABL) and Air Seoul (RS, ASV)',
-                'Add SWISS (LX, SWR)',
                 'Add Air Busan (BX, ABL)',
+                'Add SWISS (LX, SWR)',
+                'Add Air Seoul (RS, ASV)',
+                'Add Air Busan (BX, ABL)',
+                "Add Air Busan (BX, ABL) and Air Seoul (RS, ASV), with Asiana's marks",
                 "Add Air Busan's stacked logo",
             ],
         )
-        assert.equal(
-            withCodes('Refine Air Busan', airlines),
+        assert.deepEqual(airlineLines('Refine Air Busan', airlines), [
             'Refine Air Busan',
-        )
+        ])
     })
 
     it('renders the non-empty sections and a compare link', () => {
