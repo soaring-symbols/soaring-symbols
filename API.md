@@ -96,7 +96,7 @@ getAssetPath('VN', 'logo-stacked') ?? getAssetPath('VN', 'logo')
 getAssetPath('9G', 'logo', { since: 2025 }) // 'soaring-symbols/airlines/sun-phuquoc-airways/history/2025/logo.svg'
 
 // One of the other tails, once the airline has some
-getAssetPath('B6', 'tail', { tail: 'dots' }) // 'soaring-symbols/airlines/jetblue/tails/dots/tail.svg'
+getAssetPath('B6', 'tail', { tail: 'dots' }) // 'soaring-symbols/airlines/jetblue-airways/tails/dots/tail.svg'
 ```
 
 #### Using the path
@@ -375,6 +375,32 @@ airlines/<slug>/tails/<tail slug>/
 ├── tail-mono.svg
 └── tail-dark.svg
 ```
+
+An app that shows an airline's tails offers its usual one and then each other tail, named after it. Pass each one's `slug` as `tail`; `mono` and `dark` pick its files as for any mark:
+
+```js
+import { getAirline, getAssetUrl } from 'soaring-symbols'
+
+const airline = getAirline('B6')
+
+// Its usual tail first, then the others in the airline's order
+const tails = [
+    { name: 'Tail', url: getAssetUrl(airline, 'tail') },
+    ...(airline.tails ?? []).map((tail) => ({
+        name: tail.name, // 'Dots'
+        url: getAssetUrl(airline, 'tail', { tail: tail.slug }),
+    })),
+].filter(({ url }) => url)
+
+// One of them, by its slug, in one color or for a dark background
+getAssetUrl(airline, 'tail', { tail: 'dots', mono: true })
+getAssetUrl(airline, 'tail', { tail: 'dots', dark: true })
+
+getAssetUrl(airline, 'tail', { tail: 'stripes' }) // undefined: no other tail with that slug
+getAssetUrl(airline, 'logo', { tail: 'dots' }) // throws a TypeError: `tail` is for type 'tail'
+```
+
+JetBlue Airways stands in for an airline with other tails: none is in the collection yet.
 
 ### Hub coordinates
 

@@ -41,6 +41,33 @@ To load the files from elsewhere, give a `baseUrl` (see [Your own files](#your-o
 
 The package ships the `.svelte` source, which your Svelte toolchain (SvelteKit, `vite-plugin-svelte`) compiles.
 
+## Other tails
+
+An airline that flies several tail designs at once keeps its usual one as its tail and lists the others in `tails` ([Other tails](https://github.com/soaring-symbols/soaring-symbols/blob/main/API.md#other-tails)), each with a `name` and a `slug`. `type="tail"` shows the usual one; add `tail` with a slug to show that one instead. `variant` and `color` work as for any mark.
+
+```svelte
+<script>
+  import { getAirline } from 'soaring-symbols'
+  import { AirlineLogo } from '@soaring-symbols/svelte'
+
+  const airline = getAirline('B6')
+</script>
+
+<AirlineLogo airline="B6" type="tail" />
+<AirlineLogo airline="B6" type="tail" tail="dots" />
+<AirlineLogo airline="B6" type="tail" tail="dots" variant="mono" color="currentColor" />
+
+<!-- Every tail it flies: the usual one, then each other one, named -->
+<ul>
+  <li><AirlineLogo {airline} type="tail" size={48} /> Tail</li>
+  {#each airline.tails ?? [] as tail (tail.slug)}
+    <li><AirlineLogo {airline} type="tail" tail={tail.slug} size={48} alt="" /> {tail.name}</li>
+  {/each}
+</ul>
+```
+
+A slug the airline doesn't have renders the fallback; `tail` with another `type`, or with `since`, throws a `TypeError`. JetBlue Airways (`B6`) stands in for an airline with other tails here: none is in the collection yet.
+
 ## Alliances
 
 `AllianceLogo` renders an alliance's mark the same way, with the same props, except that `alliance` (its name, as in "Star Alliance", its slug or an `Alliance` object) takes the place of `airline` and `type` is `'icon'` (the default) or `'logo'`.

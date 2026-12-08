@@ -241,7 +241,7 @@ const markPath = (root, types, entry, type, options) => {
  * 'soaring-symbols/airlines/sun-phuquoc-airways/history/2025/logo.svg'.
  * With `tail`, the slug of one of the airline's `tails`, the file of that
  * other tail design, for type 'tail' only and never with `since`, e.g.
- * 'soaring-symbols/airlines/jetblue/tails/dots/tail.svg'.
+ * 'soaring-symbols/airlines/jetblue-airways/tails/dots/tail.svg'.
  * Returns undefined when the airline, that mark or that file does not exist.
  */
 function getAssetPath(airline, type, options = {}) {
