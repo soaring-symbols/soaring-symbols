@@ -9,11 +9,9 @@ How to contribute logos and icons to Soaring Symbols, a curated collection of ai
 
 ---
 
-## Contribution Process
-
 Contributions from the community are welcome. Here's how:
 
-### 1. Folder & File Naming
+## 1. Folder & File Naming
 
 The project is "color-first": the default asset is the full-color version.
 
@@ -47,23 +45,45 @@ airlines/
     └── logo-stacked.svg # Vertical lockup (optional, only beside logo.svg)
 ```
 
-#### Drawing a Tail
+### Drawing a Tail
 
 `tail.svg` is the airline's livery on the tail fin, seen from the aircraft's left side: the leading edge on the left, sweeping up and back to the right.
 
-- **Draw from the real tail:** a photo of the aircraft's side or the airline's brand guidelines, linked in the pull request as for any SVG.
+- **Draw it by hand,** in a vector editor, over the source ([Figma](#in-figma) and [Inkscape](#in-inkscape) below): that is how a tail matches the airline, down to where the mark sits and how big it is. Don't send a tail a script or an AI tool made for you; they guess what only the source can tell. The script below is an example helper for one step of the hand drawing, never a way to make tails.
+- **Only what the airline paints:** a tail shows the livery the airline flies today, as its brand guidelines or its aircraft show it: the colors, the marks, their size, place and angle, the stripes and lettering. Never a design of your own, such as the icon set on a plain fin when the airline's tail looks different; an airline whose tail you can't find a source for gets no tail yet.
+- **Link the source** in the pull request: the brand guidelines' livery page, the airline's own press or media images, or a recent photo of its aircraft (Wikimedia Commons, or a spotter site with the photo's link). Prefer the guidelines and the airline's own images; a photo shows one aircraft, which may wear a special livery.
 - **Draw it on the shared fin** in [`templates/tail-fin.svg`](templates/tail-fin.svg), so tails line up in a grid whatever aircraft they came from. Its outline is the tail's outline, already filling the `viewBox`: paint it in the fin's color in the livery (often `branding.primary_color`) and put the livery on it. Tails drawn before the template keep their own fin until they are redrawn.
-- **Place the livery from the photo:** put the photo under the fin at about 40% opacity, scaled so its leading edge and top line up with the fin's, and place the marks over it. Most airlines keep their mark upright on the tail; turn it only where the livery does.
+- **Place the livery from the photo:** put the photo under the fin at about 40% opacity, scaled so its leading edge and top line up with the fin's, and place the marks over it (step by step in [Figma](#in-figma) and [Inkscape](#in-inkscape) below). Most airlines keep their mark upright on the tail; turn it only where the livery does. The photo is only a guide to trace: it never goes in the SVG.
 - **Cut, don't clip:** whatever runs past the fin is cut off with a boolean intersection (Figma: Boolean → Intersect, then Flatten; Illustrator: Pathfinder → Intersect; Inkscape: Path → Intersection); outline strokes first. Don't leave a `<clipPath>` or `<mask>` in the file: the browser measures the artwork without the clip, so the geometry checks see it overflowing; a `-mono.svg` is one path; and design tools import clips differently. Shapes on the fin's color stay drawn over it ("Overlapping Colors" in [SVG Specifications](#2-svg-specifications)).
-- **Starting from the icon or logo,** `scripts/tail-from-icon.js` does the placing and cutting, curves kept: it puts the mark on the fin, paints the fin in `branding.primary_color` (or `--fin-color`) and writes `airlines/<slug>/tail.svg` (or `--out`). Place it with `--at x,y` (the center of the mark's `viewBox`, in the fin's 24×24 units; by default the fin's center of area), `--size` (the mark's larger side, in the same units) and `--rotate` (degrees, clockwise); `--color #ffffff` paints a mark in one color, such as white on a fin of its own color, and `--skip` leaves out some of its shapes, such as a ring around it. It needs `paper` (`npm i -D paper`), stops on a mark with a gradient, clip, mask, stroke or transparency, and prints the command it ran, for the pull request. Its result is a draft: compare it with the photo, then optimize and lint it as below.
+- **An example script, not a source:** when the airline's tail really is its icon or logo on a plain fin (Lufthansa's white crane on dark blue), `scripts/tail-from-icon.js` can do the placing and cutting, curves kept, as a starting point to finish by hand. It only helps with the drawing: the colors, place, size and angle still come from the source, and the result is checked against it like a tail drawn by hand. It puts the mark on the fin, paints the fin in `branding.primary_color` (or `--fin-color`) and writes `airlines/<slug>/tail.svg` (or `--out`). Place it with `--at x,y` (the center of the mark's `viewBox`, in the fin's 24×24 units; by default the fin's center of area), `--size` (the mark's larger side, in the same units) and `--rotate` (degrees, clockwise); `--color #ffffff` paints a mark in one color, such as white on a fin of its own color, and `--skip` leaves out some of its shapes, such as a ring around it. It needs `paper` (`npm i -D paper`), stops on a mark with a gradient, clip, mask, stroke or transparency, and prints the command it ran, for the pull request. Its defaults (the fin's center, no turn) are a starting point, never an answer: a draft left at them is not a tail of the airline.
 
   ```bash
-  node scripts/tail-from-icon.js tarom --at 15,12 --size 9 --color '#ffffff'
+  # --at, --size and --rotate measured on the source, not these
+  node scripts/tail-from-icon.js lufthansa --at 14,12 --size 10 --color '#ffffff'
   ```
 
 - Then `npm run optimize` and `node scripts/lint-svg.js --fix`, as for any SVG.
 
-#### Other Tails
+#### In Figma
+
+1. **A 24×24 frame:** draw a frame (`F`), set W and H to 24 in the right panel, turn **Clip content** off and remove its fill, so the export has no `<clipPath>` and no background square.
+2. **The photo at the bottom:** drag the tail photo into the frame, set its opacity to 40% and lock it (`Shift`+`Cmd`+`L`).
+3. **The fin above it:** drag `templates/tail-fin.svg` into the frame at X 0, Y 0 and paint it in the fin's color. Lower its opacity for a moment, unlock the photo and scale it (hold `Shift`) until its leading edge and top meet the fin's outline, then lock it again and put the fin back to 100%.
+4. **The livery on top:** drag in `icon.svg` or `logo.svg`, ungroup it (`Shift`+`Cmd`+`G`), and move, scale (hold `Shift`) and turn it to cover the mark in the photo; switch the photo on and off to compare. Trace stripes and lettering with the pen (`P`).
+5. **Cut to the fin:** for each shape that runs past the fin, duplicate the fin (`Cmd`+`D`), select the copy and the shape, choose **Intersect selection** in the toolbar's boolean menu, then **Flatten** (`Cmd`+`E`); check the result kept the shape's color, and set it if not.
+6. **Export:** delete the photo, select the frame and export it as SVG from the Export section of the right panel, into `airlines/<slug>/tail.svg`.
+
+#### In Inkscape
+
+1. **Start from the template:** open `templates/tail-fin.svg` (File → Open): it is already 24×24. Paint the fin in its color (Fill and Stroke, `Shift`+`Ctrl`+`F`).
+2. **The photo at the bottom:** File → Import the tail photo, lower it to the bottom (`End`), set its opacity to 40% in Fill and Stroke, and scale it (hold `Ctrl` to keep its proportions) until its leading edge and top meet the fin's outline. Lock it in the Objects panel (Object → Layers and Objects).
+3. **The livery on top:** File → Import `icon.svg` or `logo.svg`, ungroup it (`Shift`+`Ctrl`+`G`), and move, scale and turn it (click it again for the rotate handles) to cover the mark in the photo. Trace stripes and lettering with the Bézier tool (`B`).
+4. **Cut to the fin:** for each shape that runs past the fin, duplicate the fin (`Ctrl`+`D`), raise the copy to the top (`Home`), select it with the shape and choose Path → Intersection (`Ctrl`+`*`); check the result kept the shape's color. Intersection takes the common area of everything selected, so cut one shape at a time.
+5. **Save:** delete the photo and save as Plain SVG (File → Save a Copy) into `airlines/<slug>/tail.svg`.
+
+Both leave editor data and long decimals behind: `npm run optimize` and `node scripts/lint-svg.js --fix` clear them and add what the file needs (`role="img"`, the `<title>`).
+
+### Other Tails
 
 Some airlines fly several tail designs at the same time across their fleet: JetBlue's tail patterns, Frontier Airlines' animals. Keep the one the airline shows most (its brand guidelines, its website, most of its fleet) in `tail.svg`, and each other one in `airlines/<slug>/tails/<tail slug>/`, with the same file names as `tail.svg`:
 
@@ -87,7 +107,7 @@ airlines/
 - **Same rules as `tail.svg`:** the SVG specifications below, `viewBox="0 0 24 24"`, `<title>` set to the airline's name, `-mono.svg` and `-dark.svg` as for any mark, and `branding.dark_color` with `tail` covers them too.
 - `npm run generate` stops on a folder no name in `tails` slugifies to (or a name without its folder), a file other than `tail.svg`, `tail-mono.svg` and `tail-dark.svg` in one, other tails without a `tail.svg` of the airline's own, a name listed twice, or `tails` on an airline that takes its tail from another (`marks`).
 
-#### Older Marks (Logo History)
+### Older Marks (Logo History)
 
 When an airline changes its logo but keeps its name (e.g. Sun PhuQuoc Airways' 2026 logo), the new marks replace the files in `airlines/<slug>/`, so everyone linking them gets the current logo. Old marks are welcome too: put them in `airlines/<slug>/history/<year>/`, where `<year>` is the year that mark was **introduced**, with the same file names as the current ones.
 
@@ -112,7 +132,7 @@ airlines/
 - **When the name changes too**, rename the airline first (see [Renames and mergers](#renames-and-mergers)); its old marks then go in the new slug's `history/`.
 - Say in the pull request where each old mark came from, as for any SVG.
 
-### 2. SVG Specifications
+## 2. SVG Specifications
 
 - **SVG Optimization**: Optimize every SVG with [SVGO](https://github.com/svg/svgo). The simplest way is the project's config, which keeps `role="img"`, strips editor metadata (Inkscape, Sodipodi), `width`/`height`, raster images, `<style>` and scripts, and avoids path merging that can shift shapes. It writes three decimals, like SVGOMG, and four or five only when shapes would move at three, visibly or just enough to take the artwork off the viewBox edge (63.999 instead of 64) or its center (31.9995 instead of 32):
 
@@ -163,7 +183,7 @@ airlines/
 > - **Visual Verification:** Check the logo/icon visually after optimization for color accuracy and alignment within the `viewBox`.
 > - **Check what `npm run optimize` changed:** it only keeps a result that resvg renders like the original with the artwork on the same viewBox edges and center, and lists any bounding box value that changed (e.g. `y 28.253 → 28.254`), as `node scripts/lint-svg.js --fix` does when it optimizes a file. Compare each file with the original on the [validator page](https://soaringsymbols.org/validate) or in your editor before committing, and revert any that is even slightly off.
 
-### 3. JSON Data Updates
+## 3. JSON Data Updates
 
 For a new airline, add only an entry with its base information to `airlines.json`, including its `slug`. The build finds the `assets` the package publishes in the airline's SVGs, so the repository's `airlines.json` never holds them.
 
@@ -177,7 +197,7 @@ IATA and ICAO codes must be unique among active airlines, with three exceptions:
 - **A brand that flies under its parent's codes** (Hawaiian Airlines under Alaska Airlines since 2026) may share them with its `parent`; `getAirline()` then finds the parent by them, and the brand by its slug, its name or its codes from before (`former`).
 - **An IATA controlled duplicate:** IATA gives one code to two airlines whose services don't overlap, and its code search marks all holders but one with an asterisk (`SL*` for SAS Connect; Thai Lion Air also holds SL). Set `iata_duplicate: true` on each starred holder. `getAirline()` then finds the holder without the asterisk by the code, and a starred one by the code with the asterisk (`SL*`), its ICAO code, slug or name.
 
-#### Information to Add Manually
+### Information to Add Manually
 
 | Field Name | Required | Description |
 | :--- | :---: | :--- |
@@ -207,7 +227,7 @@ IATA and ICAO codes must be unique among active airlines, with three exceptions:
 | `branding` | Yes | `primary_color` (six-digit lowercase hex), and optionally `tagline`, `guidelines`, `since` and `dark_color`. |
 | `tails` | No | The other tail designs it flies beside `tail.svg`, e.g. `[{ "name": "Dots" }]`, each in `airlines/<slug>/tails/<tail slug>/` ([Other Tails](#other-tails)). |
 
-#### Alliance Marks
+### Alliance Marks
 
 Alliance logos live apart from the airlines, in `alliances/<slug>/`, where `<slug>` is the slugified name of the alliance's entry in `alliances.json` (`alliances/star-alliance/`). That file lists every alliance `airlines.json` may name in `alliance`, so the entry exists before its SVGs do: add the folder and fill in the entry.
 
@@ -226,31 +246,7 @@ alliances/
 - **Same rules as airline marks:** the SVG specifications below, `<title>` set to the alliance's name exactly as `alliances.json` writes it (`oneworld`, `SkyTeam`), and older marks in `history/<year>/` with `branding.since` set.
 - **Fields in `alliances.json`:** `name` and `slug` are required; `website`, `founded`, `defunct`, `ceased` and `branding` are optional. `branding` is as for an airline, with the alliance's slogan as `tagline`; `primary_color` can wait until its SVGs are added (`npm run generate` stops when an alliance has SVGs but no `primary_color`, as for any airline). A new alliance goes into the `alliance` list in `airlines.schema.json` and into `alliances.json` in the same pull request.
 
-#### Generated Asset Metadata
-
-In the published package (`dist/airlines.json`), each airline also has an `assets` object with one entry per available asset type (`icon`, `logo`, `logo-stacked`, `tail`):
-
-| Field Name | Description |
-| :--- | :--- |
-| `color` | `true` if the full-color `<type>.svg` exists. |
-| `mono` | `true` if a `-mono.svg` variant exists; always `true` for single-color assets. |
-| `dark` | `true` if a `-dark.svg` variant for dark backgrounds exists, hand-made or from the build. |
-| `colors` | The hex colors the color SVG paints with (fills, strokes, gradient stops); may be empty. |
-
-Don't add `assets` to `airlines.json`: `npm run generate` removes it, as it does the other fields the build adds: `history` (from `airlines/<slug>/history/`), the `slug` of each name in `aliases` and `former`, and `predecessors` (the slugs of the airlines whose `successor` is this one).
-
-### 4. Pull Requests
-
-1. Prepare your SVGs following the naming and specifications above, optimize them with `npm run optimize`, and check them with `npm run lint:svg`.
-2. Add the airline's base information to `airlines.json`, keeping it sorted alphabetically.
-3. Run `node scripts/lint-svg.js --fix` and `npm run generate`, which sorts `airlines.json`, checks it against the schema and removes the `-mono.svg` files the build makes itself (and `AIRLINES.md`, which is no longer kept).
-4. Open a pull request with the SVGs and your `airlines.json` entry. In the pull request template, link each SVG's source file or page (the airline's website, brand guidelines or press kit first; Wikimedia Commons or Wikipedia only when the airline publishes no SVG; never a third-party logo site) and say what you changed, such as recoloring, cropping the icon from the logo or vectorizing a PNG by hand.
-
-Every pull request runs CI (`.github/workflows/ci.yml`): ESLint, Prettier, `node scripts/lint-svg.js --check`, a check that every SVG it adds or changes is optimized (`npm run optimize:check` locally, and the pre-commit hook on the SVGs you stage), `npm test`, and a check that the tooling leaves no uncommitted changes. If SVG lint or uncommitted changes fail, run `node scripts/lint-svg.js --fix` and `npm run generate` locally and commit what they change.
-
-To lint and fix only your own SVGs, try the experimental `node scripts/lint-svg.js --changed --fix`: it works on the SVGs added or changed since `origin/main` (`--base <ref>` picks another ref; listing files, as in `node scripts/lint-svg.js --fix airlines/<slug>/icon.svg`, works too), leaves every other file alone, and starts with a `🧪 EXPERIMENTAL` line so you know it was limited. Without `--changed`, `--base` or file names, it lints every SVG as before. It is a shortcut, not the final check: before opening the pull request, run `node scripts/lint-svg.js --check` on every SVG, as CI does, or check your files on the [validator page](https://soaringsymbols.org/validate).
-
-#### Subsidiaries and shared logos
+### Subsidiaries and shared logos
 
 A subsidiary is an entry of its own, with its own codes, country and website, plus `parent` set to the slug of its airline group; an airline's subsidiaries are the entries whose `parent` is its slug. `parent` holds one airline even when several own a share, so pick it this way:
 
@@ -266,14 +262,14 @@ A subsidiary needs SVGs only when its logo differs:
 - **A logo shared by sister airlines but not the parent:** put the SVGs in one of them and point the others' `marks` at it. `marks` must name an airline with SVGs of its own.
 - **Its own logo, another airline's icon or tail:** add `airlines/<slug>/` with its own files, set `marks` to the airline it shares the rest with, and list the shared types in `marks_types`, e.g. `["icon"]` for Cargolux Italia, which flies Cargolux's icon beside its own logo. Only the listed types are copied, so a mark it has but nobody has drawn yet stays missing instead of showing the other airline's. Its folder holds no file of a listed type. Its sister airlines can share all of it, its own files and the types it takes, by pointing `marks` at it: LATAM Cargo Brasil and LATAM Cargo Colombia share LATAM Cargo Chile's cargo logo and the LATAM icon it takes from LATAM Airlines Chile. That is the only chain allowed: an airline that takes every type from another can't be shared on.
 
-#### Cargo airlines
+### Cargo airlines
 
 Set `cargo: true` on an airline that flies only freight (Cargolux) and on a passenger airline's cargo brand, not on a passenger airline that also carries cargo in its holds. Otherwise a cargo airline is added like any other: a cargo subsidiary (Cargolux Italia, Lufthansa Cargo) takes `parent`, as above, and a cargo brand that flies under its parent's codes (Qatar Airways Cargo) takes them, as any brand may (see [JSON Data Updates](#3-json-data-updates)).
 
 - **A cargo brand needs a logo of its own:** add one only when the airline shows a cargo logo; freighters in the parent's livery need no entry. It usually takes its parent's icon and tail through `marks_types` (see [Subsidiaries and shared logos](#subsidiaries-and-shared-logos)).
 - **Brands without codes of their own** (DHL, Amazon Air), whose aircraft other airlines fly under their own codes, have no entry yet.
 
-#### Aliases
+### Aliases
 
 `name` is the airline's full name, as on its Wikipedia page; an airline with no page of its own (Southwest Cargo, a division of Southwest Airlines) takes the name it trades under, from its website or registered trademark. A shorter name it also goes by, often the one on its logo, goes in `aliases`: Swiss International Air Lines flies as SWISS, Thai Airways International as THAI.
 
@@ -290,7 +286,7 @@ Set `cargo: true` on an airline that flies only freight (Cargolux) and on a pass
 - `getAirline()` finds the airline by each alias and its slug, so an alias's slug can't be another airline's slug, alias or former name; `npm run generate` stops if it is.
 - When an entry used the short name and takes its full name, keep the short one as an alias, not in `former`: the build adds the alias's slug and, when a release shipped it (`published-slugs.json`), copies the airline's current files there, so old links keep working and the change ships as a patch.
 
-#### Renames and mergers
+### Renames and mergers
 
 Each entry is one airline, not one brand: a new name or logo for the same airline changes its entry; only a different airline gets a new one.
 
@@ -367,7 +363,7 @@ Nothing breaks, so it ships as a patch release: the build adds each old name's s
 
 `founded` and `ceased` give the years each entry flew. Both entries can keep the same codes: a code shared with an active airline finds the active one. Following `successor` must end at an airline without one, and the build lists the old entries in the successor's `predecessors`, so the link is written once.
 
-#### When an airline changes
+### When an airline changes
 
 | What changed | What to do |
 | :--- | :--- |
@@ -384,11 +380,35 @@ Nothing breaks, so it ships as a patch release: the build adds each old name's s
 | Becomes another airline's subsidiary | Set `parent`, and `marks` if it now flies the parent's logo ([Subsidiaries](#subsidiaries-and-shared-logos)). |
 | A name an unrelated airline used (Pan Am) | Not decided yet, since two airlines can't share a slug: ask in an issue or discussion first. |
 
-#### Removing an airline
+### Removing an airline
 
 An airline that shut down keeps its entry (see the table above). Removing one, added by mistake or a duplicate, breaks whoever uses it: `getAirline()` no longer finds it and its files disappear from the release line (`soaring-symbols@0.<minor>/...`). So the pull request stays open, labeled `breaking`, until the next minor release, which gathers such changes; new airlines and fixes keep shipping in the weekly patch releases meanwhile. The exception is a takedown request from a trademark owner, which ships in the next patch release. Either kind can start with a [removal request](https://github.com/soaring-symbols/soaring-symbols/issues/new?template=remove-airline.yml).
 
-### Example JSON Data
+### Generated Asset Metadata
+
+In the published package (`dist/airlines.json`), each airline also has an `assets` object with one entry per available asset type (`icon`, `logo`, `logo-stacked`, `tail`):
+
+| Field Name | Description |
+| :--- | :--- |
+| `color` | `true` if the full-color `<type>.svg` exists. |
+| `mono` | `true` if a `-mono.svg` variant exists; always `true` for single-color assets. |
+| `dark` | `true` if a `-dark.svg` variant for dark backgrounds exists, hand-made or from the build. |
+| `colors` | The hex colors the color SVG paints with (fills, strokes, gradient stops); may be empty. |
+
+Don't add `assets` to `airlines.json`: `npm run generate` removes it, as it does the other fields the build adds: `history` (from `airlines/<slug>/history/`), the `slug` of each name in `aliases` and `former`, and `predecessors` (the slugs of the airlines whose `successor` is this one).
+
+## 4. Pull Requests
+
+1. Prepare your SVGs following the naming and specifications above, optimize them with `npm run optimize`, and check them with `npm run lint:svg`.
+2. Add the airline's base information to `airlines.json`, keeping it sorted alphabetically.
+3. Run `node scripts/lint-svg.js --fix` and `npm run generate`, which sorts `airlines.json`, checks it against the schema and removes the `-mono.svg` files the build makes itself (and `AIRLINES.md`, which is no longer kept).
+4. Open a pull request with the SVGs and your `airlines.json` entry. In the pull request template, link each SVG's source file or page (the airline's website, brand guidelines or press kit first; Wikimedia Commons or Wikipedia only when the airline publishes no SVG; never a third-party logo site) and say what you changed, such as recoloring, cropping the icon from the logo or vectorizing a PNG by hand.
+
+Every pull request runs CI (`.github/workflows/ci.yml`): ESLint, Prettier, `node scripts/lint-svg.js --check`, a check that every SVG it adds or changes is optimized (`npm run optimize:check` locally, and the pre-commit hook on the SVGs you stage), `npm test`, and a check that the tooling leaves no uncommitted changes. If SVG lint or uncommitted changes fail, run `node scripts/lint-svg.js --fix` and `npm run generate` locally and commit what they change.
+
+To lint and fix only your own SVGs, try the experimental `node scripts/lint-svg.js --changed --fix`: it works on the SVGs added or changed since `origin/main` (`--base <ref>` picks another ref; listing files, as in `node scripts/lint-svg.js --fix airlines/<slug>/icon.svg`, works too), leaves every other file alone, and starts with a `🧪 EXPERIMENTAL` line so you know it was limited. Without `--changed`, `--base` or file names, it lints every SVG as before. It is a shortcut, not the final check: before opening the pull request, run `node scripts/lint-svg.js --check` on every SVG, as CI does, or check your files on the [validator page](https://soaringsymbols.org/validate).
+
+## Example JSON Data
 
 This is what a complete entry looks like in `airlines.json`:
 
