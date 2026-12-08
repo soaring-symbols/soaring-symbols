@@ -3562,6 +3562,30 @@
         }
     },
     {
+        "name": "SriLankan Airlines",
+        "slug": "srilankan-airlines",
+        "iata": "UL",
+        "icao": "ALK",
+        "callsign": "SRILANKAN",
+        "former": [
+            {
+                "name": "Air Lanka",
+                "until": 1999
+            }
+        ],
+        "country": "LK",
+        "flag_carrier": true,
+        "website": "https://www.srilankan.com",
+        "alliance": "oneworld",
+        "hubs": [
+            "CMB"
+        ],
+        "founded": 1979,
+        "branding": {
+            "primary_color": "#027499"
+        }
+    },
+    {
         "name": "Starlux Airlines",
         "slug": "starlux-airlines",
         "iata": "JX",

@@ -7,7 +7,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Airlines that fly several tail designs at once can now ship each of them, new tails are drawn on one shared fin, and AirAsia keeps its red logo on dark backgrounds.
+Airlines that fly several tail designs at once can now ship each of them, new tails are drawn on one shared fin, AirAsia keeps its red logo on dark backgrounds, and the collection reaches 100 countries with SriLankan Airlines.
 
 ### Features
 
@@ -19,6 +19,7 @@ Airlines that fly several tail designs at once can now ship each of them, new ta
 
 ### Airlines
 
-- Add Air Burkina (2J, VBW), Burkina Faso's flag carrier
-- Add Boliviana de Aviación (OB, BOV), Bolivia's flag carrier
+- Add Air Burkina (2J, VBW)
+- Add Boliviana de Aviación (OB, BOV)
+- Add SriLankan Airlines (UL, ALK): Sri Lanka is the collection's 100th country
 - Keep AirAsia's red logo on dark backgrounds, as its brand guidelines show it, and link them
