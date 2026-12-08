@@ -24,7 +24,7 @@ import {
     findHistoryProblems,
     findTailFolderProblems,
     getAssetDirs,
-    isHistoryDir,
+    keepColorIn,
     hasOwnMarks,
     markFile,
     removeDerivedMonos,
@@ -91,10 +91,9 @@ const darkWarnings = [
 ]
 
 // Stop on a hand-made -dark.svg that is out of place; collect its warnings
-const checkDarks = (where, dirs, assetsDir, keepColor) => {
-    // branding.dark_color is about the current marks, other tails included
+const checkDarks = (where, entry, dirs, assetsDir) => {
     const found = dirs.map((dir) =>
-        findDarkProblems(dir, assetsDir, isHistoryDir(dir) ? [] : keepColor),
+        findDarkProblems(dir, assetsDir, keepColorIn(entry, dir)),
     )
     const darkProblems = found.flatMap((f) => f.problems)
     darkWarnings.push(...found.flatMap((f) => f.warnings))
@@ -106,7 +105,7 @@ const checkDarks = (where, dirs, assetsDir, keepColor) => {
 }
 
 for (const airline of airlines) {
-    const { name, slug, marks, branding } = airline
+    const { name, slug, marks } = airline
     // An airline with `marks` alone has no SVGs of its own: the build copies
     // the files of the airline it names to its slug. With `marks_types` it
     // copies only those types, and the others are the airline's own.
@@ -152,7 +151,7 @@ for (const airline of airlines) {
         process.exit(1)
     }
     const dirs = getAssetDirs(slug)
-    checkDarks(name, dirs, AIRLINES_DIR, branding?.dark_color)
+    checkDarks(name, airline, dirs, AIRLINES_DIR)
     monoFolders.push(...dirs.map((dir) => [dir, AIRLINES_DIR]))
 }
 
@@ -183,9 +182,9 @@ for (const slug of allianceDirs) {
     const dirs = getAssetDirs(slug, ALLIANCES_DIR)
     checkDarks(
         `${ALLIANCES_DIR}/${slug}`,
+        alliancesBySlug.get(slug),
         dirs,
         ALLIANCES_DIR,
-        alliancesBySlug.get(slug).branding?.dark_color,
     )
     monoFolders.push(...dirs.map((dir) => [dir, ALLIANCES_DIR]))
 }

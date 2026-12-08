@@ -336,10 +336,11 @@ const findTailProblems = (airlines, { published = false } = {}) =>
             }
             const slugs = a.tails.map(({ name }) => toSlug(name))
             const twice = a.tails
-                .filter((_, i) => slugs.indexOf(slugs[i]) < i)
+                .map(({ name }, i) => ({ name, slug: slugs[i], i }))
+                .filter(({ slug, i }) => slugs.indexOf(slug) < i)
                 .map(
-                    ({ name }) =>
-                        `${a.name}: tails lists "${name}" twice (slug ${toSlug(name)})`,
+                    ({ name, slug }) =>
+                        `${a.name}: tails lists "${name}" twice (slug ${slug})`,
                 )
             if (!published) return twice
 

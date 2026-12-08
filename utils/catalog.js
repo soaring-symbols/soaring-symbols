@@ -195,11 +195,7 @@ const publishCatalog = (airlines, assetsDir = AIRLINES_DIR) => {
         const tails =
             Array.isArray(airline.tails) &&
             (hasOwnMarks(airline)
-                ? getAirlineTails(
-                      airline,
-                      assetsDir,
-                      airline.branding?.dark_color,
-                  )
+                ? getAirlineTails(airline, assetsDir)
                 : airline.tails)
 
         const predecessors = predecessorsOf.get(airline.slug)

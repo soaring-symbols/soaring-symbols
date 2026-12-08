@@ -37,6 +37,7 @@
 // made it is printed, for the pull request's description.
 import { existsSync, readFileSync, writeFileSync } from 'fs'
 import paper from 'paper'
+import { isFullHex } from './lint/validators.js'
 
 const FIN = 'templates/tail-fin.svg'
 const SIZE = 24
@@ -72,7 +73,7 @@ const number = (value, name) => {
 }
 
 const hex = (value, name) => {
-    if (!/^#[0-9a-f]{6}$/.test(value ?? ''))
+    if (!isFullHex(value))
         fail(`--${name} needs a six-digit lowercase hex color, got ${value}`)
 
     return value

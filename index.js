@@ -205,12 +205,20 @@ const markPath = (root, types, entry, type, options) => {
     if (tail !== undefined && since !== undefined) {
         throw new TypeError('Pass either `since` or `tail`, not both')
     }
-    const assets =
+    // The set of marks asked for and its folder under the airline's
+    const [assets, sub] =
         tail !== undefined
-            ? entry?.tails?.find((other) => other.slug === tail)?.assets
-            : since === undefined
-              ? entry?.assets
-              : entry?.history?.find((mark) => mark.since === since)?.assets
+            ? [
+                  entry?.tails?.find((other) => other.slug === tail)?.assets,
+                  `/tails/${tail}`,
+              ]
+            : since !== undefined
+              ? [
+                    entry?.history?.find((mark) => mark.since === since)
+                        ?.assets,
+                    `/history/${since}`,
+                ]
+              : [entry?.assets, '']
     const asset = assets?.[type]
     const mono = Boolean(options.mono)
     const dark = Boolean(options.dark)
@@ -219,15 +227,9 @@ const markPath = (root, types, entry, type, options) => {
     }
     const variant = mono ? 'mono' : dark ? 'dark' : 'color'
     if (!asset?.[variant]) return undefined
-    const dir =
-        tail !== undefined
-            ? `${entry.slug}/tails/${tail}`
-            : since === undefined
-              ? entry.slug
-              : `${entry.slug}/history/${since}`
     const suffix = variant === 'color' ? '' : `-${variant}`
 
-    return `soaring-symbols/${root}/${dir}/${type}${suffix}.svg`
+    return `soaring-symbols/${root}/${entry.slug}${sub}/${type}${suffix}.svg`
 }
 
 /**

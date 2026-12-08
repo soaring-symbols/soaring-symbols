@@ -355,9 +355,14 @@ const getAssetDirs = (slug, assetsDir = AIRLINES_DIR) => [
     ...getTailSlugs(slug, assetsDir).map((tail) => tailDir(slug, tail)),
 ]
 
-// Whether one of getAssetDirs holds older marks: branding.dark_color is
-// about the current ones, which an airline's other tails are too
+// Whether one of getAssetDirs holds older marks
 const isHistoryDir = (dir) => dir.split(/[\\/]/)[1] === HISTORY_DIR
+
+// The types whose color file stands for the dark one in `dir`, one of
+// getAssetDirs of `entry`: branding.dark_color is about the current marks,
+// which an airline's other tails are too, never the older ones
+const keepColorIn = (entry, dir) =>
+    isHistoryDir(dir) ? [] : (entry.branding?.dark_color ?? [])
 
 // The marks an airline used before its current ones, oldest first:
 // [{ since: 1984, assets: { logo: { color, mono, colors } } }]. Each entry
@@ -462,25 +467,19 @@ const findTailFolderProblems = (airline, assetsDir = AIRLINES_DIR) => {
     const { slug } = airline
     const tailsDir = join(assetsDir, slug, TAILS_DIR)
     const listed = (airline.tails ?? []).map(({ name }) => toSlug(name))
-    if (!existsSync(tailsDir)) {
-        return listed.map(
-            (tail) =>
-                `${tailsDir}/${tail}/ is missing: tails lists it, so it needs its tail.svg there`,
-        )
-    }
     const file = markFile(['tail'])
-    const entries = readdirSync(tailsDir, { withFileTypes: true }).filter(
-        (d) => !d.name.startsWith('.'),
-    )
-    const folders = entries.filter((d) => d.isDirectory()).map((d) => d.name)
+    const folders = getTailSlugs(slug, assetsDir)
+    const loose = existsSync(tailsDir)
+        ? readdirSync(tailsDir, { withFileTypes: true }).filter(
+              (d) => !d.isDirectory() && !d.name.startsWith('.'),
+          )
+        : []
 
     return [
-        ...entries
-            .filter((d) => !d.isDirectory())
-            .map(
-                (d) =>
-                    `${tailsDir}/${d.name} must be in a folder named after the tail, e.g. ${tailsDir}/<tail slug>/tail.svg`,
-            ),
+        ...loose.map(
+            (d) =>
+                `${tailsDir}/${d.name} must be in a folder named after the tail, e.g. ${tailsDir}/<tail slug>/tail.svg`,
+        ),
         ...listed
             .filter((tail) => !folders.includes(tail))
             .map(
@@ -520,25 +519,22 @@ const findTailFolderProblems = (airline, assetsDir = AIRLINES_DIR) => {
 
 // The other tails an airline flies, in the order of its `tails`, as the
 // build publishes them: [{ name, slug, assets: { tail: { color, ... } } }],
-// with branding.dark_color applying to them as to its tail.svg (`keepColor`)
-const getAirlineTails = (airline, assetsDir = AIRLINES_DIR, keepColor = []) =>
+// with branding.dark_color applying to them as to its tail.svg
+const getAirlineTails = (airline, assetsDir = AIRLINES_DIR) =>
     (airline.tails ?? []).map(({ name }) => {
         const slug = toSlug(name)
+        const dir = tailDir(airline.slug, slug)
 
         return {
             name,
             slug,
-            assets: getAirlineAssets(
-                tailDir(airline.slug, slug),
-                assetsDir,
-                keepColor,
-            ),
+            assets: getAirlineAssets(dir, assetsDir, keepColorIn(airline, dir)),
         }
     })
 
 export {
-    TAILS_DIR,
     isHistoryDir,
+    keepColorIn,
     findTailFolderProblems,
     getAirlineTails,
     borrowedTypes,

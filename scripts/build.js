@@ -9,7 +9,7 @@ import {
     borrowedTypes,
     getAssetDirs,
     HISTORY_DIR,
-    isHistoryDir,
+    keepColorIn,
     hasOwnMarks,
     markFile,
     writeDerivedDarks,
@@ -136,14 +136,9 @@ async function copyFiles() {
     for (const { entries, root } of sources) {
         const dest = path.join(distDir, root)
         for (const entry of entries) {
-            const dirs = getAssetDirs(entry.slug, root)
-            for (const dir of dirs) writeDerivedMonos(dir, dest)
-            for (const dir of dirs) {
-                writeDerivedDarks(
-                    dir,
-                    dest,
-                    isHistoryDir(dir) ? [] : entry.branding?.dark_color,
-                )
+            for (const dir of getAssetDirs(entry.slug, root)) {
+                writeDerivedMonos(dir, dest)
+                writeDerivedDarks(dir, dest, keepColorIn(entry, dir))
             }
         }
     }
