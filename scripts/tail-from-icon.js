@@ -1,4 +1,8 @@
-// Draft a tail.svg from an airline's icon or logo placed on a fin:
+// An example helper, not a source of tails: it drafts a tail.svg from an
+// airline's icon or logo placed on a fin, for an airline whose tail really
+// is that mark on a plain fin. Where the mark goes, its size, angle and
+// colors come from the airline's brand guidelines or its own images ("Drawing
+// a Tail" in CONTRIBUTING.md); the defaults below are only a starting point.
 //
 //   node scripts/tail-from-icon.js <slug> [options]
 //
