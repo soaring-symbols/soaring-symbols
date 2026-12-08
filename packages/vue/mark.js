@@ -59,18 +59,16 @@ export function resolveMark({
     const { find, url } = KINDS[kind]
     const entry = typeof query === 'string' ? find(query) : query
     if (!entry) return undefined
+    // Which file of the mark, then the variant
+    const where = { since, tail, baseUrl }
     const src =
         url(entry, type, {
-            since,
-            tail,
-            baseUrl,
+            ...where,
             mono: variant === 'mono',
             dark: variant === 'dark',
         }) ||
         // Most marks have a dark file; the others keep their colors
-        (variant === 'dark'
-            ? url(entry, type, { since, tail, baseUrl })
-            : undefined)
+        (variant === 'dark' ? url(entry, type, where) : undefined)
     if (!src) return undefined
     const mark =
         since === undefined

@@ -244,10 +244,9 @@ describe('AirlineLogo (Svelte)', () => {
                 },
             ],
         }
-        const options = { tail: 'test' }
         assert.ok(
             render({ airline, type: 'tail', tail: 'test' }).includes(
-                `src="${getAssetUrl(airline, 'tail', options)}"`,
+                `src="${getAssetUrl(airline, 'tail', { tail: 'test' })}"`,
             ),
         )
         assert.ok(

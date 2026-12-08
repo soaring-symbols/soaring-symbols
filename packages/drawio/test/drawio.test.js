@@ -8,6 +8,7 @@ import { JSDOM } from 'jsdom'
 import {
     DRAWIO_LIBRARIES,
     drawioLibrary,
+    drawioSets,
     drawioTags,
     recolorableMono,
 } from '../src/drawio.js'
@@ -68,34 +69,19 @@ describe('draw.io libraries', () => {
             )
             assert.equal(parse(xml).getAttribute('title'), title)
             const entries = entriesOf(xml)
-            const has = (assets, type) =>
-                assets[type]?.[mono ? 'mono' : 'color']
-            // Each mark, then for a tail each of the airline's other tails
-            const expected = catalogs[root].flatMap((entry) =>
-                types.flatMap((type) => [
-                    ...(has(entry.assets, type)
-                        ? [
-                              {
-                                  title: labels[type]
-                                      ? `${entry.name} (${labels[type]})`
-                                      : entry.name,
-                                  tags: drawioTags(entry) || undefined,
-                                  dir: entry.slug,
-                                  type,
-                              },
-                          ]
-                        : []),
-                    ...(type === 'tail' ? (entry.tails ?? []) : [])
-                        .filter((tail) => has(tail.assets, type))
-                        .map((tail) => ({
-                            title: `${entry.name} (${tail.name})`,
-                            tags: [drawioTags(entry), tail.name]
-                                .filter(Boolean)
-                                .join(' '),
-                            dir: `${entry.slug}/tails/${tail.slug}`,
-                            type,
-                        })),
-                ]),
+            const variant = mono ? 'mono' : 'color'
+            // Each entry's marks, then an airline's other tails
+            const expected = catalogs[root].flatMap(drawioSets).flatMap((set) =>
+                types
+                    .filter((type) => set.assets[type]?.[variant])
+                    .map((type) => ({
+                        title: labels[type]
+                            ? `${set.name} (${labels[type]})`
+                            : set.name,
+                        tags: set.tags || undefined,
+                        dir: set.dir,
+                        type,
+                    })),
             )
             assert.deepEqual(
                 entries.map((e) => e.title),
