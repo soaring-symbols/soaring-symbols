@@ -1,0 +1,23 @@
+---
+authors:
+  - anhthang
+  - name: Claude
+    icon: simple-icons:claude
+    color: '#D97757'
+    to: https://claude.com/claude-code
+---
+
+Airlines that fly several tail designs at once can now ship each of them, new tails are drawn on one shared fin, and AirAsia keeps its red logo on dark backgrounds.
+
+### Features
+
+- Other tails: an airline that flies several tail designs at the same time, such as JetBlue's patterns, lists them in a new `tails` field, each with its `name`, `slug` and `assets`, and keeps their files in `airlines/<slug>/tails/<tail slug>/` (`tail.svg` with its `-mono` and `-dark`). No airline has other tails yet; the field is optional, so nothing changes for code that doesn't read it (#119)
+- `getAssetPath(airline, 'tail', { tail })` and `getAssetUrl` return one of those tails by its slug, and `undefined` for a slug the airline doesn't have (#119)
+- The React, Vue and Svelte `AirlineLogo` take a `tail` prop with `type="tail"`, to show one of the other tails in place of the usual one (#119)
+- The draw.io tail libraries list each airline's other tails after its own, titled with the tail's name and found by it in draw.io's search (#119)
+- New tails are drawn by hand on one shared fin, `templates/tail-fin.svg`, from the livery the airline flies: "Drawing a Tail" in `CONTRIBUTING.md` explains how, and an airline without a source gets no tail. The seven existing tails keep their own fins (#119)
+
+### Airlines
+
+- Add Boliviana de Aviación (OB, BOV), Bolivia's flag carrier
+- Keep AirAsia's red logo on dark backgrounds, as its brand guidelines show it, and link them

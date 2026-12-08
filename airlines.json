@@ -1146,6 +1146,28 @@
         }
     },
     {
+        "name": "Boliviana de Aviación",
+        "slug": "boliviana-de-aviacion",
+        "aliases": [
+            {
+                "name": "BoA"
+            }
+        ],
+        "iata": "OB",
+        "icao": "BOV",
+        "callsign": "BOLIVIANA",
+        "country": "BO",
+        "flag_carrier": true,
+        "website": "https://www.boa.bo",
+        "hubs": [
+            "CBB"
+        ],
+        "founded": 2007,
+        "branding": {
+            "primary_color": "#0d2b60"
+        }
+    },
+    {
         "name": "Breeze Airways",
         "slug": "breeze-airways",
         "iata": "MX",

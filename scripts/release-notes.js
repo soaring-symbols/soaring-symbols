@@ -41,9 +41,37 @@ const SECTIONS = [
     ['fixes', 'Fixes'],
 ]
 
+// An airline's line names its codes, as the notes always do: each airline
+// that "Add …" names (by name or alias, joined by commas or "and") gets its
+// IATA and ICAO codes after it, "Add Air Busan (BX, ABL) and Air Seoul
+// (RS, ASV)", unless the line gives them already
+export function withCodes(entry, airlines) {
+    const match = /^Add (.+)$/.exec(entry)
+    if (!match) return entry
+    const byName = new Map(
+        airlines.flatMap((airline) =>
+            [
+                airline.name,
+                ...(airline.aliases ?? []).map(({ name }) => name),
+            ].map((name) => [name.toLowerCase(), airline]),
+        ),
+    )
+    const parts = match[1].split(/(, | and )/)
+    const named = parts.map((part, i) => {
+        const airline = byName.get(part.toLowerCase())
+        if (!airline || parts[i + 1]?.startsWith(' (')) return part
+        const codes = [airline.iata, airline.icao].filter(Boolean).join(', ')
+
+        return codes ? `${part} (${codes})` : part
+    })
+
+    return `Add ${named.join('')}`
+}
+
 // Sort commits into the release notes' sections, oldest first.
-// Each commit is { subject, body, files }.
-export function groupCommits(commits) {
+// Each commit is { subject, body, files }; with `airlines`, the catalog,
+// each airline added gets its codes (withCodes).
+export function groupCommits(commits, { airlines = [] } = {}) {
     const groups = Object.fromEntries(SECTIONS.map(([key]) => [key, []]))
     for (const { subject, body = '', files = [] } of commits) {
         const match = SUBJECT.exec(subject.trim())
@@ -60,7 +88,7 @@ export function groupCommits(commits) {
         // An airline's line drops its pull request: one that also brought a
         // feature or a fix is linked there already, so it would show twice
         else if (dataOnly && ['feat', 'fix', 'chore'].includes(type))
-            groups.airlines.push(entry.replace(PR_REF, ''))
+            groups.airlines.push(withCodes(entry.replace(PR_REF, ''), airlines))
         else if (type === 'feat') groups.features.push(entry)
         else if (type === 'fix' || type === 'perf') groups.fixes.push(entry)
     }
@@ -232,8 +260,16 @@ export function readCommits(from, to = 'HEAD') {
         })
 }
 
+// The catalog at `to`, for the codes of the airlines a release adds
+function readAirlines(to = 'HEAD') {
+    return JSON.parse(git(['show', `${to}:airlines.json`]))
+}
+
 export function releaseNotes({ from, to = 'HEAD', version }) {
-    return renderNotes(groupCommits(readCommits(from, to)), { from, version })
+    return renderNotes(
+        groupCommits(readCommits(from, to), { airlines: readAirlines(to) }),
+        { from, version },
+    )
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -254,7 +290,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
             console.error(`${UNRELEASED} exists already; edit it instead.`)
             process.exit(1)
         }
-        const groups = groupCommits(readCommits(from, values.to))
+        const groups = groupCommits(readCommits(from, values.to), {
+            airlines: readAirlines(values.to),
+        })
         const authors = authorsLines(githubUser())
         const frontmatter = authors.length
             ? `${['---', ...authors, '---'].join('\n')}\n\n`

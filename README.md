@@ -31,8 +31,6 @@ AI assistants can use the collection through the MCP server at `https://soarings
 The one roadmap for the collection and every integration around it, including those in other repositories (the website's API and the apps and plugins under [Ecosystem](#ecosystem)). What exists is under [Features](#features), [Website](#website) and [Ecosystem](#ecosystem); plans for the website itself are in the [website's README](https://github.com/soaring-symbols/website#roadmap).
 
 - [ ] Automatic patch releases, so a merged airline reaches npm, the CDNs, the website and the apps without a manual release
-- [ ] Tails on one shared fin shape, so they line up in a grid: each airline's livery placed on a common outline instead of the fin of the aircraft it was drawn from, with the outline as a template in the repository
-- [ ] React, Vue and Svelte packages (`@soaring-symbols/react`, `/vue`, `/svelte`), with one component per framework that renders an airline's mark by code, slug or name (`<AirlineLogo airline="VN" type="icon" />`), plus `<AllianceLogo>`, from jsDelivr, released with each release of `soaring-symbols` under its version: in beta until their props settle (`npm install @soaring-symbols/react@beta`), built in [`packages/`](packages)
 - [ ] Flutter package on pub.dev, with an `AirlineLogo` widget that finds an airline by slug or code and loads its mark from jsDelivr, pinned to a release line, rather than bundling marks that go stale (see Swift and Android under [Not planned](#not-planned))
 
 ### Not planned
@@ -64,6 +62,9 @@ bun add soaring-symbols
 | [jsDelivr CDN](https://www.jsdelivr.com/package/npm/soaring-symbols) <img src="https://cdn.simpleicons.org/jsdelivr/000/E84D3D" alt="jsDelivr" align=left width=24 height=24 /> | [jsDelivr](https://www.jsdelivr.com) |
 | [unpkg CDN](https://app.unpkg.com/soaring-symbols) <img src="https://cdn.simpleicons.org/unpkg/000/000000" alt="unpkg" align=left width=24 height=24 /> | [unpkg](https://unpkg.com) |
 | [MCP server](https://soaringsymbols.org/ecosystem#mcp) <img src="https://cdn.simpleicons.org/modelcontextprotocol/000/fff" alt="MCP" align=left width=24 height=24 /> | [anhthang] |
+| [React package](https://www.npmjs.com/package/@soaring-symbols/react) <img src="https://cdn.simpleicons.org/react/000/61DAFB" alt="React" align=left width=24 height=24 /> | [anhthang] |
+| [Vue package](https://www.npmjs.com/package/@soaring-symbols/vue) <img src="https://cdn.simpleicons.org/vuedotjs/000/4FC08D" alt="Vue" align=left width=24 height=24 /> | [anhthang] |
+| [Svelte package](https://www.npmjs.com/package/@soaring-symbols/svelte) <img src="https://cdn.simpleicons.org/svelte/000/FF3E00" alt="Svelte" align=left width=24 height=24 /> | [anhthang] |
 | [Raycast extension](https://www.raycast.com/anhthang/soaring-symbols) <img src="https://cdn.simpleicons.org/raycast/000/FF6363" alt="Raycast" align=left width=24 height=24 /> | [anhthang] |
 | [Figma plugin](https://www.figma.com/community/plugin/1701522206126108009) <img src="https://cdn.simpleicons.org/figma/000/F24E1E" alt="Figma" align=left width=24 height=24 /> | [anhthang] |
 | [Framer plugin](https://www.framer.com/marketplace/plugins/soaring-symbols/) <img src="https://cdn.simpleicons.org/framer/000/0055FF" alt="Framer" align=left width=24 height=24 /> | [anhthang] |

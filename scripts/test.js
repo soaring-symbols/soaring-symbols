@@ -47,6 +47,7 @@ import {
     finishNotes,
     frontmatterField,
     groupCommits,
+    withCodes,
     notesProblem,
     releaseTitle,
     renderNotes,
@@ -2394,6 +2395,44 @@ describe('release notes (release-notes.js)', () => {
             features: ['Add a no-strokes rule'],
             fixes: ['Keep black fills when optimizing'],
         })
+    })
+
+    it('gives each airline added its codes', () => {
+        const airlines = [
+            { name: 'Air Busan', iata: 'BX', icao: 'ABL' },
+            { name: 'Air Seoul', iata: 'RS', icao: 'ASV' },
+            {
+                name: 'Swiss International Air Lines',
+                aliases: [{ name: 'SWISS' }],
+                iata: 'LX',
+                icao: 'SWR',
+            },
+        ]
+        assert.deepEqual(
+            groupCommits(
+                [
+                    commit('feat: add Air Busan and Air Seoul', [
+                        'airlines.json',
+                    ]),
+                    commit('feat: add SWISS', ['airlines.json']),
+                    commit('feat: add Air Busan (BX, ABL)', ['airlines.json']),
+                    commit("feat: add Air Busan's stacked logo", [
+                        'airlines/air-busan/logo-stacked.svg',
+                    ]),
+                ],
+                { airlines },
+            ).airlines,
+            [
+                'Add Air Busan (BX, ABL) and Air Seoul (RS, ASV)',
+                'Add SWISS (LX, SWR)',
+                'Add Air Busan (BX, ABL)',
+                "Add Air Busan's stacked logo",
+            ],
+        )
+        assert.equal(
+            withCodes('Refine Air Busan', airlines),
+            'Refine Air Busan',
+        )
     })
 
     it('renders the non-empty sections and a compare link', () => {
