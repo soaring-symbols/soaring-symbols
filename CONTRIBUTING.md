@@ -47,6 +47,22 @@ airlines/
     └── logo-stacked.svg # Vertical lockup (optional, only beside logo.svg)
 ```
 
+#### Drawing a Tail
+
+`tail.svg` is the airline's livery on the tail fin, seen from the aircraft's left side: the leading edge on the left, sweeping up and back to the right.
+
+- **Draw from the real tail:** a photo of the aircraft's side or the airline's brand guidelines, linked in the pull request as for any SVG.
+- **Draw it on the shared fin** in [`templates/tail-fin.svg`](templates/tail-fin.svg), so tails line up in a grid whatever aircraft they came from. Its outline is the tail's outline, already filling the `viewBox`: paint it in the fin's color in the livery (often `branding.primary_color`) and put the livery on it. Tails drawn before the template keep their own fin until they are redrawn.
+- **Place the livery from the photo:** put the photo under the fin at about 40% opacity, scaled so its leading edge and top line up with the fin's, and place the marks over it. Most airlines keep their mark upright on the tail; turn it only where the livery does.
+- **Cut, don't clip:** whatever runs past the fin is cut off with a boolean intersection (Figma: Boolean → Intersect, then Flatten; Illustrator: Pathfinder → Intersect; Inkscape: Path → Intersection); outline strokes first. Don't leave a `<clipPath>` or `<mask>` in the file: the browser measures the artwork without the clip, so the geometry checks see it overflowing; a `-mono.svg` is one path; and design tools import clips differently. Shapes on the fin's color stay drawn over it ("Overlapping Colors" in [SVG Specifications](#2-svg-specifications)).
+- **Starting from the icon or logo,** `scripts/tail-from-icon.js` does the placing and cutting, curves kept: it puts the mark on the fin, paints the fin in `branding.primary_color` (or `--fin-color`) and writes `airlines/<slug>/tail.svg` (or `--out`). Place it with `--at x,y` (the center of the mark's `viewBox`, in the fin's 24×24 units; by default the fin's center of area), `--size` (the mark's larger side, in the same units) and `--rotate` (degrees, clockwise); `--color #ffffff` paints a mark in one color, such as white on a fin of its own color, and `--skip` leaves out some of its shapes, such as a ring around it. It needs `paper` (`npm i -D paper`), stops on a mark with a gradient, clip, mask, stroke or transparency, and prints the command it ran, for the pull request. Its result is a draft: compare it with the photo, then optimize and lint it as below.
+
+  ```bash
+  node scripts/tail-from-icon.js tarom --at 15,12 --size 9 --color '#ffffff'
+  ```
+
+- Then `npm run optimize` and `node scripts/lint-svg.js --fix`, as for any SVG.
+
 #### Other Tails
 
 Some airlines fly several tail designs at the same time across their fleet: JetBlue's tail patterns, Frontier Airlines' animals. Keep the one the airline shows most (its brand guidelines, its website, most of its fleet) in `tail.svg`, and each other one in `airlines/<slug>/tails/<tail slug>/`, with the same file names as `tail.svg`:
