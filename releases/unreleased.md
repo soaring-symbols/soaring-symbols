@@ -7,7 +7,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Airlines that fly several tail designs at once can now ship each of them, most airlines now say how they sell their flights (full-service, low-cost and others), new tails are drawn on one shared fin, AirAsia keeps its red logo on dark backgrounds, the collection reaches 100 countries with SriLankan Airlines and 100 flag carriers with Air Greenland, Value Alliance gets its icon and logo, and U-FLY Alliance its icon.
+Fifteen new airlines, with SriLankan Airlines bringing the collection to 100 countries and Air Greenland to 100 flag carriers; airlines can now ship several tail designs at once and say how they sell their flights, new tails are drawn on one shared fin, AirAsia keeps its red logo on dark backgrounds, Value Alliance gets its icon and logo, and U-FLY Alliance its icon.
 
 ### Features
 
@@ -38,3 +38,7 @@ Airlines that fly several tail designs at once can now ship each of them, most a
 - Add the U-FLY Alliance icon
 - Add the Value Alliance icon and logo, and list Cebu Pacific among its former members
 - Keep AirAsia's red logo on dark backgrounds, as its brand guidelines show it, and link them
+
+### Fixes
+
+- `lint-svg.js --fix` keeps a shape's `style=""` color when a `<style>` rule gives it another, as Inkscape saves files, instead of repainting it in the rule's color, and fixes such a file in one run
