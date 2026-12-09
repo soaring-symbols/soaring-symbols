@@ -20,6 +20,7 @@ Airlines that fly several tail designs at once can now ship each of them, new ta
 ### Airlines
 
 - Add Air Burkina (2J, VBW)
+- Add Air Macau (NX, AMU)
 - Add Air Tahiti Nui (TN, THT)
 - Add Boliviana de Aviación (OB, BOV)
 - Add Georgian Airways (A9, TGZ)
