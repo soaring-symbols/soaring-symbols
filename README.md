@@ -56,28 +56,24 @@ bun add soaring-symbols
 
 ## Ecosystem
 
+The [ecosystem page](https://soaringsymbols.org/ecosystem) explains how to use each of them, in the same three groups, with snippets and setup steps: the launchers besides Raycast that run its extension, the draw.io libraries opened in one click, the Home Assistant card's templates.
+
+### In your code
+
+Components, the JSON and image API, and CDNs.
+
 | Tool / Integration | Author |
 | :--- | :--- |
 | [npm package](https://www.npmjs.com/package/soaring-symbols) <img src="https://cdn.simpleicons.org/npm/000/CB3837" alt="npm" align=left width=24 height=24 /> | [anhthang] |
-| [jsDelivr CDN](https://www.jsdelivr.com/package/npm/soaring-symbols) <img src="https://cdn.simpleicons.org/jsdelivr/000/E84D3D" alt="jsDelivr" align=left width=24 height=24 /> | [jsDelivr](https://www.jsdelivr.com) |
-| [unpkg CDN](https://app.unpkg.com/soaring-symbols) <img src="https://cdn.simpleicons.org/unpkg/000/000000" alt="unpkg" align=left width=24 height=24 /> | [unpkg](https://unpkg.com) |
-| [MCP server](https://soaringsymbols.org/ecosystem#mcp) <img src="https://cdn.simpleicons.org/modelcontextprotocol/000/fff" alt="MCP" align=left width=24 height=24 /> | [anhthang] |
 | [React package](https://www.npmjs.com/package/@soaring-symbols/react) <img src="https://cdn.simpleicons.org/react/000/61DAFB" alt="React" align=left width=24 height=24 /> | [anhthang] |
 | [Vue package](https://www.npmjs.com/package/@soaring-symbols/vue) <img src="https://cdn.simpleicons.org/vuedotjs/000/4FC08D" alt="Vue" align=left width=24 height=24 /> | [anhthang] |
 | [Svelte package](https://www.npmjs.com/package/@soaring-symbols/svelte) <img src="https://cdn.simpleicons.org/svelte/000/FF3E00" alt="Svelte" align=left width=24 height=24 /> | [anhthang] |
-| [Raycast extension](https://www.raycast.com/anhthang/soaring-symbols) <img src="https://cdn.simpleicons.org/raycast/000/FF6363" alt="Raycast" align=left width=24 height=24 /> | [anhthang] |
-| [Figma plugin](https://www.figma.com/community/plugin/1701522206126108009) <img src="https://cdn.simpleicons.org/figma/000/F24E1E" alt="Figma" align=left width=24 height=24 /> | [anhthang] |
-| [Framer plugin](https://www.framer.com/marketplace/plugins/soaring-symbols/) <img src="https://cdn.simpleicons.org/framer/000/0055FF" alt="Framer" align=left width=24 height=24 /> | [anhthang] |
-| [Webflow app](https://github.com/soaring-symbols/webflow#add-it-to-your-workspace) <img src="https://cdn.simpleicons.org/webflow/000/146EF5" alt="Webflow" align=left width=24 height=24 /> | [anhthang] |
-| [Miro app](https://github.com/soaring-symbols/miro#install) <img src="https://cdn.simpleicons.org/miro/000/FFD02F" alt="Miro" align=left width=24 height=24 /> | [anhthang] |
-| [Penpot plugin](https://github.com/soaring-symbols/penpot#install) <img src="https://cdn.simpleicons.org/penpot/000/fff" alt="Penpot" align=left width=24 height=24 /> | [anhthang] |
-| [Sketch plugin](https://github.com/soaring-symbols/sketch#install) <img src="https://cdn.simpleicons.org/sketch/000/F7B500" alt="Sketch" align=left width=24 height=24 /> | [anhthang] |
-| [draw.io libraries](packages/drawio) <img src="https://cdn.simpleicons.org/diagramsdotnet/000/F08705" alt="draw.io" align=left width=24 height=24 /> | [anhthang] |
-| [Home Assistant](https://github.com/Springvar/home-assistant-flightradar24-card) <img src="https://cdn.simpleicons.org/homeassistant/000/18BCF2" alt="Home Assistant" align=left width=24 height=24 /> | [Springvar](https://github.com/Springvar) |
+| [JSON API](https://soaringsymbols.org/ecosystem#json-api) <img src="https://cdn.simpleicons.org/json/000/000000" alt="JSON" align=left width=24 height=24 /> | [anhthang] |
+| [Image API](https://soaringsymbols.org/ecosystem#image-api) <img src="https://cdn.simpleicons.org/svg/000/FFB13B" alt="SVG" align=left width=24 height=24 /> | [anhthang] |
+| [jsDelivr CDN](https://www.jsdelivr.com/package/npm/soaring-symbols) <img src="https://cdn.simpleicons.org/jsdelivr/000/E84D3D" alt="jsDelivr" align=left width=24 height=24 /> | [jsDelivr](https://www.jsdelivr.com) |
+| [unpkg CDN](https://app.unpkg.com/soaring-symbols) <img src="https://cdn.simpleicons.org/unpkg/000/000000" alt="unpkg" align=left width=24 height=24 /> | [unpkg](https://unpkg.com) |
 
-The [ecosystem page](https://soaringsymbols.org/ecosystem) explains how to use each one, with snippets and setup steps: the launchers besides Raycast that run its extension, the draw.io libraries opened in one click, the Home Assistant card's templates.
-
-### CDN
+#### CDN
 
 Link any mark from the npm package through jsDelivr or unpkg, with nothing to install. `<slug>` is the airline's name in lowercase with hyphens (e.g. `vietnam-airlines`; every airline's page on [soaringsymbols.org](https://soaringsymbols.org) shows it); swap `logo` for `icon` or `tail` for the other marks, or `logo-stacked` for the vertical lockup of an airline that has one.
 
@@ -96,6 +92,30 @@ https://cdn.jsdelivr.net/npm/soaring-symbols/dist/alliances/skyteam/icon.svg
 > Until 0.6, airline marks were in `dist/assets/`: links to an earlier release keep that path, and [Changes in 0.6](UPGRADING.md#changes-in-06) says what to update.
 
 Both serve any release: add a release line (`soaring-symbols@0.6`) for fixes without breaking changes, or an exact release (`soaring-symbols@0.4.0`) to freeze the files. jsDelivr caches a release line for up to 12 hours, so each release purges the files it changed there; unpkg redirects a release line to the exact release and caches that redirect only a few minutes.
+
+### In your designs
+
+Plugins for design, whiteboard and diagram tools.
+
+| Tool / Integration | Author |
+| :--- | :--- |
+| [draw.io libraries](packages/drawio) <img src="https://cdn.simpleicons.org/diagramsdotnet/000/F08705" alt="draw.io" align=left width=24 height=24 /> | [anhthang] |
+| [Figma plugin](https://www.figma.com/community/plugin/1701522206126108009) <img src="https://cdn.simpleicons.org/figma/000/F24E1E" alt="Figma" align=left width=24 height=24 /> | [anhthang] |
+| [Framer plugin](https://www.framer.com/marketplace/plugins/soaring-symbols/) <img src="https://cdn.simpleicons.org/framer/000/0055FF" alt="Framer" align=left width=24 height=24 /> | [anhthang] |
+| [Miro app](https://github.com/soaring-symbols/miro#install) <img src="https://cdn.simpleicons.org/miro/000/FFD02F" alt="Miro" align=left width=24 height=24 /> | [anhthang] |
+| [Penpot plugin](https://github.com/soaring-symbols/penpot#install) <img src="https://cdn.simpleicons.org/penpot/000/fff" alt="Penpot" align=left width=24 height=24 /> | [anhthang] |
+| [Sketch plugin](https://github.com/soaring-symbols/sketch#install) <img src="https://cdn.simpleicons.org/sketch/000/F7B500" alt="Sketch" align=left width=24 height=24 /> | [anhthang] |
+| [Webflow app](https://github.com/soaring-symbols/webflow#add-it-to-your-workspace) <img src="https://cdn.simpleicons.org/webflow/000/146EF5" alt="Webflow" align=left width=24 height=24 /> | [anhthang] |
+
+### In your assistants
+
+The MCP server, Raycast and more.
+
+| Tool / Integration | Author |
+| :--- | :--- |
+| [MCP server](https://soaringsymbols.org/ecosystem#mcp) <img src="https://cdn.simpleicons.org/modelcontextprotocol/000/fff" alt="MCP" align=left width=24 height=24 /> | [anhthang] |
+| [Raycast extension](https://www.raycast.com/anhthang/soaring-symbols) <img src="https://cdn.simpleicons.org/raycast/000/FF6363" alt="Raycast" align=left width=24 height=24 /> | [anhthang] |
+| [Home Assistant](https://github.com/Springvar/home-assistant-flightradar24-card) <img src="https://cdn.simpleicons.org/homeassistant/000/18BCF2" alt="Home Assistant" align=left width=24 height=24 /> | [Springvar](https://github.com/Springvar) |
 
 ## Usage
 
