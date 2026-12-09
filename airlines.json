@@ -256,7 +256,6 @@
         "callsign": "BOTSWANA",
         "country": "BW",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://www.airbotswana.co.bw",
         "hubs": [
             "GBE"
@@ -280,7 +279,6 @@
         ],
         "country": "BF",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://air-burkina.com",
         "hubs": [
             "OUA"
@@ -518,7 +516,6 @@
         ],
         "country": "MG",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://www.airmadagascar.com",
         "alliance": "Vanilla Alliance",
         "hubs": [
@@ -588,7 +585,6 @@
         ],
         "country": "MZ",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://www.lam.co.mz",
         "hubs": [
             "MPM"
@@ -679,7 +675,6 @@
         ],
         "country": "RS",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://www.airserbia.com",
         "hubs": [
             "BEG"
@@ -1004,7 +999,6 @@
         "callsign": "AYLINE",
         "country": "GG",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://www.aurigny.com",
         "hubs": [
             "GCI"
@@ -1177,7 +1171,6 @@
         "callsign": "BAHAMAS",
         "country": "BS",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://www.bahamasair.com",
         "hubs": [
             "NAS"
@@ -1387,7 +1380,6 @@
         "callsign": "FLYING BULGARIA",
         "country": "BG",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://air.bg",
         "hubs": [
             "SOF"
@@ -1514,7 +1506,6 @@
         "callsign": "CEIBA LINE",
         "country": "GQ",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://ceibaintercontinentalairlines.com",
         "hubs": [
             "SSG"
@@ -2054,7 +2045,6 @@
         ],
         "country": "GE",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://georgian-airways.com",
         "hubs": [
             "TBS"
@@ -2216,7 +2206,6 @@
         "callsign": "ICEAIR",
         "country": "IS",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://www.icelandair.com",
         "hubs": [
             "KEF",
@@ -3041,7 +3030,6 @@
         "callsign": "LUXAIR",
         "country": "LU",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://www.luxair.lu",
         "hubs": [
             "LUX"
@@ -3799,7 +3787,6 @@
         "callsign": "SOLOMON",
         "country": "SB",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://www.flysolomons.com",
         "hubs": [
             "HIR"
@@ -3991,7 +3978,6 @@
         "callsign": "SURINAM",
         "country": "SR",
         "flag_carrier": true,
-        "business_model": "full-service",
         "website": "https://www.flyslm.com",
         "hubs": [
             "PBM"

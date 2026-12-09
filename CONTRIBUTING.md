@@ -285,7 +285,7 @@ Set `cargo: true` on an airline that flies only freight (Cargolux) and on a pass
 
 - **Each entry is classified on its own:** a subsidiary doesn't take its `parent`'s model (Scoot is `low-cost`, Singapore Airlines `full-service`).
 - **An airline doing several things** takes the one most of its flying is. One that has a schedule and sells seats on its own website is `leisure`, even if it also flies charters; a low-cost airline flying to holiday destinations stays `low-cost`.
-- **New airlines:** when an entry has none, `npm run sync:data` suggests the model the opening sentence of its Wikipedia page names ("an Indian low-cost airline"), or `full-service` for a flag carrier that names none. Check it against the table above; a model set by hand is never changed.
+- **New airlines:** when an entry has none, `npm run sync:data` suggests the model the opening sentence of its Wikipedia page names ("an Indian low-cost airline"), and nothing when it names none: being a flag carrier doesn't make an airline `full-service`. Check it against the table above; a model set by hand is never changed.
 - **Sources:** prefer how the airline describes itself (its website, investor reports), then the opening of its Wikipedia page, and link them in the pull request. When they don't agree or say nothing, leave the field out rather than guess.
 
 ### Aliases

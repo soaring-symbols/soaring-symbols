@@ -79,13 +79,6 @@ const IGNORE = {
         ],
     },
     'American Airlines': { former: ['a union of more than 80 airlines'] },
-    // Flag carriers whose business model is left out until a source says it
-    'Atlantic Airways': { business_model: 'full-service' },
-    'Avianca Costa Rica': { business_model: 'full-service' },
-    'Avianca El Salvador': { business_model: 'full-service' },
-    BermudAir: { business_model: 'full-service' },
-    'Binter Canarias': { business_model: 'full-service' },
-    'Cyprus Airways': { business_model: 'full-service' },
     // Founded as Gulf Aviation in 1950 (in former); 1974 is the rename
     'Gulf Air': { founded: 1974 },
     // LNE's callsign is AEROLANE (FAA JO 7340.2, from ICAO Doc 8585); LAN

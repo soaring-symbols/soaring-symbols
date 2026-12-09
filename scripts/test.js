@@ -2331,13 +2331,13 @@ Text.`),
             ['is a Russian leisure airline.', 'leisure'],
             ['is a British scheduled and charter airline.', 'leisure'],
             ['is a Dutch charter airline.', 'charter'],
-            ['is the flag carrier of Vietnam.', 'full-service'],
+            // A flag carrier names no model
+            ['is the flag carrier of Vietnam.', undefined],
             // Later sentences don't count: it names no model
             ['is an airline. It owns a low-cost subsidiary.', undefined],
         ]) {
             assert.equal(businessModelOf(lead(sentence)), model, sentence)
         }
-        // A model named beats the flag carrier
         assert.equal(
             businessModelOf(lead('is the low-cost flag carrier of X.')),
             'low-cost',

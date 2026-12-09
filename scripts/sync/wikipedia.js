@@ -278,9 +278,8 @@ export function openingSentence(wikitext = '') {
 }
 
 // The business model a page's opening sentence names, e.g. 'low-cost' for
-// "is an Indian low-cost airline", if it names one. A flag carrier or
-// national airline that names none is taken as full-service, as nearly every
-// one in the catalog is (Aer Lingus and airBaltic are hybrid)
+// "is an Indian low-cost airline", if it names one. Being a flag carrier
+// says nothing about the model, so one that names none gets none
 export function businessModelOf(wikitext) {
     const sentence = openingSentence(wikitext).toLowerCase()
     const models = [
@@ -290,7 +289,6 @@ export function businessModelOf(wikitext) {
         ['full-service', /full[- ]service/],
         ['leisure', /\bleisure (?:airline|carrier)|scheduled and charter/],
         ['charter', /\bcharter (?:airline|carrier)/],
-        ['full-service', /flag carrier|national (?:airline|carrier)/],
     ]
 
     return models.find(([, pattern]) => pattern.test(sentence))?.[0]
