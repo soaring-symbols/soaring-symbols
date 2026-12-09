@@ -285,6 +285,7 @@ Set `cargo: true` on an airline that flies only freight (Cargolux) and on a pass
 
 - **Each entry is classified on its own:** a subsidiary doesn't take its `parent`'s model (Scoot is `low-cost`, Singapore Airlines `full-service`).
 - **An airline doing several things** takes the one most of its flying is. One that has a schedule and sells seats on its own website is `leisure`, even if it also flies charters; a low-cost airline flying to holiday destinations stays `low-cost`.
+- **New airlines:** when an entry has none, `npm run sync:data` suggests the model the opening sentence of its Wikipedia page names ("an Indian low-cost airline"), or `full-service` for a flag carrier that names none. Check it against the table above; a model set by hand is never changed.
 - **Sources:** prefer how the airline describes itself (its website, investor reports), then the opening of its Wikipedia page, and link them in the pull request. When they don't agree or say nothing, leave the field out rather than guess.
 
 ### Aliases
@@ -393,7 +394,7 @@ Nothing breaks, so it ships as a patch release: the build adds each old name's s
 | Shut down | `defunct` and `ceased`, keeping the entry and its SVGs. |
 | Should not be in the collection at all | Open a pull request removing it; it waits for the next minor release ([Removing an airline](#removing-an-airline)). |
 | A code or callsign | Edit the entry and add the old one to `former`; `npm run sync:data` suggests code changes from Wikipedia. |
-| A website, hub, alliance, color or business model | Edit the entry; `npm run sync:data` suggests hub and alliance changes from Wikipedia. |
+| A website, hub, alliance, color or business model | Edit the entry; `npm run sync:data` suggests hub and alliance changes from Wikipedia, and a business model for an airline without one. |
 | Flies under its parent's codes, keeps its brand | Take the parent's codes, set `parent`, and add its own old codes to `former` (Hawaiian Airlines). |
 | Becomes another airline's subsidiary | Set `parent`, and `marks` if it now flies the parent's logo ([Subsidiaries](#subsidiaries-and-shared-logos)). |
 | A name an unrelated airline used (Pan Am) | Not decided yet, since two airlines can't share a slug: ask in an issue or discussion first. |

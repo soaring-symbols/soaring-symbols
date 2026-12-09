@@ -79,6 +79,7 @@ import {
 } from './lint/rule-structure.js'
 import {
     allianceOf,
+    businessModelOf,
     carriedOn,
     extractInfobox,
     firstYear,
@@ -87,6 +88,7 @@ import {
     linkTargets,
     listItems,
     namedDates,
+    openingSentence,
 } from './sync/wikipedia.js'
 
 const require = createRequire(import.meta.url)
@@ -2307,6 +2309,40 @@ describe('wikipedia infobox parsing (sync-data)', () => {
             [{ name: 'Tata Airlines', since: 1932 }],
         )
         assert.deepEqual(formerNames({}, 'Example Air'), [])
+    })
+
+    it('reads the opening sentence of a page', () => {
+        assert.equal(openingSentence(page), 'Intro Example Air is an airline.')
+        assert.equal(
+            openingSentence(`[[File:A320.jpg|thumb|A [[low-cost carrier|low-cost]] jet]]
+'''Viva''' (Aeroenlaces Nacionales, S.A. de C.V.) is a [[Mexico|Mexican]] low-cost airline. It flies to [[Cancún]].
+== History ==
+Text.`),
+            'Viva (Aeroenlaces Nacionales, S.A. de C.V.) is a Mexican low-cost airline.',
+        )
+    })
+
+    it('reads the business model the opening sentence names', () => {
+        const lead = (sentence) => `{{Infobox airline}}\n'''X''' ${sentence}`
+        for (const [sentence, model] of [
+            ['is an American ultra-low-cost airline.', 'ultra-low-cost'],
+            ['is an Indian low-cost airline.', 'low-cost'],
+            ['is a Taiwanese full service carrier.', 'full-service'],
+            ['is a Russian leisure airline.', 'leisure'],
+            ['is a British scheduled and charter airline.', 'leisure'],
+            ['is a Dutch charter airline.', 'charter'],
+            ['is the flag carrier of Vietnam.', 'full-service'],
+            // Later sentences don't count: it names no model
+            ['is an airline. It owns a low-cost subsidiary.', undefined],
+        ]) {
+            assert.equal(businessModelOf(lead(sentence)), model, sentence)
+        }
+        // A model named beats the flag carrier
+        assert.equal(
+            businessModelOf(lead('is the low-cost flag carrier of X.')),
+            'low-cost',
+        )
+        assert.equal(businessModelOf(''), undefined)
     })
 
     it('returns nothing for a page without an airline infobox', () => {
