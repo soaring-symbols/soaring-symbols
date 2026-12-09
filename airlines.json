@@ -4163,6 +4163,39 @@
         }
     },
     {
+        "name": "Vanilla Air",
+        "slug": "vanilla-air",
+        "iata": "JW",
+        "icao": "VNL",
+        "callsign": "VANILLA",
+        "former": [
+            {
+                "name": "AirAsia Japan",
+                "until": 2013
+            }
+        ],
+        "country": "JP",
+        "website": "https://www.vanilla-air.com",
+        "alliance_history": [
+            {
+                "alliance": "Value Alliance",
+                "since": 2016,
+                "until": 2019
+            }
+        ],
+        "parent": "all-nippon-airways",
+        "hubs": [
+            "NRT"
+        ],
+        "founded": 2011,
+        "defunct": true,
+        "ceased": 2019,
+        "successor": "peach-aviation",
+        "branding": {
+            "primary_color": "#0092d2"
+        }
+    },
+    {
         "name": "VietJet Air",
         "slug": "vietjet-air",
         "iata": "VJ",

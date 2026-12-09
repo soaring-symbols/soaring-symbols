@@ -26,4 +26,5 @@ Airlines that fly several tail designs at once can now ship each of them, new ta
 - Add Georgian Airways (A9, TGZ)
 - Add Jeju Air (7C, JJA)
 - Add SriLankan Airlines (UL, ALK): Sri Lanka is the collection's 100th country
+- Add Vanilla Air (JW, VNL)
 - Keep AirAsia's red logo on dark backgrounds, as its brand guidelines show it, and link them
