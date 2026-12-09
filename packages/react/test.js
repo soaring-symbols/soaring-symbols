@@ -249,8 +249,8 @@ describe('AllianceLogo (React)', () => {
 
     it('renders the fallback for an alliance without the file', () => {
         assert.equal(
-            renderAlliance({ alliance: 'U-FLY Alliance', fallback: 'U' }),
-            'U',
+            renderAlliance({ alliance: 'Vanilla Alliance', fallback: 'V' }),
+            'V',
         )
         assert.equal(renderAlliance({ alliance: 'Nowhere' }), '')
     })

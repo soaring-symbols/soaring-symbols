@@ -267,10 +267,10 @@ describe('AllianceLogo (Vue)', () => {
         assert.equal(
             await renderWith(
                 AllianceLogo,
-                { alliance: 'U-FLY Alliance' },
-                { fallback: () => 'U' },
+                { alliance: 'Vanilla Alliance' },
+                { fallback: () => 'V' },
             ),
-            '<!--[-->U<!--]-->',
+            '<!--[-->V<!--]-->',
         )
     })
 })

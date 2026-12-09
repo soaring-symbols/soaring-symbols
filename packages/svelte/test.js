@@ -294,14 +294,14 @@ describe('AllianceLogo (Svelte)', () => {
 
     it('renders the fallback for an alliance without the file', () => {
         const fallback = createRawSnippet(() => ({
-            render: () => '<span>U</span>',
+            render: () => '<span>V</span>',
         }))
         assert.equal(
             renderWith(AllianceLogo, {
-                alliance: 'U-FLY Alliance',
+                alliance: 'Vanilla Alliance',
                 fallback,
             }).trim(),
-            '<span>U</span>',
+            '<span>V</span>',
         )
         assert.equal(
             renderWith(AllianceLogo, { alliance: 'Nowhere' }).trim(),
