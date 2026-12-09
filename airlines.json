@@ -2162,6 +2162,32 @@
         }
     },
     {
+        "name": "Jeju Air",
+        "slug": "jeju-air",
+        "iata": "7C",
+        "icao": "JJA",
+        "callsign": "JEJU AIR",
+        "country": "KR",
+        "website": "https://www.jejuair.net",
+        "alliance_history": [
+            {
+                "alliance": "Value Alliance",
+                "since": 2016,
+                "until": 2023
+            }
+        ],
+        "hubs": [
+            "GMP",
+            "ICN",
+            "CJU"
+        ],
+        "founded": 2005,
+        "branding": {
+            "primary_color": "#ff5000",
+            "guidelines": "https://www.jejuair.net/en/about/corp/page.do"
+        }
+    },
+    {
         "name": "Jet2.com",
         "slug": "jet2com",
         "iata": "LS",
