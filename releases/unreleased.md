@@ -7,7 +7,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Airlines that fly several tail designs at once can now ship each of them, most airlines now say how they sell their flights (full-service, low-cost and others), new tails are drawn on one shared fin, AirAsia keeps its red logo on dark backgrounds, the collection reaches 100 countries with SriLankan Airlines, Value Alliance gets its icon and logo, and U-FLY Alliance its icon.
+Airlines that fly several tail designs at once can now ship each of them, most airlines now say how they sell their flights (full-service, low-cost and others), new tails are drawn on one shared fin, AirAsia keeps its red logo on dark backgrounds, the collection reaches 100 countries with SriLankan Airlines and 100 flag carriers with Air Greenland, Value Alliance gets its icon and logo, and U-FLY Alliance its icon.
 
 ### Features
 
@@ -21,12 +21,19 @@ Airlines that fly several tail designs at once can now ship each of them, most a
 ### Airlines
 
 - Add Air Burkina (2J, VBW)
+- Add Air Greenland (GL, GRL): the collection's 100th flag carrier
 - Add Air Macau (NX, AMU)
 - Add Air Tahiti Nui (TN, THT)
+- Add Aurigny Air Services (GR, AUR)
 - Add Boliviana de Aviación (OB, BOV)
+- Add CEIBA Intercontinental (C2, CEL)
 - Add Georgian Airways (A9, TGZ)
 - Add Jeju Air (7C, JJA)
+- Add Silver Airways (3M, SIL)
+- Add Somon Air (SZ, SMR)
 - Add SriLankan Airlines (UL, ALK): Sri Lanka is the collection's 100th country
+- Add Tunisair (TU, TAR)
+- Add Turkmenistan Airlines (T5, TUA)
 - Add Vanilla Air (JW, VNL)
 - Add the U-FLY Alliance icon
 - Add the Value Alliance icon and logo, and list Cebu Pacific among its former members

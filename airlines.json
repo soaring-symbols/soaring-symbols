@@ -413,6 +413,31 @@
         }
     },
     {
+        "name": "Air Greenland",
+        "slug": "air-greenland",
+        "iata": "GL",
+        "icao": "GRL",
+        "callsign": "GREENLAND",
+        "former": [
+            {
+                "name": "Greenlandair",
+                "until": 2002
+            }
+        ],
+        "country": "GL",
+        "flag_carrier": true,
+        "business_model": "full-service",
+        "website": "https://www.airgreenland.com",
+        "hubs": [
+            "GOH"
+        ],
+        "founded": 1960,
+        "branding": {
+            "primary_color": "#c4122f",
+            "guidelines": "https://www.airgreenland.com/about-us/logo"
+        }
+    },
+    {
         "name": "Air India",
         "slug": "air-india",
         "iata": "AI",
