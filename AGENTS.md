@@ -53,7 +53,15 @@ Node ≥ 20.12 is required (`index.js` uses JSON import attributes, the release 
 
 1. Put the SVGs in `airlines/<slug>/` following `CONTRIBUTING.md`: optimized with `npm run optimize` (never SVGO's defaults, which drop `role="img"`), `role="img"`, `xmlns`, `<title>Airline Name</title>` as the first child, `viewBox="0 0 64 64"` for logos and `0 0 24 24` for icons and tails, six-digit lowercase hex colors only, no `transform`, no scripts.
 2. Add the base entry to `airlines.json` (`name`, `slug`, `iata`, `icao`, `country`, `website`, `branding.primary_color`, plus optional fields from `CONTRIBUTING.md`). A hub not yet in `airports.json` needs its coordinates there (Wikidata P625), or `generate` stops.
-3. Run `node scripts/lint-svg.js --fix`, then `npm run generate`, and commit the SVGs together with `airlines.json` and whatever `generate` rewrote (`airports.json`, `alliances.json`).
+3. Run `node scripts/lint-svg.js --fix`, then `npm run generate`, and commit the SVGs together with `airlines.json` and whatever `generate` rewrote (`airports.json`, `alliances.json`). The commit message body lists, under `Sources:`, each source of its data other than the airline itself (Wikipedia, Wikidata, a regulator, a news article), as a link where there is one, before any `Co-Authored-By` trailer; data from the airline's own website, guidelines or press releases needs no line, and a commit with no other source has no `Sources:`. For example:
+
+   ```text
+   feat: add Example Air
+
+   Sources:
+   - https://en.wikipedia.org/wiki/Example_Air
+   ```
+
 4. Run `npm test`, `npm run lint` and `npm run format:check`, then check `git status` is clean: CI fails a pull request whose tooling output is not committed.
 
 For a new logo under the same name, the new SVGs replace the files in `airlines/<slug>/` and the old ones, if kept, move to `airlines/<slug>/history/<year introduced>/` ("Older Marks (Logo History)" in `CONTRIBUTING.md`); set `branding.since` to the year the new marks came in (required once the airline has history) and change `branding.primary_color` only if it changed.
