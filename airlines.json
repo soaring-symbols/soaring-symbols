@@ -1387,6 +1387,13 @@
         "callsign": "CEBU",
         "country": "PH",
         "website": "https://www.cebupacificair.com",
+        "alliance_history": [
+            {
+                "alliance": "Value Alliance",
+                "since": 2016,
+                "until": 2023
+            }
+        ],
         "founded": 1988,
         "branding": {
             "primary_color": "#0096d6"

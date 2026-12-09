@@ -49,6 +49,7 @@
         "defunct": true,
         "ceased": 2023,
         "branding": {
+            "primary_color": "#8b8a8b",
             "tagline": "Asia Pacific's Best Value Airlines"
         }
     },

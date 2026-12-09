@@ -7,7 +7,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Airlines that fly several tail designs at once can now ship each of them, new tails are drawn on one shared fin, AirAsia keeps its red logo on dark backgrounds, and the collection reaches 100 countries with SriLankan Airlines.
+Airlines that fly several tail designs at once can now ship each of them, new tails are drawn on one shared fin, AirAsia keeps its red logo on dark backgrounds, the collection reaches 100 countries with SriLankan Airlines, and Value Alliance gets its icon and logo.
 
 ### Features
 
@@ -27,4 +27,5 @@ Airlines that fly several tail designs at once can now ship each of them, new ta
 - Add Jeju Air (7C, JJA)
 - Add SriLankan Airlines (UL, ALK): Sri Lanka is the collection's 100th country
 - Add Vanilla Air (JW, VNL)
+- Add the Value Alliance icon and logo, the first marks of a disbanded alliance, and list Cebu Pacific among its former members
 - Keep AirAsia's red logo on dark backgrounds, as its brand guidelines show it, and link them
