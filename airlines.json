@@ -967,6 +967,29 @@
         }
     },
     {
+        "name": "Aurigny Air Services",
+        "slug": "aurigny-air-services",
+        "aliases": [
+            {
+                "name": "Aurigny"
+            }
+        ],
+        "iata": "GR",
+        "icao": "AUR",
+        "callsign": "AYLINE",
+        "country": "GG",
+        "flag_carrier": true,
+        "business_model": "full-service",
+        "website": "https://www.aurigny.com",
+        "hubs": [
+            "GCI"
+        ],
+        "founded": 1968,
+        "branding": {
+            "primary_color": "#0c3b62"
+        }
+    },
+    {
         "name": "Austrian Airlines",
         "slug": "austrian-airlines",
         "iata": "OS",
