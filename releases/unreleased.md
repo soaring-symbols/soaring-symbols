@@ -16,6 +16,7 @@ Airlines that fly several tail designs at once can now ship each of them, new ta
 - The React, Vue and Svelte `AirlineLogo` take a `tail` prop with `type="tail"`, to show one of the other tails in place of the usual one (#119)
 - The draw.io tail libraries list each airline's other tails after its own, titled with the tail's name and found by it in draw.io's search (#119)
 - New tails are drawn by hand on one shared fin, `templates/tail-fin.svg`, from the livery the airline flies: "Drawing a Tail" in `CONTRIBUTING.md` explains how, and an airline without a source gets no tail. The seven existing tails keep their own fins (#119)
+- Business models: a new optional `business_model` field says how an airline sells its flights, one of `full-service`, `hybrid`, `low-cost`, `ultra-low-cost`, `leisure` and `charter`, typed `BusinessModel`. Airlines get it gradually, and a cargo airline never has one; "Business models" in `CONTRIBUTING.md` says how to pick
 
 ### Airlines
 

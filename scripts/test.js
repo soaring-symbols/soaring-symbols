@@ -1300,6 +1300,24 @@ describe('renames and mergers (successor)', () => {
         }
     })
 
+    it('takes a business model only for a passenger airline', () => {
+        const airline = (fields) => entry('Scoot', fields)
+        assert.deepEqual(
+            validateAirlines([airline({ business_model: 'low-cost' })]),
+            [],
+        )
+        for (const fields of [
+            { business_model: 'lcc' },
+            { business_model: 'low-cost', cargo: true },
+        ]) {
+            assert.notDeepEqual(
+                validateAirlines([airline(fields)]),
+                [],
+                JSON.stringify(fields),
+            )
+        }
+    })
+
     it('takes cargo only as true', () => {
         const cargolux = (cargo) => entry('Cargolux', { cargo })
         assert.deepEqual(validateAirlines([cargolux(true)]), [])
@@ -2127,7 +2145,7 @@ describe('package exports', () => {
         }
     })
 
-    it('types the alliance names and asset types the schema allows', () => {
+    it('types the alliance names, business models and asset types the schema allows', () => {
         const types = readFileSync(
             new URL('../index.d.ts', import.meta.url),
             'utf8',
@@ -2146,6 +2164,7 @@ describe('package exports', () => {
         }
 
         assert.deepEqual(union('AllianceName'), $defs.alliance.enum)
+        assert.deepEqual(union('BusinessModel'), $defs.businessModel.enum)
         assert.deepEqual(
             union('AssetType'),
             Object.keys($defs.assets.properties),

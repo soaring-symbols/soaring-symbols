@@ -214,6 +214,7 @@ IATA and ICAO codes must be unique among active airlines, with three exceptions:
 | `flag_carrier` | No | `true` or `false`; `true` makes it the flag carrier of its `country`. |
 | `flag_carrier_countries` | No | Joint flag carriers only: all its countries' codes, its own `country` included, e.g. `["DK", "NO", "SE"]` for Scandinavian Airlines. Needs `flag_carrier: true`. |
 | `cargo` | No | `true` for an airline that flies only freight, or a passenger airline's cargo brand ([Cargo airlines](#cargo-airlines)). |
+| `business_model` | No | How it sells its flights: `full-service`, `hybrid`, `low-cost`, `ultra-low-cost`, `leisure` or `charter` ([Business models](#business-models)). None for a `cargo` airline. |
 | `alliance` | No | One of the schema's alliances, e.g. "oneworld", "SkyTeam", "Star Alliance", when the airline is a member itself; an affiliate flying under its parent's membership has none. |
 | `alliance_history` | No | Former alliances, oldest first, each with the year it left (`until`) and, when known, joined (`since`), e.g. `[{ "alliance": "Star Alliance", "since": 1997, "until": 2024 }]`. |
 | `parent` | No | Slug of the airline group it is a subsidiary of, e.g. "airasia". |
@@ -268,6 +269,23 @@ Set `cargo: true` on an airline that flies only freight (Cargolux) and on a pass
 
 - **A cargo brand needs a logo of its own:** add one only when the airline shows a cargo logo; freighters in the parent's livery need no entry. It usually takes its parent's icon and tail through `marks_types` (see [Subsidiaries and shared logos](#subsidiaries-and-shared-logos)).
 - **Brands without codes of their own** (DHL, Amazon Air), whose aircraft other airlines fly under their own codes, have no entry yet.
+
+### Business models
+
+`business_model` says how an airline sells its flights now, or did when it ceased. Pick one:
+
+| Value | When | Examples |
+| :--- | :--- | :--- |
+| `full-service` | Checked bag and meal in the basic fare, premium cabins, a network built for connections | Vietnam Airlines, Singapore Airlines, Lufthansa, Emirates |
+| `hybrid` | Fares sold in bundles like a low-cost airline, but with a premium cabin, connections, interline or an alliance | JetBlue, airBaltic, Aer Lingus |
+| `low-cost` | Unbundled fares, one cabin, one aircraft family, mostly point to point | easyJet, AirAsia, VietJet Air, IndiGo, Jetstar, Scoot |
+| `ultra-low-cost` | A fee for almost everything but the seat, even a large carry-on | Ryanair, Wizz Air, Spirit Airlines, Frontier Airlines, Allegiant Air |
+| `leisure` | Scheduled flights to holiday destinations, seats sold one by one as well as in package holidays | Condor, Jet2.com, Air Transat, TUI Airways |
+| `charter` | Mostly whole aircraft hired by tour operators, companies, teams or governments; travellers don't book seats with the airline | None in the catalog yet |
+
+- **Each entry is classified on its own:** a subsidiary doesn't take its `parent`'s model (Scoot is `low-cost`, Singapore Airlines `full-service`).
+- **An airline doing several things** takes the one most of its flying is. One that has a schedule and sells seats on its own website is `leisure`, even if it also flies charters; a low-cost airline flying to holiday destinations stays `low-cost`.
+- **Sources:** prefer how the airline describes itself (its website, investor reports), then the opening of its Wikipedia page, and link them in the pull request. When they don't agree or say nothing, leave the field out rather than guess.
 
 ### Aliases
 
@@ -375,7 +393,7 @@ Nothing breaks, so it ships as a patch release: the build adds each old name's s
 | Shut down | `defunct` and `ceased`, keeping the entry and its SVGs. |
 | Should not be in the collection at all | Open a pull request removing it; it waits for the next minor release ([Removing an airline](#removing-an-airline)). |
 | A code or callsign | Edit the entry and add the old one to `former`; `npm run sync:data` suggests code changes from Wikipedia. |
-| A website, hub, alliance or color | Edit the entry; `npm run sync:data` suggests hub and alliance changes from Wikipedia. |
+| A website, hub, alliance, color or business model | Edit the entry; `npm run sync:data` suggests hub and alliance changes from Wikipedia. |
 | Flies under its parent's codes, keeps its brand | Take the parent's codes, set `parent`, and add its own old codes to `former` (Hawaiian Airlines). |
 | Becomes another airline's subsidiary | Set `parent`, and `marks` if it now flies the parent's logo ([Subsidiaries](#subsidiaries-and-shared-logos)). |
 | A name an unrelated airline used (Pan Am) | Not decided yet, since two airlines can't share a slug: ask in an issue or discussion first. |

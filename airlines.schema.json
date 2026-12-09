@@ -31,6 +31,17 @@
                 "Vanilla Alliance"
             ]
         },
+        "businessModel": {
+            "description": "How an airline sells its flights; \"Business models\" in CONTRIBUTING.md defines each one.",
+            "enum": [
+                "full-service",
+                "hybrid",
+                "low-cost",
+                "ultra-low-cost",
+                "leisure",
+                "charter"
+            ]
+        },
         "allianceMembership": {
             "description": "An alliance the airline was a member of: the year it joined, when known, and the year it left.",
             "type": "object",
@@ -169,6 +180,7 @@
                 "branding"
             ],
             "dependentSchemas": {
+                "cargo": { "not": { "required": ["business_model"] } },
                 "ceased": {
                     "required": ["defunct"],
                     "properties": { "defunct": { "const": true } }
@@ -226,6 +238,10 @@
                 "cargo": {
                     "description": "The airline flies only freight, or the entry is the cargo brand of a passenger airline, e.g. FedEx Express or Qatar Airways Cargo. A passenger airline that also carries cargo has none.",
                     "const": true
+                },
+                "business_model": {
+                    "$ref": "#/$defs/businessModel",
+                    "description": "The airline's business model now, or when it ceased. Each entry has its own, whatever its parent's."
                 },
                 "website": {
                     "$ref": "#/$defs/url",

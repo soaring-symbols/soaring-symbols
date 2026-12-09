@@ -256,6 +256,7 @@ Returned by `getAirline()` and in `listAirlines()`'s array.
 | `flag_carrier` | `boolean?` | `true` for a national flag carrier: of its `country`, or of each in `flag_carrier_countries`. |
 | `flag_carrier_countries` | `string[]?` | Only on a joint flag carrier: its countries, including its own `country`, e.g. `["DK", "NO", "SE"]` for Scandinavian Airlines. |
 | `cargo` | `true?` | `true` for a freight-only airline, such as Cargolux, or a passenger airline's cargo brand. Filter on it to list them. |
+| `business_model` | `string?` | How it sells its flights, now or when it ceased: `"full-service"`, `"hybrid"`, `"low-cost"`, `"ultra-low-cost"`, `"leisure"` or `"charter"` (typed `BusinessModel`). Each airline has its own, whatever its `parent`'s; a `cargo` airline has none. |
 | `alliance` | `string?` | `"oneworld"`, `"SkyTeam"` or `"Star Alliance"`: its alliance now, or when it ceased. An affiliate flying under another member's membership has none. |
 | `alliance_history` | `object[]?` | Earlier alliances, oldest first: `{ alliance, since?, until }`, e.g. `{ "alliance": "Star Alliance", "since": 1997, "until": 2024 }` for Scandinavian Airlines. No key when there are none. |
 | `parent` | `string?` | Slug of the group this airline is a subsidiary of, e.g. `"airasia"` for Thai AirAsia; filter on it to list a group's airlines. |
@@ -500,7 +501,7 @@ const current = (airline) =>
 
 Any release, a patch included, may add to the package without breaking code written for the one before. Two kinds of additions need code ready for them:
 
-- **Lists of values grow.** A new asset type (as `'logo-stacked'` was) or alliance can come in any release, so `AssetType`, the keys of `assets` and `AllianceName` may hold a value your code doesn't know. Skip it or fall back to a default instead of throwing:
+- **Lists of values grow.** A new asset type (as `'logo-stacked'` was), alliance or business model can come in any release, so `AssetType`, the keys of `assets`, `AllianceName` and `BusinessModel` may hold a value your code doesn't know. Skip it or fall back to a default instead of throwing:
 
   ```js
   const LABELS = { icon: 'Icon', logo: 'Logo', 'logo-stacked': 'Stacked logo', tail: 'Tail' }
