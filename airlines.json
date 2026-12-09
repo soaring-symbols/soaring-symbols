@@ -3749,6 +3749,7 @@
         "icao": "SMR",
         "callsign": "SOMON AIR",
         "country": "TJ",
+        "business_model": "full-service",
         "website": "https://somonair.com",
         "hubs": [
             "DYU"
