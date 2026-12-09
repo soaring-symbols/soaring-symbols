@@ -18,6 +18,18 @@ export type AllianceName =
     | 'Value Alliance'
     | 'Vanilla Alliance'
 
+/**
+ * How an airline sells its flights. New models may come in any release:
+ * handle one you don't know instead of failing.
+ */
+export type BusinessModel =
+    | 'full-service'
+    | 'hybrid'
+    | 'low-cost'
+    | 'ultra-low-cost'
+    | 'leisure'
+    | 'charter'
+
 /** Which files exist for one asset type of an airline. */
 export interface AssetInfo {
     /** `<type>.svg` (full color) exists. */
@@ -183,6 +195,12 @@ export interface Airline {
      * passenger airline that also carries cargo has none.
      */
     readonly cargo?: true
+    /**
+     * Its business model now, or when it ceased, e.g. "low-cost" for Scoot.
+     * Each airline has its own, whatever its `parent`'s. A `cargo` airline
+     * has none.
+     */
+    readonly business_model?: BusinessModel
     /**
      * The alliance it is a member of now, or was when it ceased, e.g.
      * "oneworld", "SkyTeam", "Star Alliance". An affiliate flying under

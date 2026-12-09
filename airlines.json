@@ -7,6 +7,7 @@
         "callsign": "AEGEAN",
         "country": "GR",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://en.aegeanair.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -26,6 +27,7 @@
         "callsign": "SHAMROCK",
         "country": "IE",
         "flag_carrier": true,
+        "business_model": "hybrid",
         "website": "https://www.aerlingus.com",
         "alliance_history": [
             {
@@ -54,6 +56,7 @@
         "callsign": "ARGENTINA",
         "country": "AR",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.aerolineas.com.ar",
         "alliance": "SkyTeam",
         "hubs": [
@@ -74,6 +77,7 @@
         "callsign": "AEROMEXICO",
         "country": "MX",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.aeromexico.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -92,6 +96,7 @@
         "icao": "AAW",
         "callsign": "AFRIQIYAH",
         "country": "LY",
+        "business_model": "full-service",
         "website": "https://afriqiyah.aero",
         "hubs": [
             "MJI",
@@ -112,6 +117,7 @@
         "callsign": "AIR ALBANIA",
         "country": "AL",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airalbania.com.al",
         "hubs": [
             "TIA"
@@ -131,6 +137,7 @@
         "callsign": "AIR ALGERIE",
         "country": "DZ",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://airalgerie.dz",
         "hubs": [
             "ALG"
@@ -147,6 +154,7 @@
         "icao": "ABY",
         "callsign": "ARABIA",
         "country": "AE",
+        "business_model": "low-cost",
         "website": "https://www.airarabia.com",
         "founded": 2003,
         "branding": {
@@ -161,6 +169,7 @@
         "icao": "ADY",
         "callsign": "NAWRAS",
         "country": "AE",
+        "business_model": "low-cost",
         "website": "https://www.airarabia.com",
         "parent": "air-arabia",
         "marks": "air-arabia",
@@ -176,6 +185,7 @@
         "icao": "RBG",
         "callsign": "ARABIA EGYPT",
         "country": "EG",
+        "business_model": "low-cost",
         "website": "https://www.airarabia.com",
         "parent": "air-arabia",
         "marks": "air-arabia",
@@ -191,6 +201,7 @@
         "icao": "MAC",
         "callsign": "ARABIA MAROC",
         "country": "MA",
+        "business_model": "low-cost",
         "website": "https://www.airarabia.com",
         "parent": "air-arabia",
         "marks": "air-arabia",
@@ -207,6 +218,7 @@
         "callsign": "ASTANALINE",
         "country": "KZ",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://airastana.com",
         "hubs": [
             "ALA",
@@ -244,6 +256,7 @@
         "callsign": "BOTSWANA",
         "country": "BW",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airbotswana.co.bw",
         "hubs": [
             "GBE"
@@ -267,6 +280,7 @@
         ],
         "country": "BF",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://air-burkina.com",
         "hubs": [
             "OUA"
@@ -283,6 +297,7 @@
         "icao": "ABL",
         "callsign": "AIR BUSAN",
         "country": "KR",
+        "business_model": "low-cost",
         "website": "https://www.airbusan.com",
         "parent": "asiana-airlines",
         "hubs": [
@@ -307,6 +322,7 @@
         ],
         "country": "CA",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.aircanada.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -330,6 +346,7 @@
         "callsign": "AIR CHINA",
         "country": "CN",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airchina.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -350,6 +367,7 @@
         "icao": "DLA",
         "callsign": "DOLOMITI",
         "country": "IT",
+        "business_model": "full-service",
         "website": "https://www.airdolomiti.eu",
         "founded": 1989,
         "branding": {
@@ -363,6 +381,7 @@
         "icao": "AEA",
         "callsign": "EUROPA",
         "country": "ES",
+        "business_model": "full-service",
         "website": "https://www.aireuropa.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -381,6 +400,7 @@
         "callsign": "AIRFRANS",
         "country": "FR",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://airfrance.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -400,6 +420,7 @@
         "callsign": "AIRINDIA",
         "country": "IN",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airindia.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -443,6 +464,7 @@
         "callsign": "AIR MACAU",
         "country": "MO",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airmacau.com.mo",
         "parent": "air-china",
         "hubs": [
@@ -471,6 +493,7 @@
         ],
         "country": "MG",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airmadagascar.com",
         "alliance": "Vanilla Alliance",
         "hubs": [
@@ -490,6 +513,7 @@
         "callsign": "AIR MALTA",
         "country": "MT",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airmalta.com",
         "hubs": [
             "MLA"
@@ -510,6 +534,7 @@
         "callsign": "AIR MAURITIUS",
         "country": "MU",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airmauritius.com",
         "alliance": "Vanilla Alliance",
         "hubs": [
@@ -538,6 +563,7 @@
         ],
         "country": "MZ",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.lam.co.mz",
         "hubs": [
             "MPM"
@@ -562,6 +588,7 @@
         ],
         "country": "NZ",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airnewzealand.co.nz",
         "alliance": "Star Alliance",
         "hubs": [
@@ -582,6 +609,7 @@
         "callsign": "NIUGINI",
         "country": "PG",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airniugini.com.pg",
         "hubs": [
             "POM"
@@ -598,6 +626,7 @@
         "icao": "ASV",
         "callsign": "AIR SEOUL",
         "country": "KR",
+        "business_model": "low-cost",
         "website": "https://flyairseoul.com",
         "parent": "asiana-airlines",
         "hubs": [
@@ -625,6 +654,7 @@
         ],
         "country": "RS",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airserbia.com",
         "hubs": [
             "BEG"
@@ -643,6 +673,7 @@
         "callsign": "TAHITI AIRLINES",
         "country": "PF",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airtahitinui.com",
         "hubs": [
             "PPT"
@@ -667,6 +698,7 @@
         ],
         "country": "TZ",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.airtanzania.co.tz",
         "hubs": [
             "DAR"
@@ -684,6 +716,7 @@
         "icao": "TSC",
         "callsign": "AIR TRANSAT",
         "country": "CA",
+        "business_model": "leisure",
         "website": "https://airtransat.com",
         "hubs": [
             "YUL",
@@ -702,6 +735,7 @@
         "icao": "AXM",
         "callsign": "RED CAP",
         "country": "MY",
+        "business_model": "low-cost",
         "website": "https://www.airasia.com",
         "founded": 1993,
         "branding": {
@@ -720,6 +754,7 @@
         "icao": "KTC",
         "callsign": "RED NAGA",
         "country": "KH",
+        "business_model": "low-cost",
         "website": "https://www.airasia.com",
         "parent": "airasia",
         "marks": "airasia",
@@ -736,6 +771,7 @@
         "callsign": "AIR BALTIC",
         "country": "LV",
         "flag_carrier": true,
+        "business_model": "hybrid",
         "website": "https://www.airbaltic.com",
         "hubs": [
             "RIX"
@@ -752,6 +788,7 @@
         "icao": "AKJ",
         "callsign": "AKASA AIR",
         "country": "IN",
+        "business_model": "low-cost",
         "website": "https://www.akasaair.com",
         "founded": 2021,
         "branding": {
@@ -766,6 +803,7 @@
         "icao": "ASA",
         "callsign": "ALASKA",
         "country": "US",
+        "business_model": "full-service",
         "website": "https://www.alaskaair.com",
         "alliance": "oneworld",
         "hubs": [
@@ -791,6 +829,7 @@
         "callsign": "ALITALIA",
         "country": "IT",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.alitalia.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -818,6 +857,7 @@
             }
         ],
         "country": "JP",
+        "business_model": "full-service",
         "website": "https://www.ana.co.jp",
         "alliance": "Star Alliance",
         "hubs": [
@@ -836,6 +876,7 @@
         "icao": "AAY",
         "callsign": "ALLEGIANT",
         "country": "US",
+        "business_model": "ultra-low-cost",
         "website": "https://www.allegiantair.com",
         "founded": 1997,
         "branding": {
@@ -849,6 +890,7 @@
         "icao": "AAL",
         "callsign": "AMERICAN",
         "country": "US",
+        "business_model": "full-service",
         "website": "https://www.aa.com",
         "alliance": "oneworld",
         "hubs": [
@@ -876,6 +918,7 @@
         "callsign": "ARIANA",
         "country": "AF",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.flyariana.af",
         "hubs": [
             "KBL"
@@ -892,6 +935,7 @@
         "icao": "AAR",
         "callsign": "ASIANA",
         "country": "KR",
+        "business_model": "full-service",
         "website": "https://flyasiana.com",
         "alliance": "Star Alliance",
         "parent": "korean-air",
@@ -930,6 +974,7 @@
         "callsign": "AUSTRIAN",
         "country": "AT",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.austrian.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -1046,6 +1091,7 @@
         "callsign": "AZAL",
         "country": "AZ",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://azal.az",
         "hubs": [
             "GYD"
@@ -1083,6 +1129,7 @@
         "callsign": "BAHAMAS",
         "country": "BS",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.bahamasair.com",
         "hubs": [
             "NAS"
@@ -1099,6 +1146,7 @@
         "icao": "BAV",
         "callsign": "BAMBOO",
         "country": "VN",
+        "business_model": "hybrid",
         "website": "https://www.bambooairways.com",
         "founded": 2017,
         "branding": {
@@ -1120,6 +1168,7 @@
             }
         ],
         "country": "TH",
+        "business_model": "full-service",
         "website": "https://www.bangkokair.com",
         "hubs": [
             "BKK",
@@ -1139,6 +1188,7 @@
         "callsign": "BELARUS AVIA",
         "country": "BY",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://belavia.by",
         "hubs": [
             "MSQ"
@@ -1178,6 +1228,7 @@
         "callsign": "BANGLADESH",
         "country": "BD",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.biman-airlines.com",
         "hubs": [
             "DAC"
@@ -1217,6 +1268,7 @@
         "callsign": "BOLIVIANA",
         "country": "BO",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.boa.bo",
         "hubs": [
             "CBB"
@@ -1233,6 +1285,7 @@
         "icao": "MXY",
         "callsign": "MOXY",
         "country": "US",
+        "business_model": "low-cost",
         "website": "https://www.flybreeze.com",
         "founded": 2018,
         "branding": {
@@ -1247,6 +1300,7 @@
         "callsign": "SPEEDBIRD",
         "country": "GB",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.britishairways.com",
         "alliance": "oneworld",
         "hubs": [
@@ -1266,6 +1320,7 @@
         "callsign": "BEE-LINE",
         "country": "BE",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.brusselsairlines.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -1284,6 +1339,7 @@
         "callsign": "FLYING BULGARIA",
         "country": "BG",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://air.bg",
         "hubs": [
             "SOF"
@@ -1311,6 +1367,7 @@
         ],
         "country": "CV",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.caboverdeairlines.com",
         "hubs": [
             "SID"
@@ -1368,6 +1425,7 @@
         "callsign": "CATHAY",
         "country": "HK",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.cathaypacific.com",
         "alliance": "oneworld",
         "hubs": [
@@ -1386,6 +1444,7 @@
         "icao": "CEB",
         "callsign": "CEBU",
         "country": "PH",
+        "business_model": "low-cost",
         "website": "https://www.cebupacificair.com",
         "alliance_history": [
             {
@@ -1407,6 +1466,7 @@
         "callsign": "DYNASTY",
         "country": "TW",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.china-airlines.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -1424,6 +1484,7 @@
         "icao": "CES",
         "callsign": "CHINA EASTERN",
         "country": "CN",
+        "business_model": "full-service",
         "website": "https://www.ceair.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -1445,6 +1506,7 @@
         "callsign": "CHINA SOUTHERN",
         "country": "CN",
         "flag_carrier": false,
+        "business_model": "full-service",
         "website": "https://www.csair.com",
         "alliance_history": [
             {
@@ -1470,6 +1532,7 @@
         "icao": "CFG",
         "callsign": "CONDOR",
         "country": "DE",
+        "business_model": "leisure",
         "website": "https://www.condor.com",
         "founded": 1955,
         "branding": {
@@ -1484,6 +1547,7 @@
         "callsign": "COPA",
         "country": "PA",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.copaair.com",
         "alliance": "Star Alliance",
         "alliance_history": [
@@ -1514,6 +1578,7 @@
         "callsign": "CUBANA",
         "country": "CU",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.cubana.cu",
         "hubs": [
             "HAV"
@@ -1548,6 +1613,7 @@
         "callsign": "DELTA",
         "country": "US",
         "flag_carrier": false,
+        "business_model": "full-service",
         "website": "https://www.delta.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -1574,6 +1640,7 @@
         "icao": "EZY",
         "callsign": "EASY",
         "country": "GB",
+        "business_model": "low-cost",
         "website": "https://www.easyjet.com",
         "founded": 1995,
         "branding": {
@@ -1589,6 +1656,7 @@
         "callsign": "EGYPTAIR",
         "country": "EG",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.egyptair.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -1607,6 +1675,7 @@
         "callsign": "ELAL",
         "country": "IL",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://elal.com",
         "hubs": [
             "TLV"
@@ -1624,6 +1693,7 @@
         "callsign": "EMIRATES",
         "country": "AE",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.emirates.com",
         "hubs": [
             "DXB"
@@ -1642,6 +1712,7 @@
         "callsign": "ETHIOPIAN",
         "country": "ET",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.ethiopianairlines.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -1660,6 +1731,7 @@
         "callsign": "ETIHAD",
         "country": "AE",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.etihad.com",
         "hubs": [
             "AUH"
@@ -1694,6 +1766,7 @@
         "icao": "EWG",
         "callsign": "EUROWINGS",
         "country": "DE",
+        "business_model": "low-cost",
         "website": "https://www.eurowings.com",
         "founded": 1993,
         "branding": {
@@ -1708,6 +1781,7 @@
         "callsign": "EVA",
         "country": "TW",
         "flag_carrier": false,
+        "business_model": "full-service",
         "website": "https://www.evaair.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -1749,6 +1823,7 @@
         ],
         "country": "FJ",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.fijiairways.com",
         "alliance": "oneworld",
         "hubs": [
@@ -1767,6 +1842,7 @@
         "callsign": "FINNAIR",
         "country": "FI",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.finnair.com",
         "alliance": "oneworld",
         "hubs": [
@@ -1785,6 +1861,7 @@
         "icao": "FFM",
         "callsign": "FIREFLY",
         "country": "MY",
+        "business_model": "low-cost",
         "website": "https://www.fireflyz.com.my",
         "parent": "malaysia-airlines",
         "hubs": [
@@ -1803,6 +1880,7 @@
         "icao": "BEE",
         "callsign": "JERSEY",
         "country": "GB",
+        "business_model": "low-cost",
         "website": "https://www.flybe.com",
         "hubs": [
             "BHX",
@@ -1823,6 +1901,7 @@
         "icao": "FDB",
         "callsign": "SKYDUBAI",
         "country": "AE",
+        "business_model": "hybrid",
         "website": "https://www.flydubai.com",
         "hubs": [
             "DXB"
@@ -1845,6 +1924,7 @@
             }
         ],
         "country": "SA",
+        "business_model": "low-cost",
         "website": "https://www.flynas.com",
         "founded": 2007,
         "branding": {
@@ -1858,6 +1938,7 @@
         "icao": "FFT",
         "callsign": "FRONTIER FLIGHT",
         "country": "US",
+        "business_model": "ultra-low-cost",
         "website": "https://www.flyfrontier.com",
         "founded": 1994,
         "branding": {
@@ -1878,6 +1959,7 @@
         ],
         "country": "ID",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.garuda-indonesia.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -1902,6 +1984,7 @@
         ],
         "country": "GE",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://georgian-airways.com",
         "hubs": [
             "TBS"
@@ -1918,6 +2001,7 @@
         "icao": "GLO",
         "callsign": "GOL",
         "country": "BR",
+        "business_model": "low-cost",
         "website": "https://www.voegol.com.br",
         "hubs": [
             "BSB",
@@ -1944,6 +2028,7 @@
         ],
         "country": "BH",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.gulfair.com",
         "hubs": [
             "BAH"
@@ -1964,6 +2049,7 @@
         "icao": "CHH",
         "callsign": "HAINAN",
         "country": "CN",
+        "business_model": "full-service",
         "website": "https://www.hainanairlines.com",
         "hubs": [
             "PEK",
@@ -1995,6 +2081,7 @@
             }
         ],
         "country": "US",
+        "business_model": "full-service",
         "website": "https://www.hawaiianairlines.com",
         "alliance": "oneworld",
         "parent": "alaska-airlines",
@@ -2014,6 +2101,7 @@
         "icao": "HKE",
         "callsign": "HONGKONG SHUTTLE",
         "country": "HK",
+        "business_model": "low-cost",
         "website": "https://www.hkexpress.com",
         "alliance_history": [
             {
@@ -2039,6 +2127,7 @@
         "callsign": "IBERIA",
         "country": "ES",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.iberia.com",
         "alliance": "oneworld",
         "hubs": [
@@ -2057,6 +2146,7 @@
         "callsign": "ICEAIR",
         "country": "IS",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.icelandair.com",
         "hubs": [
             "KEF",
@@ -2074,6 +2164,7 @@
         "icao": "IGO",
         "callsign": "IFLY",
         "country": "IN",
+        "business_model": "low-cost",
         "website": "https://www.goindigo.in",
         "hubs": [
             "DEL"
@@ -2096,6 +2187,7 @@
             }
         ],
         "country": "ID",
+        "business_model": "low-cost",
         "website": "https://www.airasia.com",
         "parent": "airasia",
         "marks": "airasia",
@@ -2112,6 +2204,7 @@
         "callsign": "ITARROW",
         "country": "IT",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.ita-airways.com",
         "alliance": "Star Alliance",
         "alliance_history": [
@@ -2137,6 +2230,7 @@
         "callsign": "JAPAN AIR",
         "country": "JP",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.jal.co.jp",
         "alliance": "oneworld",
         "hubs": [
@@ -2158,6 +2252,7 @@
         "icao": "JZR",
         "callsign": "JAZEERA",
         "country": "KW",
+        "business_model": "low-cost",
         "website": "https://www.jazeeraairways.com",
         "hubs": [
             "KWI"
@@ -2175,6 +2270,7 @@
         "icao": "JJA",
         "callsign": "JEJU AIR",
         "country": "KR",
+        "business_model": "low-cost",
         "website": "https://www.jejuair.net",
         "alliance_history": [
             {
@@ -2201,6 +2297,7 @@
         "icao": "EXS",
         "callsign": "CHANNEX",
         "country": "GB",
+        "business_model": "leisure",
         "website": "https://www.jet2.com",
         "founded": 2003,
         "branding": {
@@ -2221,6 +2318,7 @@
         "callsign": "JETBLUE",
         "country": "US",
         "flag_carrier": false,
+        "business_model": "hybrid",
         "website": "https://www.jetblue.com",
         "founded": 1998,
         "branding": {
@@ -2234,6 +2332,7 @@
         "icao": "JST",
         "callsign": "JETSTAR",
         "country": "AU",
+        "business_model": "low-cost",
         "website": "https://www.jetstar.com",
         "parent": "qantas",
         "founded": 2003,
@@ -2251,6 +2350,7 @@
         "icao": "JJP",
         "callsign": "ORANGE LINER",
         "country": "JP",
+        "business_model": "low-cost",
         "website": "https://www.jetstar.com/jp/en/home",
         "parent": "jetstar",
         "marks": "jetstar",
@@ -2266,6 +2366,7 @@
         "icao": "PIC",
         "callsign": "PACIFIC EXPRESS",
         "country": "VN",
+        "business_model": "low-cost",
         "website": "https://www.jetstar.com/vn/en/home",
         "parent": "jetstar",
         "marks": "jetstar",
@@ -2284,6 +2385,7 @@
         "icao": "JNA",
         "callsign": "JIN AIR",
         "country": "KR",
+        "business_model": "low-cost",
         "website": "https://www.jinair.com",
         "parent": "korean-air",
         "hubs": [
@@ -2342,6 +2444,7 @@
         "callsign": "KENYA",
         "country": "KE",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.kenya-airways.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -2383,6 +2486,7 @@
         "callsign": "KLM",
         "country": "NL",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.klm.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -2402,6 +2506,7 @@
         "callsign": "SKY KNIGHT",
         "country": "MT",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://kmmaltairlines.com",
         "hubs": [
             "MLA"
@@ -2425,6 +2530,7 @@
         ],
         "country": "KR",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.koreanair.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -2445,6 +2551,7 @@
         "callsign": "KUWAITI",
         "country": "KW",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.kuwaitairways.com",
         "hubs": [
             "KWI"
@@ -2467,6 +2574,7 @@
             }
         ],
         "country": "AR",
+        "business_model": "full-service",
         "website": "https://www.latam.com",
         "marks": "latam-airlines-chile",
         "hubs": [
@@ -2500,6 +2608,7 @@
             }
         ],
         "country": "BR",
+        "business_model": "full-service",
         "website": "https://www.latam.com",
         "alliance_history": [
             {
@@ -2546,6 +2655,7 @@
             }
         ],
         "country": "CL",
+        "business_model": "full-service",
         "website": "https://www.latamairlines.com",
         "alliance_history": [
             {
@@ -2580,6 +2690,7 @@
             }
         ],
         "country": "CO",
+        "business_model": "full-service",
         "website": "https://www.latam.com/es_co",
         "marks": "latam-airlines-chile",
         "hubs": [
@@ -2603,6 +2714,7 @@
             }
         ],
         "country": "EC",
+        "business_model": "full-service",
         "website": "https://www.latamairlines.com",
         "marks": "latam-airlines-chile",
         "hubs": [
@@ -2631,6 +2743,7 @@
             }
         ],
         "country": "PY",
+        "business_model": "full-service",
         "website": "https://www.latam.com/es_py",
         "marks": "latam-airlines-chile",
         "hubs": [
@@ -2654,6 +2767,7 @@
             }
         ],
         "country": "PE",
+        "business_model": "full-service",
         "website": "https://www.latam.com",
         "marks": "latam-airlines-chile",
         "hubs": [
@@ -2751,6 +2865,7 @@
         "icao": "LVL",
         "callsign": "DALI",
         "country": "ES",
+        "business_model": "low-cost",
         "website": "https://www.flylevel.com",
         "hubs": [
             "BCN"
@@ -2767,6 +2882,7 @@
         "icao": "LNI",
         "callsign": "LION INTER",
         "country": "ID",
+        "business_model": "low-cost",
         "website": "https://www.lionair.co.id",
         "hubs": [
             "CGK",
@@ -2786,6 +2902,7 @@
         "callsign": "LOT",
         "country": "PL",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.lot.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -2804,6 +2921,7 @@
         "callsign": "LUFTHANSA",
         "country": "DE",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.lufthansa.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -2853,6 +2971,7 @@
         "callsign": "LUXAIR",
         "country": "LU",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.luxair.lu",
         "hubs": [
             "LUX"
@@ -2876,6 +2995,7 @@
         ],
         "country": "MY",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.malaysiaairlines.com",
         "alliance": "oneworld",
         "hubs": [
@@ -2899,6 +3019,7 @@
         "callsign": "CEDAR JET",
         "country": "LB",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.mea.com.lb",
         "alliance": "SkyTeam",
         "hubs": [
@@ -2931,6 +3052,7 @@
         ],
         "country": "MM",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.flymna.com",
         "hubs": [
             "RGN"
@@ -2947,6 +3069,7 @@
         "icao": "NWS",
         "callsign": "NORDLAND",
         "country": "RU",
+        "business_model": "leisure",
         "website": "https://nordwindairlines.ru",
         "hubs": [
             "SVO"
@@ -2963,6 +3086,7 @@
         "icao": "NOZ",
         "callsign": "NORDIC",
         "country": "NO",
+        "business_model": "low-cost",
         "website": "https://www.norwegian.com",
         "founded": 1993,
         "branding": {
@@ -2977,6 +3101,7 @@
         "icao": "NSZ",
         "callsign": "REDNOSE",
         "country": "SE",
+        "business_model": "low-cost",
         "website": "https://www.norwegian.com",
         "parent": "norwegian-air-shuttle",
         "marks": "norwegian-air-shuttle",
@@ -2992,6 +3117,7 @@
         "icao": "OAL",
         "callsign": "OLYMPIC",
         "country": "GR",
+        "business_model": "full-service",
         "website": "https://www.olympicair.com",
         "parent": "aegean-airlines",
         "hubs": [
@@ -3020,6 +3146,7 @@
         ],
         "country": "OM",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.omanair.com",
         "alliance": "oneworld",
         "hubs": [
@@ -3038,6 +3165,7 @@
         "callsign": "PACIFIC",
         "country": "VN",
         "flag_carrier": false,
+        "business_model": "low-cost",
         "website": "https://www.pacificairlines.com",
         "parent": "vietnam-airlines",
         "founded": 1990,
@@ -3064,6 +3192,7 @@
         ],
         "country": "PK",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.piac.com.pk",
         "hubs": [
             "KHI"
@@ -3116,6 +3245,7 @@
             }
         ],
         "country": "KR",
+        "business_model": "low-cost",
         "website": "https://www.parataair.com",
         "founded": 2016,
         "branding": {
@@ -3129,6 +3259,7 @@
         "icao": "APJ",
         "callsign": "AIR PEACH",
         "country": "JP",
+        "business_model": "low-cost",
         "website": "https://www.flypeach.com",
         "parent": "all-nippon-airways",
         "founded": 2011,
@@ -3143,6 +3274,7 @@
         "icao": "PGT",
         "callsign": "SUNTURK",
         "country": "TR",
+        "business_model": "low-cost",
         "website": "https://www.flypgs.com",
         "founded": 1991,
         "branding": {
@@ -3157,6 +3289,7 @@
         "callsign": "PHILIPPINE",
         "country": "PH",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.philippineairlines.com",
         "hubs": [
             "MNL"
@@ -3180,6 +3313,7 @@
             }
         ],
         "country": "PH",
+        "business_model": "low-cost",
         "website": "https://www.airasia.com",
         "parent": "airasia",
         "marks": "airasia",
@@ -3196,6 +3330,7 @@
         "callsign": "QANTAS",
         "country": "AU",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.qantas.com",
         "alliance": "oneworld",
         "hubs": [
@@ -3217,6 +3352,7 @@
         "callsign": "QATARI",
         "country": "QA",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.qatarairways.com",
         "alliance": "oneworld",
         "hubs": [
@@ -3257,6 +3393,7 @@
         "callsign": "RIYADH",
         "country": "SA",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.riyadhair.com",
         "hubs": [
             "RUH",
@@ -3276,6 +3413,7 @@
         "callsign": "ROYAL AIR MAROC",
         "country": "MA",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.royalairmaroc.com",
         "alliance": "oneworld",
         "hubs": [
@@ -3294,6 +3432,7 @@
         "icao": "RBA",
         "callsign": "BRUNEI",
         "country": "BN",
+        "business_model": "full-service",
         "website": "https://www.flyroyalbrunei.com",
         "hubs": [
             "BWN"
@@ -3312,6 +3451,7 @@
         "callsign": "RWANDAIR",
         "country": "RW",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.rwandair.com",
         "hubs": [
             "KGL"
@@ -3331,6 +3471,7 @@
         "icao": "RYR",
         "callsign": "RYANAIR",
         "country": "IE",
+        "business_model": "ultra-low-cost",
         "website": "https://www.ryanair.com",
         "founded": 1984,
         "branding": {
@@ -3347,6 +3488,7 @@
         "icao": "SBI",
         "callsign": "SIBERIAN AIRLINES",
         "country": "RU",
+        "business_model": "full-service",
         "website": "https://www.s7.ru",
         "alliance_history": [
             {
@@ -3387,6 +3529,7 @@
             }
         ],
         "country": "IE",
+        "business_model": "full-service",
         "website": "https://www.flysas.com",
         "parent": "scandinavian-airlines",
         "marks": "scandinavian-airlines",
@@ -3409,6 +3552,7 @@
         ],
         "country": "SA",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.saudia.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -3432,6 +3576,7 @@
             "NO",
             "SE"
         ],
+        "business_model": "full-service",
         "website": "https://www.flysas.com",
         "alliance": "SkyTeam",
         "alliance_history": [
@@ -3458,6 +3603,7 @@
         "icao": "TGW",
         "callsign": "SCOOTER",
         "country": "SG",
+        "business_model": "low-cost",
         "website": "https://www.flyscoot.com",
         "alliance_history": [
             {
@@ -3482,6 +3628,7 @@
         "icao": "CDG",
         "callsign": "SHANDONG",
         "country": "CN",
+        "business_model": "full-service",
         "website": "https://www.sda.cn",
         "parent": "air-china",
         "hubs": [
@@ -3500,6 +3647,7 @@
         "icao": "CSZ",
         "callsign": "SHENZHEN AIR",
         "country": "CN",
+        "business_model": "full-service",
         "website": "https://www.shenzhenair.com",
         "alliance": "Star Alliance",
         "parent": "air-china",
@@ -3518,6 +3666,7 @@
         "icao": "CSC",
         "callsign": "SICHUAN",
         "country": "CN",
+        "business_model": "full-service",
         "website": "https://www.sichuanair.com",
         "hubs": [
             "CTU",
@@ -3558,6 +3707,7 @@
         "callsign": "SINGAPORE",
         "country": "SG",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.singaporeair.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -3579,6 +3729,7 @@
         "callsign": "SOLOMON",
         "country": "SB",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.flysolomons.com",
         "hubs": [
             "HIR"
@@ -3623,6 +3774,7 @@
             }
         ],
         "country": "US",
+        "business_model": "low-cost",
         "website": "https://www.southwest.com",
         "founded": 1967,
         "branding": {
@@ -3659,6 +3811,7 @@
         "icao": "SEJ",
         "callsign": "SPICEJET",
         "country": "IN",
+        "business_model": "low-cost",
         "website": "https://www.spicejet.com",
         "hubs": [
             "DEL"
@@ -3684,6 +3837,7 @@
             }
         ],
         "country": "US",
+        "business_model": "ultra-low-cost",
         "website": "https://www.spirit.com",
         "founded": 1964,
         "defunct": true,
@@ -3706,6 +3860,7 @@
         ],
         "country": "LK",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.srilankan.com",
         "alliance": "oneworld",
         "hubs": [
@@ -3723,6 +3878,7 @@
         "icao": "SJX",
         "callsign": "STARWALKER",
         "country": "TW",
+        "business_model": "full-service",
         "website": "https://www.starlux-airlines.com",
         "hubs": [
             "TPE"
@@ -3739,6 +3895,7 @@
         "icao": "SPQ",
         "callsign": "SUN LUX",
         "country": "VN",
+        "business_model": "full-service",
         "website": "https://www.sunphuquocairways.com",
         "hubs": [
             "PQC",
@@ -3763,6 +3920,7 @@
         "callsign": "SURINAM",
         "country": "SR",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.flyslm.com",
         "hubs": [
             "PBM"
@@ -3785,6 +3943,7 @@
         "callsign": "SWISS",
         "country": "CH",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.swiss.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -3818,6 +3977,7 @@
         ],
         "country": "SY",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://syrian-airlines.net",
         "hubs": [
             "DAM",
@@ -3843,6 +4003,7 @@
         ],
         "country": "AO",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://flytaag.com",
         "hubs": [
             "NBJ"
@@ -3860,6 +4021,7 @@
         "callsign": "AIR PORTUGAL",
         "country": "PT",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.tapairportugal.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -3887,6 +4049,7 @@
         ],
         "country": "RO",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.tarom.ro",
         "alliance": "SkyTeam",
         "hubs": [
@@ -3904,6 +4067,7 @@
         "icao": "AIQ",
         "callsign": "THAI ASIA",
         "country": "TH",
+        "business_model": "low-cost",
         "website": "https://www.airasia.com",
         "parent": "airasia",
         "marks": "airasia",
@@ -3925,6 +4089,7 @@
         "callsign": "THAI",
         "country": "TH",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.thaiairways.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -3943,6 +4108,7 @@
         "icao": "TLM",
         "callsign": "MENTARI",
         "country": "TH",
+        "business_model": "low-cost",
         "website": "https://www.lionairthai.com",
         "hubs": [
             "DMK"
@@ -3959,6 +4125,7 @@
         "icao": "TRA",
         "callsign": "TRANSAVIA",
         "country": "NL",
+        "business_model": "low-cost",
         "website": "https://www.transavia.com",
         "founded": 1966,
         "branding": {
@@ -3984,6 +4151,7 @@
             }
         ],
         "country": "KR",
+        "business_model": "low-cost",
         "website": "https://www.trinityairways.com",
         "hubs": [
             "TAE",
@@ -4026,6 +4194,7 @@
             }
         ],
         "country": "GB",
+        "business_model": "leisure",
         "website": "https://www.tui.co.uk",
         "founded": 1962,
         "branding": {
@@ -4046,6 +4215,7 @@
             }
         ],
         "country": "BE",
+        "business_model": "leisure",
         "website": "https://www.tuifly.be",
         "marks": "tui-airways",
         "marks_types": [
@@ -4068,6 +4238,7 @@
         "icao": "TUI",
         "callsign": "TUI JET",
         "country": "DE",
+        "business_model": "leisure",
         "website": "https://www.tui.com",
         "marks": "tui-airways",
         "founded": 2007,
@@ -4088,6 +4259,7 @@
             }
         ],
         "country": "NL",
+        "business_model": "leisure",
         "website": "https://www.tui.nl",
         "marks": "tui-airways",
         "founded": 2005,
@@ -4112,6 +4284,7 @@
             }
         ],
         "country": "SE",
+        "business_model": "charter",
         "website": "https://www.tui.se",
         "marks": "tui-airways",
         "founded": 1996,
@@ -4127,6 +4300,7 @@
         "callsign": "TURKISH",
         "country": "TR",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.turkishairlines.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -4169,6 +4343,7 @@
         "icao": "UAL",
         "callsign": "UNITED",
         "country": "US",
+        "business_model": "full-service",
         "website": "https://www.united.com",
         "alliance": "Star Alliance",
         "hubs": [
@@ -4198,6 +4373,7 @@
         "callsign": "UZBEK",
         "country": "UZ",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.uzairways.com",
         "hubs": [
             "TAS"
@@ -4221,6 +4397,7 @@
             }
         ],
         "country": "JP",
+        "business_model": "low-cost",
         "website": "https://www.vanilla-air.com",
         "alliance_history": [
             {
@@ -4248,6 +4425,7 @@
         "icao": "VJC",
         "callsign": "VIETJET",
         "country": "VN",
+        "business_model": "low-cost",
         "website": "https://www.vietjetair.com",
         "founded": 2007,
         "branding": {
@@ -4263,6 +4441,7 @@
         "callsign": "VIET NAM AIRLINES",
         "country": "VN",
         "flag_carrier": true,
+        "business_model": "full-service",
         "website": "https://www.vietnamairlines.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -4286,6 +4465,7 @@
         "icao": "VAG",
         "callsign": "VIETRAVEL AIR",
         "country": "VN",
+        "business_model": "leisure",
         "website": "https://www.vietravelairlines.com",
         "founded": 2019,
         "branding": {
@@ -4300,6 +4480,7 @@
         "icao": "VIR",
         "callsign": "VIRGIN",
         "country": "GB",
+        "business_model": "full-service",
         "website": "https://www.virginatlantic.com",
         "alliance": "SkyTeam",
         "hubs": [
@@ -4349,6 +4530,7 @@
             }
         ],
         "country": "AU",
+        "business_model": "hybrid",
         "website": "https://www.virginaustralia.com",
         "hubs": [
             "BNE",
@@ -4373,6 +4555,7 @@
             }
         ],
         "country": "MX",
+        "business_model": "ultra-low-cost",
         "website": "https://www.vivaaerobus.com",
         "founded": 2006,
         "branding": {
@@ -4387,6 +4570,7 @@
         "icao": "VOI",
         "callsign": "VOLARIS",
         "country": "MX",
+        "business_model": "ultra-low-cost",
         "website": "https://www.volaris.com",
         "founded": 2005,
         "branding": {
@@ -4400,6 +4584,7 @@
         "icao": "VOC",
         "callsign": "COSTA RICAN",
         "country": "CR",
+        "business_model": "ultra-low-cost",
         "website": "https://www.volaris.com",
         "parent": "volaris",
         "marks": "volaris",
@@ -4418,6 +4603,7 @@
         "icao": "VOS",
         "callsign": "JETSAL",
         "country": "SV",
+        "business_model": "ultra-low-cost",
         "website": "https://www.volaris.com",
         "parent": "volaris",
         "marks": "volaris",
@@ -4436,6 +4622,7 @@
         "icao": "VOE",
         "callsign": "VOLOTEA",
         "country": "ES",
+        "business_model": "low-cost",
         "website": "https://www.volotea.com",
         "founded": 2011,
         "branding": {
@@ -4449,6 +4636,7 @@
         "icao": "VLG",
         "callsign": "VUELING",
         "country": "ES",
+        "business_model": "low-cost",
         "website": "https://www.vueling.com",
         "founded": 2004,
         "branding": {
@@ -4462,6 +4650,7 @@
         "icao": "WJA",
         "callsign": "WESTJET",
         "country": "CA",
+        "business_model": "hybrid",
         "website": "https://www.westjet.com",
         "hubs": [
             "YYC",
@@ -4497,6 +4686,7 @@
         "icao": "WZZ",
         "callsign": "WIZZ AIR",
         "country": "HU",
+        "business_model": "ultra-low-cost",
         "website": "https://www.wizzair.com",
         "founded": 2003,
         "branding": {
@@ -4511,6 +4701,7 @@
         "icao": "WAZ",
         "callsign": "WIZZ SKY",
         "country": "AE",
+        "business_model": "ultra-low-cost",
         "website": "https://www.wizzair.com",
         "parent": "wizz-air",
         "marks": "wizz-air",
@@ -4528,6 +4719,7 @@
         "icao": "WUK",
         "callsign": "WIZZ GO",
         "country": "GB",
+        "business_model": "ultra-low-cost",
         "website": "https://www.wizzair.com",
         "parent": "wizz-air",
         "marks": "wizz-air",
@@ -4543,6 +4735,7 @@
         "icao": "CXA",
         "callsign": "XIAMEN AIR",
         "country": "CN",
+        "business_model": "full-service",
         "website": "https://www.xiamenair.com",
         "alliance": "SkyTeam",
         "parent": "china-southern-airlines",

@@ -1,7 +1,8 @@
 // Compare airlines.json with each airline's English Wikipedia infobox and
 // report (or apply) what changed: IATA/ICAO codes, callsign, hubs, alliance,
 // the year it was founded, names it flew under before, and whether the
-// airline ceased operations. A rename or merger is only reported: a person
+// airline ceased operations; a passenger airline without a business model
+// gets the one the opening sentence of its page names. A rename or merger is only reported: a person
 // renames the entry or sets its successor. Hubs new to airports.json get
 // their coordinates from Wikidata.
 //
@@ -18,6 +19,7 @@ import { isValidField, validateAirlines } from '../utils/schema.js'
 import { hubCodes } from '../utils/airports.js'
 import {
     allianceOf,
+    businessModelOf,
     carriedOn,
     extractInfobox,
     fetchAirports,
@@ -77,6 +79,13 @@ const IGNORE = {
         ],
     },
     'American Airlines': { former: ['a union of more than 80 airlines'] },
+    // Flag carriers whose business model is left out until a source says it
+    'Atlantic Airways': { business_model: 'full-service' },
+    'Avianca Costa Rica': { business_model: 'full-service' },
+    'Avianca El Salvador': { business_model: 'full-service' },
+    BermudAir: { business_model: 'full-service' },
+    'Binter Canarias': { business_model: 'full-service' },
+    'Cyprus Airways': { business_model: 'full-service' },
     // Founded as Gulf Aviation in 1950 (in former); 1974 is the rename
     'Gulf Air': { founded: 1974 },
     // LNE's callsign is AEROLANE (FAA JO 7340.2, from ICAO Doc 8585); LAN
@@ -229,6 +238,13 @@ for (const airline of checked) {
     // started flying
     const founded = firstYear(params.founded) ?? firstYear(params.commenced)
     if (founded && founded !== airline.founded) propose('founded', founded)
+
+    // Only an airline without one: a model set by hand stays, even where its
+    // page says otherwise (Jet2.com is leisure, not low-cost)
+    if (!airline.business_model && !airline.cargo) {
+        const model = businessModelOf(pages[titleOf(airline)])
+        if (model) propose('business_model', model)
+    }
 
     if (renamed) {
         note(
@@ -383,7 +399,7 @@ if (held.length || notes.length || unplaced.length) {
 }
 if (!md.length) md.push('Everything matches Wikipedia.', '')
 md.push(
-    'Values come from the English Wikipedia infobox of each airline and are not authoritative: check each one before merging. To reject a value for good, add it to `IGNORE` in `scripts/sync-data.js`.',
+    'Values come from the English Wikipedia infobox of each airline (a business model from the opening sentence of its page) and are not authoritative: check each one before merging. To reject a value for good, add it to `IGNORE` in `scripts/sync-data.js`.',
 )
 const report = md.join('\n') + '\n'
 

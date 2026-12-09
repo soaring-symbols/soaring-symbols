@@ -258,6 +258,44 @@ export function formerNames(params, current) {
         )
 }
 
+// The first sentence of a page's lead, as plain text: before its first
+// heading, without templates (the infobox, hatnotes) or files. It ends at a
+// full stop followed by a capital, so "S.A. de C.V." and "Inc. is" stay in
+export function openingSentence(wikitext = '') {
+    let text = stripComments(wikitext.split(/\n==[^=]/)[0])
+    for (
+        let at = text.search(/\[\[(?:File|Image):/i);
+        at >= 0;
+        at = text.search(/\[\[(?:File|Image):/i)
+    ) {
+        text = text.slice(0, at) + text.slice(closingIndex(text, at))
+    }
+
+    return stripMarkup(text)
+        .replace(/\s+/g, ' ')
+        .trim()
+        .split(/(?<=\.)\s+(?=[A-Z])/)[0]
+}
+
+// The business model a page's opening sentence names, e.g. 'low-cost' for
+// "is an Indian low-cost airline", if it names one. A flag carrier or
+// national airline that names none is taken as full-service, as nearly every
+// one in the catalog is (Aer Lingus and airBaltic are hybrid)
+export function businessModelOf(wikitext) {
+    const sentence = openingSentence(wikitext).toLowerCase()
+    const models = [
+        ['ultra-low-cost', /ultra[- ]low[- ]cost/],
+        ['hybrid', /\bhybrid (?:airline|carrier)/],
+        ['low-cost', /low[- ](?:cost|fare)|\bbudget (?:airline|carrier)/],
+        ['full-service', /full[- ]service/],
+        ['leisure', /\bleisure (?:airline|carrier)|scheduled and charter/],
+        ['charter', /\bcharter (?:airline|carrier)/],
+        ['full-service', /flag carrier|national (?:airline|carrier)/],
+    ]
+
+    return models.find(([, pattern]) => pattern.test(sentence))?.[0]
+}
+
 // GET a MediaWiki API, retrying with backoff when rate limited
 async function api(host, params) {
     const url =

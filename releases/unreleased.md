@@ -7,7 +7,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Airlines that fly several tail designs at once can now ship each of them, new tails are drawn on one shared fin, AirAsia keeps its red logo on dark backgrounds, the collection reaches 100 countries with SriLankan Airlines, Value Alliance gets its icon and logo, and U-FLY Alliance its icon.
+Airlines that fly several tail designs at once can now ship each of them, most airlines now say how they sell their flights (full-service, low-cost and others), new tails are drawn on one shared fin, AirAsia keeps its red logo on dark backgrounds, the collection reaches 100 countries with SriLankan Airlines, Value Alliance gets its icon and logo, and U-FLY Alliance its icon.
 
 ### Features
 
@@ -16,6 +16,7 @@ Airlines that fly several tail designs at once can now ship each of them, new ta
 - The React, Vue and Svelte `AirlineLogo` take a `tail` prop with `type="tail"`, to show one of the other tails in place of the usual one (#119)
 - The draw.io tail libraries list each airline's other tails after its own, titled with the tail's name and found by it in draw.io's search (#119)
 - New tails are drawn by hand on one shared fin, `templates/tail-fin.svg`, from the livery the airline flies: "Drawing a Tail" in `CONTRIBUTING.md` explains how, and an airline without a source gets no tail. The seven existing tails keep their own fins (#119)
+- Business models: a new optional `business_model` field says how an airline sells its flights, one of `full-service`, `hybrid`, `low-cost`, `ultra-low-cost`, `leisure` and `charter`, typed `BusinessModel`. Most passenger airlines have it already and the rest get it gradually; a cargo airline never has one. "Business models" in `CONTRIBUTING.md` says how to pick, and `npm run sync:data` suggests one from Wikipedia for an airline without it (#120)
 
 ### Airlines
 
