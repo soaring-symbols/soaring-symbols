@@ -281,7 +281,7 @@ Set `cargo: true` on an airline that flies only freight (Cargolux) and on a pass
 | `low-cost` | Unbundled fares, one cabin, one aircraft family, mostly point to point | easyJet, AirAsia, VietJet Air, IndiGo, Jetstar, Scoot |
 | `ultra-low-cost` | A fee for almost everything but the seat, even a large carry-on | Ryanair, Wizz Air, Spirit Airlines, Frontier Airlines, Allegiant Air |
 | `leisure` | Scheduled flights to holiday destinations, seats sold one by one as well as in package holidays | Condor, Jet2.com, Air Transat, TUI Airways |
-| `charter` | Mostly whole aircraft hired by tour operators, companies, teams or governments; travellers don't book seats with the airline | None in the catalog yet |
+| `charter` | Mostly whole aircraft hired by tour operators, companies, teams or governments; travellers don't book seats with the airline | TUI fly Nordic |
 
 - **Each entry is classified on its own:** a subsidiary doesn't take its `parent`'s model (Scoot is `low-cost`, Singapore Airlines `full-service`).
 - **An airline doing several things** takes the one most of its flying is. One that has a schedule and sells seats on its own website is `leisure`, even if it also flies charters; a low-cost airline flying to holiday destinations stays `low-cost`.
