@@ -1459,6 +1459,28 @@
         }
     },
     {
+        "name": "CEIBA Intercontinental",
+        "slug": "ceiba-intercontinental",
+        "iata": "C2",
+        "icao": "CEL",
+        "callsign": "CEIBA LINE",
+        "country": "GQ",
+        "flag_carrier": true,
+        "business_model": "full-service",
+        "website": "https://ceibaintercontinentalairlines.com",
+        "hubs": [
+            "SSG"
+        ],
+        "founded": 2007,
+        "branding": {
+            "primary_color": "#b16d03",
+            "dark_color": [
+                "logo",
+                "icon"
+            ]
+        }
+    },
+    {
         "name": "China Airlines",
         "slug": "china-airlines",
         "iata": "CI",
