@@ -4401,6 +4401,24 @@
         }
     },
     {
+        "name": "Turkmenistan Airlines",
+        "slug": "turkmenistan-airlines",
+        "iata": "T5",
+        "icao": "TUA",
+        "callsign": "TURKMENISTAN",
+        "country": "TM",
+        "flag_carrier": true,
+        "business_model": "full-service",
+        "website": "https://www.turkmenistanairlines.tm",
+        "hubs": [
+            "ASB"
+        ],
+        "founded": 1992,
+        "branding": {
+            "primary_color": "#009d3f"
+        }
+    },
+    {
         "name": "United Airlines",
         "slug": "united-airlines",
         "iata": "UA",
