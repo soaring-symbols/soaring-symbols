@@ -4465,6 +4465,7 @@
         "icao": "VAG",
         "callsign": "VIETRAVEL AIR",
         "country": "VN",
+        "business_model": "leisure",
         "website": "https://www.vietravelairlines.com",
         "founded": 2019,
         "branding": {
