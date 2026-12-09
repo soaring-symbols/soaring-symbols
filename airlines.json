@@ -3531,6 +3531,26 @@
         }
     },
     {
+        "name": "Silver Airways",
+        "slug": "silver-airways",
+        "iata": "3M",
+        "icao": "SIL",
+        "callsign": "SILVER WINGS",
+        "country": "US",
+        "website": "https://www.silverairways.com",
+        "hubs": [
+            "FLL",
+            "SJU",
+            "TPA"
+        ],
+        "founded": 2011,
+        "defunct": true,
+        "ceased": 2025,
+        "branding": {
+            "primary_color": "#e71e93"
+        }
+    },
+    {
         "name": "Singapore Airlines",
         "slug": "singapore-airlines",
         "iata": "SQ",
