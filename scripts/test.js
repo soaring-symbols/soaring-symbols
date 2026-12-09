@@ -3208,6 +3208,14 @@ describe('svg-validator', () => {
         }
     })
 
+    it('keeps a style="" color over a <style> rule, as CSS does', () => {
+        const out = optimize(
+            '<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><style>.a{fill:#fff}</style><path class="a" style="fill:#e71e93" d="M0 0h10v10H0z"/></svg>',
+            svgoConfig,
+        ).data
+        assert.match(out, /<path fill="#e71e93" d="M0 0h10v10H0z"\/>/)
+    })
+
     it('expects currentColor in a -mono.svg', async () => {
         const { runSvgValidations } = await import('../dist/svg-validator.js')
         const svg = parse(
@@ -3277,6 +3285,11 @@ describe('svg-fixer', () => {
             'a <style> class shared by several paths, as design tools export',
             `<svg viewBox="0 0 64 64" ${NS}><title>Test Air</title><style>.cls-1{fill:rgb(195,11,18)}</style><g transform="translate(0 2)"><path class="cls-1" d="M0 0h32v60H0z"/><path class="cls-1" d="M32 0h32v60H32z"/></g></svg>`,
             { type: 'logo' },
+        ],
+        [
+            'a style="" fill over a <style> class with another, as Inkscape saves it',
+            `<svg ${NS} xmlns:svg="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 23.999999 23.999999" width="24" height="24" inkscape:version="1.4"><defs><style>.cls-1{fill:#fff;}</style></defs><path class="cls-1" d="M0 0h24.1234567v24H0z" style="fill:#e71e93;fill-opacity:1;stroke-width:0.069124"/></svg>`,
+            { type: 'icon', airlineName: 'Test Air' },
         ],
         [
             'nested groups, long decimals and paths to merge',
@@ -3351,6 +3364,15 @@ describe('svg-fixer', () => {
             { type: 'icon', precision: 4 },
         ],
     ]
+
+    it('keeps a style="" color over a <style> rule that differs', () => {
+        const label =
+            'a style="" fill over a <style> class with another, as Inkscape saves it'
+        const [name, source, options] = BROKEN.find(([n]) => n === label)
+        const { content } = both(source, options)[0]
+        assert.match(content, /<svg [^>]*fill="#e71e93"/, name)
+        assert.doesNotMatch(content, /#ffffff|style/, name)
+    })
 
     it('writes CSS variables as the values they draw with', () => {
         const fix = (index) => both(BROKEN[index][1], BROKEN[index][2])[0]

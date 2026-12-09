@@ -30,7 +30,9 @@ export function ruleHexColors({ svgElement, issues }) {
 // RULE: No styles. Style attributes become presentation attributes (a
 //       declaration wins over an attribute of the same name, as in CSS);
 //       <style> elements are left to SVGO (rule-optimize.js), which inlines
-//       and removes them.
+//       and removes them. While one is left, style="…" stays too: a <style>
+//       rule outranks an attribute but not style="…", so moving it would
+//       repaint the shape in the rule's color.
 export function ruleNoStyles({ svgElement, issues }) {
     const { styleElements, styled } = validateNoStyles(svgElement)
     if (styleElements.length) {
@@ -40,6 +42,7 @@ export function ruleNoStyles({ svgElement, issues }) {
         issues.push(
             `Style: style="${el.getAttribute('style')}" on <${el.tagName.toLowerCase()}> should be written as attributes.`,
         )
+        if (styleElements.length) continue
         for (const [name, value] of decls) el.setAttribute(name, value)
         el.removeAttribute('style')
     }

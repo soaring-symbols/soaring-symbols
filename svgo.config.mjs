@@ -79,37 +79,50 @@ const expandColor = (value) => {
         : value
 }
 
+const hasStyleElement = (node) =>
+    node.name === 'style' || (node.children ?? []).some(hasStyleElement)
+
 const expandColors = {
     name: 'expandColors',
-    fn: () => ({
-        element: {
-            enter: (node) => {
-                const { attributes } = node
-                if (attributes.style) {
-                    const kept = []
-                    for (const decl of attributes.style.split(';')) {
-                        const i = decl.indexOf(':')
-                        const prop = decl.slice(0, i).trim().toLowerCase()
-                        const value = decl.slice(i + 1).trim()
-                        if (
-                            i > 0 &&
-                            COLOR_PROPS.includes(prop) &&
-                            !/!important/i.test(value)
-                        ) {
-                            // style="…" outranks the attribute it replaces
-                            attributes[prop] = value
-                        } else if (decl.trim()) kept.push(decl.trim())
-                    }
-                    if (kept.length) attributes.style = kept.join(';')
-                    else delete attributes.style
-                }
-                for (const prop of COLOR_PROPS) {
-                    if (attributes[prop] != null)
-                        attributes[prop] = expandColor(attributes[prop])
-                }
+    fn: (root) => {
+        // A <style> rule outranks an attribute but not style="…", so while
+        // one is left, a color stays in style="…" (expanded there) for
+        // inlineStyles to weigh against the rule
+        const keepInStyle = hasStyleElement(root)
+
+        return {
+            element: {
+                enter: (node) => expandNodeColors(node, keepInStyle),
             },
-        },
-    }),
+        }
+    },
+}
+
+function expandNodeColors(node, keepInStyle) {
+    const { attributes } = node
+    if (attributes.style) {
+        const kept = []
+        for (const decl of attributes.style.split(';')) {
+            const i = decl.indexOf(':')
+            const prop = decl.slice(0, i).trim().toLowerCase()
+            const value = decl.slice(i + 1).trim()
+            if (
+                i > 0 &&
+                COLOR_PROPS.includes(prop) &&
+                !/!important/i.test(value)
+            ) {
+                if (keepInStyle) kept.push(`${prop}:${expandColor(value)}`)
+                // style="…" outranks the attribute it replaces
+                else attributes[prop] = value
+            } else if (decl.trim()) kept.push(decl.trim())
+        }
+        if (kept.length) attributes.style = kept.join(';')
+        else delete attributes.style
+    }
+    for (const prop of COLOR_PROPS) {
+        if (attributes[prop] != null)
+            attributes[prop] = expandColor(attributes[prop])
+    }
 }
 
 export default {
