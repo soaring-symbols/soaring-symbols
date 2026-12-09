@@ -39,6 +39,7 @@
         "defunct": true,
         "ceased": 2024,
         "branding": {
+            "primary_color": "#702c91",
             "tagline": "U fly the world"
         }
     },
