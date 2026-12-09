@@ -117,6 +117,7 @@ const vna = getAirline('VN')
     "callsign": "VIET NAM AIRLINES",
     "country": "VN",
     "flag_carrier": true,
+    "business_model": "full-service",
     "website": "https://www.vietnamairlines.com",
     "alliance": "SkyTeam",
     "hubs": ["HAN", "SGN"],
