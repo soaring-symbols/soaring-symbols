@@ -3572,6 +3572,25 @@
         }
     },
     {
+        "name": "Somon Air",
+        "slug": "somon-air",
+        "iata": "SZ",
+        "icao": "SMR",
+        "callsign": "SOMON AIR",
+        "country": "TJ",
+        "website": "https://somonair.com",
+        "hubs": [
+            "DYU"
+        ],
+        "founded": 2007,
+        "branding": {
+            "primary_color": "#ffd000",
+            "dark_color": [
+                "icon"
+            ]
+        }
+    },
+    {
         "name": "Southwest Airlines",
         "slug": "southwest-airlines",
         "iata": "WN",
