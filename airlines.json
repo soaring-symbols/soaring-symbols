@@ -4293,6 +4293,24 @@
         }
     },
     {
+        "name": "Tunisair",
+        "slug": "tunisair",
+        "iata": "TU",
+        "icao": "TAR",
+        "callsign": "TUNAIR",
+        "country": "TN",
+        "flag_carrier": true,
+        "business_model": "full-service",
+        "website": "https://www.tunisair.com",
+        "hubs": [
+            "TUN"
+        ],
+        "founded": 1948,
+        "branding": {
+            "primary_color": "#d40000"
+        }
+    },
+    {
         "name": "Turkish Airlines",
         "slug": "turkish-airlines",
         "iata": "TK",
