@@ -436,6 +436,24 @@
         }
     },
     {
+        "name": "Air Macau",
+        "slug": "air-macau",
+        "iata": "NX",
+        "icao": "AMU",
+        "callsign": "AIR MACAU",
+        "country": "MO",
+        "flag_carrier": true,
+        "website": "https://www.airmacau.com.mo",
+        "parent": "air-china",
+        "hubs": [
+            "MFM"
+        ],
+        "founded": 1994,
+        "branding": {
+            "primary_color": "#312567"
+        }
+    },
+    {
         "name": "Air Madagascar",
         "slug": "air-madagascar",
         "iata": "MD",
