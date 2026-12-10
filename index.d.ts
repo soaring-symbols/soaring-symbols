@@ -72,6 +72,8 @@ export interface HistoricalMarks {
      * before it was added.
      */
     readonly name?: string
+    /** Credit owed for this mark, made from CC BY files; absent when none is owed. */
+    readonly attribution?: readonly Attribution[]
     readonly assets: AssetMap
 }
 
@@ -87,6 +89,20 @@ export interface OtherTail {
     readonly slug: string
     /** Only `tail`. */
     readonly assets: AssetMap
+}
+
+/**
+ * Credit for marks made from a file whose license asks for it (CC BY), which
+ * anyone who shows or shares those marks owes too.
+ */
+export interface Attribution {
+    /** The source file's page. */
+    readonly source: string
+    /** The author the license asks to credit. */
+    readonly author: string
+    readonly license: 'CC BY 2.0' | 'CC BY 2.5' | 'CC BY 3.0' | 'CC BY 4.0'
+    /** What was changed from the source. */
+    readonly changes?: string
 }
 
 /** The brand details of an airline or an alliance. */
@@ -247,6 +263,12 @@ export interface Airline {
      * come from getAssetPath(airline, 'tail', { tail: slug }).
      */
     readonly tails?: readonly OtherTail[]
+    /**
+     * Credit owed for the current marks, made from CC BY files, those of the
+     * airline in `marks` included; an older mark's is in its `history` entry.
+     * Absent when none is owed.
+     */
+    readonly attribution?: readonly Attribution[]
     readonly assets: AssetMap
     /**
      * Marks the airline used before its current ones, oldest first; absent
@@ -273,6 +295,11 @@ export interface Alliance {
     /** Year a defunct alliance was dissolved. */
     readonly ceased?: number
     readonly branding?: Branding
+    /**
+     * Credit owed for the current marks, made from CC BY files; an older
+     * mark's is in its `history` entry. Absent when none is owed.
+     */
+    readonly attribution?: readonly Attribution[]
     /** Empty until the alliance has SVGs. */
     readonly assets: Readonly<Partial<Record<AllianceAssetType, AssetInfo>>>
     /**

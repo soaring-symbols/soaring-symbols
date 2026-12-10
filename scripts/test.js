@@ -2044,6 +2044,171 @@ describe('other tails (airlines/<slug>/tails/<tail slug>/)', () => {
     })
 })
 
+describe('attribution (marks made from CC BY files)', () => {
+    const credit = (author, file = 'Example_Air_logo.svg') => ({
+        source: `https://commons.wikimedia.org/wiki/File:${file}`,
+        author,
+        license: 'CC BY 4.0',
+        changes: 'Recolored to #0055a4',
+    })
+    // The credit of the older mark from 2000
+    const older = credit('Ann Poe', 'Example_Air_logo_2000.svg')
+    const lender = {
+        name: 'Example Air',
+        slug: 'example-air',
+        iata: 'EX',
+        icao: 'EXA',
+        country: 'VN',
+        website: 'https://www.example.com',
+        branding: { primary_color: '#0055a4', since: 2010 },
+        attribution: [
+            credit('Jane Doe'),
+            credit('John Roe', 'Example_Air_icon.svg'),
+            { since: 2000, ...older },
+        ],
+    }
+    const borrower = (fields = {}) => ({
+        name: 'Example Air Cargo',
+        slug: 'example-air-cargo',
+        iata: 'EY',
+        icao: 'EYC',
+        country: 'VN',
+        website: 'https://www.example.com',
+        parent: 'example-air',
+        marks: 'example-air',
+        branding: { primary_color: '#0055a4' },
+        ...fields,
+    })
+    let assetsDir
+    const write = (file) => {
+        mkdirSync(join(assetsDir, file, '..'), { recursive: true })
+        writeFileSync(
+            join(assetsDir, file),
+            '<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 64 64"><title>Example Air</title><path fill="#0055a4" d="M0 0h64v64H0z"/></svg>',
+        )
+    }
+
+    before(() => {
+        assetsDir = mkdtempSync(join(tmpdir(), 'attribution-'))
+        write('example-air/logo.svg')
+        write('example-air/history/2000/logo.svg')
+    })
+    after(() => rmSync(assetsDir, { recursive: true, force: true }))
+
+    it('publishes the current marks’ credit, and an older mark’s in its history', () => {
+        const [published] = publishCatalog([lender], assetsDir)
+        assert.deepEqual(published.attribution, lender.attribution.slice(0, 2))
+        assert.deepEqual(published.history[0].attribution, [older])
+        assert.deepEqual(Object.keys(published).slice(-3), [
+            'attribution',
+            'assets',
+            'history',
+        ])
+        assert.deepEqual(Object.keys(published.history[0]), [
+            'since',
+            'until',
+            'name',
+            'attribution',
+            'assets',
+        ])
+        assert.deepEqual(validateAirlines([lender]), [])
+        assert.deepEqual(validateAirlines([published], { published: true }), [])
+        // The repo keeps every item in `attribution`, an older mark's with
+        // its year
+        assert.deepEqual(
+            normalizeCatalog([published])[0].attribution,
+            lender.attribution,
+        )
+        // Only an older mark's credit: none for the current marks
+        const [onlyOlder] = publishCatalog(
+            [{ ...lender, attribution: [{ since: 2000, ...older }] }],
+            assetsDir,
+        )
+        assert.equal(onlyOlder.attribution, undefined)
+        assert.deepEqual(onlyOlder.history[0].attribution, [older])
+    })
+
+    it('gives an airline with marks the credit of the marks it takes', () => {
+        const current = lender.attribution.slice(0, 2)
+        const [, cargo] = publishCatalog([lender, borrower()], assetsDir)
+        assert.deepEqual(cargo.attribution, current)
+        // Ceased before the lender's current marks: the older one's
+        const [, ceased] = publishCatalog(
+            [lender, borrower({ defunct: true, ceased: 2005 })],
+            assetsDir,
+        )
+        assert.deepEqual(ceased.attribution, [older])
+        // Its own first, each source once
+        const own = credit('Ann Poe', 'Example_Air_Cargo_logo.svg')
+        const [, partly] = publishCatalog(
+            [
+                lender,
+                borrower({
+                    marks_types: ['icon'],
+                    attribution: [own, credit('Jane Doe')],
+                }),
+            ],
+            assetsDir,
+        )
+        assert.deepEqual(partly.attribution, [own, ...current])
+        assert.deepEqual(
+            validateAirlines(publishCatalog([lender, borrower()], assetsDir), {
+                published: true,
+            }),
+            [],
+        )
+    })
+
+    it('rejects bad items, a source twice, borrowed marks and unknown years', () => {
+        const withCredit = (...attribution) => [{ ...lender, attribution }]
+        assert.equal(
+            validateAirlines(
+                withCredit({ ...credit('Jane Doe'), license: 'CC BY-SA 4.0' }),
+            ).length,
+            1,
+        )
+        assert.equal(
+            validateAirlines(withCredit({ ...credit('Jane Doe'), files: [] }))
+                .length,
+            1,
+        )
+        assert.deepEqual(
+            validateAirlines(
+                withCredit(credit('Jane Doe'), credit('John Roe')),
+            ),
+            [
+                'Example Air: attribution lists https://commons.wikimedia.org/wiki/File:Example_Air_logo.svg twice',
+            ],
+        )
+        // The same source for an older mark and the current one is fine
+        assert.deepEqual(
+            validateAirlines(
+                withCredit(credit('Jane Doe'), {
+                    since: 2000,
+                    ...credit('Jane Doe'),
+                }),
+            ),
+            [],
+        )
+        assert.deepEqual(
+            validateAirlines([
+                lender,
+                borrower({ attribution: [credit('Jane Doe')] }),
+            ]),
+            [
+                'Example Air Cargo: takes its marks from "example-air", so its attribution goes there',
+            ],
+        )
+        const [published] = publishCatalog(
+            withCredit({ since: 1990, ...older }),
+            assetsDir,
+        )
+        assert.deepEqual(validateAirlines([published], { published: true }), [
+            'Example Air: attribution names 1990, but there is no older mark in history/1990/',
+        ])
+    })
+})
+
 describe('hand-made -dark.svg files', () => {
     let assetsDir
     const svg = (viewBox, ...fills) =>

@@ -317,9 +317,46 @@ const validateAirlines = (airlines, { published = false } = {}) => {
         ...findDarkColorProblems(airlines),
         ...findLoneStackedLogos(airlines),
         ...findTailProblems(airlines, { published }),
+        ...findAttributionProblems(airlines, { published }),
         ...(published ? findMissingEras(airlines) : []),
     ]
 }
+
+// `attribution` lists each source once per mark, and only on an entry with
+// marks of its own: one that takes them all from another (`marks`) gets
+// that airline's in the published copy. There, an item still holding
+// `since` named no older mark in history/<year>/, so the build couldn't
+// move it there.
+const findAttributionProblems = (entries, { published = false } = {}) =>
+    entries
+        .filter((a) => a.attribution)
+        .flatMap((a) => {
+            if (published) {
+                return a.attribution
+                    .filter((item) => item.since !== undefined)
+                    .map(
+                        ({ since }) =>
+                            `${a.name}: attribution names ${since}, but there is no older mark in history/${since}/`,
+                    )
+            }
+            const keys = a.attribution.map(
+                ({ source, since }) => `${source}@${since}`,
+            )
+
+            return [
+                ...a.attribution
+                    .filter((item, i) => keys.indexOf(keys[i]) < i)
+                    .map(
+                        ({ source }) =>
+                            `${a.name}: attribution lists ${source} twice`,
+                    ),
+                ...(hasOwnMarks(a)
+                    ? []
+                    : [
+                          `${a.name}: takes its marks from "${a.marks}", so its attribution goes there`,
+                      ]),
+            ]
+        })
 
 // `tails` lists the other tail designs an airline flies beside its own
 // tail.svg: each name once (by its slug, its folder's name), and only for an
@@ -509,6 +546,7 @@ const validateAlliances = (alliances, { published = false } = {}) => {
         ...findOpenHistory(alliances),
         ...findMissingColors(alliances),
         ...findDarkColorProblems(alliances),
+        ...findAttributionProblems(alliances, { published }),
     ]
 }
 

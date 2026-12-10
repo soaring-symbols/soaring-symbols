@@ -55,6 +55,10 @@
                     "$ref": "airlines.schema.json#/$defs/brandingFields",
                     "description": "As an airline's branding, but primary_color may wait until the alliance's marks are in the collection; validateAlliances requires it once alliances/<slug>/ has SVGs."
                 },
+                "attribution": {
+                    "$ref": "airlines.schema.json#/$defs/attribution",
+                    "description": "Credit for the marks made from a file whose license asks for it (CC BY), as for an airline; leave it out otherwise."
+                },
                 "assets": {
                     "description": "Added by the build from the SVGs in alliances/<slug>/; only in the published catalog. Empty until the alliance has SVGs.",
                     "$ref": "airlines.schema.json#/$defs/assets"

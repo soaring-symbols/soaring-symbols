@@ -227,6 +227,7 @@ IATA and ICAO codes must be unique among active airlines, with three exceptions:
 | `successor` | No | Slug of the airline that carried on a defunct one (a merger, refounding or brand move). |
 | `branding` | Yes | `primary_color` (six-digit lowercase hex), and optionally `tagline`, `guidelines`, `since` and `dark_color`. |
 | `tails` | No | The other tail designs it flies beside `tail.svg`, e.g. `[{ "name": "Dots" }]`, each in `airlines/<slug>/tails/<tail slug>/` ([Other Tails](#other-tails)). |
+| `attribution` | No | Credit for marks made from a CC BY file: `source`, `author`, `license` and `changes` ([Pull Requests](#4-pull-requests), step 4). Leave it out for every other source. |
 
 ### Alliance Marks
 
@@ -421,7 +422,23 @@ Don't add `assets` to `airlines.json`: `npm run generate` removes it, as it does
 1. Prepare your SVGs following the naming and specifications above, optimize them with `npm run optimize`, and check them with `npm run lint:svg`.
 2. Add the airline's base information to `airlines.json`, keeping it sorted alphabetically.
 3. Run `node scripts/lint-svg.js --fix` and `npm run generate`, which sorts `airlines.json`, checks it against the schema and removes the `-mono.svg` files the build makes itself (and `AIRLINES.md`, which is no longer kept).
-4. Open a pull request with the SVGs and your `airlines.json` entry. In the pull request template, link each SVG's source file or page (the airline's website, brand guidelines or press kit first; Wikimedia Commons or Wikipedia only when the airline publishes no SVG; never a third-party logo site) and say what you changed, such as recoloring, cropping the icon from the logo or vectorizing a PNG by hand.
+4. Open a pull request with the SVGs and your `airlines.json` entry. In the pull request template, link each SVG's source file or page (the airline's website, brand guidelines or press kit first; Wikimedia Commons or Wikipedia only when the airline publishes no SVG; never a third-party logo site) and say what you changed, such as recoloring, cropping the icon from the logo or vectorizing a PNG by hand. Check the source file's license:
+   - **Public domain or CC0** (`PD-textlogo` on Commons), or a non-free logo on Wikipedia: nothing more to do.
+   - **CC BY**: credit it in the airline's `attribution` in `airlines.json` (an alliance's in `alliances.json`), one item per source file: the source file's page, its author, the license and version, and what you changed. For an older mark in `history/<year>/`, add `"since": <year>`; the build moves the item to that mark in the published `history`, so it never credits the current marks. The website's disclaimer page lists every item, and the published `airlines.json` carries them to whoever uses the marks:
+
+     ```json
+     "attribution": [
+         {
+             "source": "https://commons.wikimedia.org/wiki/File:Example_Air_logo.svg",
+             "author": "Jane Doe",
+             "license": "CC BY 4.0",
+             "changes": "Recolored to #0055a4, tagline dropped"
+         }
+     ]
+     ```
+
+     `npm run generate` stops on a source listed twice for the same mark, a `since` with no `history/<year>/` folder, or `attribution` for an airline that takes all its marks from another (`marks`): credit them on that airline, and the build adds its items to this one.
+   - **CC BY-SA, GFDL, or a license with NC (non-commercial) or ND (no derivatives)**: don't submit it. These ask for more than credit, such as sharing the result under the same license, which the project can't do for marks it doesn't own. Draw the mark again from the airline's own source instead, or, when there is none, say so in the pull request so it can be decided there.
 
 Every pull request runs CI (`.github/workflows/ci.yml`): ESLint, Prettier, `node scripts/lint-svg.js --check`, a check that every SVG it adds or changes is optimized (`npm run optimize:check` locally, and the pre-commit hook on the SVGs you stage), `npm test`, and a check that the tooling leaves no uncommitted changes. If SVG lint or uncommitted changes fail, run `node scripts/lint-svg.js --fix` and `npm run generate` locally and commit what they change.
 

@@ -272,6 +272,7 @@ Returned by `getAirline()` and in `listAirlines()`'s array.
 | `branding` | `object?` | `primary_color`, `tagline`, `guidelines` (brand guidelines link), `since` (year the current marks came in) and `dark_color` (types kept in color on dark backgrounds), all optional. |
 | `assets` | `object` | One [`AssetInfo`](#assetinfo) per available type (`icon`, `logo`, `logo-stacked`, `tail`). Missing types have no key. |
 | `tails` | `object[]?` | Other tail designs flown beside the one in `assets.tail`, in the airline's order (see [Other tails](#other-tails)). No key when there are none. |
+| `attribution` | `object[]?` | Credit owed for marks made from a CC BY file (see [Attribution](#attribution)). No key when none is owed. |
 | `history` | `object[]?` | Marks used before the current ones, oldest first (see [History](#history)). No key when there are none. |
 
 ### AssetInfo
@@ -319,6 +320,7 @@ An airline that changed its logo may list its older marks in `history`, oldest f
 | `since` | `number` | Year the mark came in; also its folder name. |
 | `until` | `number` | Year the next mark replaced it. |
 | `name` | `string` | The airline's name on the mark: its current name, or a former one (a `name` in `former`) for a mark from before a rename. |
+| `attribution` | `object[]?` | Credit owed for this mark, made from a CC BY file ([Attribution](#attribution)). No key when none is owed. |
 | `assets` | `object` | One [`AssetInfo`](#assetinfo) per type the mark has, like the airline's `assets`. |
 
 ```json
@@ -404,6 +406,47 @@ getAssetUrl(airline, 'logo', { tail: 'dots' }) // throws a TypeError: `tail` is 
 
 JetBlue Airways stands in for an airline with other tails: none is in the collection yet.
 
+### Attribution
+
+Most marks were drawn from the airlines' own files, which ask for no credit. A mark made from a file whose license does (CC BY, such as a logo someone vectorized on Wikimedia Commons) lists the source in `attribution`, one item per source file: the entry's own for its current marks, an older mark's in its `history` entry. Anyone who shows or shares that mark owes the same credit, so an app that displays it names the author and license nearby, or on a credits page that lists every item.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `source` | `string` | The source file's page. |
+| `author` | `string` | The author the license asks to credit. |
+| `license` | `string` | `"CC BY 2.0"`, `"CC BY 2.5"`, `"CC BY 3.0"` or `"CC BY 4.0"`. |
+| `changes` | `string?` | What was changed from the source. |
+
+```json
+"attribution": [
+    {
+        "source": "https://commons.wikimedia.org/wiki/File:Example_Air_logo.svg",
+        "author": "Jane Doe",
+        "license": "CC BY 4.0",
+        "changes": "Recolored to #0055a4, tagline dropped"
+    }
+]
+```
+
+An airline that shares another's marks (`marks`) also gets the items of the marks it takes. Alliances have the same field. Every credit at once:
+
+```js
+import { listAirlines, listAlliances } from 'soaring-symbols'
+
+const credits = [...listAirlines(), ...listAlliances()].flatMap((entry) => [
+    ...(entry.attribution ?? []).map((item) => ({ name: entry.name, ...item })),
+    ...(entry.history ?? []).flatMap((mark) =>
+        (mark.attribution ?? []).map((item) => ({
+            name: entry.name,
+            since: mark.since,
+            ...item,
+        })),
+    ),
+])
+```
+
+No mark in the collection needs it yet. In releases after 0.6.5.
+
 ### Hub coordinates
 
 `dist/airports.json` holds the latitude and longitude of every hub in an airline's `hubs`, by IATA code, for a map or globe. The library doesn't read it; load it from the package or a CDN.
@@ -431,6 +474,7 @@ Every hub in the catalog has an entry, and only hubs do. Coordinates come from W
 | `ceased` | `number?` | Year a defunct alliance was dissolved. |
 | `branding` | `object?` | As for an airline, e.g. `tagline` (its slogan); `primary_color` is missing only while it has no SVGs. |
 | `assets` | `object` | One [`AssetInfo`](#assetinfo) per available type (`icon`, `logo`). Empty until its logos are in the collection. |
+| `attribution` | `object[]?` | Credit owed for marks made from a CC BY file, as for an airline ([Attribution](#attribution)). No key when none is owed. |
 | `history` | `object[]?` | Its older marks, as for an airline ([History](#history)). No key when there are none. |
 
 ### Aliases

@@ -309,6 +309,10 @@
                     "minItems": 1,
                     "items": { "$ref": "#/$defs/tail" }
                 },
+                "attribution": {
+                    "description": "Credit for the marks made from a file whose license asks for it (CC BY), e.g. a logo vectorized on Wikimedia Commons; leave it out otherwise. In the published catalog it holds only the current marks' items (those of an older mark move to it in `history`), and an airline with `marks` also gets those of the marks it takes from another airline.",
+                    "$ref": "#/$defs/attribution"
+                },
                 "assets": {
                     "description": "Added by the build from the SVGs; only in the published catalog.",
                     "$ref": "#/$defs/assets"
@@ -316,6 +320,44 @@
                 "history": {
                     "description": "Added by the build from airlines/<slug>/history/<year>/ when the airline has older marks; only in the published catalog.",
                     "$ref": "#/$defs/history"
+                }
+            }
+        },
+        "attribution": {
+            "description": "Credit owed under the licenses of the files some marks were made from: one item per source file, for the current marks or, with `since`, an older one. Only licenses that ask for nothing but credit are accepted (CONTRIBUTING.md).",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["source", "author", "license"],
+                "properties": {
+                    "since": {
+                        "$ref": "#/$defs/year",
+                        "description": "For an older mark, the year of its history/<year>/ folder; leave it out for the current marks. The build moves such an item to that mark in `history`, without `since`."
+                    },
+                    "source": {
+                        "$ref": "#/$defs/url",
+                        "description": "The source file's page, e.g. https://commons.wikimedia.org/wiki/File:Example.svg."
+                    },
+                    "author": {
+                        "$ref": "#/$defs/name",
+                        "description": "The author the license asks to credit, as the source names them."
+                    },
+                    "license": {
+                        "description": "The source file's license and version.",
+                        "enum": [
+                            "CC BY 2.0",
+                            "CC BY 2.5",
+                            "CC BY 3.0",
+                            "CC BY 4.0"
+                        ]
+                    },
+                    "changes": {
+                        "description": "What was changed from the source, which the license asks to say, e.g. \"Recolored to #0055a4, tagline dropped\".",
+                        "type": "string",
+                        "minLength": 1
+                    }
                 }
             }
         },
@@ -383,6 +425,10 @@
                     "name": {
                         "description": "The airline's name on this mark (its SVG title): the current name, or a former one for a mark used before a rename.",
                         "$ref": "#/$defs/name"
+                    },
+                    "attribution": {
+                        "$ref": "#/$defs/attribution",
+                        "description": "Credit for this mark: the items of the entry's `attribution` with its year in `since`, which the build moves here."
                     },
                     "assets": { "$ref": "#/$defs/assets" }
                 }

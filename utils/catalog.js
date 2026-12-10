@@ -66,6 +66,15 @@ const normalizeEntries = (entries, fields) =>
             ),
         )
         entry.slug ??= toSlug(entry.name)
+        // An older mark's credit is kept in `attribution` with its year
+        const older = (item.history ?? []).flatMap((mark) =>
+            (mark.attribution ?? []).map((credit) => ({
+                since: mark.since,
+                ...credit,
+            })),
+        )
+        if (older.length)
+            entry.attribution = [...(entry.attribution ?? []), ...older]
         for (const field of ['aliases', 'former']) {
             if (Array.isArray(entry[field]))
                 entry[field] = withoutSlugs(entry[field])
@@ -112,10 +121,32 @@ const publishedHistory = (entry, assetsDir) => {
     return older.map(({ since, name, assets }, i) => {
         // Left out when branding.since is missing, which validation reports
         const until = older[i + 1]?.since ?? entry.branding?.since
+        const attribution = creditsFor(entry.attribution, since)
 
-        return { since, ...(until && { until }), name, assets }
+        return {
+            since,
+            ...(until && { until }),
+            name,
+            ...(attribution.length && { attribution }),
+            assets,
+        }
     })
 }
+
+// The `attribution` items of one older mark, by its year, without `since`
+const creditsFor = (attribution = [], since) =>
+    attribution
+        .filter((item) => item.since === since)
+        .map(({ since, ...item }) => item)
+
+// The `attribution` items of the current marks, and those whose `since`
+// names no older mark, kept with it so validation reports them
+const currentCredits = (attribution = [], history) =>
+    attribution.filter(
+        ({ since }) =>
+            since === undefined ||
+            !history.some((mark) => mark.since === since),
+    )
 
 // The catalog as the package ships it: every entry also gets the `assets`
 // found in `assetsDir`, the `history` of its older marks when it has any
@@ -131,6 +162,7 @@ const publishedHistory = (entry, assetsDir) => {
 // those types come from there, the others and any history from its own
 // folder. The airline it names may itself take types from another
 // (`marks_types`), and those come through too.
+// So does the `attribution` of the marks it takes from there.
 // An airline's own assets with the types in `types` taken from `shared`
 // instead, in the usual type order
 const sharedTypes = (own, shared, types) =>
@@ -185,8 +217,36 @@ const publishCatalog = (airlines, assetsDir = AIRLINES_DIR) => {
         return sharedTypes(own, shared, borrowedTypes(airline))
     }
 
+    // An airline's attribution: its own, then that of the airline in
+    // `marks` (through its own `marks`), each source once
+    const attributionOf = (airline, depth = 0) => {
+        const own = currentCredits(
+            airline.attribution,
+            historyOf.get(airline.slug) ?? [],
+        )
+        const owner = bySlug.get(airline.marks)
+        // A chain longer than the catalog must loop; the schema reports it
+        if (!owner || depth >= catalog.length) return own
+        // The older mark it flew with, when it ceased before the lender's
+        // current ones (borrowedEra), else the lender's current marks
+        const era = borrowedEra(airline, {
+            ...owner,
+            history: historyOf.get(owner.slug),
+        })
+        const lent = (
+            era
+                ? creditsFor(owner.attribution, era.since)
+                : era === undefined
+                  ? attributionOf(owner, depth + 1)
+                  : []
+        ).filter((item) => !own.some(({ source }) => source === item.source))
+
+        return [...own, ...lent]
+    }
+
     return catalog.map((airline) => {
         const assets = assetsOf(airline)
+        const attribution = attributionOf(airline)
 
         const history = historyOf.get(airline.slug) ?? []
 
@@ -200,9 +260,11 @@ const publishCatalog = (airlines, assetsDir = AIRLINES_DIR) => {
 
         const predecessors = predecessorsOf.get(airline.slug)
 
+        const { attribution: credits, ...fields } = airline
+
         return orderKeys(
             {
-                ...airline,
+                ...fields,
                 ...(Array.isArray(airline.aliases) && {
                     aliases: withSlugs(airline.aliases, airline, ALIAS_FIELDS),
                 }),
@@ -211,6 +273,7 @@ const publishCatalog = (airlines, assetsDir = AIRLINES_DIR) => {
                 }),
                 ...(predecessors && { predecessors }),
                 ...(tails && { tails }),
+                ...(attribution.length && { attribution }),
                 assets,
                 ...(history.length && { history }),
             },
@@ -228,10 +291,13 @@ const normalizeAlliances = (alliances) =>
 const publishAlliances = (alliances, assetsDir = ALLIANCES_DIR) =>
     normalizeAlliances(alliances).map((alliance) => {
         const history = publishedHistory(alliance, assetsDir)
+        const { attribution: credits, ...fields } = alliance
+        const attribution = currentCredits(credits, history)
 
         return orderKeys(
             {
-                ...alliance,
+                ...fields,
+                ...(attribution.length && { attribution }),
                 assets: getAirlineAssets(
                     alliance.slug,
                     assetsDir,
