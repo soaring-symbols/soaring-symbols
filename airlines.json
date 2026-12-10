@@ -1560,6 +1560,28 @@
         }
     },
     {
+        "name": "China Express Airlines",
+        "slug": "china-express-airlines",
+        "aliases": [
+            {
+                "name": "China Express"
+            }
+        ],
+        "iata": "G5",
+        "icao": "HXA",
+        "callsign": "CHINA EXPRESS",
+        "country": "CN",
+        "website": "https://www.chinaexpressair.com",
+        "hubs": [
+            "CKG",
+            "KWE"
+        ],
+        "founded": 2006,
+        "branding": {
+            "primary_color": "#00469b"
+        }
+    },
+    {
         "name": "China Southern Airlines",
         "slug": "china-southern-airlines",
         "iata": "CZ",
