@@ -987,6 +987,32 @@
         }
     },
     {
+        "name": "Atlas Air",
+        "slug": "atlas-air",
+        "iata": "5Y",
+        "icao": "GTI",
+        "callsign": "GIANT",
+        "country": "US",
+        "cargo": true,
+        "website": "https://www.atlasair.com",
+        "hubs": [
+            "ANC",
+            "CVG",
+            "JFK",
+            "LAX",
+            "MIA",
+            "ORD"
+        ],
+        "founded": 1992,
+        "branding": {
+            "primary_color": "#002663",
+            "dark_color": [
+                "icon",
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Aurigny Air Services",
         "slug": "aurigny-air-services",
         "aliases": [
