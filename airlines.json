@@ -4528,6 +4528,23 @@
         }
     },
     {
+        "name": "UPS Airlines",
+        "slug": "ups-airlines",
+        "iata": "5X",
+        "icao": "UPS",
+        "callsign": "UPS",
+        "country": "US",
+        "cargo": true,
+        "website": "https://www.ups.com",
+        "hubs": [
+            "SDF"
+        ],
+        "founded": 1988,
+        "branding": {
+            "primary_color": "#330000"
+        }
+    },
+    {
         "name": "Uzbekistan Airways",
         "slug": "uzbekistan-airways",
         "iata": "HY",
