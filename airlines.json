@@ -802,6 +802,31 @@
         }
     },
     {
+        "name": "AJet",
+        "slug": "ajet",
+        "iata": "VF",
+        "icao": "TKJ",
+        "callsign": "ANATOLIAN",
+        "former": [
+            {
+                "name": "AnadoluJet",
+                "until": 2024
+            }
+        ],
+        "country": "TR",
+        "business_model": "low-cost",
+        "website": "https://www.ajet.com",
+        "parent": "turkish-airlines",
+        "hubs": [
+            "SAW",
+            "ESB"
+        ],
+        "founded": 2008,
+        "branding": {
+            "primary_color": "#0074d2"
+        }
+    },
+    {
         "name": "Akasa Air",
         "slug": "akasa-air",
         "iata": "QP",
