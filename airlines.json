@@ -1743,6 +1743,25 @@
         }
     },
     {
+        "name": "Eastar Jet",
+        "slug": "eastar-jet",
+        "iata": "ZE",
+        "icao": "ESR",
+        "callsign": "EASTAR",
+        "country": "KR",
+        "business_model": "low-cost",
+        "website": "https://www.eastarjet.com",
+        "hubs": [
+            "GMP",
+            "ICN"
+        ],
+        "founded": 2007,
+        "branding": {
+            "primary_color": "#d6001c",
+            "guidelines": "https://main.eastarjet.com/company/about-ci"
+        }
+    },
+    {
         "name": "easyJet",
         "slug": "easyjet",
         "iata": "U2",
