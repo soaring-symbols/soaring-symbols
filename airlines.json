@@ -3574,7 +3574,10 @@
         ],
         "founded": 1953,
         "branding": {
-            "primary_color": "#c20831"
+            "primary_color": "#c20831",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
