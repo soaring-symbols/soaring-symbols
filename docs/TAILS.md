@@ -23,9 +23,9 @@ Put the photo under the fin at about 40% opacity, scaled so its leading edge and
 
 ### On a guide
 
-Where the livery is a mark on a plain fin, fit the mark to a guide: [`templates/tail-fin-guide.svg`](../templates/tail-fin-guide.svg) lays over the fin a circle for a round mark and a square for a square one, both centered on 12.6,15.7 and 0.5 off the fin's edges (the circle 10.2 across, the square 7.2), so such marks line up from tail to tail. Where the livery puts the mark higher up, as many do, [`templates/tail-fin-guide-high.svg`](../templates/tail-fin-guide-high.svg) has smaller ones, as the fin is narrower there, centered on 14.4,13 and as far off the edges (the circle 9 across, the square 6.4). Each also has an outer circle, in orange, around the same center and meeting the fin's edges (11.2114 across low, 10.0748 high), for a round mark that fills the fin's width. [`templates/tail-fin-guide-center.svg`](../templates/tail-fin-guide-center.svg) marks only two centers, for a mark whose size its own shape decides: the 24×24 frame's, 12,12, and the fin's center of area, 13.44,13.31. Put the mark's center on one, at the size the source shows, and cut what runs past the fin. For a large round mark that the leading edge cuts, [`templates/tail-fin-guide-large.svg`](../templates/tail-fin-guide-large.svg) has a circle 14 across, centered on 11.6726,14.433 and meeting the fin's root and trailing edge: fit the mark to it and cut what runs past the leading edge. Fit the mark's own shape to the guide, not its `viewBox`, and delete the guide before exporting. The guide is a starting point: where the source shows the mark bigger, higher, turned or running off the fin, follow the source.
+Where the livery is a mark on a plain fin, fit the mark to a guide: [`templates/tail-fin-guide.svg`](../templates/tail-fin-guide.svg) lays over the fin a circle for a round mark and a square for a square one, both centered on 12.6,15.7 and 0.5 off the fin's edges (the circle 10.2 across, the square 7.2), so such marks line up from tail to tail. Where the livery puts the mark higher up, as many do, [`templates/tail-fin-guide-high.svg`](../templates/tail-fin-guide-high.svg) has smaller ones, as the fin is narrower there, centered on 14.4,13 and as far off the edges (the circle 9 across, the square 6.4). Each also has an outer circle, in orange, around the same center and meeting the fin's edges (11.2114 across low, 10.0748 high), for a round mark that fills the fin's width. [`templates/tail-fin-guide-center.svg`](../templates/tail-fin-guide-center.svg) marks only two centers, for a mark whose size its own shape decides: the 24×24 frame's, 12,12, and the fin's center of area, 13.44,13.31. Put the mark's center on one, at the size the source shows, and cut what runs past the fin. For a large round mark that the leading edge cuts, [`templates/tail-fin-guide-large.svg`](../templates/tail-fin-guide-large.svg) has a circle 14 across, centered on 11.6726,14.433 and meeting the fin's root and trailing edge: fit the mark to it and cut what runs past the leading edge. The cases are numbered in the table under [By numbers](#by-numbers). Fit the mark's own shape to the guide, not its `viewBox`, and delete the guide before exporting. The guide is a starting point: where the source shows the mark bigger, higher, turned or running off the fin, follow the source.
 
-![The shared fin with each guide: tail-fin-guide.svg's circles and square low on the fin, tail-fin-guide-high.svg's higher up, tail-fin-guide-center.svg's two centers, and tail-fin-guide-large.svg's large circle, which the leading edge cuts](tail-guides.svg)
+![The shared fin with each guide, by case number: 1, tail-fin-guide.svg's circles and square low on the fin, 2, tail-fin-guide-high.svg's higher up, 3, tail-fin-guide-center.svg's two centers, and 4, tail-fin-guide-large.svg's large circle, which the leading edge cuts](tail-guides.svg)
 
 ### By numbers
 
@@ -34,15 +34,19 @@ To place a mark by numbers instead (Figma's X, Y, W and H, or Inkscape's, in the
 - `W = s` and `H = s × h / w` for a mark `w` wide and `h` high (swap them for a tall mark), with `s` the diameter of the circle you fit a round mark to, or the square's side for any other.
 - `X = cx − W / 2` and `Y = cy − H / 2`, with `cx, cy` the guide's center.
 
-For a mark as wide as it is high, that gives:
+Each guide and frame has a case number, to name it in a pull request or a review. For a mark as wide as it is high, the numbers are:
 
-| Guide | Center | Circle (W = H) | Circle X, Y | Square (W = H) | Square X, Y | Outer circle (W = H) | Outer circle X, Y |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `tail-fin-guide.svg` | 12.6, 15.7 | 10.2 | 7.5, 10.6 | 7.2 | 9, 12.1 | 11.2114 | 6.9943, 10.0943 |
-| `tail-fin-guide-high.svg` | 14.4, 13 | 9 | 9.9, 8.5 | 6.4 | 11.2, 9.8 | 10.0748 | 9.3626, 7.9626 |
-| `tail-fin-guide-large.svg` | 11.6726, 14.433 | 14 | 4.6726, 7.433 | | | | |
-
-With `tail-fin-guide-center.svg`, take `cx, cy` from the center you chose (12, 12 or 13.44, 13.31) and `W`, `H` from the mark's size on the source.
+| Case | Guide | Fit to | Center | W = H | X, Y |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1a | `tail-fin-guide.svg` | Circle, 0.5 off the edges | 12.6, 15.7 | 10.2 | 7.5, 10.6 |
+| 1b | `tail-fin-guide.svg` | Square, 0.5 off the edges | 12.6, 15.7 | 7.2 | 9, 12.1 |
+| 1c | `tail-fin-guide.svg` | Outer circle, meeting the edges | 12.6, 15.7 | 11.2114 | 6.9943, 10.0943 |
+| 2a | `tail-fin-guide-high.svg` | Circle, 0.5 off the edges | 14.4, 13 | 9 | 9.9, 8.5 |
+| 2b | `tail-fin-guide-high.svg` | Square, 0.5 off the edges | 14.4, 13 | 6.4 | 11.2, 9.8 |
+| 2c | `tail-fin-guide-high.svg` | Outer circle, meeting the edges | 14.4, 13 | 10.0748 | 9.3626, 7.9626 |
+| 3a | `tail-fin-guide-center.svg` | The frame's center | 12, 12 | The source's | 12 − W / 2, 12 − H / 2 |
+| 3b | `tail-fin-guide-center.svg` | The fin's center of area | 13.44, 13.31 | The source's | 13.44 − W / 2, 13.31 − H / 2 |
+| 4 | `tail-fin-guide-large.svg` | Circle meeting the root and trailing edge | 11.6726, 14.433 | 14 | 4.6726, 7.433 |
 
 An icon whose shape fills its `viewBox`, as icons here do, takes the same numbers for the `viewBox` itself, which is what `tail-from-icon.js` places.
 
