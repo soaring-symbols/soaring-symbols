@@ -13,10 +13,18 @@
 // nothing drawn outside the fin. Curves stay curves.
 //
 // Placement, in the fin's 24×24 units:
-//   --at x,y       where the center of the mark's viewBox goes (default: the
-//                  fin's centroid, its center of area: on a swept fin it
-//                  sits behind the center of its bounding box)
-//   --size n       the size of the mark's viewBox, its larger side (default 12)
+//   --frame circle|square
+//                  fits the mark's viewBox to one of the guides, off the
+//                  fin's edges: the circle (the default) for a round
+//                  mark, the square for a square one; with --fin, the fin's
+//                  centroid and a size of 12 instead
+//   --guide low|high
+//                  which guides: low (the default), templates/tail-fin-guide.svg,
+//                  centered on 12.6,15.7 (circle 9.2 across, square 6.5), or
+//                  high, templates/tail-fin-guide-high.svg, centered on
+//                  14.4,13 (circle 9, square 6.4)
+//   --at x,y       where the center of the mark's viewBox goes, instead
+//   --size n       the size of the mark's viewBox, its larger side, instead
 //   --rotate deg   turns the mark around its center, clockwise (default 0)
 //
 // Other options:
@@ -40,6 +48,13 @@ import paper from 'paper'
 import { isFullHex } from './lint/validators.js'
 
 const FIN = 'templates/tail-fin.svg'
+// The guides in templates/tail-fin-guide.svg and tail-fin-guide-high.svg,
+// on FIN only: each file's shared center and the size of the mark's viewBox
+// that fills each frame
+const GUIDES = {
+    low: { center: [12.6, 15.7], circle: 9.2, square: 6.5 },
+    high: { center: [14.4, 13], circle: 9, square: 6.4 },
+}
 const SIZE = 24
 
 const fail = (message) => {
@@ -115,7 +130,7 @@ const { options, rest } = parseArgs(process.argv.slice(2))
 const [slug] = rest
 if (!slug) {
     console.log(
-        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--at x,y] [--size n] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
+        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|square] [--guide low|high] [--at x,y] [--size n] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
     )
     process.exit(1)
 }
@@ -132,7 +147,18 @@ const finColor = options['fin-color']
     : airline.branding?.primary_color
 if (!finColor) fail(`${slug} has no branding.primary_color: pass --fin-color`)
 const color = options.color && hex(options.color, 'color')
-const size = options.size === undefined ? 12 : number(options.size, 'size')
+const frame = options.frame ?? 'circle'
+if (frame !== 'circle' && frame !== 'square')
+    fail(`--frame is circle or square, got ${frame}`)
+const guide = GUIDES[options.guide ?? 'low']
+if (!guide) fail(`--guide is low or high, got ${options.guide}`)
+const onGuides = finFile === FIN
+const size =
+    options.size === undefined
+        ? onGuides
+            ? guide[frame]
+            : 12
+        : number(options.size, 'size')
 const rotate =
     options.rotate === undefined ? 0 : number(options.rotate, 'rotate')
 const skip = new Set(
@@ -177,7 +203,9 @@ function centroidOf(path) {
 
 const at = options.at
     ? options.at.split(',').map((n) => number(n, 'at'))
-    : centroidOf(fin)
+    : onGuides
+      ? guide.center
+      : centroidOf(fin)
 if (at.length !== 2) fail(`--at needs x,y, got ${options.at}`)
 
 // The mark, moved so its viewBox's center lands on `at` with its larger side
