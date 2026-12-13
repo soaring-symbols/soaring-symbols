@@ -2392,7 +2392,8 @@
         "branding": {
             "primary_color": "#cc0000",
             "dark_color": [
-                "icon"
+                "icon",
+                "tail"
             ]
         }
     },
@@ -3105,7 +3106,8 @@
         "parent": "lufthansa",
         "marks": "lufthansa",
         "marks_types": [
-            "icon"
+            "icon",
+            "tail"
         ],
         "hubs": [
             "FRA"
