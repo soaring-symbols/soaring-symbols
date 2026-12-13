@@ -22,6 +22,8 @@ You are responsible for how you use the marks. Soaring Symbols and its contribut
 
 The marks and data are provided as is, without warranty of any kind. Brands change, and the collection relies on contributors to keep up with them: a mark or a piece of data may be outdated or wrong. Some marks were traced from public sources such as Wikimedia Commons, and the copyright status given there is not checked or guaranteed by this project.
 
+Tails are drawn on one shared fin outline, whatever aircraft the airline flies, so they reproduce its livery rather than its exact proportions: where a mark sits and how big it is may differ a little from the aircraft.
+
 ## Attribution
 
 Most marks were drawn from the airlines' own websites, brand guidelines and press kits. Some came from files on Wikimedia Commons and Wikipedia that are in the public domain or used there as non-free logos, which ask for no attribution. Thanks to the Wikimedia contributors who vectorized them.
