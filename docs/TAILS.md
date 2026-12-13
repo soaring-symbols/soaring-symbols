@@ -23,23 +23,26 @@ Put the photo under the fin at about 40% opacity, scaled so its leading edge and
 
 ### On a guide
 
-Where the livery is a mark on a plain fin, fit the mark to a guide: [`templates/tail-fin-guide.svg`](../templates/tail-fin-guide.svg) lays over the fin a circle for a round mark and a square for a square one, both centered on 12.6,15.7 and 0.5 off the fin's edges (the circle 10.2 across, the square 7.2), so such marks line up from tail to tail. Where the livery puts the mark higher up, as many do, [`templates/tail-fin-guide-high.svg`](../templates/tail-fin-guide-high.svg) has smaller ones, as the fin is narrower there, centered on 14.4,13 and as far off the edges (the circle 9 across, the square 6.4). Fit the mark's own shape to the guide, not its `viewBox`, and delete the guide before exporting. The guide is a starting point: where the source shows the mark bigger, higher, turned or running off the fin, follow the source.
+Where the livery is a mark on a plain fin, fit the mark to a guide: [`templates/tail-fin-guide.svg`](../templates/tail-fin-guide.svg) lays over the fin a circle for a round mark and a square for a square one, both centered on 12.6,15.7 and 0.5 off the fin's edges (the circle 10.2 across, the square 7.2), so such marks line up from tail to tail. Where the livery puts the mark higher up, as many do, [`templates/tail-fin-guide-high.svg`](../templates/tail-fin-guide-high.svg) has smaller ones, as the fin is narrower there, centered on 14.4,13 and as far off the edges (the circle 9 across, the square 6.4). Each also has an outer circle, in orange, around the same center and meeting the fin's edges (11.2 across low, 10 high), for a round mark that fills the fin's width. [`templates/tail-fin-guide-center.svg`](../templates/tail-fin-guide-center.svg) marks only two centers, for a mark whose size its own shape decides: the 24×24 frame's, 12,12, and the fin's center of area, 13.44,13.31. Put the mark's center on one, at the size the source shows, and cut what runs past the fin. For a large round mark that the leading edge cuts, [`templates/tail-fin-guide-large.svg`](../templates/tail-fin-guide-large.svg) has a circle 14 across, centered on 11.66,14.43 and meeting the fin's root and trailing edge: fit the mark to it and cut what runs past the leading edge. Fit the mark's own shape to the guide, not its `viewBox`, and delete the guide before exporting. The guide is a starting point: where the source shows the mark bigger, higher, turned or running off the fin, follow the source.
 
-![The shared fin with each guide's circle and square: tail-fin-guide.svg low on the fin, tail-fin-guide-high.svg higher up](tail-guides.svg)
+![The shared fin with each guide: tail-fin-guide.svg's circles and square low on the fin, tail-fin-guide-high.svg's higher up, tail-fin-guide-center.svg's two centers, and tail-fin-guide-large.svg's large circle, which the leading edge cuts](tail-guides.svg)
 
 ### By numbers
 
 To place a mark by numbers instead (Figma's X, Y, W and H, or Inkscape's, in the 24×24 frame), scale its shape so its longer side is the frame's size, then put its top left corner half its width and height before the center:
 
-- `W = s` and `H = s × h / w` for a mark `w` wide and `h` high (swap them for a tall mark), with `s` the circle's diameter for a round mark or the square's side for any other.
+- `W = s` and `H = s × h / w` for a mark `w` wide and `h` high (swap them for a tall mark), with `s` the diameter of the circle you fit a round mark to, or the square's side for any other.
 - `X = cx − W / 2` and `Y = cy − H / 2`, with `cx, cy` the guide's center.
 
 For a mark as wide as it is high, that gives:
 
-| Guide | Center | Circle (W = H) | Circle X, Y | Square (W = H) | Square X, Y |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `tail-fin-guide.svg` | 12.6, 15.7 | 10.2 | 7.5, 10.6 | 7.2 | 9, 12.1 |
-| `tail-fin-guide-high.svg` | 14.4, 13 | 9 | 9.9, 8.5 | 6.4 | 11.2, 9.8 |
+| Guide | Center | Circle (W = H) | Circle X, Y | Square (W = H) | Square X, Y | Outer circle (W = H) | Outer circle X, Y |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `tail-fin-guide.svg` | 12.6, 15.7 | 10.2 | 7.5, 10.6 | 7.2 | 9, 12.1 | 11.2 | 7, 10.1 |
+| `tail-fin-guide-high.svg` | 14.4, 13 | 9 | 9.9, 8.5 | 6.4 | 11.2, 9.8 | 10 | 9.4, 8 |
+| `tail-fin-guide-large.svg` | 11.66, 14.43 | 14 | 4.66, 7.43 | | | | |
+
+With `tail-fin-guide-center.svg`, take `cx, cy` from the center you chose (12, 12 or 13.44, 13.31) and `W`, `H` from the mark's size on the source.
 
 An icon whose shape fills its `viewBox`, as icons here do, takes the same numbers for the `viewBox` itself, which is what `tail-from-icon.js` places.
 
@@ -59,7 +62,7 @@ Whatever runs past the fin is cut off with a boolean intersection (Figma: Boolea
 1. **A 24×24 frame:** draw a frame (`F`), set W and H to 24 in the right panel, turn **Clip content** off and remove its fill, so the export has no `<clipPath>` and no background square.
 2. **The photo at the bottom:** drag the tail photo into the frame, set its opacity to 40% and lock it (`Shift`+`Cmd`+`L`).
 3. **The fin above it:** drag `templates/tail-fin.svg` into the frame at X 0, Y 0 and paint it in the fin's color. Lower its opacity for a moment, unlock the photo and scale it (hold `Shift`) until its leading edge and top meet the fin's outline, then lock it again and put the fin back to 100%.
-4. **The livery on top:** drag in `icon.svg` or `logo.svg`, ungroup it (`Shift`+`Cmd`+`G`), and move, scale (hold `Shift`) and turn it to cover the mark in the photo; for a mark on a plain fin, drag `templates/tail-fin-guide.svg` (or `tail-fin-guide-high.svg`) in at X 0, Y 0 and fit the mark to its circle or square first; switch the photo on and off to compare. Trace stripes and lettering with the pen (`P`).
+4. **The livery on top:** drag in `icon.svg` or `logo.svg`, ungroup it (`Shift`+`Cmd`+`G`), and move, scale (hold `Shift`) and turn it to cover the mark in the photo; for a mark on a plain fin, drag `templates/tail-fin-guide.svg` (or `tail-fin-guide-high.svg`, `tail-fin-guide-center.svg`, `tail-fin-guide-large.svg`) in at X 0, Y 0 and fit the mark to its circle or square first; switch the photo on and off to compare. Trace stripes and lettering with the pen (`P`).
 5. **Cut to the fin:** for each shape that runs past the fin, duplicate the fin (`Cmd`+`D`), select the copy and the shape, choose **Intersect selection** in the toolbar's boolean menu, then **Flatten** (`Cmd`+`E`); check the result kept the shape's color, and set it if not.
 6. **Export:** delete the photo, select the frame and export it as SVG from the Export section of the right panel, into `airlines/<slug>/tail.svg`.
 
@@ -67,13 +70,13 @@ Whatever runs past the fin is cut off with a boolean intersection (Figma: Boolea
 
 1. **Start from the template:** open `templates/tail-fin.svg` (File → Open): it is already 24×24. Paint the fin in its color (Fill and Stroke, `Shift`+`Ctrl`+`F`).
 2. **The photo at the bottom:** File → Import the tail photo, lower it to the bottom (`End`), set its opacity to 40% in Fill and Stroke, and scale it (hold `Ctrl` to keep its proportions) until its leading edge and top meet the fin's outline. Lock it in the Objects panel (Object → Layers and Objects).
-3. **The livery on top:** File → Import `icon.svg` or `logo.svg`, ungroup it (`Shift`+`Ctrl`+`G`), and move, scale and turn it (click it again for the rotate handles) to cover the mark in the photo; for a mark on a plain fin, import `templates/tail-fin-guide.svg` (or `tail-fin-guide-high.svg`) at 0,0 and fit the mark to its circle or square first. Trace stripes and lettering with the Bézier tool (`B`).
+3. **The livery on top:** File → Import `icon.svg` or `logo.svg`, ungroup it (`Shift`+`Ctrl`+`G`), and move, scale and turn it (click it again for the rotate handles) to cover the mark in the photo; for a mark on a plain fin, import `templates/tail-fin-guide.svg` (or `tail-fin-guide-high.svg`, `tail-fin-guide-center.svg`, `tail-fin-guide-large.svg`) at 0,0 and fit the mark to its circle or square first. Trace stripes and lettering with the Bézier tool (`B`).
 4. **Cut to the fin:** for each shape that runs past the fin, duplicate the fin (`Ctrl`+`D`), raise the copy to the top (`Home`), select it with the shape and choose Path → Intersection (`Ctrl`+`*`); check the result kept the shape's color. Intersection takes the common area of everything selected, so cut one shape at a time.
 5. **Save:** delete the photo and save as Plain SVG (File → Save a Copy) into `airlines/<slug>/tail.svg`.
 
 ## The example script
 
-When the airline's tail really is its icon or logo on a plain fin (Lufthansa's white crane on dark blue), `scripts/tail-from-icon.js` can do the placing and cutting, curves kept, as a starting point to finish by hand. It only helps with the drawing: the colors, place, size and angle still come from the source, and the result is checked against it like a tail drawn by hand. It puts the mark on the fin, paints the fin in `branding.primary_color` (or `--fin-color`) and writes `airlines/<slug>/tail.svg` (or `--out`). By default it fits the mark's `viewBox` to the guide's circle (`--frame square` for the square, `--guide high` for the high guides); place it elsewhere with `--at x,y` (the center of the mark's `viewBox`, in the fin's 24×24 units), `--size` (the mark's larger side, in the same units) and `--rotate` (degrees, clockwise); `--color #ffffff` paints a mark in one color, such as white on a fin of its own color, and `--skip` leaves out some of its shapes, such as a ring around it. It needs `paper` (`npm i -D paper`), stops on a mark with a gradient, clip, mask, stroke or transparency, and prints the command it ran, for the pull request. Its defaults (the guide's circle, no turn) are a starting point, never an answer: check the draft against the source, and fit the mark's own shape to the guide by hand where its `viewBox` has room around it.
+When the airline's tail really is its icon or logo on a plain fin (Lufthansa's white crane on dark blue), `scripts/tail-from-icon.js` can do the placing and cutting, curves kept, as a starting point to finish by hand. It only helps with the drawing: the colors, place, size and angle still come from the source, and the result is checked against it like a tail drawn by hand. It puts the mark on the fin, paints the fin in `branding.primary_color` (or `--fin-color`) and writes `airlines/<slug>/tail.svg` (or `--out`). By default it fits the mark's `viewBox` to the guide's circle (`--frame square` for the square, `--frame outer` for the outer circle; `--guide high`, `center` or `large` for those guides); place it elsewhere with `--at x,y` (the center of the mark's `viewBox`, in the fin's 24×24 units), `--size` (the mark's larger side, in the same units) and `--rotate` (degrees, clockwise); `--color #ffffff` paints a mark in one color, such as white on a fin of its own color, and `--skip` leaves out some of its shapes, such as a ring around it. It needs `paper` (`npm i -D paper`), stops on a mark with a gradient, clip, mask, stroke or transparency, and prints the command it ran, for the pull request. Its defaults (the guide's circle, no turn) are a starting point, never an answer: check the draft against the source, and fit the mark's own shape to the guide by hand where its `viewBox` has room around it.
 
 ```bash
 # the crane in the guide's circle, in white

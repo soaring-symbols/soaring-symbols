@@ -13,16 +13,23 @@
 // nothing drawn outside the fin. Curves stay curves.
 //
 // Placement, in the fin's 24×24 units:
-//   --frame circle|square
-//                  fits the mark's viewBox to one of the guides, off the
-//                  fin's edges: the circle (the default) for a round
-//                  mark, the square for a square one; with --fin, the fin's
-//                  centroid and a size of 12 instead
-//   --guide low|high
+//   --frame circle|square|outer
+//                  fits the mark's viewBox to one of the guides: the circle
+//                  (the default) for a round mark or the square for a square
+//                  one, 0.5 off the fin's edges, or the outer circle, which
+//                  meets them; with --fin, the fin's centroid and a size of
+//                  12 instead
+//   --guide low|high|center|centroid|large
 //                  which guides: low (the default), templates/tail-fin-guide.svg,
-//                  centered on 12.6,15.7 (circle 10.2 across, square 7.2), or
-//                  high, templates/tail-fin-guide-high.svg, centered on
-//                  14.4,13 (circle 9, square 6.4)
+//                  centered on 12.6,15.7 (circle 10.2 across, square 7.2,
+//                  outer 11.2); high, templates/tail-fin-guide-high.svg,
+//                  centered on 14.4,13 (circle 9, square 6.4, outer 10); center or
+//                  centroid, the two centers in
+//                  templates/tail-fin-guide-center.svg (the 24×24 frame's,
+//                  12,12, and the fin's center of area, 13.44,13.31), with
+//                  no frame: give --size; or
+//                  large, templates/tail-fin-guide-large.svg, a circle 14
+//                  across centered on 11.66,14.43, which the leading edge cuts
 //   --at x,y       where the center of the mark's viewBox goes, instead
 //   --size n       the size of the mark's viewBox, its larger side, instead
 //   --rotate deg   turns the mark around its center, clockwise (default 0)
@@ -52,8 +59,11 @@ const FIN = 'templates/tail-fin.svg'
 // on FIN only: each file's shared center and the size of the mark's viewBox
 // that fills each frame
 const GUIDES = {
-    low: { center: [12.6, 15.7], circle: 10.2, square: 7.2 },
-    high: { center: [14.4, 13], circle: 9, square: 6.4 },
+    low: { center: [12.6, 15.7], circle: 10.2, square: 7.2, outer: 11.2 },
+    high: { center: [14.4, 13], circle: 9, square: 6.4, outer: 10 },
+    center: { center: [12, 12] },
+    centroid: { center: [13.44, 13.31] },
+    large: { center: [11.66, 14.43], circle: 14 },
 }
 const SIZE = 24
 
@@ -130,7 +140,7 @@ const { options, rest } = parseArgs(process.argv.slice(2))
 const [slug] = rest
 if (!slug) {
     console.log(
-        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|square] [--guide low|high] [--at x,y] [--size n] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
+        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|square|outer] [--guide low|high|center|centroid|large] [--at x,y] [--size n] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
     )
     process.exit(1)
 }
@@ -147,12 +157,22 @@ const finColor = options['fin-color']
     : airline.branding?.primary_color
 if (!finColor) fail(`${slug} has no branding.primary_color: pass --fin-color`)
 const color = options.color && hex(options.color, 'color')
-const frame = options.frame ?? 'circle'
-if (frame !== 'circle' && frame !== 'square')
-    fail(`--frame is circle or square, got ${frame}`)
-const guide = GUIDES[options.guide ?? 'low']
-if (!guide) fail(`--guide is low or high, got ${options.guide}`)
+const guideName = options.guide ?? 'low'
+const guide = GUIDES[guideName]
+if (!guide)
+    fail(`--guide is low, high, center, centroid or large, got ${guideName}`)
+// The guide's frames, which a guide of centers alone doesn't have
+const frames = Object.keys(guide).filter((key) => key !== 'center')
+const frame = options.frame ?? frames[0]
+if (frames.length ? !frames.includes(frame) : options.frame)
+    fail(
+        frames.length
+            ? `--frame for the ${guideName} guide is ${frames.join(' or ')}, got ${frame}`
+            : `the ${guideName} guide has no frames: give --size instead`,
+    )
 const onGuides = finFile === FIN
+if (onGuides && !frames.length && options.size === undefined)
+    fail(`the ${guideName} guide marks a center only: give --size`)
 const size =
     options.size === undefined
         ? onGuides

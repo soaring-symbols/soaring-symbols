@@ -1,0 +1,12 @@
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="0.06">
+  <!-- Two centers to place a mark around on templates/tail-fin.svg, at the
+       size the mark needs: the 24×24 frame's center, 12,12 (magenta), and the
+       fin's own center of area, 13.44,13.31 (orange). Lay this file over the
+       fin at 0,0, put the mark's center on one, then delete it. -->
+  <title>Tail fin guides, centers</title>
+  <path stroke="#999999" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
+  <path stroke="#ff00ff" stroke-dasharray="0.2 0.2" d="M12 2.567v18.866M0 12h24"/>
+  <circle stroke="#ff00ff" cx="12" cy="12" r="0.3"/>
+  <path stroke="#ff8a00" stroke-dasharray="0.2 0.2" d="M13.44 2.567v18.866M0 13.31h24"/>
+  <circle stroke="#ff8a00" cx="13.44" cy="13.31" r="0.3"/>
+</svg>
