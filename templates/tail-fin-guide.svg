@@ -1,12 +1,12 @@
 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="0.06">
   <!-- Guides for placing a mark on templates/tail-fin.svg: lay this file over
        the fin at 0,0, fit a round mark to the circle or a square one to the
-       square, then delete it. Both keep 1 unit off the fin's edges and share
+       square, then delete it. Both keep 0.5 off the fin's edges and share
        the center 12.6,15.7, so marks line up from tail to tail;
-       tail-fin-guide-high.svg holds about as big ones higher up. -->
+       tail-fin-guide-high.svg holds smaller ones higher up. -->
   <title>Tail fin guides</title>
   <path stroke="#999999" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
-  <circle stroke="#ff00ff" cx="12.6" cy="15.7" r="4.6"/>
-  <rect stroke="#00a3ff" x="9.35" y="12.45" width="6.5" height="6.5"/>
-  <path stroke="#ff00ff" stroke-dasharray="0.2 0.2" d="M12.6 10.6v10.2M7.5 15.7h10.2"/>
+  <circle stroke="#ff00ff" cx="12.6" cy="15.7" r="5.1"/>
+  <rect stroke="#00a3ff" x="9" y="12.1" width="7.2" height="7.2"/>
+  <path stroke="#ff00ff" stroke-dasharray="0.2 0.2" d="M12.6 10v11.4M6.9 15.7h11.4"/>
 </svg>

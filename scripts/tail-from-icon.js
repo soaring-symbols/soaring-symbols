@@ -1,8 +1,8 @@
 // An example helper, not a source of tails: it drafts a tail.svg from an
 // airline's icon or logo placed on a fin, for an airline whose tail really
 // is that mark on a plain fin. Where the mark goes, its size, angle and
-// colors come from the airline's brand guidelines or its own images ("Drawing
-// a Tail" in CONTRIBUTING.md); the defaults below are only a starting point.
+// colors come from the airline's brand guidelines or its own images
+// (docs/TAILS.md); the defaults below are only a starting point.
 //
 //   node scripts/tail-from-icon.js <slug> [options]
 //
@@ -20,7 +20,7 @@
 //                  centroid and a size of 12 instead
 //   --guide low|high
 //                  which guides: low (the default), templates/tail-fin-guide.svg,
-//                  centered on 12.6,15.7 (circle 9.2 across, square 6.5), or
+//                  centered on 12.6,15.7 (circle 10.2 across, square 7.2), or
 //                  high, templates/tail-fin-guide-high.svg, centered on
 //                  14.4,13 (circle 9, square 6.4)
 //   --at x,y       where the center of the mark's viewBox goes, instead
@@ -52,7 +52,7 @@ const FIN = 'templates/tail-fin.svg'
 // on FIN only: each file's shared center and the size of the mark's viewBox
 // that fills each frame
 const GUIDES = {
-    low: { center: [12.6, 15.7], circle: 9.2, square: 6.5 },
+    low: { center: [12.6, 15.7], circle: 10.2, square: 7.2 },
     high: { center: [14.4, 13], circle: 9, square: 6.4 },
 }
 const SIZE = 24

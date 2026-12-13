@@ -1,0 +1,87 @@
+# Drawing a Tail
+
+`tail.svg` is the airline's livery on the tail fin, seen from the aircraft's left side: the leading edge on the left, sweeping up and back to the right.
+
+This page is the how-to; the rules every tail follows are summed up in "Drawing a Tail" in [`CONTRIBUTING.md`](../CONTRIBUTING.md#drawing-a-tail), and a tail design the airline flies beside its usual one goes in [Other Tails](../CONTRIBUTING.md#other-tails).
+
+## Sources
+
+- **Draw it by hand,** in a vector editor, over the source ([Figma](#in-figma) and [Inkscape](#in-inkscape) below): that is how a tail matches the airline, down to where the mark sits and how big it is. Don't send a tail a script or an AI tool made for you; they guess what only the source can tell. The script below is an example helper for one step of the hand drawing, never a way to make tails.
+- **Only what the airline paints:** a tail shows the livery the airline flies today, as its brand guidelines or its aircraft show it: the colors, the marks, their size, place and angle, the stripes and lettering. Never a design of your own, such as the icon set on a plain fin when the airline's tail looks different; an airline whose tail you can't find a source for gets no tail yet.
+- **Link the source** in the pull request: the brand guidelines' livery page, the airline's own press or media images, or a recent photo of its aircraft (Wikimedia Commons, or a spotter site with the photo's link). Prefer the guidelines and the airline's own images, then a photo taken square to the aircraft's side: a photo shows one aircraft, which may wear a special livery, and one taken from below or at an angle stretches the fin and everything on it.
+- **A likeness, not a measured drawing:** the shared fin is no aircraft's real fin, so a tail on it reproduces the livery rather than its exact measurements. What has to match the source: the colors, the marks themselves (the airline's own `icon.svg` or `logo.svg`, placed, not traced again), their angle, and where they sit and how big they are against the fin, such as low on the fin and close to the leading edge, about half its height. Exact positions and sizes may be a little off, from the fin's outline and the photo's angle. A better source that shows one is off is a fix like any other: a pull request linking it, released as a patch.
+
+## The shared fin
+
+Draw every tail on the shared fin in [`templates/tail-fin.svg`](../templates/tail-fin.svg), so tails line up in a grid whatever aircraft they came from. Its outline is the tail's outline, already filling the `viewBox`: paint it in the fin's color in the livery (often `branding.primary_color`) and put the livery on it. Tails drawn before the template keep their own fin until they are redrawn.
+
+## Placing the livery
+
+### From a photo
+
+Put the photo under the fin at about 40% opacity, scaled so its leading edge and top line up with the fin's, and place the marks over it (step by step in [Figma](#in-figma) and [Inkscape](#in-inkscape) below). Most airlines keep their mark upright on the tail; turn it only where the livery does. The photo is only a guide to trace: it never goes in the SVG.
+
+### On a guide
+
+Where the livery is a mark on a plain fin, fit the mark to a guide: [`templates/tail-fin-guide.svg`](../templates/tail-fin-guide.svg) lays over the fin a circle for a round mark and a square for a square one, both centered on 12.6,15.7 and 0.5 off the fin's edges (the circle 10.2 across, the square 7.2), so such marks line up from tail to tail. Where the livery puts the mark higher up, as many do, [`templates/tail-fin-guide-high.svg`](../templates/tail-fin-guide-high.svg) has smaller ones, as the fin is narrower there, centered on 14.4,13 and as far off the edges (the circle 9 across, the square 6.4). Fit the mark's own shape to the guide, not its `viewBox`, and delete the guide before exporting. The guide is a starting point: where the source shows the mark bigger, higher, turned or running off the fin, follow the source.
+
+![The shared fin with each guide's circle and square: tail-fin-guide.svg low on the fin, tail-fin-guide-high.svg higher up](tail-guides.svg)
+
+### By numbers
+
+To place a mark by numbers instead (Figma's X, Y, W and H, or Inkscape's, in the 24×24 frame), scale its shape so its longer side is the frame's size, then put its top left corner half its width and height before the center:
+
+- `W = s` and `H = s × h / w` for a mark `w` wide and `h` high (swap them for a tall mark), with `s` the circle's diameter for a round mark or the square's side for any other.
+- `X = cx − W / 2` and `Y = cy − H / 2`, with `cx, cy` the guide's center.
+
+For a mark as wide as it is high, that gives:
+
+| Guide | Center | Circle (W = H) | Circle X, Y | Square (W = H) | Square X, Y |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `tail-fin-guide.svg` | 12.6, 15.7 | 10.2 | 7.5, 10.6 | 7.2 | 9, 12.1 |
+| `tail-fin-guide-high.svg` | 14.4, 13 | 9 | 9.9, 8.5 | 6.4 | 11.2, 9.8 |
+
+An icon whose shape fills its `viewBox`, as icons here do, takes the same numbers for the `viewBox` itself, which is what `tail-from-icon.js` places.
+
+### A mark that is a tail itself
+
+A mark that is a tail itself, such as an icon drawn as the airline's fin, or a source tail whose outline differs from the shared fin, doesn't fit the guides. Scale it, keeping its proportions, until its fin is as tall as the shared fin, so the livery keeps its size and place against the fin's height, then set it on the shared fin and cut it to the outline:
+
+- Its top and root on the shared fin's: `Y = 2.567` and `H = 18.866` (the shared fin's height, from y 2.567 to 21.433), so `W = 18.866 × w / h` for a fin `w` wide and `h` high.
+- Sideways, the emblem as far between the leading and trailing edges as on the source. At height `y`, the shared fin's leading edge is at `x = 19.72 − 0.945 × y` and its width is `5.57 + 0.526 × y`, so a point a fraction `f` of the way across goes to `x = 19.72 − 0.945 × y + f × (5.57 + 0.526 × y)`: the middle (`f = 0.5`) is 14.3 at y 12 and 13 at y 14.
+
+## Cutting to the fin
+
+Whatever runs past the fin is cut off with a boolean intersection (Figma: Boolean → Intersect, then Flatten; Illustrator: Pathfinder → Intersect; Inkscape: Path → Intersection); outline strokes first. Don't leave a `<clipPath>` or `<mask>` in the file: the browser measures the artwork without the clip, so the geometry checks see it overflowing; a `-mono.svg` is one path; and design tools import clips differently. Shapes on the fin's color stay drawn over it ("Overlapping Colors" in [SVG Specifications](../CONTRIBUTING.md#2-svg-specifications)).
+
+## In Figma
+
+1. **A 24×24 frame:** draw a frame (`F`), set W and H to 24 in the right panel, turn **Clip content** off and remove its fill, so the export has no `<clipPath>` and no background square.
+2. **The photo at the bottom:** drag the tail photo into the frame, set its opacity to 40% and lock it (`Shift`+`Cmd`+`L`).
+3. **The fin above it:** drag `templates/tail-fin.svg` into the frame at X 0, Y 0 and paint it in the fin's color. Lower its opacity for a moment, unlock the photo and scale it (hold `Shift`) until its leading edge and top meet the fin's outline, then lock it again and put the fin back to 100%.
+4. **The livery on top:** drag in `icon.svg` or `logo.svg`, ungroup it (`Shift`+`Cmd`+`G`), and move, scale (hold `Shift`) and turn it to cover the mark in the photo; for a mark on a plain fin, drag `templates/tail-fin-guide.svg` (or `tail-fin-guide-high.svg`) in at X 0, Y 0 and fit the mark to its circle or square first; switch the photo on and off to compare. Trace stripes and lettering with the pen (`P`).
+5. **Cut to the fin:** for each shape that runs past the fin, duplicate the fin (`Cmd`+`D`), select the copy and the shape, choose **Intersect selection** in the toolbar's boolean menu, then **Flatten** (`Cmd`+`E`); check the result kept the shape's color, and set it if not.
+6. **Export:** delete the photo, select the frame and export it as SVG from the Export section of the right panel, into `airlines/<slug>/tail.svg`.
+
+## In Inkscape
+
+1. **Start from the template:** open `templates/tail-fin.svg` (File → Open): it is already 24×24. Paint the fin in its color (Fill and Stroke, `Shift`+`Ctrl`+`F`).
+2. **The photo at the bottom:** File → Import the tail photo, lower it to the bottom (`End`), set its opacity to 40% in Fill and Stroke, and scale it (hold `Ctrl` to keep its proportions) until its leading edge and top meet the fin's outline. Lock it in the Objects panel (Object → Layers and Objects).
+3. **The livery on top:** File → Import `icon.svg` or `logo.svg`, ungroup it (`Shift`+`Ctrl`+`G`), and move, scale and turn it (click it again for the rotate handles) to cover the mark in the photo; for a mark on a plain fin, import `templates/tail-fin-guide.svg` (or `tail-fin-guide-high.svg`) at 0,0 and fit the mark to its circle or square first. Trace stripes and lettering with the Bézier tool (`B`).
+4. **Cut to the fin:** for each shape that runs past the fin, duplicate the fin (`Ctrl`+`D`), raise the copy to the top (`Home`), select it with the shape and choose Path → Intersection (`Ctrl`+`*`); check the result kept the shape's color. Intersection takes the common area of everything selected, so cut one shape at a time.
+5. **Save:** delete the photo and save as Plain SVG (File → Save a Copy) into `airlines/<slug>/tail.svg`.
+
+## The example script
+
+When the airline's tail really is its icon or logo on a plain fin (Lufthansa's white crane on dark blue), `scripts/tail-from-icon.js` can do the placing and cutting, curves kept, as a starting point to finish by hand. It only helps with the drawing: the colors, place, size and angle still come from the source, and the result is checked against it like a tail drawn by hand. It puts the mark on the fin, paints the fin in `branding.primary_color` (or `--fin-color`) and writes `airlines/<slug>/tail.svg` (or `--out`). By default it fits the mark's `viewBox` to the guide's circle (`--frame square` for the square, `--guide high` for the high guides); place it elsewhere with `--at x,y` (the center of the mark's `viewBox`, in the fin's 24×24 units), `--size` (the mark's larger side, in the same units) and `--rotate` (degrees, clockwise); `--color #ffffff` paints a mark in one color, such as white on a fin of its own color, and `--skip` leaves out some of its shapes, such as a ring around it. It needs `paper` (`npm i -D paper`), stops on a mark with a gradient, clip, mask, stroke or transparency, and prints the command it ran, for the pull request. Its defaults (the guide's circle, no turn) are a starting point, never an answer: check the draft against the source, and fit the mark's own shape to the guide by hand where its `viewBox` has room around it.
+
+```bash
+# the crane in the guide's circle, in white
+node scripts/tail-from-icon.js lufthansa --color '#ffffff'
+# or where the source puts it: --at, --size and --rotate measured on it
+node scripts/tail-from-icon.js lufthansa --at 14,12 --size 10 --color '#ffffff'
+```
+
+## Finishing
+
+Figma and Inkscape, like the example script, leave editor data and long decimals behind: `npm run optimize` and `node scripts/lint-svg.js --fix` clear them and add what the file needs (`role="img"`, the `<title>`).

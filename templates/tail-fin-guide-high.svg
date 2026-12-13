@@ -2,9 +2,9 @@
   <!-- Guides for placing a mark high on templates/tail-fin.svg, where many
        airlines put it: lay this file over the fin at 0,0, fit a round mark to
        the circle or a square one to the square, then delete it. Both keep
-       0.5 off the fin's edges, about as big as the lower ones, and share the
+       0.5 off the fin's edges, as the lower ones do, and share the
        center 14.4,13;
-       tail-fin-guide.svg holds the larger ones lower down. -->
+       tail-fin-guide.svg holds the ones lower down. -->
   <title>Tail fin guides, high</title>
   <path stroke="#999999" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
   <circle stroke="#ff00ff" cx="14.4" cy="13" r="4.5"/>
