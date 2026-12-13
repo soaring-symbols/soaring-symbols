@@ -19,20 +19,27 @@
 //                  one, 0.5 off the fin's edges, or the outer circle, which
 //                  meets them; with --fin, the fin's centroid and a size of
 //                  12 instead
-//   --guide low|high|center|centroid|large
+//   --guide low|high|center|centroid|large|leading|trailing|root
 //                  which guides: low (the default), templates/tail-fin-guide.svg,
 //                  centered on 12.6,15.7 (circle 10.2 across, square 7.2,
-//                  outer 11.2114); high, templates/tail-fin-guide-high.svg,
-//                  centered on 14.4,13 (circle 9, square 6.4, outer 10.0748); center or
+//                  outer 11.212); high, templates/tail-fin-guide-high.svg,
+//                  centered on 14.4,13 (circle 9, square 6.4, outer 10.076); center or
 //                  centroid, the two centers in
 //                  templates/tail-fin-guide-center.svg (the 24×24 frame's,
 //                  12,12, and the fin's center of area, 13.44,13.31), with
 //                  no frame: give --size; or
 //                  large, templates/tail-fin-guide-large.svg, a circle 14
-//                  across centered on 11.6726,14.433, which the leading edge cuts
+//                  across centered on 11.673,14.433, which the leading edge cuts;
+//                  leading or trailing, templates/tail-fin-guide-tilted.svg,
+//                  a square turned with that edge (leading: 8.738 on
+//                  12.482,14.753, 43.36° clockwise; trailing: 8.594 on
+//                  13.754,15.106, 22.71°), which sets --rotate; or root,
+//                  templates/tail-fin-guide-root.svg, an upright square
+//                  by the root (7.832 on 12.163,16.789)
 //   --at x,y       where the center of the mark's viewBox goes, instead
 //   --size n       the size of the mark's viewBox, its larger side, instead
-//   --rotate deg   turns the mark around its center, clockwise (default 0)
+//   --rotate deg   turns the mark around its center, clockwise (default 0,
+//                  or the guide's turn)
 //
 // Other options:
 //   --from icon|logo|<file.svg>   the mark to place (default icon)
@@ -59,11 +66,14 @@ const FIN = 'templates/tail-fin.svg'
 // on FIN only: each file's shared center and the size of the mark's viewBox
 // that fills each frame
 const GUIDES = {
-    low: { center: [12.6, 15.7], circle: 10.2, square: 7.2, outer: 11.2114 },
-    high: { center: [14.4, 13], circle: 9, square: 6.4, outer: 10.0748 },
+    low: { center: [12.6, 15.7], circle: 10.2, square: 7.2, outer: 11.212 },
+    high: { center: [14.4, 13], circle: 9, square: 6.4, outer: 10.076 },
     center: { center: [12, 12] },
     centroid: { center: [13.44, 13.31] },
-    large: { center: [11.6726, 14.433], circle: 14 },
+    large: { center: [11.673, 14.433], circle: 14 },
+    leading: { center: [12.482, 14.753], square: 8.738, rotate: 43.36 },
+    trailing: { center: [13.754, 15.106], square: 8.594, rotate: 22.71 },
+    root: { center: [12.163, 16.789], square: 7.832 },
 }
 const SIZE = 24
 
@@ -140,7 +150,7 @@ const { options, rest } = parseArgs(process.argv.slice(2))
 const [slug] = rest
 if (!slug) {
     console.log(
-        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|square|outer] [--guide low|high|center|centroid|large] [--at x,y] [--size n] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
+        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|square|outer] [--guide low|high|center|centroid|large|leading|trailing|root] [--at x,y] [--size n] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
     )
     process.exit(1)
 }
@@ -160,9 +170,13 @@ const color = options.color && hex(options.color, 'color')
 const guideName = options.guide ?? 'low'
 const guide = GUIDES[guideName]
 if (!guide)
-    fail(`--guide is low, high, center, centroid or large, got ${guideName}`)
+    fail(
+        `--guide is low, high, center, centroid, large, leading, trailing or root, got ${guideName}`,
+    )
 // The guide's frames, which a guide of centers alone doesn't have
-const frames = Object.keys(guide).filter((key) => key !== 'center')
+const frames = Object.keys(guide).filter(
+    (key) => key !== 'center' && key !== 'rotate',
+)
 const frame = options.frame ?? frames[0]
 if (frames.length ? !frames.includes(frame) : options.frame)
     fail(
@@ -180,7 +194,11 @@ const size =
             : 12
         : number(options.size, 'size')
 const rotate =
-    options.rotate === undefined ? 0 : number(options.rotate, 'rotate')
+    options.rotate === undefined
+        ? onGuides
+            ? (guide.rotate ?? 0)
+            : 0
+        : number(options.rotate, 'rotate')
 const skip = new Set(
     (options.skip ?? '')
         .split(',')

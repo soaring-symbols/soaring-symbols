@@ -1,12 +1,13 @@
-<svg viewBox="0 0 104 28" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, sans-serif" font-size="1.5" text-anchor="middle">
+<svg viewBox="0 0 78 56" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, sans-serif" font-size="1.5" text-anchor="middle">
   <!-- The guides of templates/tail-fin-guide.svg, tail-fin-guide-high.svg,
-       tail-fin-guide-center.svg and tail-fin-guide-large.svg on the shared
-       fin, for docs/TAILS.md -->
-  <title>The tail fin guides: circles and a square low on the fin, higher up, the frame's center and the fin's center of area, and a large circle the leading edge cuts</title>
+       tail-fin-guide-center.svg, tail-fin-guide-large.svg,
+       tail-fin-guide-tilted.svg and tail-fin-guide-root.svg on the shared fin,
+       for docs/TAILS.md -->
+  <title>The tail fin guides: circles and a square low on the fin, higher up, the frame's center and the fin's center of area, a large circle the leading edge cuts, squares turned with each edge, and squares by the root</title>
   <g transform="translate(1 0)">
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
     <g fill="none" stroke-width="0.15">
-      <circle stroke="#ff8a00" cx="12.6" cy="15.7" r="5.6057"/>
+      <circle stroke="#ff8a00" cx="12.6" cy="15.7" r="5.606"/>
       <circle stroke="#ff00ff" cx="12.6" cy="15.7" r="5.1"/>
       <rect stroke="#00a3ff" x="9" y="12.1" width="7.2" height="7.2"/>
       <path stroke="#ff00ff" stroke-dasharray="0.3 0.3" d="M12.6 10v11.4M6.9 15.7h11.4"/>
@@ -16,7 +17,7 @@
   <g transform="translate(27 0)">
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
     <g fill="none" stroke-width="0.15">
-      <circle stroke="#ff8a00" cx="14.4" cy="13" r="5.0374"/>
+      <circle stroke="#ff8a00" cx="14.4" cy="13" r="5.038"/>
       <circle stroke="#ff00ff" cx="14.4" cy="13" r="4.5"/>
       <rect stroke="#00a3ff" x="11.2" y="9.8" width="6.4" height="6.4"/>
       <path stroke="#ff00ff" stroke-dasharray="0.3 0.3" d="M14.4 8v10M9.4 13h10"/>
@@ -33,12 +34,29 @@
     </g>
     <text x="12" y="25.5" fill="#808080">3 · tail-fin-guide-center.svg</text>
   </g>
-  <g transform="translate(79 0)">
+  <g transform="translate(1 28)">
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
     <g fill="none" stroke-width="0.15">
-      <circle stroke="#ff8a00" cx="11.6726" cy="14.433" r="7"/>
-      <path stroke="#ff8a00" stroke-dasharray="0.3 0.3" d="M11.6726 6.933v15M4.1726 14.433h15"/>
+      <circle stroke="#ff8a00" cx="11.673" cy="14.433" r="7"/>
+      <path stroke="#ff8a00" stroke-dasharray="0.3 0.3" d="M11.673 6.933v15M4.173 14.433h15"/>
     </g>
     <text x="12" y="25.5" fill="#808080">4 · tail-fin-guide-large.svg</text>
+  </g>
+  <g transform="translate(27 28)">
+    <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
+    <g fill="none" stroke-width="0.15">
+      <path stroke="#ff00ff" d="M12.305 8.577L18.658 14.576L12.659 20.929L6.306 14.93Z"/>
+      <path stroke="#00a3ff" d="M11.449 9.483L19.377 12.801L16.059 20.729L8.131 17.411Z"/>
+    </g>
+    <text x="12" y="25.5" fill="#808080">5 · tail-fin-guide-tilted.svg</text>
+  </g>
+  <g transform="translate(53 28)">
+    <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
+    <g fill="none" stroke-width="0.15">
+      <path stroke="#00a3ff" d="M8.247 12.873h7.832v7.832h-7.832Z"/>
+      <path stroke="#ff8a00" stroke-dasharray="0.3 0.3" d="M0 20.933h24"/>
+      <path stroke="#ff00ff" stroke-dasharray="0.3 0.3" d="M8.235 20.933L20.758 2.567"/>
+    </g>
+    <text x="12" y="25.5" fill="#808080">6 · tail-fin-guide-root.svg</text>
   </g>
 </svg>

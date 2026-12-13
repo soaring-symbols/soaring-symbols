@@ -1,0 +1,12 @@
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="0.06">
+  <!-- The largest squares that keep 0.5 off the edges of
+       templates/tail-fin.svg while turned parallel to one of them: the leading
+       edge (magenta, 43.36° clockwise, centered on 12.482,14.753, 8.738 a
+       side) or the trailing edge (blue, 22.71° clockwise, centered on
+       13.754,15.106, 8.594 a side). Lay this file over the fin at 0,0, fit a
+       mark the livery turns with an edge to its square, then delete it. -->
+  <title>Tail fin guides, tilted</title>
+  <path stroke="#999999" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
+  <path stroke="#ff00ff" d="M12.305 8.577L18.658 14.576L12.659 20.929L6.306 14.93Z"/>
+  <path stroke="#00a3ff" d="M11.449 9.483L19.377 12.801L16.059 20.729L8.131 17.411Z"/>
+</svg>

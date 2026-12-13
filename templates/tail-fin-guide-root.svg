@@ -1,0 +1,14 @@
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="0.06">
+  <!-- Guides for a mark low on templates/tail-fin.svg, by its root: the
+       largest upright square that keeps 0.5 off the fin's edges (blue,
+       centered on 12.163,16.789, 7.832 a side; the rounded corner at the
+       trailing edge holds it 0.728 off the root), and for a smaller mark a
+       line 0.5 off the root to stand it on (orange) and the fin's middle
+       line, x = 22.51 − 0.682y, to center it on (magenta). Lay this file over
+       the fin at 0,0, place the mark, then delete it. -->
+  <title>Tail fin guides, root</title>
+  <path stroke="#999999" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
+  <path stroke="#00a3ff" d="M8.247 12.873h7.832v7.832h-7.832Z"/>
+  <path stroke="#ff8a00" stroke-dasharray="0.2 0.2" d="M0 20.933h24"/>
+  <path stroke="#ff00ff" stroke-dasharray="0.2 0.2" d="M8.235 20.933L20.758 2.567"/>
+</svg>
