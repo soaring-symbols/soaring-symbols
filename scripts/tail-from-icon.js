@@ -22,14 +22,14 @@
 //   --guide low|high|center|centroid|large
 //                  which guides: low (the default), templates/tail-fin-guide.svg,
 //                  centered on 12.6,15.7 (circle 10.2 across, square 7.2,
-//                  outer 11.2); high, templates/tail-fin-guide-high.svg,
-//                  centered on 14.4,13 (circle 9, square 6.4, outer 10); center or
+//                  outer 11.2114); high, templates/tail-fin-guide-high.svg,
+//                  centered on 14.4,13 (circle 9, square 6.4, outer 10.0748); center or
 //                  centroid, the two centers in
 //                  templates/tail-fin-guide-center.svg (the 24×24 frame's,
 //                  12,12, and the fin's center of area, 13.44,13.31), with
 //                  no frame: give --size; or
 //                  large, templates/tail-fin-guide-large.svg, a circle 14
-//                  across centered on 11.66,14.43, which the leading edge cuts
+//                  across centered on 11.6726,14.433, which the leading edge cuts
 //   --at x,y       where the center of the mark's viewBox goes, instead
 //   --size n       the size of the mark's viewBox, its larger side, instead
 //   --rotate deg   turns the mark around its center, clockwise (default 0)
@@ -59,11 +59,11 @@ const FIN = 'templates/tail-fin.svg'
 // on FIN only: each file's shared center and the size of the mark's viewBox
 // that fills each frame
 const GUIDES = {
-    low: { center: [12.6, 15.7], circle: 10.2, square: 7.2, outer: 11.2 },
-    high: { center: [14.4, 13], circle: 9, square: 6.4, outer: 10 },
+    low: { center: [12.6, 15.7], circle: 10.2, square: 7.2, outer: 11.2114 },
+    high: { center: [14.4, 13], circle: 9, square: 6.4, outer: 10.0748 },
     center: { center: [12, 12] },
     centroid: { center: [13.44, 13.31] },
-    large: { center: [11.66, 14.43], circle: 14 },
+    large: { center: [11.6726, 14.433], circle: 14 },
 }
 const SIZE = 24
 
