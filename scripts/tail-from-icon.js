@@ -1,4 +1,6 @@
-// An example helper, not a source of tails: it drafts a tail.svg from an
+// An experiment, not a source of tails nor a way to make them: tails are
+// drawn by hand in a vector editor over the source (docs/TAILS.md), never by
+// this script or an AI tool on their own. It drafts a tail.svg from an
 // airline's icon or logo placed on a fin, for an airline whose tail really
 // is that mark on a plain fin. Where the mark goes, its size, angle and
 // colors come from the airline's brand guidelines or its own images
@@ -14,7 +16,7 @@
 //
 // Placement, in the fin's 24×24 units:
 //   --frame circle|square|outer
-//                  fits the mark's viewBox to one of the guides: the circle
+//                  fits the mark (see --fit) to one of the guides: the circle
 //                  (the default) for a round mark or the square for a square
 //                  one, 0.5 off the fin's edges, or the outer circle, which
 //                  meets them; with --fin, the fin's centroid and a size of
@@ -38,8 +40,19 @@
 //                  by the root (7.832 on 12.163,16.789); each also with
 //                  -large, the square 12 a side in the same file that
 //                  another edge cuts
-//   --at x,y       where the center of the mark's viewBox goes, instead
-//   --size n       the size of the mark's viewBox, its larger side, instead
+//   --at x,y       where the center of the mark (see --fit) goes, instead
+//   --size n       the size of the mark (see --fit), its larger side, instead
+//   --fit shape|viewbox
+//                  what fills the frame: the mark's own shapes (the default:
+//                  their bounding box, after --skip) or its whole viewBox,
+//                  for a mark that should keep the space around it
+//   --align center|left,right,top,bottom
+//                  which sides of the frame a mark narrower than it keeps
+//                  to, in its own turned axes: the leading guides keep it
+//                  to the leading edge (left), the trailing ones to the
+//                  trailing edge (right), root to the root (bottom) and
+//                  root-large to the root and the trailing edge; center
+//                  (the default elsewhere) keeps it in the middle
 //   --rotate deg   turns the mark around its center, clockwise (default 0,
 //                  or the guide's turn)
 //
@@ -65,7 +78,7 @@ import { isFullHex } from './lint/validators.js'
 
 const FIN = 'templates/tail-fin.svg'
 // The guides in templates/tail-fin-guide.svg and tail-fin-guide-high.svg,
-// on FIN only: each file's shared center and the size of the mark's viewBox
+// on FIN only: each file's shared center and the size of the mark
 // that fills each frame
 const GUIDES = {
     low: { center: [12.6, 15.7], circle: 10.2, square: 7.2, outer: 11.212 },
@@ -73,12 +86,36 @@ const GUIDES = {
     center: { center: [12, 12] },
     centroid: { center: [13.44, 13.31] },
     large: { center: [11.673, 14.433], circle: 14 },
-    leading: { center: [12.482, 14.753], square: 8.738, rotate: 43.36 },
-    trailing: { center: [13.754, 15.106], square: 8.594, rotate: 22.71 },
-    root: { center: [12.163, 16.789], square: 7.832 },
-    'leading-large': { center: [16.899, 12.451], square: 12, rotate: 43.36 },
-    'trailing-large': { center: [12.936, 12.709], square: 12, rotate: 22.71 },
-    'root-large': { center: [9.661, 14.933], square: 12 },
+    leading: {
+        center: [12.482, 14.753],
+        square: 8.738,
+        rotate: 43.36,
+        align: ['left'],
+    },
+    trailing: {
+        center: [13.754, 15.106],
+        square: 8.594,
+        rotate: 22.71,
+        align: ['right'],
+    },
+    root: { center: [12.163, 16.789], square: 7.832, align: ['bottom'] },
+    'leading-large': {
+        center: [16.899, 12.451],
+        square: 12,
+        rotate: 43.36,
+        align: ['left'],
+    },
+    'trailing-large': {
+        center: [12.936, 12.709],
+        square: 12,
+        rotate: 22.71,
+        align: ['right'],
+    },
+    'root-large': {
+        center: [9.661, 14.933],
+        square: 12,
+        align: ['bottom', 'right'],
+    },
 }
 const SIZE = 24
 
@@ -155,7 +192,7 @@ const { options, rest } = parseArgs(process.argv.slice(2))
 const [slug] = rest
 if (!slug) {
     console.log(
-        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|square|outer] [--guide low|high|center|centroid|large|leading|trailing|root[-large]] [--at x,y] [--size n] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
+        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|square|outer] [--guide low|high|center|centroid|large|leading|trailing|root[-large]] [--at x,y] [--size n] [--fit shape|viewbox] [--align center|left,right,top,bottom] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
     )
     process.exit(1)
 }
@@ -180,7 +217,7 @@ if (!guide)
     )
 // The guide's frames, which a guide of centers alone doesn't have
 const frames = Object.keys(guide).filter(
-    (key) => key !== 'center' && key !== 'rotate',
+    (key) => !['center', 'rotate', 'align'].includes(key),
 )
 const frame = options.frame ?? frames[0]
 if (frames.length ? !frames.includes(frame) : options.frame)
@@ -198,6 +235,22 @@ const size =
             ? guide[frame]
             : 12
         : number(options.size, 'size')
+const fit = options.fit ?? 'shape'
+if (!['shape', 'viewbox'].includes(fit))
+    fail(`--fit is shape or viewbox, got ${fit}`)
+// Which sides of the frame the mark keeps to, in the mark's own turned axes
+const ALIGN = ['left', 'right', 'top', 'bottom']
+const align =
+    options.align === undefined
+        ? onGuides && options.size === undefined && !options.at
+            ? (guide.align ?? [])
+            : []
+        : options.align === 'center'
+          ? []
+          : options.align.split(',')
+for (const side of align)
+    if (!ALIGN.includes(side))
+        fail(`--align is center or a list of ${ALIGN.join(', ')}, got ${side}`)
 const rotate =
     options.rotate === undefined
         ? onGuides
@@ -251,31 +304,57 @@ const at = options.at
       : centroidOf(fin)
 if (at.length !== 2) fail(`--at needs x,y, got ${options.at}`)
 
-// The mark, moved so its viewBox's center lands on `at` with its larger side
-// `size` long, then turned around that point
 const mark = shapesOf(markFile)
-const [vx, vy, vw, vh] = mark.viewBox
-const scale = size / Math.max(vw, vh)
-const placement = new paper.Matrix()
-    .translate(at[0], at[1])
-    .rotate(rotate)
-    .scale(scale)
-    .translate(-(vx + vw / 2), -(vy + vh / 2))
-
 const unknown = [...skip].filter((n) => n < 1 || n > mark.shapes.length)
 if (unknown.length)
     fail(
         `--skip ${unknown} is out of range: the mark has ${mark.shapes.length} shapes`,
     )
 
+// Each shape kept, with its parents' transforms baked in
+const kept = mark.shapes
+    .map((shape, i) => {
+        if (skip.has(i + 1)) return null
+        const own = shape.clone({ insert: false })
+        own.transform(shape.parent?.globalMatrix ?? new paper.Matrix())
+
+        return { shape, own }
+    })
+    .filter(Boolean)
+if (!kept.length) fail('--skip leaves nothing of the mark')
+
+// The box fitted to the frame: the kept shapes' own bounds, or the viewBox
+const box =
+    fit === 'shape'
+        ? kept
+              .map(({ own }) => own.bounds)
+              .reduce((all, bounds) => all.unite(bounds))
+        : new paper.Rectangle(...mark.viewBox)
+
+// The mark, moved so the box's center lands on `at` with its larger side
+// `size` long, then turned around that point; a side in `align` slides its
+// shorter side over to the frame's
+const scale = size / Math.max(box.width, box.height)
+const slackX = (size - box.width * scale) / 2
+const slackY = (size - box.height * scale) / 2
+const shift = [
+    (align.includes('right') ? slackX : 0) -
+        (align.includes('left') ? slackX : 0),
+    (align.includes('bottom') ? slackY : 0) -
+        (align.includes('top') ? slackY : 0),
+]
+const placement = new paper.Matrix()
+    .translate(at[0], at[1])
+    .rotate(rotate)
+    .translate(shift[0], shift[1])
+    .scale(scale)
+    .translate(-box.center.x, -box.center.y)
+
 const pathOf = (fill, d) => `<path fill="${fill}" d="${d}"/>`
 const paths = [pathOf(finColor, fin.pathData)]
 let cut = 0
-mark.shapes.forEach((shape, i) => {
-    if (skip.has(i + 1)) return
-    const placed = shape.clone({ insert: false })
-    // The placed copy keeps its parents' transforms: bake them in first
-    placed.transform(shape.parent?.globalMatrix ?? new paper.Matrix())
+kept.forEach(({ shape, own }) => {
+    const placed = own.clone({ insert: false })
     placed.transform(placement)
     const inside = placed.intersect(fin, { insert: false })
     if (!inside.pathData) return
@@ -299,6 +378,8 @@ const command = [
     options.fin && `--fin ${finFile}`,
     `--at ${at.map((n) => +n.toFixed(3)).join(',')}`,
     `--size ${size}`,
+    fit !== 'shape' && `--fit ${fit}`,
+    align.length && `--align ${align.join(',')}`,
     rotate && `--rotate ${rotate}`,
     options['fin-color'] && `--fin-color ${finColor}`,
     color && `--color ${color}`,

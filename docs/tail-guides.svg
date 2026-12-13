@@ -1,4 +1,4 @@
-<svg viewBox="0 0 78 56" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, sans-serif" font-size="1.5" text-anchor="middle">
+<svg viewBox="0 0 78 60" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, sans-serif" font-size="1.5" text-anchor="middle">
   <!-- The guides of templates/tail-fin-guide.svg, tail-fin-guide-high.svg,
        tail-fin-guide-center.svg, tail-fin-guide-large.svg,
        tail-fin-guide-tilted.svg and tail-fin-guide-root.svg on the shared fin,
@@ -13,6 +13,7 @@
       <path stroke="#ff00ff" stroke-dasharray="0.3 0.3" d="M12.6 10v11.4M6.9 15.7h11.4"/>
     </g>
     <text x="12" y="25.5" fill="#808080">1 · tail-fin-guide.svg</text>
+    <text x="12" y="27.6" font-size="1.15"><tspan fill="#d600d6">a circle</tspan><tspan fill="#808080"> · </tspan><tspan fill="#0088d6">b square</tspan><tspan fill="#808080"> · </tspan><tspan fill="#e07800">c outer circle</tspan></text>
   </g>
   <g transform="translate(27 0)">
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
@@ -23,6 +24,7 @@
       <path stroke="#ff00ff" stroke-dasharray="0.3 0.3" d="M14.4 8v10M9.4 13h10"/>
     </g>
     <text x="12" y="25.5" fill="#808080">2 · tail-fin-guide-high.svg</text>
+    <text x="12" y="27.6" font-size="1.15"><tspan fill="#d600d6">a circle</tspan><tspan fill="#808080"> · </tspan><tspan fill="#0088d6">b square</tspan><tspan fill="#808080"> · </tspan><tspan fill="#e07800">c outer circle</tspan></text>
   </g>
   <g transform="translate(53 0)">
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
@@ -33,16 +35,18 @@
       <circle stroke="#ff8a00" cx="13.44" cy="13.31" r="0.4"/>
     </g>
     <text x="12" y="25.5" fill="#808080">3 · tail-fin-guide-center.svg</text>
+    <text x="12" y="27.6" font-size="1.15"><tspan fill="#d600d6">a frame center</tspan><tspan fill="#808080"> · </tspan><tspan fill="#e07800">b fin center</tspan></text>
   </g>
-  <g transform="translate(1 28)">
+  <g transform="translate(1 30)">
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
     <g fill="none" stroke-width="0.15">
       <circle stroke="#ff8a00" cx="11.673" cy="14.433" r="7"/>
       <path stroke="#ff8a00" stroke-dasharray="0.3 0.3" d="M11.673 6.933v15M4.173 14.433h15"/>
     </g>
     <text x="12" y="25.5" fill="#808080">4 · tail-fin-guide-large.svg</text>
+    <text x="12" y="27.6" font-size="1.15"><tspan fill="#e07800">circle 14 across</tspan></text>
   </g>
-  <g transform="translate(27 28)">
+  <g transform="translate(27 30)">
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
     <g fill="none" stroke-width="0.15">
       <path stroke="#ff00ff" d="M12.305 8.577L18.658 14.576L12.659 20.929L6.306 14.93Z"/>
@@ -51,8 +55,9 @@
       <path stroke="#00a3ff" stroke-dasharray="0.3 0.3" d="M9.718 4.858L20.787 9.491L16.154 20.56L5.085 15.927Z"/>
     </g>
     <text x="12" y="25.5" fill="#808080">5 · tail-fin-guide-tilted.svg</text>
+    <text x="12" y="27.6" font-size="1.15"><tspan fill="#d600d6">a leading</tspan><tspan fill="#808080"> · </tspan><tspan fill="#0088d6">b trailing</tspan><tspan fill="#808080"> · </tspan><tspan fill="#d600d6">c</tspan><tspan fill="#808080">, </tspan><tspan fill="#0088d6">d</tspan><tspan fill="#808080"> large, dashed</tspan></text>
   </g>
-  <g transform="translate(53 28)">
+  <g transform="translate(53 30)">
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
     <g fill="none" stroke-width="0.15">
       <path stroke="#00a3ff" d="M8.247 12.873h7.832v7.832h-7.832Z"/>
@@ -61,5 +66,6 @@
       <path stroke="#ff8a00" d="M3.661 8.933h12v12h-12Z"/>
     </g>
     <text x="12" y="25.5" fill="#808080">6 · tail-fin-guide-root.svg</text>
+    <text x="12" y="27.6" font-size="1.15"><tspan fill="#0088d6">a square</tspan><tspan fill="#808080"> · </tspan><tspan fill="#e07800">b line</tspan><tspan fill="#808080"> and </tspan><tspan fill="#d600d6">middle</tspan><tspan fill="#808080"> · </tspan><tspan fill="#e07800">c large</tspan></text>
   </g>
 </svg>

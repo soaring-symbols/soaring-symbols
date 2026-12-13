@@ -57,7 +57,7 @@ Each guide and frame has a case number, to name it in a pull request or a review
 
 For 5a to 5d, place the mark upright at X, Y first, then turn it around its center: Figma and Inkscape count a turn counterclockwise, so type −43.36 or −22.71 in the rotation field.
 
-An icon whose shape fills its `viewBox`, as icons here do, takes the same numbers for the `viewBox` itself, which is what `tail-from-icon.js` places.
+An icon whose shape fills its `viewBox`, as icons here do, takes the same numbers for the `viewBox` itself; `tail-from-icon.js` fits the shape's own bounds either way.
 
 ### A mark that is a tail itself
 
@@ -87,15 +87,25 @@ Whatever runs past the fin is cut off with a boolean intersection (Figma: Boolea
 4. **Cut to the fin:** for each shape that runs past the fin, duplicate the fin (`Ctrl`+`D`), raise the copy to the top (`Home`), select it with the shape and choose Path → Intersection (`Ctrl`+`*`); check the result kept the shape's color. Intersection takes the common area of everything selected, so cut one shape at a time.
 5. **Save:** delete the photo and save as Plain SVG (File → Save a Copy) into `airlines/<slug>/tail.svg`.
 
-## The example script
+## The example script (experimental)
 
-When the airline's tail really is its icon or logo on a plain fin (Lufthansa's white crane on dark blue), `scripts/tail-from-icon.js` can do the placing and cutting, curves kept, as a starting point to finish by hand. It only helps with the drawing: the colors, place, size and angle still come from the source, and the result is checked against it like a tail drawn by hand. It puts the mark on the fin, paints the fin in `branding.primary_color` (or `--fin-color`) and writes `airlines/<slug>/tail.svg` (or `--out`). By default it fits the mark's `viewBox` to the guide's circle (`--frame square` for the square, `--frame outer` for the outer circle; `--guide high`, `center`, `centroid`, `large`, `leading`, `trailing`, `root` or their large squares, `leading-large`, `trailing-large` and `root-large`, for those guides); place it elsewhere with `--at x,y` (the center of the mark's `viewBox`, in the fin's 24×24 units), `--size` (the mark's larger side, in the same units) and `--rotate` (degrees, clockwise); `--color #ffffff` paints a mark in one color, such as white on a fin of its own color, and `--skip` leaves out some of its shapes, such as a ring around it. It needs `paper` (`npm i -D paper`), stops on a mark with a gradient, clip, mask, stroke or transparency, and prints the command it ran, for the pull request. Its defaults (the guide's circle, no turn) are a starting point, never an answer: check the draft against the source, and fit the mark's own shape to the guide by hand where its `viewBox` has room around it.
+Draw a tail by hand: in Figma, Inkscape or another vector editor, over the source, as the sections above explain. `scripts/tail-from-icon.js` is an experiment, not the way tails are made here, and neither is an AI tool drawing one on its own: both only guess what the source shows. The script can save some steps for a tail that really is the airline's icon or logo on a plain fin (Lufthansa's white crane on dark blue), placing and cutting the mark with its curves kept, but what it writes is a draft: the colors, place, size and angle still come from the source, and the draft is checked against it and finished in the editor like any tail drawn by hand. Its output also isn't optimized yet, so run `npm run optimize` and `node scripts/lint-svg.js --fix` on it before anything else.
+
+It puts the mark on the fin, paints the fin in `branding.primary_color` (or `--fin-color`) and writes `airlines/<slug>/tail.svg` (or `--out`). By default it fits the mark's own shape (the bounds of its shapes, after `--skip`; `--fit viewbox` for its whole `viewBox`) to the guide's circle (`--frame square` for the square, `--frame outer` for the outer circle; `--guide high`, `center`, `centroid`, `large`, `leading`, `trailing`, `root` or their large squares, `leading-large`, `trailing-large` and `root-large`, for those guides); a mark narrower than a tilted or root guide's square keeps to its side by the edge, 0.5 off it, as the livery sets such marks (`--align center` keeps it in the middle, or name the sides: `left`, `right`, `top`, `bottom`); place it elsewhere with `--at x,y` (the center of the mark, in the fin's 24×24 units), `--size` (the mark's larger side, in the same units) and `--rotate` (degrees, clockwise); `--color #ffffff` paints a mark in one color, such as white on a fin of its own color, and `--skip` leaves out some of its shapes, such as a ring around it. It needs `paper` (`npm i -D paper`), stops on a mark with a gradient, clip, mask, stroke or transparency, and prints the command it ran, for the pull request. Its defaults (the guide's circle, no turn) are a starting point, never an answer.
 
 ```bash
-# the crane in the guide's circle, in white
+# the crane in case 1a, the low guide's circle, in white
 node scripts/tail-from-icon.js lufthansa --color '#ffffff'
+# case 2b, the high guide's square
+node scripts/tail-from-icon.js <slug> --guide high --frame square
+# case 5d, a mark leaning with the trailing edge, large and kept to that edge
+node scripts/tail-from-icon.js <slug> --guide trailing-large
+# case 6c, a large mark by the root, without its first shape (a ring around it)
+node scripts/tail-from-icon.js <slug> --guide root-large --skip 1
 # or where the source puts it: --at, --size and --rotate measured on it
 node scripts/tail-from-icon.js lufthansa --at 14,12 --size 10 --color '#ffffff'
+# a draft to look at first, written outside the airline's folder
+node scripts/tail-from-icon.js <slug> --guide leading --out /tmp/tail-draft.svg
 ```
 
 ## Finishing
