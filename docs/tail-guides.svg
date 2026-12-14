@@ -3,7 +3,7 @@
        tail-fin-guide-center.svg, tail-fin-guide-large.svg,
        tail-fin-guide-tilted.svg and tail-fin-guide-root.svg on the shared fin,
        for docs/TAILS.md -->
-  <title>The tail fin guides: circles and a square low on the fin, higher up, the frame's center and the fin's center of area, a large circle the leading edge cuts, squares turned with each edge, and squares by the root, each with a large one an edge cuts</title>
+  <title>The tail fin guides: circles and a square low on the fin, higher up, the frame's center and the fin's center of area, a large circle the leading edge cuts, squares turned with each edge, and squares and rectangles by the root, each with a large square an edge cuts</title>
   <g transform="translate(1 0)">
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
     <g fill="none" stroke-width="0.15">
@@ -64,8 +64,10 @@
       <path stroke="#ff8a00" stroke-dasharray="0.3 0.3" d="M0 20.933h24"/>
       <path stroke="#ff00ff" stroke-dasharray="0.3 0.3" d="M8.235 20.933L20.758 2.567"/>
       <path stroke="#ff8a00" d="M3.661 8.933h12v12h-12Z"/>
+      <path stroke="#00b050" stroke-dasharray="0.3 0.3" d="M0.785 20.774L16.018 4.646"/>
+      <path stroke="#00b050" d="M5.671 15.601h10.347v5.173h-10.347Z"/>
     </g>
     <text x="12" y="25.5" fill="#808080">6 · tail-fin-guide-root.svg</text>
-    <text x="12" y="27.6" font-size="1.15"><tspan fill="#0088d6">a square</tspan><tspan fill="#808080"> · </tspan><tspan fill="#e07800">b line</tspan><tspan fill="#808080"> and </tspan><tspan fill="#d600d6">middle</tspan><tspan fill="#808080"> · </tspan><tspan fill="#e07800">c large</tspan></text>
+    <text x="12" y="27.6" font-size="1.15"><tspan fill="#0088d6">a square</tspan><tspan fill="#808080"> · </tspan><tspan fill="#e07800">b line</tspan><tspan fill="#808080"> and </tspan><tspan fill="#d600d6">middle</tspan><tspan fill="#808080"> · </tspan><tspan fill="#e07800">c large</tspan><tspan fill="#808080"> · </tspan><tspan fill="#00a040">d rectangle</tspan></text>
   </g>
 </svg>
