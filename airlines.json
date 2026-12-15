@@ -436,6 +436,24 @@
         }
     },
     {
+        "name": "Air Hong Kong",
+        "slug": "air-hong-kong",
+        "iata": "LD",
+        "icao": "AHK",
+        "callsign": "AIR HONG KONG",
+        "country": "HK",
+        "cargo": true,
+        "website": "https://www.airhongkong.com.hk",
+        "parent": "cathay-pacific",
+        "hubs": [
+            "HKG"
+        ],
+        "founded": 1986,
+        "branding": {
+            "primary_color": "#d71635"
+        }
+    },
+    {
         "name": "Air India",
         "slug": "air-india",
         "iata": "AI",
