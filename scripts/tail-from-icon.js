@@ -21,7 +21,7 @@
 //                  one, 0.5 off the fin's edges, or the outer circle, which
 //                  meets them; with --fin, the fin's centroid and a size of
 //                  12 instead
-//   --guide low|high|center|centroid|large|leading|trailing|root[-large]
+//   --guide low|high|center|centroid|large|leading|trailing|root[-large|-full]
 //                  which guides: low (the default), templates/tail-fin-guide.svg,
 //                  centered on 12.6,15.7 (circle 10.2 across, square 7.2,
 //                  outer 11.212); high, templates/tail-fin-guide-high.svg,
@@ -38,8 +38,9 @@
 //                  13.754,15.106, 22.71°), which sets --rotate; or root,
 //                  templates/tail-fin-guide-root.svg, an upright square
 //                  by the root (7.832 on 12.163,16.789); each also with
-//                  -large, the square 12 a side in the same file that
-//                  another edge cuts
+//                  -large, the square 12 a side that another edge cuts (for
+//                  root, in templates/tail-fin-guide-root-large.svg); or
+//                  root-full, the square 16 a side there that both edges cut
 //   --at x,y       where the center of the mark (see --fit) goes, instead
 //   --size n       the size of the mark (see --fit), its larger side, instead
 //   --fit shape|viewbox
@@ -51,7 +52,8 @@
 //                  to, in its own turned axes: the leading guides keep it
 //                  to the leading edge (left), the trailing ones to the
 //                  trailing edge (right), root to the root (bottom) and
-//                  root-large to the root and the trailing edge; center
+//                  root-large to the root and the trailing edge, root-full
+//                  to the root; center
 //                  (the default elsewhere) keeps it in the middle
 //   --rotate deg   turns the mark around its center, clockwise (default 0,
 //                  or the guide's turn)
@@ -116,6 +118,7 @@ const GUIDES = {
         square: 12,
         align: ['bottom', 'right'],
     },
+    'root-full': { center: [13.69, 12.933], square: 16, align: ['bottom'] },
 }
 const SIZE = 24
 
@@ -192,7 +195,7 @@ const { options, rest } = parseArgs(process.argv.slice(2))
 const [slug] = rest
 if (!slug) {
     console.log(
-        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|square|outer] [--guide low|high|center|centroid|large|leading|trailing|root[-large]] [--at x,y] [--size n] [--fit shape|viewbox] [--align center|left,right,top,bottom] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
+        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|square|outer] [--guide low|high|center|centroid|large|leading|trailing|root[-large|-full]] [--at x,y] [--size n] [--fit shape|viewbox] [--align center|left,right,top,bottom] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
     )
     process.exit(1)
 }

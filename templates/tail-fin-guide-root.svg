@@ -4,21 +4,19 @@
        centered on 12.163,16.789, 7.832 a side; the rounded corner at the
        trailing edge holds it 0.728 off the root), and for a smaller mark a
        line 0.5 off the root to stand it on (orange) and the fin's middle
-       line, x = 22.51 − 0.682y, to center it on (magenta). Lay this file over
-       the fin at 0,0, place the mark, then delete it. The orange square, 12 a
-       side, is for a large mark the leading edge cuts: 0.5 off the root and
-       the trailing edge, centered on 9.661,14.933. For a mark of any other
+       line, x = 22.51 − 0.682y, to center it on (magenta). For a mark of any other
        shape by the root, the largest rectangle that keeps 0.5 off the edges
        has its bottom right corner on 16.018,20.774 (the rounded corner holds
        it 0.659 off the root) and its top left one on the dashed green line,
        0.5 off the leading edge: H = 15.233 / (W / H + 0.945). The green
-       rectangle is one, twice as wide as high (10.347 by 5.173). -->
+       rectangle is one, twice as wide as high (10.347 by 5.173). Lay this file
+       over the fin at 0,0, place the mark, then delete it.
+       tail-fin-guide-root-large.svg holds the larger squares the edges cut. -->
   <title>Tail fin guides, root</title>
   <path stroke="#999999" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
   <path stroke="#00a3ff" d="M8.247 12.873h7.832v7.832h-7.832Z"/>
   <path stroke="#ff8a00" stroke-dasharray="0.2 0.2" d="M0 20.933h24"/>
   <path stroke="#ff00ff" stroke-dasharray="0.2 0.2" d="M8.235 20.933L20.758 2.567"/>
-  <path stroke="#ff8a00" d="M3.661 8.933h12v12h-12Z"/>
   <path stroke="#00b050" stroke-dasharray="0.2 0.2" d="M0.785 20.774L16.018 4.646"/>
   <path stroke="#00b050" d="M5.671 15.601h10.347v5.173h-10.347Z"/>
 </svg>
