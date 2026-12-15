@@ -1512,6 +1512,33 @@
         }
     },
     {
+        "name": "Cathay Cargo",
+        "slug": "cathay-cargo",
+        "iata": "CX",
+        "icao": "CPA",
+        "callsign": "CATHAY",
+        "former": [
+            {
+                "name": "Cathay Pacific Cargo",
+                "until": 2022
+            }
+        ],
+        "country": "HK",
+        "cargo": true,
+        "website": "https://www.cathaycargo.com",
+        "parent": "cathay-pacific",
+        "marks": "cathay-pacific",
+        "marks_types": [
+            "icon"
+        ],
+        "hubs": [
+            "HKG"
+        ],
+        "branding": {
+            "primary_color": "#005d63"
+        }
+    },
+    {
         "name": "Cathay Pacific",
         "slug": "cathay-pacific",
         "iata": "CX",
