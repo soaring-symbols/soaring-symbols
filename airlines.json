@@ -798,7 +798,10 @@
         ],
         "founded": 1995,
         "branding": {
-            "primary_color": "#152649"
+            "primary_color": "#152649",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
@@ -4502,7 +4505,8 @@
         "parent": "turkish-airlines",
         "marks": "turkish-airlines",
         "marks_types": [
-            "icon"
+            "icon",
+            "tail"
         ],
         "hubs": [
             "IST"
