@@ -15,17 +15,24 @@
 // nothing drawn outside the fin. Curves stay curves.
 //
 // Placement, in the fin's 24×24 units:
-//   --frame circle|square|outer
+//   --frame circle|square|outer|band
 //                  fits the mark (see --fit) to one of the guides: the circle
-//                  (the default) for a round mark or the square for a square
-//                  one, 0.5 off the fin's edges, or the outer circle, which
-//                  meets them; with --fin, the fin's centroid and a size of
-//                  12 instead
-//   --guide low|high|center|centroid|large|leading|trailing|root[-large|-full]
+//                  (the default) for most marks or the square for one that
+//                  fills its corners, 0.5 off the fin's edges, or the outer
+//                  circle, which meets them; or band, the lines on the
+//                  circle's top and bottom (the band guides' only frame),
+//                  which fit the mark's height and let its width follow;
+//                  with --fin, the fin's centroid and a size of 12 instead
+//   --guide low|high|band[-large]|center|centroid|large|leading|trailing|
+//           root[-large|-full]
 //                  which guides: low (the default), templates/tail-fin-guide.svg,
 //                  centered on 12.6,15.7 (circle 10.2 across, square 7.2,
-//                  outer 11.212); high, templates/tail-fin-guide-high.svg,
-//                  centered on 14.4,13 (circle 9, square 6.4, outer 10.076); center or
+//                  outer 11.212, band 10.2); high,
+//                  templates/tail-fin-guide-high.svg, centered on 14.4,13
+//                  (circle 9, square 6.4, outer 10.076, band 9); band or
+//                  band-large, the bands 12 and 14 high around the fin's
+//                  center of area in templates/tail-fin-guide-center.svg;
+//                  center or
 //                  centroid, the two centers in
 //                  templates/tail-fin-guide-center.svg (the 24×24 frame's,
 //                  12,12, and the fin's center of area, 13.44,13.31), with
@@ -79,12 +86,26 @@ import paper from 'paper'
 import { isFullHex } from './lint/validators.js'
 
 const FIN = 'templates/tail-fin.svg'
-// The guides in templates/tail-fin-guide.svg and tail-fin-guide-high.svg,
+// The guides in the templates/tail-fin-guide*.svg files,
 // on FIN only: each file's shared center and the size of the mark
 // that fills each frame
 const GUIDES = {
-    low: { center: [12.6, 15.7], circle: 10.2, square: 7.2, outer: 11.212 },
-    high: { center: [14.4, 13], circle: 9, square: 6.4, outer: 10.076 },
+    low: {
+        center: [12.6, 15.7],
+        circle: 10.2,
+        square: 7.2,
+        outer: 11.212,
+        band: 10.2,
+    },
+    high: {
+        center: [14.4, 13],
+        circle: 9,
+        square: 6.4,
+        outer: 10.076,
+        band: 9,
+    },
+    band: { center: [13.44, 13.31], band: 12 },
+    'band-large': { center: [13.44, 13.31], band: 14 },
     center: { center: [12, 12] },
     centroid: { center: [13.44, 13.31] },
     large: { center: [11.673, 14.433], circle: 14 },
@@ -195,7 +216,7 @@ const { options, rest } = parseArgs(process.argv.slice(2))
 const [slug] = rest
 if (!slug) {
     console.log(
-        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|square|outer] [--guide low|high|center|centroid|large|leading|trailing|root[-large|-full]] [--at x,y] [--size n] [--fit shape|viewbox] [--align center|left,right,top,bottom] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
+        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|square|outer|band] [--guide low|high|band[-large]|center|centroid|large|leading|trailing|root[-large|-full]] [--at x,y] [--size n] [--fit shape|viewbox] [--align center|left,right,top,bottom] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
     )
     process.exit(1)
 }
@@ -216,7 +237,7 @@ const guideName = options.guide ?? 'low'
 const guide = GUIDES[guideName]
 if (!guide)
     fail(
-        `--guide is low, high, center, centroid, large, leading, trailing or root, each with -large, got ${guideName}`,
+        `--guide is one of ${Object.keys(GUIDES).join(', ')}, got ${guideName}`,
     )
 // The guide's frames, which a guide of centers alone doesn't have
 const frames = Object.keys(guide).filter(
@@ -335,9 +356,12 @@ const box =
         : new paper.Rectangle(...mark.viewBox)
 
 // The mark, moved so the box's center lands on `at` with its larger side
-// `size` long, then turned around that point; a side in `align` slides its
+// `size` long (for a band, its height), then turned around that point; a side in `align` slides its
 // shorter side over to the frame's
-const scale = size / Math.max(box.width, box.height)
+const scale =
+    frame === 'band'
+        ? size / box.height
+        : size / Math.max(box.width, box.height)
 const slackX = (size - box.width * scale) / 2
 const slackY = (size - box.height * scale) / 2
 const shift = [
@@ -380,7 +404,7 @@ const command = [
     from !== 'icon' && `--from ${from}`,
     options.fin && `--fin ${finFile}`,
     `--at ${at.map((n) => +n.toFixed(3)).join(',')}`,
-    `--size ${size}`,
+    `--size ${+(Math.max(box.width, box.height) * scale).toFixed(3)}`,
     fit !== 'shape' && `--fit ${fit}`,
     align.length && `--align ${align.join(',')}`,
     rotate && `--rotate ${rotate}`,
