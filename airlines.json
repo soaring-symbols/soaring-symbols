@@ -1102,6 +1102,37 @@
         }
     },
     {
+        "name": "Avelo Airlines",
+        "slug": "avelo-airlines",
+        "iata": "XP",
+        "icao": "VXP",
+        "callsign": "AVELO",
+        "former": [
+            {
+                "name": "Casino Express Airlines",
+                "until": 2005
+            },
+            {
+                "name": "Xtra Airways",
+                "until": 2021
+            }
+        ],
+        "country": "US",
+        "business_model": "ultra-low-cost",
+        "website": "https://www.aveloair.com",
+        "hubs": [
+            "DTX",
+            "HVN",
+            "ILG",
+            "LAL",
+            "USA"
+        ],
+        "founded": 1987,
+        "branding": {
+            "primary_color": "#522e91"
+        }
+    },
+    {
         "name": "Avianca",
         "slug": "avianca",
         "iata": "AV",
