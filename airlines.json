@@ -642,7 +642,10 @@
         ],
         "founded": 1940,
         "branding": {
-            "primary_color": "#000000"
+            "primary_color": "#000000",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
