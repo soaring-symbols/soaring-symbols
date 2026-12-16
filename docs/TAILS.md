@@ -46,10 +46,10 @@ Each guide and frame has a case number, to name it in a pull request or a review
 | 2a | `tail-fin-guide-high.svg` | Circle, 0.5 off the edges, for a mark that leaves its corners empty | 14.4, 13 | 9 | 9.9, 8.5 | Lufthansa, Japan Airlines |
 | 2b | `tail-fin-guide-high.svg` | Outer circle, meeting the edges | 14.4, 13 | 10.076 | 9.362, 7.962 | — |
 | 2c | `tail-fin-guide-high.svg` | Between the lines on the circle's top and bottom | 14.4, 13 | H = 9, W the mark's | 14.4 − W / 2, 8.5 | Thai Airways, X moved to 8.5 |
-| 2d | `tail-fin-guide-high.svg` | The mark's shape inside the circle, for a mark that fills its corners | 14.4, 13 | Measured; at most H = 9 / √(1 + r²), W = r × H (a square 6.364) | 14.4 − W / 2, 13 − H / 2 | Jin Air; Air Algérie, X moved to 9.6 |
+| 2d | `tail-fin-guide-high.svg` | The mark's shape inside the circle, for a mark that fills its corners | 14.4, 13 | Measured; at most H = 9 / √(1 + r²), W = r × H (a square 6.364) | 14.4 − W / 2, 13 − H / 2 | Jin Air, X moved to 11.4; Air Algérie, X moved to 9.6 |
 | 3a | `tail-fin-guide-center.svg` | The frame's center | 12, 12 | The source's | 12 − W / 2, 12 − H / 2 | EVA Air |
 | 3b | `tail-fin-guide-center.svg` | The fin's center of area | 13.44, 13.31 | The source's | 13.44 − W / 2, 13.31 − H / 2 | — |
-| 3c | `tail-fin-guide-center.svg` | Band 12 high around the fin's center of area | 13.44, 13.31 | H = 12, W the mark's | 13.44 − W / 2, 7.31 | Air New Zealand, X moved to 8.82 |
+| 3c | `tail-fin-guide-center.svg` | Band 12 high around the fin's center of area | 13.44, 13.31 | H = 12, W the mark's | 13.44 − W / 2, 7.31 | Air New Zealand, X moved to 8.82; Royal Air Maroc, X moved to 6.87 |
 | 3d | `tail-fin-guide-center.svg` | Band 14 high around the fin's center of area | 13.44, 13.31 | H = 14, W the mark's | 13.44 − W / 2, 6.31 | — |
 | 4 | `tail-fin-guide-large.svg` | Circle meeting the root and trailing edge | 11.673, 14.433 | 14 | 4.673, 7.433 | Turkish Airlines |
 | 5a | `tail-fin-guide-tilted.svg` | Square parallel to the leading edge, 0.5 off the edges | 12.482, 14.753 | 8.738 | 8.113, 10.384, then turned 43.36° clockwise | — |
@@ -68,7 +68,7 @@ An icon whose shape fills its `viewBox`, as icons here do, takes the same number
 
 ### A mark that is a tail itself
 
-A mark that is a tail itself, such as an icon drawn as the airline's fin, or a source tail whose outline differs from the shared fin, doesn't fit the guides. Icelandair's, Royal Air Maroc's, Atlas Air's, Ethiopian Airlines', ITA Airways' and KM Malta Airlines' tails were set this way, from the airlines' own tails. Scale it, keeping its proportions, until its fin is as tall as the shared fin, so the livery keeps its size and place against the fin's height, then set it on the shared fin and cut it to the outline:
+A mark that is a tail itself, such as an icon drawn as the airline's fin, or a source tail whose outline differs from the shared fin, doesn't fit the guides. Icelandair's, Atlas Air's, Ethiopian Airlines', ITA Airways' and KM Malta Airlines' tails were set this way, from the airlines' own tails. Scale it, keeping its proportions, until its fin is as tall as the shared fin, so the livery keeps its size and place against the fin's height, then set it on the shared fin and cut it to the outline:
 
 - Its top and root on the shared fin's: `Y = 2.567` and `H = 18.866` (the shared fin's height, from y 2.567 to 21.433), so `W = 18.866 × w / h` for a fin `w` wide and `h` high.
 - Sideways, the emblem as far between the leading and trailing edges as on the source. At height `y`, the shared fin's leading edge is at `x = 19.72 − 0.945 × y` and its width is `5.57 + 0.526 × y`, so a point a fraction `f` of the way across goes to `x = 19.72 − 0.945 × y + f × (5.57 + 0.526 × y)`: the middle (`f = 0.5`) is 14.3 at y 12 and 13 at y 14.
