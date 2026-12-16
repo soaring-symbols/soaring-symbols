@@ -1967,7 +1967,10 @@
         ],
         "founded": 1945,
         "branding": {
-            "primary_color": "#b71d20"
+            "primary_color": "#b71d20",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
