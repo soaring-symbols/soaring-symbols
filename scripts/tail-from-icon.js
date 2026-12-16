@@ -15,21 +15,26 @@
 // nothing drawn outside the fin. Curves stay curves.
 //
 // Placement, in the fin's 24×24 units:
-//   --frame circle|square|outer|band
+//   --frame circle|inside|balanced|square|outer|band
 //                  fits the mark (see --fit) to one of the guides: the circle
-//                  (the default) for most marks or the square for one that
-//                  fills its corners, 0.5 off the fin's edges, or the outer
-//                  circle, which meets them; or band, the lines on the
+//                  (the default), its longer side as wide as the circle, for
+//                  a mark that leaves its corners empty; inside, the circle
+//                  again but with all of the mark's shape inside it, for one
+//                  that fills them; balanced, on the circle's level line,
+//                  moved sideways and scaled until the mark keeps 0.5 off
+//                  both of the fin's edges, at most as large as the circle;
+//                  the square, on the guides that have one;
+//                  the outer circle, which meets the fin's edges; or band, the lines on the
 //                  circle's top and bottom (the band guides' only frame),
 //                  which fit the mark's height and let its width follow;
 //                  with --fin, the fin's centroid and a size of 12 instead
 //   --guide low|high|band[-large]|center|centroid|large|leading|trailing|
 //           root[-large|-full]
 //                  which guides: low (the default), templates/tail-fin-guide.svg,
-//                  centered on 12.6,15.7 (circle 10.2 across, square 7.2,
+//                  centered on 12.6,15.7 (circle 10.2 across, inside 10.2,
 //                  outer 11.212, band 10.2); high,
 //                  templates/tail-fin-guide-high.svg, centered on 14.4,13
-//                  (circle 9, square 6.4, outer 10.076, band 9); band or
+//                  (circle 9, inside 9, outer 10.076, band 9); band or
 //                  band-large, the bands 12 and 14 high around the fin's
 //                  center of area in templates/tail-fin-guide-center.svg;
 //                  center or
@@ -93,14 +98,16 @@ const GUIDES = {
     low: {
         center: [12.6, 15.7],
         circle: 10.2,
-        square: 7.2,
+        inside: 10.2,
+        balanced: 10.2,
         outer: 11.212,
         band: 10.2,
     },
     high: {
         center: [14.4, 13],
         circle: 9,
-        square: 6.4,
+        inside: 9,
+        balanced: 9,
         outer: 10.076,
         band: 9,
     },
@@ -216,7 +223,7 @@ const { options, rest } = parseArgs(process.argv.slice(2))
 const [slug] = rest
 if (!slug) {
     console.log(
-        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|square|outer|band] [--guide low|high|band[-large]|center|centroid|large|leading|trailing|root[-large|-full]] [--at x,y] [--size n] [--fit shape|viewbox] [--align center|left,right,top,bottom] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
+        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|inside|balanced|square|outer|band] [--guide low|high|band[-large]|center|centroid|large|leading|trailing|root[-large|-full]] [--at x,y] [--size n] [--fit shape|viewbox] [--align center|left,right,top,bottom] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
     )
     process.exit(1)
 }
@@ -321,7 +328,7 @@ function centroidOf(path) {
     return [x / (3 * area), y / (3 * area)]
 }
 
-const at = options.at
+let at = options.at
     ? options.at.split(',').map((n) => number(n, 'at'))
     : onGuides
       ? guide.center
@@ -355,12 +362,103 @@ const box =
               .reduce((all, bounds) => all.unite(bounds))
         : new paper.Rectangle(...mark.viewBox)
 
+// How far the kept shapes reach from the box's center, measured along their
+// outlines
+function reachOf(items, center) {
+    let reach = 0
+    for (const { own } of items)
+        for (const path of own.children ?? [own]) {
+            const steps = 400
+            for (let i = 0; i <= steps; i++)
+                reach = Math.max(
+                    reach,
+                    path
+                        .getPointAt((path.length * i) / steps)
+                        .getDistance(center),
+                )
+        }
+
+    return reach
+}
+
+// The fin's leading and trailing edges on FIN, each as a point and its unit
+// normal pointing into the fin
+const EDGES = [
+    [
+        [0.113, 20.757],
+        [16.683, 3.213],
+    ],
+    [
+        [23.949, 3.233],
+        [16.55, 20.91],
+    ],
+].map(([a, b]) => {
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const normal = [(b[1] - a[1]) / length, (a[0] - b[0]) / length]
+    const inward =
+        (12 - a[0]) * normal[0] + (14 - a[1]) * normal[1] > 0 ? 1 : -1
+
+    return { a, normal: normal.map((n) => n * inward) }
+})
+
+// For balanced: the mark's scale and the x of its box's center on the
+// line y = at[1] that keep it as far from both edges, 0.5 off them, and no
+// larger than `limit` on its longer side
+function balance(items, center, limit) {
+    const points = []
+    for (const { own } of items)
+        for (const path of own.children ?? [own])
+            for (let i = 0; i <= 200; i++) {
+                const point = path.getPointAt((path.length * i) / 200)
+                points.push([point.x - center.x, point.y - center.y])
+            }
+    const gaps = (k, x) =>
+        EDGES.map(({ a, normal }) =>
+            Math.min(
+                ...points.map(
+                    ([u, v]) =>
+                        (x + u * k - a[0]) * normal[0] +
+                        (at[1] + v * k - a[1]) * normal[1],
+                ),
+            ),
+        )
+    const level = (k) => {
+        let [low, high] = [0, SIZE]
+        for (let i = 0; i < 40; i++) {
+            const mid = (low + high) / 2
+            const [leading, trailing] = gaps(k, mid)
+            if (leading < trailing) low = mid
+            else high = mid
+        }
+
+        return (low + high) / 2
+    }
+    let [low, high] = [0, limit]
+    for (let i = 0; i < 40; i++) {
+        const k = (low + high) / 2
+        if (gaps(k, level(k))[0] >= 0.5) low = k
+        else high = k
+    }
+
+    return { scale: low, x: level(low) }
+}
+
+const balanced =
+    frame === 'balanced'
+        ? balance(kept, box.center, size / Math.max(box.width, box.height))
+        : null
+if (balanced) at = [balanced.x, at[1]]
+
 // The mark, moved so the box's center lands on `at` with its larger side
-// `size` long (for a band, its height), then turned around that point; a side in `align` slides its
+// `size` long (for a band, its height; inside, with its shape inside a circle
+// `size` across), then turned around that point; a side in `align` slides its
 // shorter side over to the frame's
-const scale =
-    frame === 'band'
-        ? size / box.height
+const scale = balanced
+    ? balanced.scale
+    : frame === 'band'
+      ? size / box.height
+      : frame === 'inside'
+        ? size / 2 / reachOf(kept, box.center)
         : size / Math.max(box.width, box.height)
 const slackX = (size - box.width * scale) / 2
 const slackY = (size - box.height * scale) / 2
