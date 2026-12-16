@@ -148,7 +148,10 @@
         ],
         "founded": 1947,
         "branding": {
-            "primary_color": "#e2231a"
+            "primary_color": "#e2231a",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
