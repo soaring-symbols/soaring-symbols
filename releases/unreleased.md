@@ -7,13 +7,28 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-China Express Airlines joins the collection, Peach Aviation gets its 2026 logo, and marks made from CC BY files can now carry the credit their license asks for.
+Eight new airlines, among them UPS Airlines, Atlas Air and Cathay Cargo; fifteen airlines get a tail drawn on the shared fin, Air Algérie's icon and logo are fixed, Jin Air and Peach Aviation get their current marks, and marks made from CC BY files can now carry the credit their license asks for.
 
 ### Features
 
 - Attribution: a new optional `attribution` field on airlines and alliances credits each CC BY source file a mark was made from, with its `source`, `author`, `license` and `changes`; an item with `since` credits an older mark and moves to it in `history`, and an airline with `marks` also gets the credit of the marks it takes
+- Tails keep their colors on dark backgrounds: `npm run generate` lists `tail` in `branding.dark_color` for every airline with a `tail.svg` of its own and no `tail-dark.svg`, so a tail's dark version is its color file rather than its monochrome tail in white, and the contrast warnings leave tails out
+- Drawing a tail has its own page, `docs/TAILS.md`, with illustrated guides and guide templates in `templates/` for placing an airline's mark on the shared fin (#124)
 
 ### Airlines
 
+- Add Air Hong Kong (LD, AHK)
+- Add AJet (VF, TKJ), with its tail
+- Add Atlas Air (5Y, GTI), with its tail
+- Add Avelo Airlines (XP, VXP)
+- Add Cathay Cargo (CX, CPA)
 - Add China Express Airlines (G5, HXA)
+- Add Eastar Jet (ZE, ESR)
+- Add UPS Airlines (5X, UPS)
+- Add tails drawn on the shared fin for Aer Lingus, Aeromexico, Air Canada, Air New Zealand, airBaltic, Ethiopian Airlines, Japan Airlines, Korean Air, Lufthansa (flown by Lufthansa Cargo too), Thai Airways and Turkish Airlines
+- Redraw the China Southern Airlines, Icelandair and Royal Air Maroc tails on the shared fin, and add a monochrome Royal Air Maroc tail
+- Fix Air Algérie's icon and logo, which since v0.2.0 filled the inside of the ring in red instead of leaving it white, and add its tail
+- Update Jin Air's icon and logo and its green (`#bfd600`), add its stacked logo, monochrome versions and tail, and link its brand guidelines
 - Update Peach Aviation to its 2026 logo, with the 2011 logo in its history and its primary color now pink
+- Add Lion Air's tagline
+- Date Cathay Pacific's current marks to 2023
