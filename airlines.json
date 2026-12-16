@@ -2805,7 +2805,10 @@
         "founded": 1962,
         "branding": {
             "primary_color": "#051766",
-            "since": 2025
+            "since": 2025,
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
