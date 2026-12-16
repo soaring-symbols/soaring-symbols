@@ -2626,7 +2626,8 @@
         ],
         "founded": 2008,
         "branding": {
-            "primary_color": "#d3e92e"
+            "primary_color": "#bfd600",
+            "guidelines": "https://www.jinair.com/company/ci"
         }
     },
     {
