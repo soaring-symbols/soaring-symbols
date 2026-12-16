@@ -4,7 +4,7 @@
        tail-fin-guide-tilted.svg, tail-fin-guide-root.svg and
        tail-fin-guide-root-large.svg on the shared fin,
        for docs/TAILS.md -->
-  <title>The tail fin guides: circles, a square and a rectangle for a mark kept inside the circle lines for a mark's height and lines 0.5 off the edges for a balanced mark, low on the fin and higher up, the frame's center and the fin's center of area with bands for a large mark's height, a large circle the leading edge cuts, squares turned with each edge, a square, lines and rectangles by the root, and large squares by the root that the edges cut</title>
+  <title>The tail fin guides: circles, lines for a mark's height, and a square and a rectangle for a mark kept inside the circle, low on the fin and higher up, the frame's center and the fin's center of area with bands for a large mark's height, a large circle the leading edge cuts, squares turned with each edge, a square, lines and rectangles by the root, and large squares by the root that the edges cut</title>
   <g transform="translate(1 0)">
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
     <g fill="none" stroke-width="0.15">
@@ -20,13 +20,11 @@
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
     <g fill="none" stroke-width="0.15">
       <circle stroke="#b3b3b3" cx="12.6" cy="15.7" r="5.1"/>
-      <path stroke="#b3b3b3" stroke-dasharray="0.3 0.3" d="M0 15.7h24"/>
       <rect stroke="#00a3ff" x="8.994" y="12.094" width="7.212" height="7.212"/>
       <rect stroke="#00a3ff" stroke-dasharray="0.3 0.3" x="8.52" y="12.64" width="8.16" height="6.12"/>
-      <path stroke="#00b050" stroke-dasharray="0.3 0.3" d="M.801 20.757 17.371 3.213M23.407 3.233 16.008 20.91"/>
     </g>
     <text x="12" y="25.5" fill="#808080">1 · tail-fin-guide.svg</text>
-    <text x="12" y="27.6" font-size="1.15"><tspan fill="#0088d6">d inside</tspan><tspan fill="#808080"> · </tspan><tspan fill="#00a040">e balanced</tspan></text>
+    <text x="12" y="27.6" font-size="1.15"><tspan fill="#0088d6">d inside</tspan></text>
   </g>
   <g transform="translate(53 0)">
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
@@ -43,13 +41,11 @@
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
     <g fill="none" stroke-width="0.15">
       <circle stroke="#b3b3b3" cx="14.4" cy="13" r="4.5"/>
-      <path stroke="#b3b3b3" stroke-dasharray="0.3 0.3" d="M0 13h24"/>
       <rect stroke="#00a3ff" x="11.218" y="9.818" width="6.364" height="6.364"/>
       <rect stroke="#00a3ff" stroke-dasharray="0.3 0.3" x="10.8" y="10.3" width="7.2" height="5.4"/>
-      <path stroke="#00b050" stroke-dasharray="0.3 0.3" d="M.801 20.757 17.371 3.213M23.407 3.233 16.008 20.91"/>
     </g>
     <text x="12" y="25.5" fill="#808080">2 · tail-fin-guide-high.svg</text>
-    <text x="12" y="27.6" font-size="1.15"><tspan fill="#0088d6">d inside</tspan><tspan fill="#808080"> · </tspan><tspan fill="#00a040">e balanced</tspan></text>
+    <text x="12" y="27.6" font-size="1.15"><tspan fill="#0088d6">d inside</tspan></text>
   </g>
   <g transform="translate(27 30)">
     <path fill="#d9d9d9" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>

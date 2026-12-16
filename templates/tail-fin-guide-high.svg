@@ -3,10 +3,7 @@
        airlines put it: lay this file over the fin at 0,0, fit the mark to the
        circle, or, if it fills its corners, keep its center and shrink it
        until all of it is inside the circle (blue: a square and, dashed, a
-       4 : 3 rectangle with their corners on it), or balance it: keep it on the
-       level line through the center, move it sideways and scale it until it
-       touches both green lines, 0.5 off the fin's edges, at most as large as
-       the circle; then delete it. All keep
+       4 : 3 rectangle with their corners on it); then delete it. All keep
        0.5 off the fin's edges, as the lower ones do, and the outer circle
        (orange) meets them; all share the center 14.4,13.
        For a mark that keeps one height whatever its width, the dashed lines
@@ -20,5 +17,4 @@
   <path stroke="#ff00ff" stroke-dasharray="0.2 0.2" d="M14.4 8v10M9.4 13h10"/>
   <path stroke="#ff00ff" stroke-dasharray="0.2 0.2" d="M0 8.5h24M0 17.5h24"/>
   <rect stroke="#00a3ff" stroke-dasharray="0.2 0.2" x="10.8" y="10.3" width="7.2" height="5.4"/>
-  <path stroke="#00b050" stroke-dasharray="0.2 0.2" d="M.801 20.757 17.371 3.213M23.407 3.233 16.008 20.91"/>
 </svg>

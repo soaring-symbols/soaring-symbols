@@ -3,12 +3,8 @@
        the fin at 0,0, fit the mark to the circle, its longer side as wide;
        one that fills its corners keeps its center but shrinks until all of
        it is inside the circle (blue: a square and, dashed, a 4 : 3 rectangle
-       with their corners on it). A mark that fills its corners can also be
-       balanced: kept on the level line through the center, moved sideways and
-       scaled until it touches both green lines, 0.5 off the fin's edges, at
-       most as large as the circle. Then delete it. All keep 0.5 off the fin's
-       edges, and the
-       outer circle (orange) meets them, for a mark that fills the fin's
+       with their corners on it). Then delete it. All keep 0.5 off the fin's
+       edges, and the outer circle (orange) meets them, for a mark that fills the fin's
        width; all share the center 12.6,15.7, so marks line up from tail to
        tail. For a mark that keeps one height whatever its width, the dashed
        lines touch the circle's top and bottom, at 10.6 and 20.8: set the
@@ -26,5 +22,4 @@
   <path stroke="#ff00ff" stroke-dasharray="0.2 0.2" d="M12.6 10v11.4M6.9 15.7h11.4"/>
   <path stroke="#ff00ff" stroke-dasharray="0.2 0.2" d="M0 10.6h24M0 20.8h24"/>
   <rect stroke="#00a3ff" stroke-dasharray="0.2 0.2" x="8.52" y="12.64" width="8.16" height="6.12"/>
-  <path stroke="#00b050" stroke-dasharray="0.2 0.2" d="M.801 20.757 17.371 3.213M23.407 3.233 16.008 20.91"/>
 </svg>
