@@ -44,7 +44,8 @@
             "primary_color": "#006472",
             "tagline": "You're Very Welcome",
             "dark_color": [
-                "icon"
+                "icon",
+                "tail"
             ]
         }
     },
@@ -86,7 +87,10 @@
         "founded": 1934,
         "branding": {
             "primary_color": "#020c41",
-            "tagline": "Being close, getting far"
+            "tagline": "Being close, getting far",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
@@ -332,7 +336,8 @@
         "branding": {
             "primary_color": "#f01428",
             "dark_color": [
-                "icon"
+                "icon",
+                "tail"
             ]
         }
     },
@@ -844,7 +849,10 @@
         ],
         "founded": 2008,
         "branding": {
-            "primary_color": "#0074d2"
+            "primary_color": "#0074d2",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
@@ -1736,7 +1744,10 @@
         ],
         "founded": 1988,
         "branding": {
-            "primary_color": "#0093d0"
+            "primary_color": "#0093d0",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
@@ -2022,7 +2033,10 @@
         ],
         "founded": 1989,
         "branding": {
-            "primary_color": "#009944"
+            "primary_color": "#009944",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
@@ -2385,7 +2399,10 @@
         ],
         "founded": 1937,
         "branding": {
-            "primary_color": "#0c0243"
+            "primary_color": "#0c0243",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
@@ -2450,7 +2467,10 @@
         ],
         "founded": 2020,
         "branding": {
-            "primary_color": "#006643"
+            "primary_color": "#006643",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
@@ -2627,7 +2647,10 @@
         "founded": 2008,
         "branding": {
             "primary_color": "#bfd600",
-            "guidelines": "https://www.jinair.com/company/ci"
+            "guidelines": "https://www.jinair.com/company/ci",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
@@ -2746,7 +2769,10 @@
         ],
         "founded": 2023,
         "branding": {
-            "primary_color": "#c8102e"
+            "primary_color": "#c8102e",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
@@ -3166,7 +3192,10 @@
         "branding": {
             "primary_color": "#05164d",
             "since": 2018,
-            "guidelines": "https://frontify.lufthansa.com/d/jKOh3AHXtyml/en/guidelines"
+            "guidelines": "https://frontify.lufthansa.com/d/jKOh3AHXtyml/en/guidelines",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
@@ -4294,7 +4323,10 @@
         ],
         "founded": 1920,
         "branding": {
-            "primary_color": "#003366"
+            "primary_color": "#003366",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {

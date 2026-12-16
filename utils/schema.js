@@ -444,11 +444,13 @@ const findDarkColorProblems = (entries) =>
 
 // The colors branding.dark_color keeps on dark backgrounds that hardly read
 // there (under 3:1 on #1e1e1e), for a reviewer to check against the source:
-// what the airline does wins, so they don't stop anything. Published copy
-// only, as above.
+// what the airline does wins, so they don't stop anything. A tail is left
+// out: it is the livery on the fin, in its colors whatever the background.
+// Published copy only, as above.
 const findDarkColorWarnings = (entries) =>
     entries.flatMap((a) =>
         (a.branding?.dark_color ?? []).flatMap((type) => {
+            if (type === 'tail') return []
             const faint = (a.assets?.[type]?.colors ?? []).filter(
                 (c) => !readsOnDark(c),
             )

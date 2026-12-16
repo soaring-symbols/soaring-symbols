@@ -18,6 +18,7 @@ import {
     ALLIANCE_TYPES,
     AIRLINES_DIR,
     ALLIANCES_DIR,
+    assetTypes,
     borrowedTypes,
     findAllianceFileProblems,
     findDarkProblems,
@@ -43,8 +44,35 @@ import {
     validateAlliances,
 } from '../utils/schema.js'
 
+// A tail is the airline's livery painted on its fin, shown in color on dark
+// backgrounds too: list it in branding.dark_color wherever the airline draws
+// its own tail.svg and no tail-dark.svg of its own
+const withTailInColor = (airline) => {
+    const dir = `${AIRLINES_DIR}/${airline.slug}`
+    const types = airline.branding?.dark_color ?? []
+    if (
+        types.includes('tail') ||
+        borrowedTypes(airline).includes('tail') ||
+        !existsSync(`${dir}/tail.svg`) ||
+        existsSync(`${dir}/tail-dark.svg`)
+    )
+        return airline
+
+    return {
+        ...airline,
+        branding: {
+            ...airline.branding,
+            dark_color: assetTypes.filter(
+                (type) => type === 'tail' || types.includes(type),
+            ),
+        },
+    }
+}
+
 const airlines = normalizeCatalog(
-    JSON.parse(readFileSync('airlines.json', 'utf8')),
+    normalizeCatalog(JSON.parse(readFileSync('airlines.json', 'utf8'))).map(
+        withTailInColor,
+    ),
 )
 
 // Check the catalog the build would publish, with `assets`, before touching
