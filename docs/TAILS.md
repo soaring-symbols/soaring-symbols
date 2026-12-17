@@ -59,7 +59,7 @@ Each guide and frame has a case number, to name it in a pull request or a review
 | 6a | `tail-fin-guide-root.svg` | Upright square by the root, 0.5 off the edges | 12.163, 16.789 | 7.832 | 8.247, 12.873 | — |
 | 6b | `tail-fin-guide-root.svg` | A smaller mark on the line 0.5 off the root, centered on the middle line | 22.51 − 0.682 cy, 20.933 − H / 2 | The source's | cx − W / 2, 20.933 − H | — |
 | 6c | `tail-fin-guide-root.svg` | Rectangle of the mark's shape by the root, 0.5 off the edges; for `r = W / H` | X + W / 2, Y + H / 2 | H = 15.233 / (r + 0.945), W = r × H (2 : 1 gives 10.347 × 5.173) | 16.018 − W, 20.774 − H | airBaltic |
-| 7a | `tail-fin-guide-root-large.svg` | Large upright square by the root, cut by the leading edge | 9.661, 14.933 | 12 | 3.661, 8.933 | AJet |
+| 7a | `tail-fin-guide-root-large.svg` | Large upright square by the root, cut by the leading edge | 9.661, 14.933 | 12 | 3.661, 8.933 | AJet; Singapore Airlines, X moved |
 | 7b | `tail-fin-guide-root-large.svg` | Larger upright square by the root, centered on the middle line, cut by both edges | 13.69, 12.933 | 16 | 5.69, 4.933 | — |
 
 For 5a to 5d, place the mark upright at X, Y first, then turn it around its center: Figma and Inkscape count a turn counterclockwise, so type −43.36 or −22.71 in the rotation field.

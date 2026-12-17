@@ -4005,7 +4005,8 @@
         "branding": {
             "primary_color": "#232f67",
             "dark_color": [
-                "icon"
+                "icon",
+                "tail"
             ]
         }
     },
