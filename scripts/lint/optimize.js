@@ -5,7 +5,7 @@
 // move at three, either visibly (small circles drawn as arcs) or by the few
 // thousandths that rounding errors add up to, enough to take the artwork
 // off an edge of the viewBox it filled (63.999 instead of 64) or off the
-// center it sat on (12.001 instead of 12), so those get four or five. Shared by `npm run optimize` and `lint-svg.js --fix`
+// center it sat on (12.001 instead of 12), so those get four. Shared by `npm run optimize` and `lint-svg.js --fix`
 // (rule-optimize.js); `npm run optimize:check` uses `savingOf`.
 import { optimize } from 'svgo'
 import svgoConfig from '../../svgo.config.mjs'
@@ -14,14 +14,14 @@ import { validateGeometry } from './validators.js'
 
 // Tried in order; the last one is used even when it doesn't draw alike, so
 // callers can tell the result from the original with `alike`
-export const PRECISIONS = [3, 4, 5]
+export const PRECISIONS = [3, 4]
 
 // The project's SVGO config at one precision
 const optimizeAt = (svg, precision, path) =>
     optimize(svg, { ...svgoConfig, floatPrecision: precision, path }).data
 
 // The precision a file is written with: the most decimals any of its numbers
-// has, kept within PRECISIONS
+// has, kept within PRECISIONS (a file at five is measured at four)
 const precisionOf = (svg) =>
     PRECISIONS.findLast((p) => new RegExp(String.raw`\.\d{${p}}`).test(svg)) ??
     PRECISIONS[0]
@@ -158,10 +158,13 @@ const geometryOf = (svg) => {
 // same geometry checks passing. Of the results that are alike, the first
 // (fewest decimals) that keeps the artwork as exactly on the edges and
 // center it sat on as the source does wins; when none does, the one closest
-// to them. `precision` is the fewest decimals to try (3, the default, or 4
-// or 5), for keeping more decimals than placement alone asks for.
+// to them. `precision` is the fewest decimals to try (3, the default, or
+// 4), for keeping more decimals than placement alone asks for.
 export function optimizeSvg(source, path, { precision: fewest = 3 } = {}) {
-    const precisions = PRECISIONS.filter((p) => p >= fewest)
+    // A caller asking for more (5, which older releases took) gets the most
+    const precisions = PRECISIONS.filter(
+        (p) => p >= Math.min(fewest, PRECISIONS.at(-1)),
+    )
     const geometry = geometryOf(source)
     const keeps = (data) =>
         rendersAlike(source, data) && geometryOf(data) === geometry

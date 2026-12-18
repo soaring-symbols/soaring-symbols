@@ -3293,6 +3293,7 @@ describe('svg-validator', () => {
         const source = `<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#123456"><title>X</title><path d="M0 2.0006123 L24 2.0006123 L12.0000123 21.9996123 Z"/></svg>`
         assert.equal(precisionArg([]), 3)
         assert.equal(precisionArg(['--fix', '--precision=4']), 4)
+        assert.throws(() => precisionArg(['--precision=5']), /--precision/)
         assert.throws(() => precisionArg(['--precision=7']), /--precision/)
 
         // At three decimals the top edge rounds from 2.0006 to 2
@@ -3628,7 +3629,6 @@ describe('svg-fixer', () => {
         for (const [precision, expected] of [
             [undefined, 0],
             [4, 4],
-            [5, 5],
         ]) {
             const [fromBrowser, fromCli] = both(source, {
                 type: 'icon',

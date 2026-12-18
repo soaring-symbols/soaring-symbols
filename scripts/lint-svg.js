@@ -22,7 +22,7 @@ const CHECK = process.argv.includes('--check')
 // Experimental: join neighbouring paths of the same color, in single- and
 // multi-color SVGs (see ruleOnePathPerColor)
 const MERGE_PATHS = process.argv.includes('--merge-paths')
-// --precision=4 (or 5): the fewest decimals SVGO may write (precisionArg)
+// --precision=4: the fewest decimals SVGO may write (precisionArg)
 const PRECISION = precisionArgOrExit(process.argv)
 // Experimental: lint only the SVGs listed, or with --changed those added or
 // changed since origin/main (or --base <ref>), so a pull request's own files

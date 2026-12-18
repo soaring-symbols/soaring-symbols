@@ -21,7 +21,7 @@ Soaring Symbols is an npm package (`soaring-symbols`) that ships a curated colle
 
 Node ≥ 20.12 is required; CI uses Node 24. Dependencies are tracked in `package-lock.json` only (npm, not bun); Husky hooks call `npx`. "Commands in detail" in `docs/ARCHITECTURE.md` says what each does and why.
 
-- `npm run optimize -- <files>`: optimize SVGs in place (`-- --precision=4` or `5` keeps more decimals). It prints any bounding box value that changed: report those to the maintainer and never commit optimized SVGs without having the results looked at.
+- `npm run optimize -- <files>`: optimize SVGs in place (`-- --precision=4` keeps more decimals). It prints any bounding box value that changed: report those to the maintainer and never commit optimized SVGs without having the results looked at.
 - `npm run optimize:check`: fail on an SVG changed since `origin/main` that was never optimized (more than 10% left to remove); CI and the pre-commit hook run it on changed SVGs only.
 - `node scripts/lint-svg.js --fix`: lint and fix SVGs in place; `--check` lints without writing and fails on any issue (CI); `npm run lint:svg` only reports. `--changed` (experimental) or file arguments limit it to some files: verify a change across the collection with a plain `node scripts/lint-svg.js --check`.
 - `npm run generate`: tidy `airlines.json`, `alliances.json` and `airports.json`, fill in slugs, delete derivable `-mono.svg` files and check the folders and the catalog; it writes nothing unless every check passes.
@@ -53,7 +53,7 @@ For a new logo under the same name, the new SVGs replace the files in `airlines/
 "Gotchas in detail" in `docs/ARCHITECTURE.md` has the reasons and thresholds behind each.
 
 - `lint-svg.js` exits 0 even when it finds issues unless you pass `--check`: read its output, or use `--check` when the exit code matters. Merging same-color paths (`--fix --merge-paths`) is experimental: never run it unasked, and have the result looked at.
-- `lint-svg.js` checks what an optimized SVG looks like, not that it matches one SVGO version, and `optimizeSvg` picks three to five decimals so the artwork keeps its edges and centers. `rule-geometry.js` measures with `@resvg/resvg-js`, which needs a workaround for quadratic curves (`scripts/lint/cubic-path.js`): after upgrading it, check whether the workaround can go.
+- `lint-svg.js` checks what an optimized SVG looks like, not that it matches one SVGO version, and `optimizeSvg` picks three or four decimals so the artwork keeps its edges and centers. `rule-geometry.js` measures with `@resvg/resvg-js`, which needs a workaround for quadratic curves (`scripts/lint/cubic-path.js`): after upgrading it, check whether the workaround can go.
 - `generate.js` rewrites `airlines.json` from scratch, so the published-only fields exist only in `dist/airlines.json`: read them there after a build. `npm run build` and `npm test` also run `generate`, so a build can leave the working tree dirty.
 - The CJS build is two regex replacements in `scripts/build.js` (`transformToCJS`): adding an import to `index.js` means updating it.
 - `sync-data.js` treats Wikipedia as a hint, never an authority. Its monthly pull request (`chore/sync-airline-data`) is always reviewed by hand, never merged automatically. Wikipedia rate-limits hard: keep requests batched.

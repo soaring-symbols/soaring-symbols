@@ -1,9 +1,10 @@
 // Check that SVGs have been optimized, with `npm run optimize` or another
 // SVGO-based tool such as SVGOMG: a file passes unless the project's SVGO
 // config (svgo.config.mjs) would still make it more than 10% smaller at the
-// precision the file is written with (its longest decimals, from three to
-// five). A file kept at four decimals on purpose passes; only leftovers SVGO
-// removes, or more than five decimals, count against it. `npm run optimize`
+// precision the file is written with (its longest decimals, three or four;
+// a file at five is measured at four). A file kept at four decimals on
+// purpose passes; only leftovers SVGO removes, or more decimals, count
+// against it. `npm run optimize`
 // may still pick fewer decimals, which is the smallest file.
 // Different SVGO versions and settings round numbers and pick path commands
 // a little differently, so an optimized file rarely matches this config byte

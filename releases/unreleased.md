@@ -13,6 +13,7 @@ Eight new airlines, among them UPS Airlines, Atlas Air and Cathay Cargo; twenty 
 
 - Attribution: a new optional `attribution` field on airlines and alliances credits each CC BY source file a mark was made from, with its `source`, `author`, `license` and `changes`; an item with `since` credits an older mark and moves to it in `history`, and an airline with `marks` also gets the credit of the marks it takes
 - Tails keep their colors on dark backgrounds: `npm run generate` lists `tail` in `branding.dark_color` for every airline with a `tail.svg` of its own and no `tail-dark.svg`, so a tail's dark version is its color file rather than its monochrome tail in white, and the contrast warnings leave tails out
+- `npm run optimize` and `lint-svg.js --fix` write at most four decimals: `--precision` takes 3 or 4, and five decimals are no longer tried when four would move the artwork (older files at five still pass the lint)
 - Drawing a tail has its own page, `docs/TAILS.md`, with illustrated guides and guide templates in `templates/` for placing an airline's mark on the shared fin (#124)
 
 ### Airlines

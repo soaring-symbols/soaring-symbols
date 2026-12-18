@@ -18,7 +18,7 @@ import {
 
 const args = process.argv.slice(2)
 const files = args.filter((arg) => arg.endsWith('.svg'))
-// --precision=4 or 5: the fewest decimals to write (precisionArg)
+// --precision=4: the fewest decimals to write (precisionArg)
 const fewest = precisionArgOrExit(args)
 
 if (!files.length) {
