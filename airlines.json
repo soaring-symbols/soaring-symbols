@@ -4200,7 +4200,8 @@
             "tagline": "Taking flight from identity - reaching new heights through experience",
             "since": 2026,
             "dark_color": [
-                "icon"
+                "icon",
+                "tail"
             ]
         }
     },
