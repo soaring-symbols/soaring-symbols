@@ -3690,7 +3690,10 @@
         "founded": 2023,
         "branding": {
             "primary_color": "#240852",
-            "guidelines": "https://www.riyadhair.com/en/toolkit"
+            "guidelines": "https://www.riyadhair.com/en/toolkit",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {

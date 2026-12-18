@@ -7,7 +7,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Eight new airlines, among them UPS Airlines, Atlas Air and Cathay Cargo; twenty airlines get a tail and six have theirs redrawn, all on the shared fin; Air Algérie's icon and logo are fixed, Jin Air and Peach Aviation get their current marks, and marks made from CC BY files can now carry the credit their license asks for.
+Eight new airlines, among them UPS Airlines, Atlas Air and Cathay Cargo; twenty-one airlines get a tail and six have theirs redrawn, all on the shared fin; Air Algérie's icon and logo are fixed, Jin Air and Peach Aviation get their current marks, and marks made from CC BY files can now carry the credit their license asks for.
 
 ### Features
 
@@ -26,10 +26,10 @@ Eight new airlines, among them UPS Airlines, Atlas Air and Cathay Cargo; twenty 
 - Add China Express Airlines (G5, HXA)
 - Add Eastar Jet (ZE, ESR)
 - Add UPS Airlines (5X, UPS)
-- Add tails drawn on the shared fin for Aegean Airlines, Aer Lingus, Aeromexico, Air Canada, Air New Zealand, airBaltic, Bangkok Airways, Cathay Pacific (flown by Cathay Cargo too), Ethiopian Airlines, Japan Airlines, Korean Air, Lufthansa (flown by Lufthansa Cargo too), Singapore Airlines, Sun PhuQuoc Airways, Thai Airways and Turkish Airlines
+- Add tails drawn on the shared fin for Aegean Airlines, Aer Lingus, Aeromexico, Air Canada, Air New Zealand, airBaltic, Bangkok Airways, Cathay Pacific (flown by Cathay Cargo too), Ethiopian Airlines, Japan Airlines, Korean Air, Lufthansa (flown by Lufthansa Cargo too), Riyadh Air, Singapore Airlines, Sun PhuQuoc Airways, Thai Airways and Turkish Airlines
 - Redraw the China Southern Airlines, EVA Air, Icelandair, ITA Airways, KM Malta Airlines and Royal Air Maroc tails on the shared fin, and add monochrome EVA Air, KM Malta Airlines and Royal Air Maroc tails
 - Add EVA Air's monochrome icon and logo
 - Fix Air Algérie's icon and logo, which since v0.2.0 filled the inside of the ring in red instead of leaving it white, and add its tail
 - Update Jin Air's icon and logo and its green (`#bfd600`), add its stacked logo, monochrome versions and tail, and link its brand guidelines
 - Update Peach Aviation to its 2026 logo, with the 2011 logo in its history and its primary color now pink
-- Add Cathay Pacific's stacked logo
+- Add stacked logos for Cathay Pacific and Riyadh Air
