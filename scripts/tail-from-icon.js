@@ -14,56 +14,56 @@
 // with a boolean intersection, so the file has no <clipPath> or <mask> and
 // nothing drawn outside the fin. Curves stay curves.
 //
-// Placement, in the fin's 24×24 units:
-//   --frame circle|inside|square|outer|band
-//                  fits the mark (see --fit) to one of the guides: the circle
-//                  (the default), its longer side as wide as the circle, for
-//                  a mark that leaves its corners empty; inside, the circle
-//                  again but with all of the mark's shape inside it, for one
-//                  that fills them; the square, on the guides that have one;
-//                  the outer circle, which meets the fin's edges; or band, the lines on the
-//                  circle's top and bottom (the band guides' only frame),
-//                  which fit the mark's height and let its width follow;
-//                  with --fin, the fin's centroid and a size of 12 instead
-//   --guide low|high|band[-large]|center|centroid|large|leading|trailing|
-//           root[-large|-full]
-//                  which guides: low (the default), templates/tail-fin-guide.svg,
-//                  centered on 12.6,15.7 (circle 10.2 across, inside 10.2,
-//                  outer 11.212, band 10.2); high,
-//                  templates/tail-fin-guide-high.svg, centered on 14.4,13
-//                  (circle 9, inside 9, outer 10.076, band 9); band or
-//                  band-large, the bands 12 and 14 high around the fin's
-//                  center of area in templates/tail-fin-guide-center.svg;
-//                  center or
-//                  centroid, the two centers in
-//                  templates/tail-fin-guide-center.svg (the 24×24 frame's,
-//                  12,12, and the fin's center of area, 13.44,13.31), with
-//                  no frame: give --size; or
+// Placement, in the fin's 24×24 units (docs/TAILS.md, "On a guide"): a
+// level sets the height the mark's middle sits at, a frame its size, and the
+// mark then moves sideways until its nearest points are as far from both
+// edges, measured square to them
+//   --level low|high|frame|centroid|root
+//                  the level (default low): low, the circle's center in
+//                  templates/tail-fin-guide.svg (12.6,15.7); high, the one
+//                  in templates/tail-fin-guide-high.svg (14.4,13); frame,
+//                  the 24×24 frame's center height (12), or centroid, the
+//                  fin's center of area (13.31), both in
+//                  templates/tail-fin-guide-center.svg; root, standing on the
+//                  line 0.5 off the root (20.933), in
+//                  templates/tail-fin-guide-root.svg
+//   --frame circle|outer|inside|height|square
+//                  the size: circle (low and high's default), the level's
+//                  circle (10.2 low, 9 high), its longer side as wide, for a
+//                  mark that leaves its corners empty; outer, the circle
+//                  meeting the edges (11.212 low, 10.076 high), for a round
+//                  mark that fills the fin's width; inside, all of the
+//                  mark's shape inside that circle, for one that fills them;
+//                  height (the default elsewhere; cases 3c and 7), the
+//                  mark's height, its width following its shape: --height
+//                  (9, 12, 14 or 16), else 12 on centroid and root; frame
+//                  has none, give --size (case 3a); square, on root only, the
+//                  largest upright square that keeps 0.5 off the edges
+//                  (7.832 on 12.163,16.789), which sets where it goes too
+//   --height n     the mark's height, for --frame height
+//   --guide large|leading|trailing|leading-large|trailing-large
+//                  instead of a level, a guide whose edges set the place:
 //                  large, templates/tail-fin-guide-large.svg, a circle 14
-//                  across centered on 11.673,14.433, which the leading edge cuts;
-//                  leading or trailing, templates/tail-fin-guide-tilted.svg,
-//                  a square turned with that edge (leading: 8.738 on
-//                  12.482,14.753, 43.36° clockwise; trailing: 8.594 on
-//                  13.754,15.106, 22.71°), which sets --rotate; or root,
-//                  templates/tail-fin-guide-root.svg, an upright square
-//                  by the root (7.832 on 12.163,16.789); each also with
-//                  -large, the square 12 a side that another edge cuts (for
-//                  root, in templates/tail-fin-guide-root-large.svg); or
-//                  root-full, the square 16 a side there that both edges cut
-//   --at x,y       where the center of the mark (see --fit) goes, instead
+//                  across on 11.673,14.433, meeting the root and trailing
+//                  edge, which the leading edge cuts; leading or trailing,
+//                  templates/tail-fin-guide-tilted.svg, a square turned
+//                  with that edge (leading: 8.738 on 12.482,14.753, 43.36°
+//                  clockwise; trailing: 8.594 on 13.754,15.106, 22.71°),
+//                  which sets --rotate, and with -large, the square 12 a
+//                  side that the other edge cuts
+//   --at x,y       where the center of the mark (see --fit) goes, instead,
+//                  without moving it sideways
 //   --size n       the size of the mark (see --fit), its larger side, instead
 //   --fit shape|viewbox
 //                  what fills the frame: the mark's own shapes (the default:
 //                  their bounding box, after --skip) or its whole viewBox,
 //                  for a mark that should keep the space around it
 //   --align center|left,right,top,bottom
-//                  which sides of the frame a mark narrower than it keeps
+//                  which sides of a square a mark narrower than it keeps
 //                  to, in its own turned axes: the leading guides keep it
 //                  to the leading edge (left), the trailing ones to the
-//                  trailing edge (right), root to the root (bottom) and
-//                  root-large to the root and the trailing edge, root-full
-//                  to the root; center
-//                  (the default elsewhere) keeps it in the middle
+//                  trailing edge (right) and the root square to the root
+//                  (bottom); center keeps it in the middle
 //   --rotate deg   turns the mark around its center, clockwise (default 0,
 //                  or the guide's turn)
 //
@@ -88,28 +88,23 @@ import paper from 'paper'
 import { isFullHex } from './lint/validators.js'
 
 const FIN = 'templates/tail-fin.svg'
-// The guides in the templates/tail-fin-guide*.svg files,
-// on FIN only: each file's shared center and the size of the mark
-// that fills each frame
+// The levels of the templates/tail-fin-guide*.svg files, on FIN only: the
+// height the mark's middle sits at (with an x to start from, before it moves
+// sideways), or for root the line it stands on, and the sizes of its frames
+const LEVELS = {
+    low: { center: [12.6, 15.7], circle: 10.2, outer: 11.212 },
+    high: { center: [14.4, 13], circle: 9, outer: 10.076 },
+    frame: { center: [12, 12] },
+    centroid: { center: [13.44, 13.31], height: 12 },
+    root: {
+        center: [13.44, 14.933],
+        bottom: 20.933,
+        height: 12,
+        square: { center: [12.163, 16.789], size: 7.832, align: ['bottom'] },
+    },
+}
+// The guides whose edges set the place, instead of a level
 const GUIDES = {
-    low: {
-        center: [12.6, 15.7],
-        circle: 10.2,
-        inside: 10.2,
-        outer: 11.212,
-        band: 10.2,
-    },
-    high: {
-        center: [14.4, 13],
-        circle: 9,
-        inside: 9,
-        outer: 10.076,
-        band: 9,
-    },
-    band: { center: [13.44, 13.31], band: 12 },
-    'band-large': { center: [13.44, 13.31], band: 14 },
-    center: { center: [12, 12] },
-    centroid: { center: [13.44, 13.31] },
     large: { center: [11.673, 14.433], circle: 14 },
     leading: {
         center: [12.482, 14.753],
@@ -123,7 +118,6 @@ const GUIDES = {
         rotate: 22.71,
         align: ['right'],
     },
-    root: { center: [12.163, 16.789], square: 7.832, align: ['bottom'] },
     'leading-large': {
         center: [16.899, 12.451],
         square: 12,
@@ -136,12 +130,17 @@ const GUIDES = {
         rotate: 22.71,
         align: ['right'],
     },
-    'root-large': {
-        center: [9.661, 14.933],
-        square: 12,
-        align: ['bottom', 'right'],
-    },
-    'root-full': { center: [13.69, 12.933], square: 16, align: ['bottom'] },
+}
+// FIN's straight edges, each from its top end to its bottom end
+const EDGES = {
+    leading: [
+        [16.683, 3.213],
+        [0.113, 20.757],
+    ],
+    trailing: [
+        [23.949, 3.233],
+        [16.55, 20.91],
+    ],
 }
 const SIZE = 24
 
@@ -218,7 +217,7 @@ const { options, rest } = parseArgs(process.argv.slice(2))
 const [slug] = rest
 if (!slug) {
     console.log(
-        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--frame circle|inside|square|outer|band] [--guide low|high|band[-large]|center|centroid|large|leading|trailing|root[-large|-full]] [--at x,y] [--size n] [--fit shape|viewbox] [--align center|left,right,top,bottom] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
+        'Usage: node scripts/tail-from-icon.js <slug> [--from icon|logo|file.svg] [--level low|high|frame|centroid|root] [--frame circle|outer|inside|height|square] [--height n] [--guide large|leading|trailing|leading-large|trailing-large] [--at x,y] [--size n] [--fit shape|viewbox] [--align center|left,right,top,bottom] [--rotate deg] [--color #hex] [--fin-color #hex] [--skip 1,2] [--fin file.svg] [--out file.svg] [--force]',
     )
     process.exit(1)
 }
@@ -235,32 +234,68 @@ const finColor = options['fin-color']
     : airline.branding?.primary_color
 if (!finColor) fail(`${slug} has no branding.primary_color: pass --fin-color`)
 const color = options.color && hex(options.color, 'color')
-const guideName = options.guide ?? 'low'
-const guide = GUIDES[guideName]
-if (!guide)
-    fail(
-        `--guide is one of ${Object.keys(GUIDES).join(', ')}, got ${guideName}`,
-    )
-// The guide's frames, which a guide of centers alone doesn't have
-const frames = Object.keys(guide).filter(
-    (key) => !['center', 'rotate', 'align'].includes(key),
-)
-const frame = options.frame ?? frames[0]
-if (frames.length ? !frames.includes(frame) : options.frame)
-    fail(
-        frames.length
-            ? `--frame for the ${guideName} guide is ${frames.join(' or ')}, got ${frame}`
-            : `the ${guideName} guide has no frames: give --size instead`,
-    )
 const onGuides = finFile === FIN
-if (onGuides && !frames.length && options.size === undefined)
-    fail(`the ${guideName} guide marks a center only: give --size`)
-const size =
-    options.size === undefined
-        ? onGuides
-            ? guide[frame]
-            : 12
-        : number(options.size, 'size')
+if (options.level && options.guide)
+    fail('--level and --guide are two ways to place the mark: give one')
+if (!onGuides && (options.level || options.guide))
+    fail('--level and --guide are for the shared fin: give --at and --size')
+const FRAMES = ['circle', 'outer', 'inside', 'height', 'square']
+// Where the mark goes and how big: `center` (its x only a start where it
+// moves sideways), `size` and how `frame` measures it, the line it stands on
+// (`bottom`), and the guide's turn and sides
+let place
+if (!onGuides) place = { frame: 'size', size: 12 }
+else if (options.guide) {
+    const guide = GUIDES[options.guide]
+    if (!guide)
+        fail(
+            `--guide is one of ${Object.keys(GUIDES).join(', ')}, got ${options.guide}`,
+        )
+    const frame = guide.circle ? 'circle' : 'square'
+    if (options.frame && options.frame !== frame)
+        fail(`the ${options.guide} guide has one frame, its ${frame}`)
+    place = { ...guide, frame, size: guide[frame] }
+} else {
+    const name = options.level ?? 'low'
+    const level = LEVELS[name]
+    if (!level)
+        fail(`--level is one of ${Object.keys(LEVELS).join(', ')}, got ${name}`)
+    const frame = options.frame ?? (level.circle ? 'circle' : 'height')
+    if (!FRAMES.includes(frame))
+        fail(`--frame is one of ${FRAMES.join(', ')}, got ${frame}`)
+    if (['circle', 'outer', 'inside'].includes(frame) && !level.circle)
+        fail(`the ${name} level has no circle: use --frame height`)
+    if (frame === 'square' && !level.square)
+        fail("--frame square is the root level's only")
+    if (!level.circle && !level.height && options.size === undefined)
+        fail(`the ${name} level takes the source's size (3a): give --size`)
+    if (frame === 'height' && !level.height && options.size === undefined)
+        fail('--frame height is for the centroid and root levels (3c and 7)')
+    if (options.height !== undefined && frame !== 'height')
+        fail('--height is for --frame height')
+    place =
+        frame === 'square'
+            ? { ...level.square, frame }
+            : {
+                  center: level.center,
+                  bottom: level.bottom,
+                  frame,
+                  size:
+                      frame === 'height'
+                          ? options.height === undefined
+                              ? level.height
+                              : number(options.height, 'height')
+                          : level[frame === 'outer' ? 'outer' : 'circle'],
+                  balance: true,
+              }
+    if (place.size === undefined && options.size === undefined)
+        fail(
+            `the ${name} level has no height of its own: give --height or --size`,
+        )
+}
+if (options.size !== undefined)
+    place = { ...place, frame: 'size', size: number(options.size, 'size') }
+const { size } = place
 const fit = options.fit ?? 'shape'
 if (!['shape', 'viewbox'].includes(fit))
     fail(`--fit is shape or viewbox, got ${fit}`)
@@ -268,8 +303,8 @@ if (!['shape', 'viewbox'].includes(fit))
 const ALIGN = ['left', 'right', 'top', 'bottom']
 const align =
     options.align === undefined
-        ? onGuides && options.size === undefined && !options.at
-            ? (guide.align ?? [])
+        ? options.size === undefined && !options.at
+            ? (place.align ?? [])
             : []
         : options.align === 'center'
           ? []
@@ -279,9 +314,7 @@ for (const side of align)
         fail(`--align is center or a list of ${ALIGN.join(', ')}, got ${side}`)
 const rotate =
     options.rotate === undefined
-        ? onGuides
-            ? (guide.rotate ?? 0)
-            : 0
+        ? (place.rotate ?? 0)
         : number(options.rotate, 'rotate')
 const skip = new Set(
     (options.skip ?? '')
@@ -326,7 +359,7 @@ function centroidOf(path) {
 const at = options.at
     ? options.at.split(',').map((n) => number(n, 'at'))
     : onGuides
-      ? guide.center
+      ? [...place.center]
       : centroidOf(fin)
 if (at.length !== 2) fail(`--at needs x,y, got ${options.at}`)
 
@@ -359,32 +392,23 @@ const box =
 
 // How far the kept shapes reach from the box's center, measured along their
 // outlines
-function reachOf(items, center) {
-    let reach = 0
-    for (const { own } of items)
-        for (const path of own.children ?? [own]) {
-            const steps = 400
-            for (let i = 0; i <= steps; i++)
-                reach = Math.max(
-                    reach,
-                    path
-                        .getPointAt((path.length * i) / steps)
-                        .getDistance(center),
-                )
-        }
-
-    return reach
-}
+const reachOf = (center) =>
+    Math.max(
+        ...outlineOf(new paper.Matrix()).map((point) =>
+            point.getDistance(center),
+        ),
+    )
 
 // The mark, moved so the box's center lands on `at` with its larger side
-// `size` long (for a band, its height; inside, with its shape inside a circle
+// `size` long (for height, its height; inside, with its shape inside a circle
 // `size` across), then turned around that point; a side in `align` slides its
 // shorter side over to the frame's
+const { frame } = place
 const scale =
-    frame === 'band'
+    frame === 'height'
         ? size / box.height
         : frame === 'inside'
-          ? size / 2 / reachOf(kept, box.center)
+          ? size / 2 / reachOf(box.center)
           : size / Math.max(box.width, box.height)
 const slackX = (size - box.width * scale) / 2
 const slackY = (size - box.height * scale) / 2
@@ -394,12 +418,57 @@ const shift = [
     (align.includes('bottom') ? slackY : 0) -
         (align.includes('top') ? slackY : 0),
 ]
-const placement = new paper.Matrix()
-    .translate(at[0], at[1])
-    .rotate(rotate)
-    .translate(shift[0], shift[1])
-    .scale(scale)
-    .translate(-box.center.x, -box.center.y)
+const placementAt = ([x, y]) =>
+    new paper.Matrix()
+        .translate(x, y)
+        .rotate(rotate)
+        .translate(shift[0], shift[1])
+        .scale(scale)
+        .translate(-box.center.x, -box.center.y)
+
+// The kept shapes' outlines as points, placed by `matrix`
+function outlineOf(matrix) {
+    const points = []
+    for (const { own } of kept) {
+        const placed = own.clone({ insert: false })
+        placed.transform(matrix)
+        for (const path of placed.children ?? [placed]) {
+            const steps = 400
+            for (let i = 0; i <= steps; i++) {
+                const point = path.getPointAt((path.length * i) / steps)
+                if (point) points.push(point)
+            }
+        }
+    }
+
+    return points
+}
+
+if (!options.at && place.bottom !== undefined) {
+    // Standing on the line: its lowest point on `bottom`
+    const lowest = Math.max(...outlineOf(placementAt(at)).map((p) => p.y))
+    at[1] += place.bottom - lowest
+}
+if (!options.at && place.balance) {
+    // Sideways until its nearest points are as far from both edges, measured
+    // square to each: moving it by dx changes those gaps by dx times the
+    // edge's slope, so one step gets there
+    const gap = ([[ax, ay], [bx, by]], side) => {
+        const length = Math.hypot(bx - ax, by - ay)
+        const points = outlineOf(placementAt(at))
+        const gaps = points.map(
+            (p) =>
+                (side * ((p.x - ax) * (by - ay) - (p.y - ay) * (bx - ax))) /
+                length,
+        )
+
+        return { gap: Math.min(...gaps), slope: Math.abs(by - ay) / length }
+    }
+    const leading = gap(EDGES.leading, 1)
+    const trailing = gap(EDGES.trailing, -1)
+    at[0] += (trailing.gap - leading.gap) / (leading.slope + trailing.slope)
+}
+const placement = placementAt(at)
 
 const pathOf = (fill, d) => `<path fill="${fill}" d="${d}"/>`
 const paths = [pathOf(finColor, fin.pathData)]

@@ -1,14 +1,16 @@
 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="0.06">
-  <!-- Guides for a large mark by the root of templates/tail-fin.svg that the
-       fin's edges cut, each 0.5 off the root: the orange square, 12 a side,
-       0.5 off the trailing edge too, for a mark the leading edge cuts
-       (centered on 9.661,14.933), and the purple one, 16 a side and centered
-       on the fin's middle line, for a mark both edges cut (centered on
-       13.69,12.933). Lay this file over the fin at 0,0, fit the mark,
-       cut what runs past the fin, then delete it. -->
-  <title>Tail fin guides, root, large</title>
+  <!-- Case 7, a mark of one height at the root level of
+       templates/tail-fin.svg, standing on the line 0.5 off the root (orange,
+       20.933), 9, 12, 14 or 16 high: the orange line at 8.933 shows 12
+       and the purple one at 4.933 shows 16. Lay this file over the fin at
+       0,0, scale the mark to its height, let its width follow its shape,
+       move it sideways until it is as far from both edges (start on the
+       fin's center line, magenta, x = 22.841 − 0.65y), cut what runs past
+       the fin, then delete it. -->
+  <title>Tail fin guides, root, heights</title>
   <path stroke="#999999" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
   <path stroke="#ff8a00" stroke-dasharray="0.2 0.2" d="M0 20.933h24"/>
-  <path stroke="#ff8a00" d="M3.661 8.933h12v12h-12Z"/>
-  <path stroke="#8a2be2" d="M5.69 4.933h16v16h-16Z"/>
+  <path stroke="#ff8a00" stroke-dasharray="0.4 0.2" d="M0 8.933h24"/>
+  <path stroke="#8a2be2" stroke-dasharray="0.4 0.2" d="M0 4.933h24"/>
+  <path stroke="#ff00ff" stroke-dasharray="0.2 0.2" d="M9.227 20.933L21.171 2.567"/>
 </svg>

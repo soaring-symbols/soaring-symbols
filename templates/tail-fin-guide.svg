@@ -1,25 +1,23 @@
 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="0.06">
-  <!-- Guides for placing a mark on templates/tail-fin.svg: lay this file over
-       the fin at 0,0, fit the mark to the circle, its longer side as wide;
-       one that fills its corners keeps its center but shrinks until all of
-       it is inside the circle (blue: a square and, dashed, a 4 : 3 rectangle
-       with their corners on it). Then delete it. All keep 0.5 off the fin's
-       edges, and the outer circle (orange) meets them, for a mark that fills the fin's
-       width; all share the center 12.6,15.7, so marks line up from tail to
-       tail. For a mark that keeps one height whatever its width, the dashed
-       lines touch the circle's top and bottom, at 10.6 and 20.8: set the
-       mark between them and center it on 12.6,15.7. tail-fin-guide-high.svg holds smaller ones higher up,
-       tail-fin-guide-center.svg only the frame's and the fin's centers,
-       tail-fin-guide-large.svg a circle the leading edge cuts,
-       tail-fin-guide-tilted.svg squares turned with each edge, and
-       tail-fin-guide-root.svg a square, lines and a rectangle by the root,
-       and tail-fin-guide-root-large.svg large squares there the edges cut. -->
-  <title>Tail fin guides</title>
+  <!-- Case 1, the low level on templates/tail-fin.svg: lay this file over
+       the fin at 0,0, place the mark, then delete it. Its middle sits on the
+       circle's center, 12.6,15.7, so marks line up from tail to tail. Fit it
+       to the circle, 10.2 across and 0.5 off the fin's edges, its longer side
+       as wide (1a); a round mark that fills the fin's width fits the outer
+       circle (orange, 11.212), which meets the edges (1b); one that fills
+       its corners keeps its center but shrinks until all of it is inside
+       the circle (1c, blue: a square and, dashed, a 4 : 3 rectangle with
+       their corners on it). Then move it sideways until it is as far from
+       both edges. tail-fin-guide-high.svg holds the high level,
+       tail-fin-guide-center.svg the frame and centroid levels,
+       tail-fin-guide-root.svg and tail-fin-guide-root-large.svg the root
+       level, and tail-fin-guide-large.svg and tail-fin-guide-tilted.svg the
+       guides whose edges set the place. -->
+  <title>Tail fin guides, low</title>
   <path stroke="#999999" d="m17.36 2.618.122-.04.123-.011h5.954l.134.01.102.052.092.061s.072.072.072.082l.03.102.011.113-.01.113-.041.133L16.55 20.91l-.092.123-.103.113-.123.092-.133.082-.133.072-.133.03-.154.011H.502l-.143-.01-.113-.052-.103-.082-.082-.092-.05-.102L0 20.982l.041-.113.072-.112 16.57-17.544.215-.226.226-.205.113-.092Z"/>
   <circle stroke="#ff8a00" cx="12.6" cy="15.7" r="5.606"/>
   <circle stroke="#ff00ff" cx="12.6" cy="15.7" r="5.1"/>
   <rect stroke="#00a3ff" x="8.994" y="12.094" width="7.212" height="7.212"/>
   <path stroke="#ff00ff" stroke-dasharray="0.2 0.2" d="M12.6 10v11.4M6.9 15.7h11.4"/>
-  <path stroke="#ff00ff" stroke-dasharray="0.2 0.2" d="M0 10.6h24M0 20.8h24"/>
   <rect stroke="#00a3ff" stroke-dasharray="0.2 0.2" x="8.52" y="12.64" width="8.16" height="6.12"/>
 </svg>

@@ -55,8 +55,8 @@ airlines/
 `tail.svg` is the airline's livery on the tail fin, seen from the aircraft's left side: the leading edge on the left, sweeping up and back to the right. [`docs/TAILS.md`](docs/TAILS.md) explains how to draw one, with the guides for placing a mark and the steps in Figma and Inkscape. Every tail:
 
 - **Is drawn by hand,** in a vector editor over the source, never made by a script or an AI tool: they guess what only the source can tell.
-- **Shows only what the airline paints,** as its brand guidelines, its own images or a recent photo of its aircraft show it, linked in the pull request. Never a design of your own: an airline whose tail you can't find a source for gets no tail yet.
-- **Sits on the shared fin** in [`templates/tail-fin.svg`](templates/tail-fin.svg), so tails line up in a grid whatever aircraft they came from, with whatever runs past the fin cut off rather than clipped: no `<clipPath>` or `<mask>` in the file. Tails drawn before the template keep their own fin until they are redrawn.
+- **Shows only what the airline paints,** as its brand guidelines show it, else the fleet page on its website (guidelines seldom show the tail), else its own images or a recent photo of its aircraft, linked in the pull request. Never a design of your own: an airline whose tail you can't find a source for gets no tail yet.
+- **Sits on the shared fin** in [`templates/tail-fin.svg`](templates/tail-fin.svg), so tails line up in a grid whatever aircraft they came from, with whatever runs past the fin cut off rather than clipped: no `<clipPath>` or `<mask>` in the file.
 - **Reproduces the livery, not its measurements:** the colors, the marks themselves, their angle and where they sit against the fin match the source; exact positions and sizes may be a little off. A better source that shows one is off is a fix like any other, released as a patch.
 
 ### Other Tails
