@@ -3959,7 +3959,10 @@
         ],
         "founded": 1992,
         "branding": {
-            "primary_color": "#cc0100"
+            "primary_color": "#cc0100",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
