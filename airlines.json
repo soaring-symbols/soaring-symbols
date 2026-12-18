@@ -1341,7 +1341,10 @@
         "founded": 1968,
         "branding": {
             "primary_color": "#000f8f",
-            "tagline": "Asia’s Boutique Airline"
+            "tagline": "Asia’s Boutique Airline",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {

@@ -96,7 +96,7 @@ The guides whose edges set the place, for a mark as wide as it is high:
 | 5a | Leading | `tail-fin-guide-tilted.svg` | 12.482, 14.753 | 8.738 | 8.113, 10.384, then turned 43.36° clockwise | — |
 | 5b | Trailing | `tail-fin-guide-tilted.svg` | 13.754, 15.106 | 8.594 | 9.457, 10.809, then turned 22.71° clockwise | — |
 | 5c | Leading, large | `tail-fin-guide-tilted.svg` | 16.899, 12.451 | 12 | 10.899, 6.451, then turned 43.36° clockwise | — |
-| 5d | Trailing, large | `tail-fin-guide-tilted.svg` | 12.936, 12.709 | 12 | 6.936, 6.709, then turned 22.71° clockwise | — |
+| 5d | Trailing, large | `tail-fin-guide-tilted.svg` | 12.936, 12.709 | 12 | 6.936, 6.709, then turned 22.71° clockwise | Bangkok Airways |
 
 For 5a to 5d, place the mark upright at X, Y first, then turn it around its center: Figma and Inkscape count a turn counterclockwise, so type −43.36 or −22.71 in the rotation field.
 
