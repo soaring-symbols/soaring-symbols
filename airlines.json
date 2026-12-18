@@ -383,7 +383,10 @@
         "website": "https://www.airdolomiti.eu",
         "founded": 1989,
         "branding": {
-            "primary_color": "#009eb3"
+            "primary_color": "#009eb3",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
