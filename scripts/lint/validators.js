@@ -368,6 +368,25 @@ export function validateNumberFormat(svg) {
     }
 }
 
+// Check (warning): path data has at most four decimals, the most `npm run
+// optimize` writes. A number with five, which older releases wrote when four
+// moved the artwork, passes validateNumberFormat but is flagged here, so the
+// file gets optimized again (or its artwork moved in an editor). Six or more
+// are validateNumberFormat's error, not this warning.
+export function validateDecimals(svg) {
+    const maxDecimals = 4
+    const found = [...svg.querySelectorAll('path[d]')]
+        .map((el) => el.getAttribute('d').match(/\.\d{5}(?!\d)/)?.[0])
+        .find(Boolean)
+
+    return {
+        pass: !found,
+        detail: found ? `five decimals ("${found}")` : 'clean',
+        maxDecimals,
+        found: found ?? null,
+    }
+}
+
 // The six-digit lowercase form of a hex color: #F60 -> #ff6600
 export function toFullHex(hex) {
     return (

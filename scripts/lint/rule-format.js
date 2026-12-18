@@ -6,6 +6,7 @@ import {
     validateNoDimensions,
     validateNoEditorData,
     validateNumberFormat,
+    validateDecimals,
     stripProlog,
 } from './validators.js'
 
@@ -58,6 +59,18 @@ export function ruleNumberFormat({ svgElement, issues }) {
             el.setAttribute('d', trimmed)
         }
     }
+}
+
+// RULE (warning): path data has at most four decimals, the most `npm run
+//       optimize` writes; older files written at five are flagged. --fix
+//       leaves them: optimizing again moves bounding box values, which the
+//       maintainer looks at first.
+export function ruleDecimals({ svgElement, warnings }) {
+    const { pass, found, maxDecimals } = validateDecimals(svgElement)
+    if (pass) return
+    warnings.push(
+        `Format: Path data has five decimals ("${found}"), more than the ${maxDecimals} \`npm run optimize\` writes: optimize it again and have the bounding box values it lists looked at, or move the artwork in an editor if it needs five to sit exactly.`,
+    )
 }
 
 // RULE: The file starts with <svg>: no XML declaration, DOCTYPE or comment

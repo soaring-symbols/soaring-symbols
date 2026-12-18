@@ -17,6 +17,7 @@ import {
     ruleNoDimensions,
     ruleNoEditorData,
     ruleNumberFormat,
+    ruleDecimals,
     ruleNoProlog,
 } from './rule-format.js'
 import {
@@ -49,6 +50,7 @@ export const DOM_RULES = [
     ruleNoDimensions,
     ruleNoEditorData,
     ruleNumberFormat,
+    ruleDecimals,
 ]
 
 // String rules run against the serialized SVG string (regex-based fixes).
@@ -74,6 +76,7 @@ export const BROWSER_CHECKS = new Map([
     [ruleNoDimensions, { labels: ['No width or height'] }],
     [ruleNoEditorData, { labels: ['No editor data'] }],
     [ruleNumberFormat, { labels: ['Number format'] }],
+    [ruleDecimals, { labels: ['Decimals'], warning: true }],
     [ruleNoProlog, { labels: ['Starts with <svg>'] }],
     [rulePathAttrOrder, { labels: ['Attribute order'] }],
     [ruleSvgAttrOrder, { labels: ['Attribute order'] }],

@@ -2858,6 +2858,25 @@ describe('svg-validator', () => {
         ])
     })
 
+    it('warns about five decimals, the most older releases wrote', async () => {
+        const { runSvgValidations } = await import('../dist/svg-validator.js')
+        const decimals = (d) =>
+            runSvgValidations(
+                parse(
+                    `<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><path d="${d}"/></svg>`,
+                ),
+                'icon',
+            ).find((check) => check.label === 'Decimals')
+        assert.equal(decimals('M1.1234 2').pass, true)
+        // Six or more are Number format's error, not this warning
+        assert.equal(decimals('M1.123456 2').pass, true)
+        const five = decimals('M1.1234 2.12345')
+        assert.equal(five.pass, false)
+        assert.equal(five.level, 'warning')
+        assert.equal(five.fixable, false)
+        assert.match(five.detail, /"\.12345"/)
+    })
+
     it('asks for one path per color, merging neighbours only', async () => {
         const { runSvgValidations } = await import('../dist/svg-validator.js')
         const onePath = (body) =>

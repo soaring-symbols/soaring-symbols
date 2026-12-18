@@ -9,6 +9,7 @@ import {
     validateNoDimensions,
     validateNoEditorData,
     validateNumberFormat,
+    validateDecimals,
     validateNoProlog,
     validateAttrOrder,
     validateHexColors,
@@ -73,6 +74,8 @@ export function runSvgValidations(svg, type, bbox = null, options = {}) {
         row('Format', 'No width or height', validateNoDimensions(svg)),
         row('Format', 'No editor data', validateNoEditorData(svg)),
         row('Format', 'Number format', validateNumberFormat(svg)),
+        // Optimizing again moves bounding box values, to be looked at first
+        row('Format', 'Decimals', validateDecimals(svg), 'warning', false),
         ...(source === null
             ? []
             : [row('Format', 'Starts with <svg>', validateNoProlog(source))]),
