@@ -97,6 +97,7 @@ const LEVELS = {
     frame: { center: [12, 12] },
     centroid: { center: [13.44, 13.31], height: 12 },
     root: {
+        // Only where it starts: standing on `bottom` and balancing set both
         center: [13.44, 14.933],
         bottom: 20.933,
         height: 12,
@@ -260,17 +261,17 @@ else if (options.guide) {
     const level = LEVELS[name]
     if (!level)
         fail(`--level is one of ${Object.keys(LEVELS).join(', ')}, got ${name}`)
-    const frame = options.frame ?? (level.circle ? 'circle' : 'height')
-    if (!FRAMES.includes(frame))
-        fail(`--frame is one of ${FRAMES.join(', ')}, got ${frame}`)
-    if (['circle', 'outer', 'inside'].includes(frame) && !level.circle)
-        fail(`the ${name} level has no circle: use --frame height`)
-    if (frame === 'square' && !level.square)
-        fail("--frame square is the root level's only")
-    if (!level.circle && !level.height && options.size === undefined)
-        fail(`the ${name} level takes the source's size (3a): give --size`)
-    if (frame === 'height' && !level.height && options.size === undefined)
-        fail('--frame height is for the centroid and root levels (3c and 7)')
+    // A level's frames are the sizes it lists (inside fits its circle), or
+    // a height when it has no circle
+    const sizeOf = (frame) => level[frame === 'inside' ? 'circle' : frame]
+    const frames = FRAMES.filter((frame) =>
+        frame === 'height' ? !level.circle : sizeOf(frame) !== undefined,
+    )
+    const frame = options.frame ?? frames[0]
+    if (!frames.includes(frame))
+        fail(
+            `the ${name} level's frames are ${frames.join(', ')}, got ${frame}`,
+        )
     if (options.height !== undefined && frame !== 'height')
         fail('--height is for --frame height')
     place =
@@ -285,12 +286,12 @@ else if (options.guide) {
                           ? options.height === undefined
                               ? level.height
                               : number(options.height, 'height')
-                          : level[frame === 'outer' ? 'outer' : 'circle'],
+                          : sizeOf(frame),
                   balance: true,
               }
     if (place.size === undefined && options.size === undefined)
         fail(
-            `the ${name} level has no height of its own: give --height or --size`,
+            `the ${name} level takes the source's size (3a): give --height or --size`,
         )
 }
 if (options.size !== undefined)
@@ -393,10 +394,9 @@ const box =
 // How far the kept shapes reach from the box's center, measured along their
 // outlines
 const reachOf = (center) =>
-    Math.max(
-        ...outlineOf(new paper.Matrix()).map((point) =>
-            point.getDistance(center),
-        ),
+    outlineOf().reduce(
+        (far, point) => Math.max(far, point.getDistance(center)),
+        0,
     )
 
 // The mark, moved so the box's center lands on `at` with its larger side
@@ -426,12 +426,15 @@ const placementAt = ([x, y]) =>
         .scale(scale)
         .translate(-box.center.x, -box.center.y)
 
-// The kept shapes' outlines as points, placed by `matrix`
+// The kept shapes' outlines as points, placed by `matrix` if given
 function outlineOf(matrix) {
     const points = []
     for (const { own } of kept) {
-        const placed = own.clone({ insert: false })
-        placed.transform(matrix)
+        let placed = own
+        if (matrix) {
+            placed = own.clone({ insert: false })
+            placed.transform(matrix)
+        }
         for (const path of placed.children ?? [placed]) {
             const steps = 400
             for (let i = 0; i <= steps; i++) {
@@ -446,23 +449,30 @@ function outlineOf(matrix) {
 
 if (!options.at && place.bottom !== undefined) {
     // Standing on the line: its lowest point on `bottom`
-    const lowest = Math.max(...outlineOf(placementAt(at)).map((p) => p.y))
+    const lowest = outlineOf(placementAt(at)).reduce(
+        (low, point) => Math.max(low, point.y),
+        -Infinity,
+    )
     at[1] += place.bottom - lowest
 }
 if (!options.at && place.balance) {
     // Sideways until its nearest points are as far from both edges, measured
     // square to each: moving it by dx changes those gaps by dx times the
     // edge's slope, so one step gets there
+    const points = outlineOf(placementAt(at))
     const gap = ([[ax, ay], [bx, by]], side) => {
         const length = Math.hypot(bx - ax, by - ay)
-        const points = outlineOf(placementAt(at))
-        const gaps = points.map(
-            (p) =>
-                (side * ((p.x - ax) * (by - ay) - (p.y - ay) * (bx - ax))) /
-                length,
+        const nearest = points.reduce(
+            (near, p) =>
+                Math.min(
+                    near,
+                    (side * ((p.x - ax) * (by - ay) - (p.y - ay) * (bx - ax))) /
+                        length,
+                ),
+            Infinity,
         )
 
-        return { gap: Math.min(...gaps), slope: Math.abs(by - ay) / length }
+        return { gap: nearest, slope: Math.abs(by - ay) / length }
     }
     const leading = gap(EDGES.leading, 1)
     const trailing = gap(EDGES.trailing, -1)
