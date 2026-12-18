@@ -366,7 +366,10 @@
         ],
         "founded": 1988,
         "branding": {
-            "primary_color": "#e60012"
+            "primary_color": "#e60012",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
@@ -1149,7 +1152,10 @@
         ],
         "founded": 1987,
         "branding": {
-            "primary_color": "#522e91"
+            "primary_color": "#522e91",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
