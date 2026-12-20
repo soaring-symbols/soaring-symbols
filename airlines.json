@@ -843,6 +843,34 @@
         }
     },
     {
+        "name": "AirZeta",
+        "slug": "airzeta",
+        "iata": "KJ",
+        "icao": "AIH",
+        "callsign": "AIR INCHEON",
+        "former": [
+            {
+                "name": "Air Incheon",
+                "until": 2025
+            }
+        ],
+        "country": "KR",
+        "cargo": true,
+        "website": "https://www.airzetacargo.com",
+        "hubs": [
+            "ICN"
+        ],
+        "founded": 2012,
+        "branding": {
+            "primary_color": "#0a2d88",
+            "guidelines": "https://www.airzetacargo.com/ci.php",
+            "dark_color": [
+                "tail"
+            ],
+            "since": 2025
+        }
+    },
+    {
         "name": "AJet",
         "slug": "ajet",
         "iata": "VF",
