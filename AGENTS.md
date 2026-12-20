@@ -21,9 +21,9 @@ Soaring Symbols is an npm package (`soaring-symbols`) that ships a curated colle
 
 Node ≥ 20.12 is required; CI uses Node 24. Dependencies are tracked in `package-lock.json` only (npm, not bun); Husky hooks call `npx`. "Commands in detail" in `docs/ARCHITECTURE.md` says what each does and why.
 
-- `npm run optimize -- <files>`: optimize SVGs in place (`-- --precision=4` keeps more decimals). It prints any bounding box value that changed: report those to the maintainer and never commit optimized SVGs without having the results looked at.
+- `npm run optimize -- <files>`: optimize SVGs in place (`-- --precision=4` keeps more decimals). It prints any bounding box value that changed. Agents never run it: see "SVG files are the maintainer's" below.
 - `npm run optimize:check`: fail on an SVG changed since `origin/main` that was never optimized (more than 10% left to remove); CI and the pre-commit hook run it on changed SVGs only.
-- `node scripts/lint-svg.js --fix`: lint and fix SVGs in place; `--check` lints without writing and fails on any issue (CI); `npm run lint:svg` only reports. `--changed` (experimental) or file arguments limit it to some files: verify a change across the collection with a plain `node scripts/lint-svg.js --check`.
+- `node scripts/lint-svg.js --fix`: lint and fix SVGs in place, the one tool agents may run on SVGs (see below); `--check` lints without writing and fails on any issue (CI); `npm run lint:svg` only reports. `--changed` (experimental) or file arguments limit it to some files: verify a change across the collection with a plain `node scripts/lint-svg.js --check`.
 - `npm run generate`: tidy `airlines.json`, `alliances.json` and `airports.json`, fill in slugs, delete derivable `-mono.svg` files and check the folders and the catalog; it writes nothing unless every check passes.
 - `npm run build`: lint (reporting only), `generate`, then build `dist/`.
 - `npm run lint`, `npm run format:check`: ESLint and Prettier on `**/*.{js,ts}`; CI fails on either (`lint:fix`, `format` fix them).
@@ -31,11 +31,15 @@ Node ≥ 20.12 is required; CI uses Node 24. Dependencies are tracked in `packag
 - `npm run sync:data`: compare the catalog with Wikipedia and Wikidata and print the differences (`-- --write` applies them and runs `generate`). Needs network.
 - `npm run release`, `npm run release:packages`: see "Releasing".
 
+## SVG files are the maintainer's
+
+Never change an SVG file unless the maintainer asks you to. The one exception is `node scripts/lint-svg.js --fix`, which you may run: never `npm run optimize`, never a hand edit, and never reverting or restoring a file. Check the rest read-only with `node scripts/check-optimized.js <files>`, then `node scripts/lint-svg.js --check <files>` after the fix, and when either still fails, stop and tell the maintainer which file and what the tool reported, so they fix it themselves. The same goes for a `-mono.svg` that `npm run generate` deletes as derivable: report it rather than commit the deletion unasked.
+
 ## Adding or updating an airline
 
-1. Put the SVGs in `airlines/<slug>/` following `CONTRIBUTING.md`: optimized with `npm run optimize` (never SVGO's defaults, which drop `role="img"`), `role="img"`, `xmlns`, `<title>Airline Name</title>` as the first child, `viewBox="0 0 64 64"` for logos and `0 0 24 24` for icons and tails, six-digit lowercase hex colors only, no `transform`, no scripts.
+1. The maintainer puts the SVGs in `airlines/<slug>/` following `CONTRIBUTING.md`: optimized with `npm run optimize` (never SVGO's defaults, which drop `role="img"`), `role="img"`, `xmlns`, `<title>Airline Name</title>` as the first child, `viewBox="0 0 64 64"` for logos and `0 0 24 24` for icons and tails, six-digit lowercase hex colors only, no `transform`, no scripts.
 2. Add the base entry to `airlines.json` (`name`, `slug`, `iata`, `icao`, `country`, `website`, `branding.primary_color`, plus optional fields from `CONTRIBUTING.md`). A hub not yet in `airports.json` needs its coordinates there (Wikidata P625), or `generate` stops.
-3. Run `node scripts/lint-svg.js --fix`, then `npm run generate`, and commit the SVGs together with `airlines.json` and whatever `generate` rewrote (`airports.json`, `alliances.json`). The commit message body lists, under `Sources:`, where its SVGs came from (the airline's website, its brand guidelines, Wikipedia), as a link where there is one, before any `Co-Authored-By` trailer. Only the marks get a line, never the sources of the data in `airlines.json` or `airports.json`, so a commit that adds or changes no SVG has no `Sources:`. For example:
+3. Run `node scripts/lint-svg.js --fix <files>`, check the SVGs with `node scripts/check-optimized.js <files>` and `node scripts/lint-svg.js --check <files>` (report any failure and stop), then run `npm run generate`, and commit the SVGs together with `airlines.json` and whatever `generate` rewrote (`airports.json`, `alliances.json`). The commit message body lists, under `Sources:`, where its SVGs came from (the airline's website, its brand guidelines, Wikipedia), as a link where there is one, before any `Co-Authored-By` trailer. Only the marks get a line, never the sources of the data in `airlines.json` or `airports.json`, so a commit that adds or changes no SVG has no `Sources:`. For example:
 
    ```text
    feat: add Example Air

@@ -2818,7 +2818,10 @@
         "founded": 1919,
         "branding": {
             "primary_color": "#00a1de",
-            "guidelines": "https://design.klm.com/latest"
+            "guidelines": "https://design.klm.com/latest",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
