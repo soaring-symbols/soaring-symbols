@@ -61,7 +61,7 @@ For a new logo under the same name, the new SVGs replace the files in `airlines/
 - `generate.js` rewrites `airlines.json` from scratch, so the published-only fields exist only in `dist/airlines.json`: read them there after a build. `npm run build` and `npm test` also run `generate`, so a build can leave the working tree dirty.
 - The CJS build is two regex replacements in `scripts/build.js` (`transformToCJS`): adding an import to `index.js` means updating it.
 - `sync-data.js` treats Wikipedia as a hint, never an authority. Its monthly pull request (`chore/sync-airline-data`) is always reviewed by hand, never merged automatically. Wikipedia rate-limits hard: keep requests batched.
-- A new lint rule puts its check in `scripts/lint/validators.js` as a top-level `export function`, gets a row in `runSvgValidations` and is listed in `scripts/lint/rules.js`; pass `fixable: false` to `row()` for a rule `--fix` can't fix, or the website offers a fix that does nothing.
+- A new lint rule puts its check in `scripts/lint/validators.js` as a top-level `export function`, gets a row in `runSvgValidations` (`svg-validator.js`) and is listed in `scripts/lint/rules.js`; for a rule `--fix` can't fix, pass `false` as `row()`'s last argument (`fixable`, after `level`), or the website offers a fix that does nothing.
 
 ## Conventions
 
@@ -71,7 +71,7 @@ For a new logo under the same name, the new SVGs replace the files in `airlines/
 
 ## Releasing
 
-Never run `npm run release` or `npm run release:packages` unless the maintainer asks for a release, and leave pushing the tag to the maintainer. Each release's notes are `releases/v<version>.md` (frontmatter `date`, `authors`, optional `title`), written in `releases/unreleased.md` before the release (`npm run release` stops without them) and copied to its GitHub release by the workflows, and the website reads them at build time: edit the file, never the release on GitHub. How releases are cut, when they go out, the release notes and the CDN purge are in [`docs/RELEASING.md`](docs/RELEASING.md); read it before releasing or writing release notes.
+Never run `npm run release` or `npm run release:packages` unless the maintainer asks for a release: both publish to npm, where a version can't be replaced. Leave pushing the tag to the maintainer. Each release's notes are `releases/v<version>.md` (frontmatter `date`, `authors`, optional `title`), written in `releases/unreleased.md` before the release (`npm run release` stops without them) and copied to its GitHub release by the workflows, and the website reads them at build time: edit the file, never the release on GitHub. How releases are cut, when they go out, the release notes and the CDN purge are in [`docs/RELEASING.md`](docs/RELEASING.md); read it before releasing or writing release notes.
 
 ### Keeping releases compatible
 
