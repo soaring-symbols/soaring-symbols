@@ -1740,7 +1740,10 @@
         ],
         "founded": 2004,
         "branding": {
-            "primary_color": "#d82128"
+            "primary_color": "#d82128",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
