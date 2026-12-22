@@ -1720,6 +1720,33 @@
         }
     },
     {
+        "name": "Chengdu Airlines",
+        "slug": "chengdu-airlines",
+        "iata": "EU",
+        "icao": "UEA",
+        "callsign": "UNITED EAGLE",
+        "former": [
+            {
+                "name": "United Eagle Airlines",
+                "until": 2010
+            }
+        ],
+        "country": "CN",
+        "website": "https://www.cdal.com.cn",
+        "parent": "sichuan-airlines",
+        "hubs": [
+            "CTU",
+            "TFU"
+        ],
+        "founded": 2004,
+        "branding": {
+            "primary_color": "#d82128",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "China Airlines",
         "slug": "china-airlines",
         "iata": "CI",
