@@ -56,13 +56,14 @@ const orderKeys = (object, fields) =>
 
 // A catalog as the repo keeps it, airlines or alliances: sorted by name,
 // keys in the schema's order (`fields`), colors in six-digit lowercase hex,
-// a `slug` from the name where an entry has none yet, and no generated
-// fields
+// a `slug` from the name where an entry has none yet, no generated fields
+// and no flag that is `false`, which says the same as leaving it out
 const normalizeEntries = (entries, fields) =>
     sortBy(entries, (a) => a.name.toLowerCase()).map((item) => {
         const entry = Object.fromEntries(
             Object.entries(item).filter(
-                ([key]) => !GENERATED_FIELDS.includes(key),
+                ([key, value]) =>
+                    !GENERATED_FIELDS.includes(key) && value !== false,
             ),
         )
         entry.slug ??= toSlug(entry.name)

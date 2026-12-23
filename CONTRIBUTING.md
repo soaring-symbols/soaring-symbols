@@ -187,7 +187,7 @@ IATA and ICAO codes must be unique among active airlines, with three exceptions:
 | `website` | Yes | Official website. |
 | `callsign` | No | ICAO radiotelephony callsign in uppercase, e.g. "VIET NAM AIRLINES". |
 | `former` | No | Names and codes it used before, oldest first, each with the year it stopped ([Renames and mergers](#renames-and-mergers)). |
-| `flag_carrier` | No | `true` or `false`; `true` makes it the flag carrier of its `country`. |
+| `flag_carrier` | No | `true` or `false`; `true` makes it the flag carrier of its `country`. `npm run generate` drops a `false`, the same as leaving it out. |
 | `flag_carrier_countries` | No | Joint flag carriers only: all its countries' codes, its own `country` included, e.g. `["DK", "NO", "SE"]` for Scandinavian Airlines. Needs `flag_carrier: true`. |
 | `cargo` | No | `true` for an airline that flies only freight, or a passenger airline's cargo brand ([Cargo airlines](#cargo-airlines)). |
 | `business_model` | No | How it sells its flights: `full-service`, `hybrid`, `low-cost`, `ultra-low-cost`, `leisure` or `charter` ([Business models](#business-models)). None for a `cargo` airline. |

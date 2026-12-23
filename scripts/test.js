@@ -1351,6 +1351,18 @@ describe('renames and mergers (successor)', () => {
         assert.equal(source.former[0].slug, undefined)
     })
 
+    it('drops flags that are false, the same as leaving them out', () => {
+        const [airline] = normalizeCatalog([
+            entry('Delta Air Lines', { flag_carrier: false, defunct: false }),
+        ])
+        assert.ok(!('flag_carrier' in airline))
+        assert.ok(!('defunct' in airline))
+        const [flag] = normalizeCatalog([
+            entry('Vietnam Airlines', { flag_carrier: true }),
+        ])
+        assert.equal(flag.flag_carrier, true)
+    })
+
     it('rejects previous_names, removed in 0.4', () => {
         const [airline] = normalizeCatalog([
             formerly('Air Serbia', [{ name: 'Jat Airways', until: 2013 }]),
