@@ -25,6 +25,13 @@ const LINE_LINK = /(soaring-symbols(?:\/drawio)?)@(\d+\.\d+)(?![.\d])/g
 // new line, since it can remove data)
 export const releaseLine = (version) => version.split('.').slice(0, 2).join('.')
 
+// Every range links use that a release moves: its line and its major version
+// ('1.0' and '1' for 1.0.2), whose cached files need purging
+export const releaseRanges = (version) => [
+    releaseLine(version),
+    version.split('.')[0],
+]
+
 // The lines a text links to that aren't `line`, e.g. ['0.3']
 export const staleLines = (text, line) => [
     ...new Set(

@@ -55,7 +55,13 @@ import {
     RELEASES_DIR,
     splitNotesFile,
 } from './release-notes.js'
-import { LINE_DOCS, releaseLine, setLine, staleLines } from './release-line.js'
+import {
+    LINE_DOCS,
+    releaseLine,
+    releaseRanges,
+    setLine,
+    staleLines,
+} from './release-line.js'
 import {
     FRAMEWORK_PACKAGES,
     checkPackageVersion,
@@ -2570,6 +2576,10 @@ describe('release line links (release-line.js)', () => {
                 `${file} links another line than @${releaseLine(version)}; npm run release moves them on a minor release`,
             )
         }
+    })
+
+    it('names the ranges a release moves, for the CDN purge', () => {
+        assert.deepEqual(releaseRanges('1.0.2'), ['1.0', '1'])
     })
 
     it('moves line links but leaves exact releases alone', () => {

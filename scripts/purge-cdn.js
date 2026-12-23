@@ -1,6 +1,6 @@
 // Purge jsDelivr's cache of the files a release changed, so links to the
-// release line (soaring-symbols@1.<minor>/...) and to the bare package
-// (soaring-symbols/...) serve them right away instead of after up to 12
+// release line (soaring-symbols@1.<minor>/...), the major version
+// (soaring-symbols@1/...) and the bare package (soaring-symbols/...) serve them right away instead of after up to 12
 // hours. Exact-release links (soaring-symbols@1.<minor>.<patch>/...) never
 // need it.
 //
@@ -19,7 +19,7 @@ import { tmpdir } from 'os'
 import { join, relative } from 'path'
 import { fileURLToPath } from 'url'
 import { parseArgs } from 'util'
-import { releaseLine } from './release-line.js'
+import { releaseRanges } from './release-line.js'
 
 const PACKAGE = 'soaring-symbols'
 const DIST = 'dist'
@@ -88,20 +88,20 @@ const resolvesTo = async (pkg, specifier, version) => {
     }
 }
 
-// Wait until jsDelivr resolves the release line and the bare package
-// (`latest`) to `version`; purging before that would only cache the previous
+// Wait until jsDelivr resolves every range (releaseRanges) and the bare
+// package (`latest`) to `version`; purging before that would only cache the previous
 // release's files again
-async function waitForRelease(pkg, line, version, minutes) {
+async function waitForRelease(pkg, ranges, version, minutes) {
     const start = Date.now()
     const deadline = start + minutes * 60 * 1000
     let reported = 0
     while (Date.now() < deadline) {
-        if (
-            (await resolvesTo(pkg, line, version)) &&
-            (await resolvesTo(pkg, 'latest', version))
-        ) {
-            return true
-        }
+        const resolved = await Promise.all(
+            [...ranges, 'latest'].map((specifier) =>
+                resolvesTo(pkg, specifier, version),
+            ),
+        )
+        if (resolved.every(Boolean)) return true
         const elapsed = Math.floor((Date.now() - start) / 60000)
         if (elapsed > reported) {
             reported = elapsed
@@ -124,7 +124,7 @@ const purge = async (pkg, path) => {
 }
 
 // Purge `paths` of the package `pkg` (each following its name: /dist/...
-// or @1.<minor>/dist/...) once jsDelivr resolves its release line and bare
+// or @1.<minor>/dist/...) once jsDelivr resolves its ranges and bare
 // package to `version`; a failure says to run `rerun` again. Returns whether
 // every purge succeeded.
 export async function purgePaths({
@@ -134,13 +134,14 @@ export async function purgePaths({
     rerun,
     wait = WAIT_MINUTES,
 }) {
-    const line = releaseLine(version)
+    const ranges = releaseRanges(version)
+    const names = ranges.map((range) => `@${range}`).join(', ')
     console.log(
-        `Waiting up to ${wait} min for jsDelivr to resolve ${pkg}@${line} and ${pkg} to ${version}…`,
+        `Waiting up to ${wait} min for jsDelivr to resolve ${pkg} (${names} and the bare package) to ${version}…`,
     )
-    if (!(await waitForRelease(pkg, line, version, wait))) {
+    if (!(await waitForRelease(pkg, ranges, version, wait))) {
         console.log(
-            `⚠️  jsDelivr still doesn't resolve @${line} to ${version}; nothing was purged. Rerun "${rerun}" later.`,
+            `⚠️  jsDelivr still doesn't resolve ${names} and the bare package to ${version}; nothing was purged. Rerun "${rerun}" later.`,
         )
 
         return false
@@ -164,7 +165,7 @@ export async function purgePaths({
 }
 
 // Purge every file `version` changed since `previous`, under the release
-// line and the bare package. `distDir` compares a local build instead of
+// line, the major version and the bare package. `distDir` compares a local build instead of
 // the published `version` (for a dry run before publishing). Returns whether
 // every purge succeeded.
 export async function purgeRelease({
@@ -174,7 +175,6 @@ export async function purgeRelease({
     dryRun = false,
     wait = WAIT_MINUTES,
 }) {
-    const line = releaseLine(version)
     const changed = changedFiles(previous, { version, distDir })
     // Without both releases to compare, purge the file every consumer reads
     // first
@@ -185,7 +185,7 @@ export async function purgeRelease({
         )
     }
     const paths = files.flatMap((file) => [
-        `@${line}/${DIST}/${file}`,
+        ...releaseRanges(version).map((range) => `@${range}/${DIST}/${file}`),
         `/${DIST}/${file}`,
     ])
     console.log(
