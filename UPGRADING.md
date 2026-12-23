@@ -4,10 +4,11 @@ What to change in your code when you move to a release of `soaring-symbols` that
 
 ## Changes in 1.0
 
-Nothing in the data, the files or the functions changed from 0.6: code written for it works as it is. What changes is what a version number promises, from this release on ([Versioning](API.md#versioning)).
+Nothing in the data, the files or the functions changed from 0.6: code written for it works as it is, apart from one old type name. What changes is what a version number promises, from this release on ([Versioning](API.md#versioning)).
 
 - **Move your CDN links to `soaring-symbols@1.0`.** `soaring-symbols@0.6` keeps working but gets no new airlines or fixes.
 - **A minor release can remove data.** npm's default range, `^1.0.0`, installs 1.1 when it is out, while `^0.6.0` never installed 0.7. To get patch releases only, use `~1.0.0`.
+- **`AirlineBranding` is gone from the types.** Import `Branding` instead, the same type under the name it has had since 0.5. Only TypeScript code that names the old one needs the change.
 - **Code changes wait for a major release.** Fields, file paths and functions stay as they are in every 1.x release.
 
 ## Changes in 0.6
@@ -36,7 +37,7 @@ Airline marks moved from `assets/` to `airlines/`, beside `alliances/`, `airline
 - **LATAM Airlines Chile no longer answers to `LATAM Airlines`.** That name was never its own, so `getAirline('latam-airlines')` returns `undefined` and `assets/latam-airlines/` is gone: use `latam-airlines-chile`, `LA` or `LAN`.
 - **`Gulf Aviation` finds Gulf Air, not Oman Air.** It was Gulf Air's name until 1974; Oman Air's former name is now `Oman Aviation Services` (until 1993, ICAO `OAS`), and its `founded` is 1970, not 1949.
 - **A new asset type.** `AssetType` adds `'logo-stacked'`, the vertical lockup some airlines have beside their `logo`, with its own key in `assets`. A `switch` over every `AssetType`, or code reading each `assets` key as one of three types, needs the new case.
-- **Types for TypeScript.** `alliance`, `alliance_history[].alliance` and an alliance's `name` are typed `AllianceName`, the alliances the catalog knows, instead of `string`, so a misspelt `'Skyteam'` fails to compile. `AirlineBranding` is now `Branding`, shared with alliances; the old name remains as a deprecated alias.
+- **Types for TypeScript.** `alliance`, `alliance_history[].alliance` and an alliance's `name` are typed `AllianceName`, the alliances the catalog knows, instead of `string`, so a misspelt `'Skyteam'` fails to compile. `AirlineBranding` is now `Branding`, shared with alliances; the old name remains as a deprecated alias until 1.0.
 
 Nothing else changes for 0.4 code: the marks for dark backgrounds (`<type>-dark.svg`, `assets.<type>.dark`, `getAssetPath(..., { dark: true })` and `branding.dark_color`) are additions.
 

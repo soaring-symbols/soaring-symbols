@@ -120,9 +120,6 @@ export interface Branding {
     readonly dark_color?: readonly AssetType[]
 }
 
-/** @deprecated Use `Branding`, which airlines and alliances share. */
-export type AirlineBranding = Branding
-
 /** Another name an airline uses now, beside its full one (e.g. "SWISS"). */
 export interface Alias {
     readonly name: string
