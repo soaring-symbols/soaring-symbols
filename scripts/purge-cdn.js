@@ -1,7 +1,7 @@
 // Purge jsDelivr's cache of the files a release changed, so links to the
-// release line (soaring-symbols@0.<minor>/...) and to the bare package
+// release line (soaring-symbols@1.<minor>/...) and to the bare package
 // (soaring-symbols/...) serve them right away instead of after up to 12
-// hours. Exact-release links (soaring-symbols@0.<minor>.<patch>/...) never
+// hours. Exact-release links (soaring-symbols@1.<minor>.<patch>/...) never
 // need it.
 //
 // The release workflow (.github/workflows/release.yml) runs it once the
@@ -124,7 +124,7 @@ const purge = async (pkg, path) => {
 }
 
 // Purge `paths` of the package `pkg` (each following its name: /dist/...
-// or @0.<minor>/dist/...) once jsDelivr resolves its release line and bare
+// or @1.<minor>/dist/...) once jsDelivr resolves its release line and bare
 // package to `version`; a failure says to run `rerun` again. Returns whether
 // every purge succeeded.
 export async function purgePaths({

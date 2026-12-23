@@ -1,11 +1,11 @@
 // The release line links in the docs: README.md, API.md and the draw.io
 // libraries' README show
-// copy-paste examples pinned to the current line (soaring-symbols@0.4/...),
-// which must follow each minor release. release.js rewrites them when it
+// copy-paste examples pinned to the current line (soaring-symbols@1.0/...),
+// which must follow each minor or major release. release.js rewrites them when it
 // bumps the version, and scripts/test.js fails when one points elsewhere.
 // Exact releases (soaring-symbols@0.2.4/...) are left alone: they never
 // change, so an older one still works as an example. Docs that only explain
-// what a line is write it as soaring-symbols@0.<minor> instead.
+// what a line is write it as soaring-symbols@1.<minor> instead.
 import { readFileSync, writeFileSync } from 'fs'
 
 export const LINE_DOCS = ['README.md', 'API.md', 'packages/drawio/README.md']
@@ -14,8 +14,8 @@ export const LINE_DOCS = ['README.md', 'API.md', 'packages/drawio/README.md']
 // the draw.io libraries (@soaring-symbols/drawio), which share its version
 const LINE_LINK = /(soaring-symbols(?:\/drawio)?)@(\d+\.\d+)(?![.\d])/g
 
-// The release line of a version: '0.5' for 0.5.2 (a 0.x minor release is a
-// new line)
+// The release line of a version: '0.5' for 0.5.2 (each minor release is a
+// new line, since it can remove data)
 export const releaseLine = (version) => version.split('.').slice(0, 2).join('.')
 
 // The lines a text links to that aren't `line`, e.g. ['0.3']

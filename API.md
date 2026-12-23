@@ -544,6 +544,30 @@ const current = (airline) =>
 
 ## Versioning
 
+The version says what a release can do to code and links that work today:
+
+| Release | What changes | Example |
+| :--- | :--- | :--- |
+| Patch (1.0.0 to 1.0.1) | Additions and fixes: new airlines and marks, corrected data, new optional fields and functions | An airline added |
+| Minor (1.0 to 1.1) | Data is removed; the fields, file layout and functions stay the same | An airline added by mistake, one of its marks or an old slug removed |
+| Major (1.x to 2.0) | The fields, file layout or functions change, so code that uses them needs an update | A field renamed or removed |
+
+Unlike in most npm packages, **a minor release can take something away**: `getAirline()` may stop finding an airline, and links to its files stop working. Removals are rare, since an airline that shut down keeps its entry and a renamed one keeps its old slug, and the release notes name each one. Choose how much a new release may change for you:
+
+| You get | In a CDN link | In `package.json` |
+| :--- | :--- | :--- |
+| Patch releases only, so data isn't removed | `soaring-symbols@0.6` | A `~` range |
+| Minor releases too, removals included | `soaring-symbols@1` | A `^` range, which `npm install` writes by default |
+| Nothing new | `soaring-symbols@1.0.0` | The exact version |
+
+Name the minor version, as the first row does, for links in a page. It stops getting new airlines once the next minor release is out, until you change the number. `@1` keeps up by itself, so be ready for a mark that is gone. To install with a `~` range:
+
+```bash
+npm install soaring-symbols --save-prefix='~'
+```
+
+One exception: marks whose trademark owner asks for them to be taken down are removed in the next release, even a patch.
+
 Any release, a patch included, may add to the package without breaking code written for the one before. Two kinds of additions need code ready for them:
 
 - **Lists of values grow.** A new asset type (as `'logo-stacked'` was), alliance or business model can come in any release, so `AssetType`, the keys of `assets`, `AllianceName` and `BusinessModel` may hold a value your code doesn't know. Skip it or fall back to a default instead of throwing:
@@ -560,6 +584,6 @@ Any release, a patch included, may add to the package without breaking code writ
 
   In TypeScript, a `switch` covering every value (with `assertNever` in `default`) stops compiling after such a release until it has the new case; one with a plain `default` keeps working.
 
-- **SVG rules tighten.** `soaring-symbols/svg-validator` and `soaring-symbols/svg-fixer` hold files to the [contribution guidelines](CONTRIBUTING.md), so a release may add or change a rule and an SVG that passed may fail. That isn't a breaking change: fix the file. The shape of their results (`issues`, `warnings`, each check's `group`, `level` and `fixable`) changes only in a breaking release.
+- **SVG rules tighten.** `soaring-symbols/svg-validator` and `soaring-symbols/svg-fixer` hold files to the [contribution guidelines](CONTRIBUTING.md), so a release may add or change a rule and an SVG that passed may fail. That isn't a breaking change: fix the file. The shape of their results (`issues`, `warnings`, each check's `group`, `level` and `fixable`) changes only in a major release.
 
-A minor release (0.6 to 0.7) may break code written for the one before. Its release notes say what changed, and [Upgrading](UPGRADING.md) what to update.
+When a major release changes something your code relies on, its release notes say what, and [Upgrading](UPGRADING.md) what to update. Before 1.0, minor releases (0.5 to 0.6) did that.

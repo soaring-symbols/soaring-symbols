@@ -1,6 +1,6 @@
 // Release to npm: test, bump the version in package.json, publish, then
 // commit the bump (with the docs' release line links, moved on a minor
-// release, and the notes written in releases/unreleased.md, which it
+// or major release, and the notes written in releases/unreleased.md, which it
 // refuses to run without, moved to releases/v<version>.md) and tag it
 // v<version>. Nothing is pushed: pushing the tag makes the release workflow
 // publish a GitHub release with those notes and purge jsDelivr's cache of
@@ -9,8 +9,8 @@
 // Usage: npm run release -- [bump] [--dry-run]
 //   bump: patch (default), minor, major or an exact version such as 0.2.0.
 //
-// While on 0.x, patch is for anything that keeps compatibility (new airlines
-// and assets, fixes, additions) and minor for breaking API or data changes.
+// patch is for additions and fixes (new airlines and assets), minor for
+// removing data and major for changes to the API or the data's structure.
 // Every release goes to the `latest` dist-tag; prereleases are not used,
 // except for the framework packages while in beta (their versions and
 // dist-tags are in scripts/packages.js).
@@ -67,7 +67,7 @@ const RELEASE_FILES = [
     'package-lock.json',
     ...PACKAGES.map((dir) => `${dir}/package.json`),
     'published-slugs.json',
-    // A minor release moves their release line links (scripts/release-line.js)
+    // A minor or major release moves their release line links (scripts/release-line.js)
     ...LINE_DOCS,
 ]
 
@@ -141,7 +141,7 @@ const bumpReleaseFiles = () => {
     // Refresh the lockfile's copy of the workspaces' versions
     runOrThrow('npm', ['install', '--package-lock-only', '--ignore-scripts'])
 
-    // A minor release starts a new line: the docs' examples move to it
+    // A minor or major release starts a new line: the docs' examples move to it
     // before publishing, so the README on npm shows it too
     return { version, movedDocs: updateLineDocs(releaseLine(version)) }
 }

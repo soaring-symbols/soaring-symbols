@@ -1,6 +1,14 @@
 # Soaring Symbols: Upgrading
 
-What to change in your code when you move to a release of `soaring-symbols` that changed something it relied on, newest first: each minor release (0.6 from 0.5), a few early patches, and the old API of `0.1.0-alpha.14` and earlier. Any other release only adds, though some additions need code ready for them: see [Versioning](API.md#versioning). Every function and field is in the [API Reference](API.md).
+What to change in your code when you move to a release of `soaring-symbols` that changed something it relied on, newest first: each major release, the minor releases before 1.0 (0.6 from 0.5), a few early patches, and the old API of `0.1.0-alpha.14` and earlier. From 1.0 a minor release only removes data, which its release notes list, and a patch only adds and fixes, though some additions need code ready for them: see [Versioning](API.md#versioning). Every function and field is in the [API Reference](API.md).
+
+## Changes in 1.0
+
+Nothing in the data, the files or the functions changed from 0.6: code written for it works as it is. What changes is what a version number promises, from this release on ([Versioning](API.md#versioning)).
+
+- **Move your CDN links to `soaring-symbols@1.0`.** `soaring-symbols@0.6` keeps working but gets no new airlines or fixes.
+- **A minor release can remove data.** npm's default range, `^1.0.0`, installs 1.1 when it is out, while `^0.6.0` never installed 0.7. To get patch releases only, use `~1.0.0`.
+- **Code changes wait for a major release.** Fields, file paths and functions stay as they are in every 1.x release.
 
 ## Changes in 0.6
 

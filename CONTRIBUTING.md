@@ -378,7 +378,7 @@ Nothing breaks, so it ships as a patch release: the build adds each old name's s
 
 ### Removing an airline
 
-An airline that shut down keeps its entry (see the table above). Removing one, added by mistake or a duplicate, breaks whoever uses it: `getAirline()` no longer finds it and its files disappear from the release line (`soaring-symbols@0.<minor>/...`). So the pull request stays open, labeled `breaking`, until the next minor release, which gathers such changes; new airlines and fixes keep shipping in the weekly patch releases meanwhile. The exception is a takedown request from a trademark owner, which ships in the next patch release. Either kind can start with a [removal request](https://github.com/soaring-symbols/soaring-symbols/issues/new?template=remove-airline.yml).
+An airline that shut down keeps its entry (see the table above). Removing one, added by mistake or a duplicate, breaks whoever uses it: `getAirline()` no longer finds it and its files disappear from the release line (`soaring-symbols@1.<minor>/...`). So the pull request stays open, labeled `breaking`, until the next minor release, which gathers such changes; new airlines and fixes keep shipping in the weekly patch releases meanwhile. The exception is a takedown request from a trademark owner, which ships in the next patch release. Either kind can start with a [removal request](https://github.com/soaring-symbols/soaring-symbols/issues/new?template=remove-airline.yml).
 
 ### Generated Asset Metadata
 

@@ -91,7 +91,7 @@ https://cdn.jsdelivr.net/npm/soaring-symbols/dist/alliances/skyteam/icon.svg
 > [!NOTE]
 > Until 0.6, airline marks were in `dist/assets/`: links to an earlier release keep that path, and [Changes in 0.6](UPGRADING.md#changes-in-06) says what to update.
 
-Both serve any release: add a release line (`soaring-symbols@0.6`) for fixes without breaking changes, or an exact release (`soaring-symbols@0.4.0`) to freeze the files. jsDelivr caches a release line for up to 12 hours, so each release purges the files it changed there; unpkg redirects a release line to the exact release and caches that redirect only a few minutes.
+Both serve any release: add a release line (`soaring-symbols@0.6`) for new airlines and fixes with nothing removed, or an exact release (`soaring-symbols@0.4.0`) to freeze the files ([Versioning](API.md#versioning)). jsDelivr caches a release line for up to 12 hours, so each release purges the files it changed there; unpkg redirects a release line to the exact release and caches that redirect only a few minutes.
 
 ### In your designs
 
