@@ -24,7 +24,7 @@ The site also serves a JSON and image API, no key needed: [`/api/airlines/VN`](h
 
 For digital wallet passes, which take PNG only, `?preset=` gives the logos they ask for: `apple-wallet`, `apple-wallet@2x` and `apple-wallet@3x` for an Apple Wallet pass's `logo.png`, `logo@2x.png` and `logo@3x.png`, cropped to the drawing within 160 × 50 points, and `google-wallet` for a Google Wallet pass's 660 px logo, clear of the circle Google cuts it to ([`/api/airlines/LH/logo-mono.png?color=ffffff&preset=apple-wallet@2x`](https://soaringsymbols.org/api/airlines/LH/logo-mono.png?color=ffffff&preset=apple-wallet@2x)). The API docs have a recipe for each wallet.
 
-AI assistants can use the collection through the MCP server at `https://soaringsymbols.org/mcp` (Streamable HTTP, no key needed): its tools search airlines, return an airline's or alliance's entry, and fetch a mark as SVG source or PNG. In Claude Code, `claude mcp add --transport http soaring-symbols https://soaringsymbols.org/mcp`; the [MCP docs](https://soaringsymbols.org/docs/mcp) cover each tool and the setup in other clients.
+AI assistants can use the collection through the MCP server at `https://soaringsymbols.org/mcp` (Streamable HTTP, no key needed): its tools search airlines, return an airline's or alliance's entry, and fetch a mark as SVG source or PNG. In Claude Code, `claude mcp add --transport http soaring-symbols https://soaringsymbols.org/mcp`; the [MCP docs](https://soaringsymbols.org/docs/mcp) cover each tool and the setup in other clients. The [MCP Registry](https://registry.modelcontextprotocol.io/?q=org.soaringsymbols%2Fmcp) lists it as `org.soaringsymbols/mcp`.
 
 ## Roadmap
 
