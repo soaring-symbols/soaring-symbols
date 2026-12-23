@@ -4334,7 +4334,10 @@
         ],
         "founded": 2002,
         "branding": {
-            "primary_color": "#cf0a2c"
+            "primary_color": "#cc0000",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
