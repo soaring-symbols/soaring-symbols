@@ -1,4 +1,5 @@
 ---
+title: Cruising Altitude
 authors:
   - anhthang
   - name: Claude
@@ -7,11 +8,31 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-AirZeta, the Korean cargo airline formerly Air Incheon, joins with its tail; seven more airlines get a tail on the shared fin, Air Astana, Air Dolomiti, Air Europa, China Eastern Airlines, KLM, Shenzhen Airlines and SriLankan Airlines, Air Astana's icon takes the gold of its logo, and Shenzhen Airlines' icon and logos are redrawn.
+The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 keeps working, apart from a deprecated type name now removed. Also two new airlines, AirZeta and Chengdu Airlines, and tails for seven more.
+
+### Breaking changes
+
+- Remove the deprecated `AirlineBranding` type: import `Branding`, the same type under the name it has had since 0.5
+
+[Changes in 1.0](https://github.com/soaring-symbols/soaring-symbols/blob/main/UPGRADING.md#changes-in-10) lists what to update, CDN links included: `soaring-symbols@0.6` keeps working but gets no new airlines, so move to `soaring-symbols@1.0`.
+
+### Features
+
+- From 1.0, a patch release adds and fixes, a minor release can remove data (an airline, a mark, an old slug) and only a major release changes the fields, the file layout or the functions. Pin `soaring-symbols@1.0` or `~1.0.0` to get patches only; [Versioning](https://github.com/soaring-symbols/soaring-symbols/blob/main/API.md#versioning) has the details
+- `@soaring-symbols/react`, `@soaring-symbols/vue` and `@soaring-symbols/svelte` are stable: install them without `@beta`. They carry the version of the `soaring-symbols` release they come with, and their props change only in a major release
 
 ### Airlines
 
 - Add AirZeta (KJ, AIH), formerly Air Incheon, with its tail and a link to its brand guidelines
+- Add Chengdu Airlines (EU, UEA), with its tail
 - Add tails drawn on the shared fin for Air Astana, Air Dolomiti, Air Europa, China Eastern Airlines, KLM, Shenzhen Airlines and SriLankan Airlines
 - Update Air Astana's icon and primary color to the gold of its logo (`#9b804d`)
 - Redraw Shenzhen Airlines' icon and logos
+- Redraw Vietravel Airlines' icon and logo
+- Correct the callsigns of AJet (ANATOLIA) and Viva (AEROENLACES)
+- Correct China Express Airlines' hub, now Chongqing alone
+- Leave `flag_carrier` out for China Southern Airlines, Delta Air Lines, EVA Air, JetBlue Airways and Pacific Airlines, which had `false`, as for every other airline that is no flag carrier
+
+### Fixes
+
+- Releases also refresh jsDelivr's cache of `soaring-symbols@1` links, so they serve new marks as soon as `@1.0` links do

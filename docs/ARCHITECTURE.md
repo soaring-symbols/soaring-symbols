@@ -51,7 +51,7 @@ Node ≥ 20.12 is required (`index.js` uses JSON import attributes, the release 
 - `npm test`: build, then run `scripts/test.js` (`node:test`) against the ESM and CJS builds in `dist/`, then each framework package's `test.js` (`npm test --workspaces`).
 - `npm run sync:data`: compare `iata`, `icao`, `callsign`, `hubs`, `alliance`, `founded` and `defunct`/`ceased` with each airline's English Wikipedia infobox, add to `former` the names its founding dates say it flew under ("1968 (as Sahakol Air)") when a later name dates their end, give a passenger airline without `business_model` the one the opening sentence of its page names (`businessModelOf` in `scripts/sync/wikipedia.js`; a flag carrier that names none gets none, and a model set by hand is never changed), add the coordinates of hubs new to `airports.json`, and print the differences; `-- --write` applies them and runs `generate`. Needs network.
 - `npm run release`: cut a release (see `docs/RELEASING.md`).
-- `npm run release:packages`: release a fix of the framework packages alone, as a beta (under `latest` too until they are stable).
+- `npm run release:packages`: release a fix of the framework packages alone, as a beta of the next patch, under the `beta` dist-tag.
 
 ## Gotchas in detail
 

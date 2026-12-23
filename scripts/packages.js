@@ -5,12 +5,12 @@
 // it, and the framework packages (AirlineLogo, AllianceLogo) depend on it or
 // a later patch.
 //
-// The framework packages are in beta until STABLE. Each release carries them: under its version once
-// they are stable (0.6.3), as its first beta until then (0.6.3-beta.0). A
-// fix between two releases goes out alone as the next beta: of that
-// version while in beta (0.6.3-beta.1), of the next patch once stable
-// (0.6.4-beta.0), so it sorts after the release it fixes and before the
-// next one. They always depend on the soaring-symbols release they came
+// The framework packages are stable from 1.0.0 (STABLE), after a beta in
+// 0.6. Each release carries them: under its version once they are stable
+// (1.0.0), as its first beta until then (0.6.3-beta.0). A fix between two
+// releases goes out alone as the next beta: of that version while in beta
+// (0.6.3-beta.1), of the next patch once stable (1.0.1-beta.0), so it sorts
+// after the release it fixes and before the next one. They always depend on the soaring-symbols release they came
 // with or a later patch (~0.6.3), so an app with a later patch installed
 // gets one copy of the catalog.
 //
@@ -23,10 +23,9 @@
 import { existsSync, readdirSync } from 'fs'
 import { fileURLToPath } from 'url'
 
-// False while the framework packages are in beta. Set it to true once they
-// are stable, so releases of soaring-symbols give them its version without
-// a suffix.
-export const STABLE = false
+// Whether the framework packages are out of beta: true since 1.0.0, so
+// releases of soaring-symbols give them its version without a suffix.
+export const STABLE = true
 
 // The label in a beta's version and the dist-tag it goes out under
 export const BETA = 'beta'

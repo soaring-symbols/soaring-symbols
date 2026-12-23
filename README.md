@@ -180,10 +180,10 @@ For every function and the data it returns, see the [API Reference](./API.md). U
 
 ### Components
 
-To show a mark in a React, Vue or Svelte app, the framework packages render it as an image from jsDelivr, pinned to the `soaring-symbols` release they install, so your bundle gets the catalog but none of the SVGs. They are in beta: pin the version you install.
+To show a mark in a React, Vue or Svelte app, the framework packages render it as an image from jsDelivr, pinned to the `soaring-symbols` release they install, so your bundle gets the catalog but none of the SVGs.
 
 ```bash
-npm install @soaring-symbols/react@beta # or @soaring-symbols/vue@beta, @soaring-symbols/svelte@beta
+npm install @soaring-symbols/react # or @soaring-symbols/vue, @soaring-symbols/svelte
 ```
 
 ```jsx
@@ -195,7 +195,7 @@ import { AirlineLogo, AllianceLogo } from '@soaring-symbols/react'
 <AllianceLogo alliance="SkyTeam" />
 ```
 
-`airline` takes an IATA or ICAO code, slug, name, alias or former name. The props are `type` (`icon`, `logo`, `logo-stacked` or `tail`), `variant` (`color`, `mono` or `dark`), `size`, `color` (mono marks only), `since` (an older mark) and `baseUrl` (files served from your own site or another CDN), with a `fallback` when the airline or file is missing. Each package's README covers them in full: [React](packages/react#readme), [Vue](packages/vue#readme), [Svelte](packages/svelte#readme).
+`airline` takes an IATA or ICAO code, slug, name, alias or former name. The props are `type` (`icon`, `logo`, `logo-stacked` or `tail`), `variant` (`color`, `mono` or `dark`), `size`, `color` (mono marks only), `since` (an older mark), `tail` (one of an airline's other tails) and `baseUrl` (files served from your own site or another CDN), with a `fallback` when the airline or file is missing. Each package's README covers them in full: [React](packages/react#readme), [Vue](packages/vue#readme), [Svelte](packages/svelte#readme).
 
 ## Contributing
 

@@ -3,10 +3,10 @@
 React components for [Soaring Symbols](https://github.com/soaring-symbols/soaring-symbols): an airline's logo, icon or tail by IATA or ICAO code, slug or name, and an alliance's mark.
 
 ```sh
-npm install @soaring-symbols/react@beta
+npm install @soaring-symbols/react
 ```
 
-It is in beta: its props may still change between betas, so pin the version you install. It needs React 18 or later. Each release carries the version of the `soaring-symbols` release it came with (`0.6.3-beta.0` for 0.6.3, then `0.6.3-beta.1` for a fix) and takes any later patch of it (`~0.6.3`), so it shares the copy your app installs. The marks always match that copy's catalog, since their links name its version.
+It needs React 18 or later. Each release carries the version of the `soaring-symbols` release it came with and takes any later patch of it (`~1.0.0` for 1.0.0), so it shares the copy your app installs. The marks always match that copy's catalog, since their links name its version. A minor release can remove an airline or a mark ([Versioning](https://github.com/soaring-symbols/soaring-symbols/blob/main/API.md#versioning)): keep this package on a `~` range to get patches only.
 
 ## Usage
 
@@ -163,7 +163,7 @@ export function Example() {
 
 Everything else works as before: `variant="dark"` still shows the color file where a mark has none, `color` masks the file from there, and a missing file renders `fallback`. `''` links the files from your site's root (`/airlines/…`), and a trailing `/` is dropped.
 
-On another CDN, name the release line you installed (`@0.6` for 0.6.x): it always serves that line's latest patch, so it never lags behind your catalog. Change it when you move to the next minor release; without a version, the CDN serves the latest release, which may not match your catalog.
+On another CDN, name the release line you installed, as above: it always serves that line's latest patch, so it never lags behind your catalog. Change it when you move to the next minor release; without a version, the CDN serves the latest release, which may not match your catalog.
 
 ### Serving the files yourself
 
