@@ -4008,7 +4008,10 @@
         ],
         "founded": 1994,
         "branding": {
-            "primary_color": "#00315c"
+            "primary_color": "#051f36",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {

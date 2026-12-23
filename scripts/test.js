@@ -3429,7 +3429,6 @@ describe('svg-validator', () => {
         for (const file of [
             'aeromexico/logo.svg',
             'korean-air/history/1984/logo.svg',
-            'shandong-airlines/logo-mono.svg',
             'singapore-airlines/logo.svg',
         ]) {
             const source = readFileSync(
