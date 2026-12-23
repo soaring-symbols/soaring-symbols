@@ -52,6 +52,7 @@ const PAGE_TITLES = {
 const NO_PAGE = new Set([
     // Divisions whose title redirects to their parent's page, so its infobox
     // would give the parent's founding year, alliance and hubs
+    'Cathay Cargo',
     'Etihad Cargo',
     'Kenya Airways Cargo',
     'Qatar Airways Cargo',
@@ -79,6 +80,9 @@ const IGNORE = {
         ],
     },
     'American Airlines': { former: ['a union of more than 80 airlines'] },
+    // The airline was set up and first flew in 1968; Glos Air, its founder's
+    // earlier company, dates from 1964
+    'Aurigny Air Services': { founded: 1964 },
     // Founded as Gulf Aviation in 1950 (in former); 1974 is the rename
     'Gulf Air': { founded: 1974 },
     // LNE's callsign is AEROLANE (FAA JO 7340.2, from ICAO Doc 8585); LAN
@@ -104,6 +108,9 @@ const IGNORE = {
     SpiceJet: { founded: 1994, former: ['ModiLuft'] },
     // A trucking company before it flew as Charter One Airlines
     'Spirit Airlines': { former: ['Clippert Trucking Company'] },
+    // SYRIANAIR in FAA JO 7340.2, from ICAO Doc 8585; Aleppo is a hub too,
+    // which the infobox lists as a secondary one
+    'Syrian Airlines': { callsign: 'SYRIAN', hubs: ['DAM'] },
     // It flies under Turkish Airlines' codes and callsign (TURKISH); 1933 and
     // "state airlines" are Turkish Airlines' own founding
     'Turkish Cargo': {
@@ -111,6 +118,15 @@ const IGNORE = {
         founded: 1933,
         former: ['state airlines'],
     },
+    // Louisville (SDF) is its main hub; the rest are regional and
+    // international ones
+    'UPS Airlines': {
+        hubs: 'SDF ANC CAE RFD DFW MIA ONT PHL BFI SJU CRK CGN EMA IST YHM HKG KUL PVG SZX'.split(
+            ' ',
+        ),
+    },
+    // 2013 is when AirAsia Japan, set up in 2011, took this name
+    'Vanilla Air': { founded: 2013 },
 }
 
 const args = process.argv.slice(2)

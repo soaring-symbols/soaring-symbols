@@ -853,11 +853,15 @@
         "slug": "airzeta",
         "iata": "KJ",
         "icao": "AIH",
-        "callsign": "AIR INCHEON",
+        "callsign": "QUANTUM SKY",
         "former": [
             {
                 "name": "Air Incheon",
                 "until": 2025
+            },
+            {
+                "callsign": "AIR INCHEON",
+                "until": 2026
             }
         ],
         "country": "KR",
@@ -881,7 +885,7 @@
         "slug": "ajet",
         "iata": "VF",
         "icao": "TKJ",
-        "callsign": "ANATOLIAN",
+        "callsign": "ANATOLIA",
         "former": [
             {
                 "name": "AnadoluJet",
@@ -1803,8 +1807,7 @@
         "country": "CN",
         "website": "https://www.chinaexpressair.com",
         "hubs": [
-            "CKG",
-            "KWE"
+            "CKG"
         ],
         "founded": 2006,
         "branding": {
@@ -4985,7 +4988,7 @@
         "slug": "viva",
         "iata": "VB",
         "icao": "VIV",
-        "callsign": "VIVA",
+        "callsign": "AEROENLACES",
         "former": [
             {
                 "name": "Viva Aerobus",
