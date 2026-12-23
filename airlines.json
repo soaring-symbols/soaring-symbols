@@ -3848,7 +3848,8 @@
         "branding": {
             "primary_color": "#073590",
             "dark_color": [
-                "icon"
+                "icon",
+                "tail"
             ]
         }
     },
