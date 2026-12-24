@@ -1,5 +1,7 @@
 # Soaring Symbols
 
+![Soaring Symbols: airline logos, icons and tails in SVG, installed with npm install soaring-symbols, with apps and plugins for the tools you use](https://raw.githubusercontent.com/soaring-symbols/soaring-symbols/main/docs/banner.png)
+
 A curated collection of airline logos, icons and tail designs in SVG, for travelers, aviation enthusiasts and designers.
 
 > [!IMPORTANT]
