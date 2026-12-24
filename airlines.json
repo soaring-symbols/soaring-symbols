@@ -4372,7 +4372,10 @@
         "founded": 1946,
         "branding": {
             "primary_color": "#032f24",
-            "since": 2026
+            "since": 2026,
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
