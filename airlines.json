@@ -5204,7 +5204,10 @@
         ],
         "founded": 1984,
         "branding": {
-            "primary_color": "#008cd5"
+            "primary_color": "#008cd5",
+            "dark_color": [
+                "tail"
+            ]
         }
     }
 ]
