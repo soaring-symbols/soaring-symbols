@@ -4525,7 +4525,10 @@
         "founded": 1966,
         "branding": {
             "primary_color": "#05ce78",
-            "since": 2025
+            "since": 2025,
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
