@@ -8,7 +8,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 keeps working, apart from a deprecated type name now removed. Also two new airlines, AirZeta and Chengdu Airlines, and tails for seventeen more.
+The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 keeps working, apart from a deprecated type name now removed. Also two new airlines, AirZeta and Chengdu Airlines, and tails for eighteen more.
 
 ### Breaking changes
 
@@ -25,11 +25,12 @@ The first stable release: version numbers now say what a release can change, and
 
 - Add AirZeta (KJ, AIH), formerly Air Incheon, with its tail and a link to its brand guidelines
 - Add Chengdu Airlines (EU, UEA), with its tail
-- Add tails drawn on the shared fin for Air Astana, Air Dolomiti, Air Europa, China Eastern Airlines, Juneyao Air, KLM, RwandAir, Ryanair, Shandong Airlines, Shenzhen Airlines, SriLankan Airlines, Swiss International Air Lines, Syrian Airlines, Transavia (its 2015 livery's too), Uzbekistan Airways, Virgin Atlantic and XiamenAir
+- Add tails drawn on the shared fin for Air Astana, Air Dolomiti, Air Europa, China Eastern Airlines, Juneyao Air, KLM, LEVEL, RwandAir, Ryanair, Shandong Airlines, Shenzhen Airlines, SriLankan Airlines, Swiss International Air Lines, Syrian Airlines, Transavia (its 2015 livery's too), Uzbekistan Airways, Virgin Atlantic and XiamenAir
 - Update Air Astana's icon and primary color to the gold of its logo (`#9b804d`)
 - Update Shandong Airlines' icon, logo and primary color to a darker blue (`#051f36`), with the marks redrawn
 - Update Swiss International Air Lines' icon, logo and primary color to a new red (`#cc0000`), with the cross filled in white
 - Redraw Juneyao Air's icon and logo
+- Write LEVEL's name in capitals, as the airline does, instead of Level (its slug stays `level`), and redraw its icon and logo
 - Redraw Shenzhen Airlines' icon and logos
 - Redraw Vietravel Airlines' icon and logo
 - Add RwandAir's monochrome icon and logo

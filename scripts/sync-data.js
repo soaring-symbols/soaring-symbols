@@ -42,7 +42,7 @@ const PAGE_TITLES = {
     Flybe: 'Flybe (1979–2020)',
     Iberia: 'Iberia (airline)',
     'LATAM Airlines Chile': 'LATAM Chile',
-    Level: 'Level (airline)',
+    LEVEL: 'Level (airline)',
     Viva: 'Viva (airline)',
 }
 

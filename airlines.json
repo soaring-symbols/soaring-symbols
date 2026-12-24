@@ -3220,7 +3220,7 @@
         }
     },
     {
-        "name": "Level",
+        "name": "LEVEL",
         "slug": "level",
         "iata": "LL",
         "icao": "LVL",
@@ -3233,7 +3233,10 @@
         ],
         "founded": 2017,
         "branding": {
-            "primary_color": "#3fa74d"
+            "primary_color": "#3fa74d",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
