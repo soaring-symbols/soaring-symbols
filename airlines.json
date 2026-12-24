@@ -3936,7 +3936,10 @@
         ],
         "founded": 1945,
         "branding": {
-            "primary_color": "#0a6937"
+            "primary_color": "#006937",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
