@@ -4945,7 +4945,10 @@
         ],
         "founded": 1984,
         "branding": {
-            "primary_color": "#da0530"
+            "primary_color": "#da0530",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
