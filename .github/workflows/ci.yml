@@ -36,7 +36,7 @@ jobs:
       - name: ESLint
         run: npm run lint
 
-      - name: Prettier
+      - name: oxfmt
         run: npm run format:check
 
       # Only the SVGs this PR adds or changes, optimized with SVGO or SVGOMG;

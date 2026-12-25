@@ -26,7 +26,7 @@ Node ≥ 20.12 is required; CI uses Node 24. Dependencies are tracked in `packag
 - `node scripts/lint-svg.js --fix`: lint and fix SVGs in place, the one tool agents may run on SVGs (see below); `--check` lints without writing and fails on any issue (CI); `npm run lint:svg` only reports. `--changed` (experimental) or file arguments limit it to some files: verify a change across the collection with a plain `node scripts/lint-svg.js --check`.
 - `npm run generate`: tidy `airlines.json`, `alliances.json` and `airports.json`, fill in slugs, delete derivable `-mono.svg` files and check the folders and the catalog; it writes nothing unless every check passes.
 - `npm run build`: lint (reporting only), `generate`, then build `dist/`.
-- `npm run lint`, `npm run format:check`: ESLint and Prettier on `**/*.{js,ts}`; CI fails on either (`lint:fix`, `format` fix them).
+- `npm run lint`, `npm run format:check`: ESLint and oxfmt on `**/*.{js,ts}`; CI fails on either (`lint:fix`, `format` fix them).
 - `npm test`: build, then test the ESM and CJS builds and each package.
 - `npm run sync:data`: compare the catalog with Wikipedia and Wikidata and print the differences (`-- --write` applies them and runs `generate`). Needs network.
 - `npm run release`, `npm run release:packages`: see "Releasing".

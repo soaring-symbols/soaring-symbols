@@ -11,7 +11,6 @@ Adds **Airline Name** (IATA `XX`, ICAO `XXX`, Country).
 
 ## Sources
 
-<!-- prettier-ignore -->
 | Airline | Files | Source | Changes |
 | --- | --- | --- | --- |
 | Airline Name | `logo.svg`, `icon.svg` | [airline.com: logo.svg](https://www.airline.com/assets/logo.svg) | None |

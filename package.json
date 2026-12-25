@@ -84,8 +84,8 @@
     "generate": "node scripts/generate.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write \"**/*.{js,ts}\"",
-    "format:check": "prettier --check \"**/*.{js,ts}\"",
+    "format": "oxfmt \"**/*.{js,ts}\"",
+    "format:check": "oxfmt --check \"**/*.{js,ts}\"",
     "release": "node scripts/release.js",
     "release:packages": "node scripts/release-packages.js",
     "sync:data": "node scripts/sync-data.js",
@@ -94,7 +94,7 @@
   },
   "lint-staged": {
     "*.js": [
-      "prettier --write",
+      "oxfmt",
       "eslint --fix"
     ],
     "{airlines,alliances}/**/*.svg": "node scripts/check-optimized.js"
@@ -117,13 +117,12 @@
     "ajv": "^8.20.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.1",
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
     "lint-staged": "^17.7.1",
     "lodash.sortby": "^4.7.0",
-    "prettier": "^3.10.3",
+    "oxfmt": "^0.84.0",
     "slugify": "^1.6.6",
     "svgo": "4.1.0"
   },
