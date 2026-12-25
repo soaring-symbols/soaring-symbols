@@ -4084,7 +4084,10 @@
         "defunct": true,
         "ceased": 2025,
         "branding": {
-            "primary_color": "#e71e93"
+            "primary_color": "#e71e93",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
