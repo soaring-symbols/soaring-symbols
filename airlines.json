@@ -2303,6 +2303,29 @@
         }
     },
     {
+        "name": "Fuji Dream Airlines",
+        "slug": "fuji-dream-airlines",
+        "aliases": [
+            {
+                "name": "FDA"
+            }
+        ],
+        "iata": "JH",
+        "icao": "FDA",
+        "callsign": "FUJI DREAM",
+        "country": "JP",
+        "website": "https://www.fujidream.co.jp",
+        "hubs": [
+            "FSZ",
+            "NKM",
+            "UKB"
+        ],
+        "founded": 2008,
+        "branding": {
+            "primary_color": "#d5011d"
+        }
+    },
+    {
         "name": "Garuda Indonesia",
         "slug": "garuda-indonesia",
         "iata": "GA",

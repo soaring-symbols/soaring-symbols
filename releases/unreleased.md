@@ -8,7 +8,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 keeps working, apart from a deprecated type name now removed. Also five new airlines, AirZeta, Canaryfly, Chengdu Airlines, GX Airlines and StarFlyer, and tails for twenty-three more.
+The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 keeps working, apart from a deprecated type name now removed. Also six new airlines, AirZeta, Canaryfly, Chengdu Airlines, Fuji Dream Airlines, GX Airlines and StarFlyer, and tails for twenty-three more.
 
 ### Breaking changes
 
@@ -26,6 +26,7 @@ The first stable release: version numbers now say what a release can change, and
 - Add AirZeta (KJ, AIH), formerly Air Incheon, with its tail and a link to its brand guidelines
 - Add Canaryfly (PM, CNF), with its own light blue icon and logo for dark backgrounds
 - Add Chengdu Airlines (EU, UEA), with its tail
+- Add Fuji Dream Airlines (JH, FDA)
 - Add GX Airlines (GX, CBG), with its tail
 - Add StarFlyer (7G, SFJ), with its stacked logo and tail
 - Add tails drawn on the shared fin for Air Astana, Air Dolomiti, Air Europa, China Eastern Airlines, Juneyao Air, KLM, LEVEL, Paranair, Parata Air, RwandAir, Ryanair, Saudia, Shandong Airlines, Shenzhen Airlines, Sichuan Airlines, Silver Airways, SriLankan Airlines, Swiss International Air Lines, Syrian Airlines, Transavia (its 2015 livery's too), Uzbekistan Airways, Virgin Atlantic and XiamenAir
