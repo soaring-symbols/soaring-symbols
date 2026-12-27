@@ -3589,7 +3589,10 @@
         ],
         "founded": 2015,
         "branding": {
-            "primary_color": "#0037a2"
+            "primary_color": "#0037a2",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
