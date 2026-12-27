@@ -1591,6 +1591,22 @@
         }
     },
     {
+        "name": "Canaryfly",
+        "slug": "canaryfly",
+        "iata": "PM",
+        "icao": "CNF",
+        "callsign": "CANARY",
+        "country": "ES",
+        "website": "https://www.canaryfly.es",
+        "hubs": [
+            "LPA"
+        ],
+        "founded": 2008,
+        "branding": {
+            "primary_color": "#0032a0"
+        }
+    },
+    {
         "name": "Cargolux",
         "slug": "cargolux",
         "iata": "CV",
