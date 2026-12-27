@@ -253,9 +253,10 @@ const viewBoxOf = (svg) => svg.match(/viewBox="([^"]*)"/)?.[1]
 
 // What is wrong with the hand-made <type>-dark.svg files in an airline's or
 // alliance's folder (one of getAssetDirs): one without its color file, with
-// another viewBox, a copy of the color file, one color only, which is a
-// monochrome version, or a type branding.dark_color (`keepColor`) keeps in
-// color. `warnings` lists colors that hardly read on dark.
+// another viewBox, a copy of the color file, all white, which the build makes
+// from the monochrome file, or a type branding.dark_color (`keepColor`) keeps
+// in color. One color other than white is the airline's own (Canaryfly's light
+// blue). `warnings` lists colors that hardly read on dark.
 const findDarkProblems = (dir, assetsDir = AIRLINES_DIR, keepColor = []) => {
     const problems = []
     const warnings = []
@@ -284,9 +285,9 @@ const findDarkProblems = (dir, assetsDir = AIRLINES_DIR, keepColor = []) => {
             problems.push(
                 `${where} is the same as ${assetType}.svg; leave it out, and list ${assetType} in branding.dark_color to keep the color file on dark`,
             )
-        } else if (colors.length < 2) {
+        } else if (colors.every((c) => c === '#ffffff')) {
             problems.push(
-                `${where} has one color: draw it as ${assetType}-mono.svg in currentColor, the build makes the white -dark.svg from it`,
+                `${where} is all white: draw it as ${assetType}-mono.svg in currentColor, the build makes the white -dark.svg from it`,
             )
         }
         const faint = colors.filter((c) => !readsOnDark(c))

@@ -2251,6 +2251,15 @@ describe('hand-made -dark.svg files', () => {
         })
     })
 
+    it('accepts one color other than white', () => {
+        write('icon.svg', svg('0 0 24 24', '#0032a0'))
+        write('icon-dark.svg', svg('0 0 24 24', '#a4dbe8'))
+        assert.deepEqual(findDarkProblems('x', assetsDir), {
+            problems: [],
+            warnings: [],
+        })
+    })
+
     it('refuses one where branding.dark_color keeps the color file', () => {
         const { problems } = findDarkProblems('x', assetsDir, ['logo'])
         assert.deepEqual(problems, [
@@ -2258,7 +2267,7 @@ describe('hand-made -dark.svg files', () => {
         ])
     })
 
-    it('reports a copy, one color, another viewBox or no color file', () => {
+    it('reports a copy, all white, another viewBox or no color file', () => {
         write('logo.svg', svg('0 0 64 64', '#073590', '#f1c931'))
         write('logo-dark.svg', svg('0 0 64 64', '#073590', '#f1c931'))
         write('icon.svg', svg('0 0 24 24', '#073590', '#f1c931'))
@@ -2268,7 +2277,7 @@ describe('hand-made -dark.svg files', () => {
         const dark = (type) => join(assetsDir, 'x', `${type}-dark.svg`)
         assert.deepEqual(problems, [
             `${dark('icon')} has viewBox "0 0 64 64", icon.svg "0 0 24 24"`,
-            `${dark('icon')} has one color: draw it as icon-mono.svg in currentColor, the build makes the white -dark.svg from it`,
+            `${dark('icon')} is all white: draw it as icon-mono.svg in currentColor, the build makes the white -dark.svg from it`,
             `${dark('logo')} is the same as logo.svg; leave it out, and list logo in branding.dark_color to keep the color file on dark`,
             `${dark('tail')} has no tail.svg beside it`,
         ])

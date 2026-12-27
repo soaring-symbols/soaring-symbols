@@ -304,7 +304,7 @@ airlines/<slug>/
 
 Most marks are drawn for light backgrounds, and brand guidelines show them in white on dark ones. `<type>-dark.svg` is the file for dark backgrounds, chosen in this order:
 
-1. **The airline's own version**, drawn from what it uses on dark backgrounds, when it changes only part of the mark (Air Canada's black lettering in white, its maple leaf still red).
+1. **The airline's own version**, drawn from what it uses on dark backgrounds, when it changes only part of the mark (Air Canada's black lettering in white, its maple leaf still red) or shows it in a color other than white (Canaryfly's icon in light blue).
 2. **The color file**, unchanged, for the types in `branding.dark_color`, which the airline keeps in color on dark backgrounds.
 3. **The monochrome file in white** (`#ffffff`), what most airlines use on dark backgrounds.
 4. **The color file** of a multi-color mark without a `-mono.svg` yet, when all its colors reach 3:1 against `#1e1e1e` (WCAG's contrast for graphics).
