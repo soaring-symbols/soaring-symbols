@@ -4313,6 +4313,27 @@
         }
     },
     {
+        "name": "StarFlyer",
+        "slug": "starflyer",
+        "iata": "7G",
+        "icao": "SFJ",
+        "callsign": "STARFLYER",
+        "country": "JP",
+        "business_model": "hybrid",
+        "website": "https://www.starflyer.jp",
+        "hubs": [
+            "HND",
+            "KKJ"
+        ],
+        "founded": 2002,
+        "branding": {
+            "primary_color": "#000000",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Starlux Airlines",
         "slug": "starlux-airlines",
         "iata": "JX",
