@@ -2383,6 +2383,30 @@
         }
     },
     {
+        "name": "GX Airlines",
+        "slug": "gx-airlines",
+        "aliases": [
+            {
+                "name": "Guangxi Beibu Gulf Airlines"
+            }
+        ],
+        "iata": "GX",
+        "icao": "CBG",
+        "callsign": "GREEN CITY",
+        "country": "CN",
+        "website": "https://www.gxairlines.com",
+        "hubs": [
+            "NNG"
+        ],
+        "founded": 2015,
+        "branding": {
+            "primary_color": "#da3731",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Hainan Airlines",
         "slug": "hainan-airlines",
         "iata": "HU",
