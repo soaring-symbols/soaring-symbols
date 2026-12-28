@@ -625,7 +625,10 @@
         "defunct": true,
         "ceased": 2013,
         "branding": {
-            "primary_color": "#193660"
+            "primary_color": "#193660",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
