@@ -159,6 +159,20 @@ airlines/
 > - **Visual Verification:** Check the logo/icon visually after optimization for color accuracy and alignment within the `viewBox`.
 > - **Check what `npm run optimize` changed:** it only keeps a result that resvg renders like the original with the artwork on the same viewBox edges and center, and lists any bounding box value that changed (e.g. `y 28.253 → 28.254`), as `node scripts/lint-svg.js --fix` does when it optimizes a file. Compare each file with the original on the [validator page](https://soaringsymbols.org/validate) or in your editor before committing, and revert any that is even slightly off.
 
+### Redrawing a Logo from an Image
+
+When the airline publishes a logo or an icon only as an image (PNG, JPEG), you can redraw it as SVG, by hand in a vector editor or with an AI agent. For an agent, this repository has the experimental [`redraw-logo-svg`](.claude/skills/redraw-logo-svg/SKILL.md) skill: how to find the best source and the wordmark's font, draw the shapes, and compare them with the image.
+
+- **Claude Code** loads it from your clone of this repository: give it the image, or a link to it, and ask it to redraw the logo.
+- **Other agents:** install it from [anhthang/skills](https://github.com/anhthang/skills) with `npx skills add anhthang/skills --skill redraw-logo-svg`, without committing the files that adds.
+
+Whichever way you draw it:
+
+- **Look for the airline's own SVG first,** on its website and in its brand guidelines or press kit: redraw only when there is none.
+- **Never a tail:** those are drawn by hand ([Drawing a Tail](#drawing-a-tail)).
+- **Compare it with the image yourself,** enlarged, above all where shapes meet: an agent's drawing is a draft for you to check. It follows the specifications above like any other SVG.
+- **Say so in the pull request:** link the image, write that the mark was redrawn from it, and name the wordmark's font when you know it, saying whether the letters are the font's outlines or drawn from the image.
+
 ## 3. JSON Data Updates
 
 For a new airline, add only an entry with its base information to `airlines.json`, including its `slug`. The build finds the `assets` the package publishes in the airline's SVGs, so the repository's `airlines.json` never holds them.
