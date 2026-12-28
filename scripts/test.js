@@ -227,6 +227,14 @@ for (const [format, api] of [
                 )
             })
 
+            it('finds an airline without an IATA code by its other keys', () => {
+                const vietstar = getAirline('VSM')
+                assert.equal(vietstar?.name, 'Vietstar Airlines')
+                assert.ok(!('iata' in vietstar))
+                assert.equal(getAirline('vietstar-airlines'), vietstar)
+                assert.equal(getAirline('undefined'), undefined)
+            })
+
             it('ignores case and surrounding whitespace', () => {
                 for (const query of ['vn', 'hvn', '  VIETNAM AIRLINES ']) {
                     assert.equal(getAirline(query)?.slug, 'vietnam-airlines')

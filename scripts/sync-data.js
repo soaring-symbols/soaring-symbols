@@ -127,6 +127,9 @@ const IGNORE = {
     },
     // 2013 is when AirAsia Japan, set up in 2011, took this name
     'Vanilla Air': { founded: 2013 },
+    // IATA's code search lists VS for Virgin Atlantic alone, and nothing for
+    // Vietstar
+    'Vietstar Airlines': { iata: 'VS' },
 }
 
 const args = process.argv.slice(2)

@@ -5052,6 +5052,19 @@
         }
     },
     {
+        "name": "Vietstar Airlines",
+        "slug": "vietstar-airlines",
+        "icao": "VSM",
+        "callsign": "VIETSTAR",
+        "country": "VN",
+        "business_model": "charter",
+        "website": "https://www.vietstarairlines.vn",
+        "founded": 2010,
+        "branding": {
+            "primary_color": "#978531"
+        }
+    },
+    {
         "name": "Virgin Atlantic",
         "slug": "virgin-atlantic",
         "iata": "VS",

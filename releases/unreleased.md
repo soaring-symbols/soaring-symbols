@@ -8,7 +8,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 needs two checks: an airline may now have no IATA code, and a deprecated type name is removed. Also six new airlines, AirZeta, Canaryfly, Chengdu Airlines, Fuji Dream Airlines, GX Airlines and StarFlyer, and tails for twenty-three more.
+The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 needs two checks: an airline may now have no IATA code, and a deprecated type name is removed. Also seven new airlines, AirZeta, Canaryfly, Chengdu Airlines, Fuji Dream Airlines, GX Airlines, StarFlyer and Vietstar Airlines, and tails for twenty-three more.
 
 ### Breaking changes
 
@@ -30,6 +30,7 @@ The first stable release: version numbers now say what a release can change, and
 - Add Fuji Dream Airlines (JH, FDA)
 - Add GX Airlines (GX, CBG), with its tail
 - Add StarFlyer (7G, SFJ), with its stacked logo and tail
+- Add Vietstar Airlines (VSM), the first airline without an IATA code
 - Add tails drawn on the shared fin for Air Astana, Air Dolomiti, Air Europa, China Eastern Airlines, Juneyao Air, KLM, LEVEL, Paranair, Parata Air, RwandAir, Ryanair, Saudia, Shandong Airlines, Shenzhen Airlines, Sichuan Airlines, Silver Airways, SriLankan Airlines, Swiss International Air Lines, Syrian Airlines, Transavia (its 2015 livery's too), Uzbekistan Airways, Virgin Atlantic and XiamenAir
 - Update Air Astana's icon and primary color to the gold of its logo (`#9b804d`)
 - Use one green (`#006937`) for Saudia's icon, logo and primary color, redraw its logo and add its stacked logo
