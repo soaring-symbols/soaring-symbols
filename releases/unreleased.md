@@ -8,7 +8,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 needs two checks: an airline may now have no IATA code, and a deprecated type name is removed. Also seven new airlines, AirZeta, Canaryfly, Chengdu Airlines, Fuji Dream Airlines, GX Airlines, StarFlyer and Vietstar Airlines, and tails for twenty-three more.
+The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 needs two checks: an airline may now have no IATA code, and a deprecated type name is removed. Also eight new airlines, Air Mekong, AirZeta, Canaryfly, Chengdu Airlines, Fuji Dream Airlines, GX Airlines, StarFlyer and Vietstar Airlines, and tails for twenty-three more.
 
 ### Breaking changes
 
@@ -24,6 +24,7 @@ The first stable release: version numbers now say what a release can change, and
 
 ### Airlines
 
+- Add Air Mekong (P8, MKG), which stopped flying in 2013, with its tail and its own colors for dark backgrounds
 - Add AirZeta (KJ, AIH), formerly Air Incheon, with its tail and a link to its brand guidelines
 - Add Canaryfly (PM, CNF), with its own light blue icon and logo for dark backgrounds
 - Add Chengdu Airlines (EU, UEA), with its tail
