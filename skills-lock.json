@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "redraw-logo-svg": {
+      "commit": "50cca6d04691c6b4dd3ab56ce0b7afc0cfabf8b5",
+      "computedHash": "fb5f67182b370a42593ce8d32ec0a12ac02778d9dc53d92db73917a25ada97ae",
+      "skillPath": "skills/redraw-logo-svg/SKILL.md",
+      "source": "anhthang/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
