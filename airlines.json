@@ -609,6 +609,26 @@
         }
     },
     {
+        "name": "Air Mekong",
+        "slug": "air-mekong",
+        "iata": "P8",
+        "icao": "MKG",
+        "callsign": "MEKONG",
+        "country": "VN",
+        "website": "https://www.airmekong.vn",
+        "hubs": [
+            "PQC",
+            "HAN",
+            "SGN"
+        ],
+        "founded": 2009,
+        "defunct": true,
+        "ceased": 2013,
+        "branding": {
+            "primary_color": "#193660"
+        }
+    },
+    {
         "name": "Air Mozambique",
         "slug": "air-mozambique",
         "iata": "TM",
