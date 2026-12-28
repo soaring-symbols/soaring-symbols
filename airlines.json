@@ -5040,18 +5040,24 @@
         }
     },
     {
-        "name": "Vietravel Airlines",
-        "slug": "vietravel-airlines",
+        "name": "VietPhoenixAir",
+        "slug": "vietphoenixair",
         "iata": "VU",
         "icao": "VAG",
         "callsign": "VIETRAVEL AIR",
+        "former": [
+            {
+                "name": "Vietravel Airlines",
+                "until": 2026
+            }
+        ],
         "country": "VN",
         "business_model": "leisure",
-        "website": "https://www.vietravelairlines.com",
+        "website": "https://flyvpa.vn",
         "founded": 2019,
         "branding": {
-            "primary_color": "#0066b3",
-            "tagline": "Open Your World"
+            "primary_color": "#883143",
+            "since": 2026
         }
     },
     {

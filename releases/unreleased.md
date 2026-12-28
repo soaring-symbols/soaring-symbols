@@ -33,6 +33,7 @@ The first stable release: version numbers now say what a release can change, and
 - Add StarFlyer (7G, SFJ), with its stacked logo and tail
 - Add Vietstar Airlines (VSM), the first airline without an IATA code
 - Add tails drawn on the shared fin for Air Astana, Air Dolomiti, Air Europa, China Eastern Airlines, Juneyao Air, KLM, LEVEL, Paranair, Parata Air, RwandAir, Ryanair, Saudia, Shandong Airlines, Shenzhen Airlines, Sichuan Airlines, Silver Airways, SriLankan Airlines, Swiss International Air Lines, Syrian Airlines, Transavia (its 2015 livery's too), Uzbekistan Airways, Virgin Atlantic and XiamenAir
+- Rename Vietravel Airlines to VietPhoenixAir, with its new icon, logo and stacked logo; its 2020 marks, redrawn, move to its history, and its old name and slug still find it
 - Update Air Astana's icon and primary color to the gold of its logo (`#9b804d`)
 - Use one green (`#006937`) for Saudia's icon, logo and primary color, redraw its logo and add its stacked logo
 - Update Shandong Airlines' icon, logo and primary color to a darker blue (`#051f36`), with the marks redrawn
@@ -41,7 +42,6 @@ The first stable release: version numbers now say what a release can change, and
 - Write LEVEL's name in capitals, as the airline does, instead of Level (its slug stays `level`), and redraw its icon and logo
 - Redraw Shenzhen Airlines' icon and logos
 - Redraw Sichuan Airlines' icon
-- Redraw Vietravel Airlines' icon and logo
 - Add RwandAir's monochrome icon and logo
 - Fix Virgin Australia's icon, whose lettering was cut out instead of white, add its monochrome icon and redraw its stacked logo in a smaller file
 - Correct the callsigns of AJet (ANATOLIA) and Viva (AEROENLACES)
