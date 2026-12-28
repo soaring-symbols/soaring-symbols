@@ -1643,6 +1643,25 @@
         }
     },
     {
+        "name": "Cambodia Airways",
+        "slug": "cambodia-airways",
+        "iata": "KR",
+        "icao": "KME",
+        "callsign": "GIANT IBIS",
+        "country": "KH",
+        "website": "https://www.cambodia-airways.com",
+        "hubs": [
+            "KTI"
+        ],
+        "founded": 2017,
+        "branding": {
+            "primary_color": "#2c2e8c",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Canaryfly",
         "slug": "canaryfly",
         "iata": "PM",
