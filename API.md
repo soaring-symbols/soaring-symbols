@@ -247,7 +247,7 @@ Returned by `getAirline()` and in `listAirlines()`'s array.
 | `name` | `string` | Full airline name. |
 | `slug` | `string` | URL-friendly name and asset folder name; the same in the repo's `airlines.json`. Follows the current name. |
 | `aliases` | `object[]?` | Other names the airline uses now, e.g. `SWISS` (see [Aliases](#aliases)). No key when there are none. |
-| `iata` | `string` | 2-character IATA code. |
+| `iata` | `string?` | 2-character IATA code. No key when IATA gave the airline none (Vietstar Airlines, a charter airline); every airline has an `icao`. |
 | `iata_duplicate` | `true?` | `true` when IATA gave the code to another airline too and marks this one with an asterisk (`"SL*"`); `getAirline()` finds the other by the code. |
 | `icao` | `string` | 3-letter ICAO code. |
 | `callsign` | `string?` | ICAO radiotelephony callsign, uppercase, e.g. `"VIET NAM AIRLINES"`. |

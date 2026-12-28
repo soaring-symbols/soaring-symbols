@@ -173,13 +173,13 @@
             "required": [
                 "name",
                 "slug",
-                "iata",
                 "icao",
                 "country",
                 "website",
                 "branding"
             ],
             "dependentSchemas": {
+                "iata_duplicate": { "required": ["iata"] },
                 "cargo": { "not": { "required": ["business_model"] } },
                 "ceased": {
                     "required": ["defunct"],
@@ -210,7 +210,10 @@
                     "minItems": 1,
                     "items": { "$ref": "#/$defs/alias" }
                 },
-                "iata": { "$ref": "#/$defs/iata" },
+                "iata": {
+                    "$ref": "#/$defs/iata",
+                    "description": "Two-character IATA airline code, e.g. \"VN\". Left out when IATA gave the airline none, such as a charter airline that sells no tickets through other airlines or agents."
+                },
                 "iata_duplicate": {
                     "description": "The IATA code is a controlled duplicate: IATA gave the same code to another airline whose services don't overlap, and marks this holder with an asterisk (\"SL*\" for SAS Connect, whose SL Thai Lion Air also holds). Only this holder may share the code with another active airline, and getAirline() finds the other one by it; find this one by the code with the asterisk (\"SL*\"), its ICAO code, slug or name.",
                     "const": true

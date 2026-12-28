@@ -160,8 +160,11 @@ export interface AllianceMembership {
 
 export interface Airline {
     readonly name: string
-    /** 2-character IATA code (e.g. "VN"). */
-    readonly iata: string
+    /**
+     * 2-character IATA code (e.g. "VN"). Missing when IATA gave the airline
+     * none (e.g. Vietstar Airlines); every airline has an `icao`.
+     */
+    readonly iata?: string
     /**
      * `true` when IATA gave this airline's code to another airline as well
      * and marks this holder with an asterisk (e.g. "SL*" for SAS Connect,

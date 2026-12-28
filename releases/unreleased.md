@@ -8,10 +8,11 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 keeps working, apart from a deprecated type name now removed. Also six new airlines, AirZeta, Canaryfly, Chengdu Airlines, Fuji Dream Airlines, GX Airlines and StarFlyer, and tails for twenty-three more.
+The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 needs two checks: an airline may now have no IATA code, and a deprecated type name is removed. Also six new airlines, AirZeta, Canaryfly, Chengdu Airlines, Fuji Dream Airlines, GX Airlines and StarFlyer, and tails for twenty-three more.
 
 ### Breaking changes
 
+- Make `iata` optional: an airline IATA gave no code, such as Vietstar Airlines, has no `iata` key, while every airline still has an `icao`
 - Remove the deprecated `AirlineBranding` type: import `Branding`, the same type under the name it has had since 0.5
 
 [Changes in 1.0](https://github.com/soaring-symbols/soaring-symbols/blob/main/UPGRADING.md#changes-in-10) lists what to update, CDN links included: `soaring-symbols@0.6` keeps working but gets no new airlines, so move to `soaring-symbols@1.0`.

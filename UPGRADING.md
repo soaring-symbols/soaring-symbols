@@ -4,10 +4,11 @@ What to change in your code when you move to a release of `soaring-symbols` that
 
 ## Changes in 1.0
 
-Nothing in the data, the files or the functions changed from 0.6: code written for it works as it is, apart from one old type name. What changes is what a version number promises, from this release on ([Versioning](API.md#versioning)).
+Two things can need an update in code written for 0.6: an airline may now have no `iata`, and one old type name is gone. The files and the functions are the same. What also changes is what a version number promises, from this release on ([Versioning](API.md#versioning)).
 
 - **Move your CDN links to `soaring-symbols@1.0`.** `soaring-symbols@0.6` keeps working but gets no new airlines or fixes.
 - **A minor release can remove data.** npm's default range, `^1.0.0`, installs 1.1 when it is out, while `^0.6.0` never installed 0.7. To get patch releases only, use `~1.0.0`.
+- **`iata` can be missing.** An airline IATA gave no code has no `iata` key (Vietstar Airlines is the first), and the type is now `string | undefined`. Check for it before showing it or calling a string method on it, or use `icao`, which every airline has: `airline.iata ?? airline.icao`. To key a list or a map by airline, use `slug`.
 - **`AirlineBranding` is gone from the types.** Import `Branding` instead, the same type under the name it has had since 0.5. Only TypeScript code that names the old one needs the change.
 - **Code changes wait for a major release.** Fields, file paths and functions stay as they are in every 1.x release.
 

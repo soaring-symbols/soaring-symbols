@@ -180,7 +180,7 @@ IATA and ICAO codes must be unique among active airlines, with three exceptions:
 | `name` | Yes | Full name of the airline. **Keep the array sorted alphabetically by this field.** |
 | `slug` | Yes | The name slugified, e.g. "vietnam-airlines"; also the `airlines/<slug>/` folder name. |
 | `aliases` | No | Other names the airline uses now beside its full one, e.g. `[{ "name": "SWISS" }]` for Swiss International Air Lines ([Aliases](#aliases)). |
-| `iata` | Yes | Two-character IATA code. |
+| `iata` | If it has one | Two-character IATA code. Leave it out only when [IATA's code search](https://www.iata.org/en/publications/directories/code-search/) finds none for an airline still flying, as for some charter airlines: never use a made-up code or one Wikipedia gives that IATA lists under another airline. |
 | `iata_duplicate` | No | `true` when the IATA code is a controlled duplicate shown with an asterisk on IATA's code search, e.g. `SL*` for SAS Connect. |
 | `icao` | Yes | Three-character ICAO code. |
 | `country` | Yes | The one country the airline is based in, as an [ISO country code](https://countrycode.org). |

@@ -89,6 +89,8 @@ const findDuplicateCodes = (airlines) => {
         // Map.groupBy needs Node 21; the repo supports Node 20
         const owners = new Map()
         for (const a of active) {
+            // Not every airline has an IATA code
+            if (!a[field]) continue
             if (!owners.has(a[field])) owners.set(a[field], [])
             owners.get(a[field]).push(a)
         }

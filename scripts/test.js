@@ -178,7 +178,7 @@ for (const [format, api] of [
 
             it('lists every holder, getAirline() first', () => {
                 for (const a of listAirlines()) {
-                    for (const code of [a.iata, a.icao]) {
+                    for (const code of [a.iata, a.icao].filter(Boolean)) {
                         const found = findAirlines(code)
                         assert.ok(found.includes(a), `${a.name} by ${code}`)
                         assert.equal(found[0], getAirline(code), code)
@@ -243,6 +243,7 @@ for (const [format, api] of [
                     // brand flying under its parent's codes finds the parent,
                     // and an IATA controlled duplicate the unstarred holder
                     for (const field of ['iata', 'icao']) {
+                        if (!a[field]) continue
                         const found = getAirline(a[field])
                         const label = `${a.name} by ${a[field]}`
                         if (found === a) continue
@@ -1484,6 +1485,24 @@ describe('renames and mergers (successor)', () => {
         assert.deepEqual(validateAirlines([sas, { ...thai, icao: 'SZS' }]), [
             'ICAO SZS is used by more than one active airline: SAS Connect, Thai Lion Air',
         ])
+    })
+
+    it('lets airlines have no IATA code, but always an ICAO one', () => {
+        const withoutIata = (name, icao) => {
+            const { iata, ...airline } = entry(name, { icao })
+
+            return airline
+        }
+        const vietstar = withoutIata('Vietstar Airlines', 'VSM')
+        const leone = withoutIata('Air Sierra Leone', 'SXE')
+        // Two without a code don't share one
+        assert.deepEqual(validateAirlines([leone, vietstar]), [])
+        assert.equal(
+            validateAirlines([{ ...vietstar, iata_duplicate: true }]).length,
+            1,
+        )
+        const { icao, ...uncoded } = vietstar
+        assert.equal(validateAirlines([uncoded]).length, 1)
     })
 
     it('publishes predecessors on the successor, earliest to cease first', () => {
