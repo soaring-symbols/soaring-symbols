@@ -35,6 +35,8 @@ Node ≥ 20.12 is required; CI uses Node 24. Dependencies are tracked in `packag
 
 Never change an SVG file unless the maintainer asks you to. The one exception is `node scripts/lint-svg.js --fix`, which you may run: never `npm run optimize`, never a hand edit, and never reverting or restoring a file. Check the rest read-only with `node scripts/check-optimized.js <files>`, then `node scripts/lint-svg.js --check <files>` after the fix, and when either still fails, stop and tell the maintainer which file and what the tool reported, so they fix it themselves. The same goes for a `-mono.svg` that `npm run generate` deletes as derivable: report it rather than commit the deletion unasked.
 
+When the maintainer asks you to redraw a logo or an icon from an image, follow the `redraw-logo-svg` skill if you have it ([anhthang/skills](https://github.com/anhthang/skills)): you may then write the files they asked for, never a tail, and `npm run optimize` still runs only when they tell you to. When the wordmark's font is known, the commit message names it above `Sources:`, and says whether the letters are the font's outlines or drawn from the image.
+
 ## Adding or updating an airline
 
 1. The maintainer puts the SVGs in `airlines/<slug>/` following `CONTRIBUTING.md`: optimized with `npm run optimize` (never SVGO's defaults, which drop `role="img"`), `role="img"`, `xmlns`, `<title>Airline Name</title>` as the first child, `viewBox="0 0 64 64"` for logos and `0 0 24 24` for icons and tails, six-digit lowercase hex colors only, no `transform`, no scripts.
