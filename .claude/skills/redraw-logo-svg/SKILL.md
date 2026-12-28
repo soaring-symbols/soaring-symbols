@@ -6,7 +6,7 @@ description: Experimental. Redraw a logo or an icon as a clean SVG from a raster
 # Redraw a logo as SVG
 
 > [!WARNING]
-> Experimental: made from two logos so far (Air Mekong and Vietstar Airlines). The result is a drawing for the user to review, not a finished mark. When a step here doesn't fit the logo at hand, say so.
+> Experimental: made from a few airline logos so far. The result is a drawing for the user to review, not a finished mark. When a step here doesn't fit the logo at hand, say so.
 
 This is a process, not a tool: it says what to find out, what the result has to be and what went wrong before. How to draw is up to you, for each logo.
 
@@ -16,7 +16,7 @@ Read the project's own instructions first (`AGENTS.md`, `CONTRIBUTING.md`): wher
 
 - **Write only what was asked for,** and offer the rest (an icon, a dark or one-color version) rather than add it.
 - **Look for a vector first:** the owner's website, brand guidelines or press kit, then Wikimedia Commons, with its license checked. A PDF may hold one too. If there is one, tell the user instead of redrawing.
-- **Look for a larger image**, and for the mark on both a light and a dark background. An image on dark is the source of the dark version, not of the color one, which often has other colors. Never make up the colors of a version you have no source for.
+- **Look for the largest image before drawing,** and ask the user whether they have a larger one or another layout (stacked, icon alone): one found later means fitting everything again. Look for the mark on both a light and a dark background too. An image on dark is the source of the dark version, not of the color one, which often has other colors. Never make up the colors of a version you have no source for.
 - **Note the sources:** the links of the images you use, and the name of the font once you find it.
 
 ## Choose your tools
@@ -42,8 +42,9 @@ Upload only a public image to a website, never one the user was given in private
 ## Draw
 
 - **Few points, where a designer would put them:** at the extremes of a curve and at corners, about one Bézier curve for each quarter turn. Be wary of automatic tracing: on a small image it makes stems wavy and corners round.
-- **Keep what is regular regular:** upright stems, one baseline and serif height for all the letters, true circles, smooth joints. Hold these while fitting rather than correct them after.
+- **Keep what is regular regular:** upright stems, one baseline and serif height for all the letters, one shape for a letter that repeats, true circles, smooth joints. Hold these while fitting rather than correct them after.
 - **Shapes that meet share their corner points,** and the lower one runs on a little under the upper. Fitted one by one and only set side by side, they end up with a gap or a step between them.
+- **Bands of color that end in a tip end in the same point:** give them one shared corner, and let each curve narrow into it. Where the source ends a band along an edge instead, keep that.
 - **What the lower shape has under the upper stays well inside it:** near the edge, a thin line of its color shows.
 - **Measure colors on the largest flat areas.** JPEG shifts them, in thin strokes most. Codes from brand guidelines win.
 
@@ -52,7 +53,7 @@ Upload only a public image to a website, never one the user was given in private
 Use the wordmark's font when you can name it exactly: its own outlines are cleaner than letters drawn again, which pick up extra points and uneven stems.
 
 - **Find it:** compare the letters with the fonts on the machine and on Google Fonts, by script when there are many (the overlap of each letter at the same height), then look at specimens of the paid ones. The letters with the most character settle it: "g", "a", "e", "r", "k", "M".
-- **Prove it:** set the name in the font, lay it over the image at the same size and compare every letter: shapes, weight, width. All the letters should fit at one size, on one baseline. Letters that only look alike are another font, or another cut of it.
+- **Prove it:** set the name in the font, lay it over the image at the same size and compare every letter: shapes, weight, width. All the letters should fit at one size, on one baseline. Letters that only look alike are another font, or another cut of it. For a paid font, the seller's preview can set the name: compare every weight, as the closest one stands out clearly. This names the font; its outlines still need the font itself.
 - **Set the spacing to the image's,** letter by letter: logos are often kerned by hand.
 - **Altered letters:** keep the font's outlines for the rest and draw only what the owner changed.
 - **Outlines only:** convert the text to paths, never `<text>` or an embedded font, and never add the font file to the project.
@@ -72,9 +73,9 @@ Unless the project says otherwise: the artwork fills the `viewBox` and is center
 ## Check
 
 1. **Against the source:** put the drawing and the image side by side at the same size, and measure the difference rather than trust the eye.
-2. **Enlarged,** at least 20×, wherever shapes meet, on light and on dark: gaps there don't show at normal size.
+2. **Enlarged,** at least 20×, at every tip and wherever shapes meet, on light and on dark: gaps there don't show at normal size.
 3. **Small:** the icon at 24 and 48 px. Say what gets lost, but keep the owner's shapes.
-4. **With the project's own tools:** its SVG linter and optimizer, when it has them and lets you run them. Compare the shapes before and after optimizing: too few decimals move small details.
+4. **With the project's own tools:** its SVG linter and optimizer, when it has them and lets you run them. Compare the shapes before and after optimizing: too few decimals move small details. If any moved, optimize again from the file before, with more decimals.
 
 Then show the user the result and say what is a guess: details of a pixel or two in the source, measured colors, whether the text is its font or drawn.
 
