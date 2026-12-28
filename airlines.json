@@ -320,6 +320,35 @@
         }
     },
     {
+        "name": "Air Cambodia",
+        "slug": "air-cambodia",
+        "iata": "K6",
+        "icao": "KHV",
+        "callsign": "CAMBODIA AIR",
+        "former": [
+            {
+                "name": "Cambodia Angkor Air",
+                "until": 2025
+            }
+        ],
+        "country": "KH",
+        "flag_carrier": true,
+        "business_model": "full-service",
+        "website": "https://www.aircambodia.com",
+        "hubs": [
+            "KTI",
+            "SAI"
+        ],
+        "founded": 2009,
+        "branding": {
+            "primary_color": "#002f6c",
+            "since": 2026,
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Air Canada",
         "slug": "air-canada",
         "iata": "AC",
