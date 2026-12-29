@@ -4448,6 +4448,28 @@
         }
     },
     {
+        "name": "Starlux Cargo",
+        "slug": "starlux-cargo",
+        "iata": "JX",
+        "icao": "SJX",
+        "callsign": "STARWALKER",
+        "country": "TW",
+        "cargo": true,
+        "website": "https://www.starluxcargo.com",
+        "parent": "starlux-airlines",
+        "marks": "starlux-airlines",
+        "marks_types": [
+            "icon",
+            "tail"
+        ],
+        "hubs": [
+            "TPE"
+        ],
+        "branding": {
+            "primary_color": "#996a4e"
+        }
+    },
+    {
         "name": "Sun PhuQuoc Airways",
         "slug": "sun-phuquoc-airways",
         "iata": "9G",
