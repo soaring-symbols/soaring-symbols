@@ -8,7 +8,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 needs two checks: an airline may now have no IATA code, and a deprecated type name is removed. Also twelve new airlines, and tails for twenty-four more.
+The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 needs two checks: an airline may now have no IATA code, and a deprecated type name is removed. Also thirteen new airlines, and tails for twenty-four more.
 
 ### Breaking changes
 
@@ -32,6 +32,7 @@ The first stable release: version numbers now say what a release can change, and
 - Add Chengdu Airlines (EU, UEA), with its tail
 - Add Fuji Dream Airlines (JH, FDA)
 - Add GX Airlines (GX, CBG), with its tail
+- Add Royal Jordanian (RJ, RJA)
 - Add SalamAir (OV, OMS), with its tail
 - Add StarFlyer (7G, SFJ), with its stacked logo and tail
 - Add Starlux Cargo (JX, SJX), with its own logo and Starlux Airlines' icon and tail

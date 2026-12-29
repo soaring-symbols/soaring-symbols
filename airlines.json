@@ -3923,6 +3923,30 @@
         }
     },
     {
+        "name": "Royal Jordanian",
+        "slug": "royal-jordanian",
+        "iata": "RJ",
+        "icao": "RJA",
+        "callsign": "JORDANIAN",
+        "former": [
+            {
+                "name": "Alia",
+                "until": 1986
+            }
+        ],
+        "country": "JO",
+        "flag_carrier": true,
+        "website": "https://www.rj.com",
+        "alliance": "oneworld",
+        "hubs": [
+            "AMM"
+        ],
+        "founded": 1963,
+        "branding": {
+            "primary_color": "#b88e47"
+        }
+    },
+    {
         "name": "RwandAir",
         "slug": "rwandair",
         "iata": "WB",
