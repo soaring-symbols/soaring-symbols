@@ -8,7 +8,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 needs two checks: an airline may now have no IATA code, and a deprecated type name is removed. Also fourteen new airlines, and tails for twenty-four more.
+The first stable release: version numbers now say what a release can change, and the React, Vue and Svelte packages leave beta. Code written for 0.6 needs two checks: an airline may now have no IATA code, and a deprecated type name is removed. Also fourteen new airlines, and tails for twenty-five more.
 
 ### Breaking changes
 
@@ -38,7 +38,7 @@ The first stable release: version numbers now say what a release can change, and
 - Add StarFlyer (7G, SFJ), with its stacked logo and tail
 - Add Starlux Cargo (JX, SJX), with its own logo and Starlux Airlines' icon and tail
 - Add Vietstar Airlines (VSM), the first airline without an IATA code
-- Add tails drawn on the shared fin for Air Astana, Air Dolomiti, Air Europa, China Eastern Airlines, Juneyao Air, KLM, LEVEL, Paranair, Parata Air, RwandAir, Ryanair, Saudia, Shandong Airlines, Shenzhen Airlines, Sichuan Airlines, Silver Airways, SriLankan Airlines, Starlux Airlines, Swiss International Air Lines, Syrian Airlines, Transavia (its 2015 livery's too), Uzbekistan Airways, Virgin Atlantic and XiamenAir
+- Add tails drawn on the shared fin for Air Astana, Air Dolomiti, Air Europa, AirAsia (and the four airlines flying under its brand), China Eastern Airlines, Juneyao Air, KLM, LEVEL, Paranair, Parata Air, RwandAir, Ryanair, Saudia, Shandong Airlines, Shenzhen Airlines, Sichuan Airlines, Silver Airways, SriLankan Airlines, Starlux Airlines, Swiss International Air Lines, Syrian Airlines, Transavia (its 2015 livery's too), Uzbekistan Airways, Virgin Atlantic and XiamenAir
 - Rename Vietravel Airlines to VietPhoenixAir, with its new icon, logo and stacked logo; its 2020 marks, redrawn, move to its history, and its old name and slug still find it
 - Update the primary color and marks of Air Astana (gold, `#9b804d`, icon only), Saudia (green, `#006937`), Shandong Airlines (darker blue, `#051f36`) and Swiss International Air Lines (red, `#cc0000`, with the cross filled in white)
 - Redraw the icons and logos of Juneyao Air, LEVEL, Shandong Airlines and Shenzhen Airlines, Saudia's logo and Sichuan Airlines' icon
