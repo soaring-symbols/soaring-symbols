@@ -47,6 +47,9 @@ The first stable release: version numbers now say what a release can change, and
 - Redraw Sichuan Airlines' icon
 - Add RwandAir's monochrome icon and logo
 - Fix Virgin Australia's icon, whose lettering was cut out instead of white, add its monochrome icon and redraw its stacked logo in a smaller file
+- Fix China Airlines' icon, whose petals had lost their gradients and showed black, and its logo, whose gradients were off the petals
+- Use one red for Air Arabia's icon and logo (`#ed1b48`), airberlin's (`#cc2234`) and Pegasus Airlines' (`#e31f26`, now its primary color too, instead of yellow), and one set of colors for American Airlines' icon and logo
+- Match the colors of Riyadh Air's and Turkish Cargo's stacked logos to their logos
 - Correct the callsigns of AJet (ANATOLIA) and Viva (AEROENLACES)
 - Correct China Express Airlines' hub, now Chongqing alone
 - Leave `hubs` out for the cargo brands that fly under their parent's codes, such as Qatar Airways Cargo: they were the parent's, which `parent` leads to
