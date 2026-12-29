@@ -15,7 +15,8 @@ Read the project's own instructions first (`AGENTS.md`, `CONTRIBUTING.md`): wher
 ## Before drawing
 
 - **Write only what was asked for,** and offer the rest (an icon, a dark or one-color version) rather than add it.
-- **Look for a vector first:** the owner's website, brand guidelines or press kit, then Wikimedia Commons, with its license checked. A PDF may hold one too. If there is one, tell the user instead of redrawing.
+- **Look for a vector first:** the owner's website, brand guidelines or press kit, then Wikimedia Commons, with its license checked. The owner's PDFs often hold one too: look through its annual reports, front and back covers first, and older years as well. If there is one, tell the user instead of redrawing.
+- **Check a vector against the image before using it,** part by part: it may be the old logo, or the same shapes in another weight. Parts can come from different files, each placed and scaled to fit the image. When the only vector of a part is bolder or thinner, keep its outlines, move them evenly until the weight fits, and say that this part is a guess.
 - **Look for the largest image before drawing,** and ask the user whether they have a larger one or another layout (stacked, icon alone): one found later means fitting everything again. Look for the mark on both a light and a dark background too. An image on dark is the source of the dark version, not of the color one, which often has other colors. Never make up the colors of a version you have no source for.
 - **Note the sources:** the links of the images you use, and the name of the font once you find it.
 
@@ -70,9 +71,11 @@ Unless the project says otherwise: the artwork fills the `viewBox` and is center
 - **Dark:** only where a source shows the owner's own colors on dark. An all-white version is the one-color file instead.
 - **One color:** a single `currentColor` path, with shapes that touch joined into one outline. A detail that would vanish is cut through as a hole (an eye in a head); one on open background stays solid. Ask when it isn't clear.
 
+When joining paths into one, keep the direction each runs in: a hole that runs the same way as the outline around it gets filled. Look at every hole again afterwards (the inside of an "a", an "o", an "R").
+
 ## Check
 
-1. **Against the source:** put the drawing and the image side by side at the same size, and measure the difference rather than trust the eye.
+1. **Against the source:** put the drawing and the image side by side at the same size, and measure the difference rather than trust the eye. Take sizes from the curves themselves, not from their control points, which reach outside the shape and make a right one look too narrow or off center.
 2. **Enlarged,** at least 20×, at every tip and wherever shapes meet, on light and on dark: gaps there don't show at normal size.
 3. **Small:** the icon at 24 and 48 px. Say what gets lost, but keep the owner's shapes.
 4. **With the project's own tools:** its SVG linter and optimizer, when it has them and lets you run them. Compare the shapes before and after optimizing: too few decimals move small details. If any moved, optimize again from the file before, with more decimals.
@@ -81,7 +84,9 @@ Then show the user the result and say what is a guess: details of a pixel or two
 
 ## Commit
 
-Only when the user asks, in the project's own format. Say in the message where the mark came from and, when the wordmark's font is known, name it and how the letters were made:
+Only when the user asks, in the project's own format. Say in the message where the mark came from. When it is the owner's own vector, say so, never that it was redrawn, and name what you changed, e.g. "The icon and the wordmark are the airline's own shapes, from its 2024 annual report. The Arabic lettering is from the 2017 one, thinned evenly to match the current logo."
+
+When the wordmark's font is known, name it and how the letters were made:
 
 - **The font's own outlines:** its full name and maker, and what isn't from it, e.g. "The wordmark is set in Perpetua Regular (Monotype), converted to outlines. The head of the "g" is the airline's own drawing."
 - **Drawn from the image:** the closest font and how the logo differs from it, e.g. "The wordmark is Handel Gothic, closest to Bitstream's cut, slanted and made bolder by the airline."
