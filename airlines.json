@@ -3366,6 +3366,25 @@
         }
     },
     {
+        "name": "Loganair",
+        "slug": "loganair",
+        "iata": "LM",
+        "icao": "LOG",
+        "callsign": "LOGAN",
+        "country": "GB",
+        "website": "https://www.loganair.co.uk",
+        "hubs": [
+            "GLA",
+            "ABZ",
+            "EDI",
+            "INV"
+        ],
+        "founded": 1962,
+        "branding": {
+            "primary_color": "#da291c"
+        }
+    },
+    {
         "name": "LOT Polish Airlines",
         "slug": "lot-polish-airlines",
         "iata": "LO",
