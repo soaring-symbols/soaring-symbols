@@ -4441,7 +4441,10 @@
         ],
         "founded": 2018,
         "branding": {
-            "primary_color": "#996a4e"
+            "primary_color": "#996a4e",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
