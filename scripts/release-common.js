@@ -100,22 +100,12 @@ export const npmView = (name, field) => {
     return JSON.parse(result.stdout)
 }
 
-// After `npm publish --tag`, add and remove the other dist-tags of
-// `name@version` (distTags in scripts/packages.js). The version is out by
-// then, so a failure doesn't stop the release: returns the commands to run
-// by hand instead, for reportDistTags.
-export const applyDistTags = (name, version, { add, remove }) =>
-    [
-        ...add.map((tag) => ['dist-tag', 'add', `${name}@${version}`, tag]),
-        ...remove.map((tag) => ['dist-tag', 'rm', name, tag]),
-    ]
+// Remove the dist-tags `tags` from the package `name`, once its release is
+// published (staleTags in scripts/packages.js). The version is out by then,
+// so a failure doesn't stop the release: returns the commands to run by hand
+// instead.
+export const removeDistTags = (name, tags) =>
+    tags
+        .map((tag) => ['dist-tag', 'rm', name, tag])
         .filter((args) => !run('npm', args, { allowFail: true }))
         .map((args) => `npm ${args.join(' ')}`)
-
-export const reportDistTags = (todo) => {
-    if (todo.length) {
-        console.log(
-            `\n⚠️  Some dist-tags were not set; run these by hand:\n   ${todo.join('\n   ')}`,
-        )
-    }
-}

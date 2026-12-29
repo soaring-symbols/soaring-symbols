@@ -11,23 +11,21 @@
 //
 // patch is for additions and fixes (new airlines and assets), minor for
 // removing data and major for changes to the API or the data's structure.
-// Every release goes to the `latest` dist-tag; prereleases are not used,
-// except for the framework packages while in beta (their versions and
-// dist-tags are in scripts/packages.js).
+// Every release goes to the `latest` dist-tag; prereleases are not used, but
+// for a fix of the framework packages alone (scripts/release-packages.js).
 import { existsSync, readFileSync, writeFileSync } from 'fs'
 import { parseArgs } from 'util'
-import { PACKAGES, distTags, packageRelease } from './packages.js'
+import { PACKAGES, coreDependency, staleTags } from './packages.js'
 import { purgeRelease } from './purge-cdn.js'
 import {
     BRANCH,
     REMOTE,
-    applyDistTags,
     checkReadyToRelease,
     fail,
     npmView,
     read,
     readVersion,
-    reportDistTags,
+    removeDistTags,
     run,
     runOrThrow,
     step,
@@ -41,27 +39,23 @@ import {
     releaseFile,
 } from './release-notes.js'
 
-// The packages in packages/ go out with it, under its version (the
-// framework packages as its first beta, 0.6.3-beta.0, until they are
-// stable) and naming this very release (scripts/packages.js)
+// The packages in packages/ go out with it, under its version and naming
+// this very release (scripts/packages.js).
 // Each package's folder and npm name, then its version, soaring-symbols
-// range and dist-tags in the release `version`, given the dist-tags it has
-// now (`current`)
+// range and the dist-tags to remove in the release `version`, given the ones
+// it has now (`current`)
 const PACKAGE_NAMES = PACKAGES.map((dir) => ({
     dir,
     name: `@soaring-symbols/${dir.split('/')[1]}`,
 }))
 const packageReleases = (version, current) =>
-    PACKAGE_NAMES.map(({ dir, name }) => {
-        const release = packageRelease(dir, version)
-        const tags = distTags({
-            dir,
-            version: release.version,
-            current: current.get(name),
-        })
-
-        return { dir, name, ...release, tags }
-    })
+    PACKAGE_NAMES.map(({ dir, name }) => ({
+        dir,
+        name,
+        version,
+        ...coreDependency(dir, version),
+        stale: staleTags(version, current.get(name)),
+    }))
 const RELEASE_FILES = [
     'package.json',
     'package-lock.json',
@@ -119,8 +113,8 @@ if (notesError) console.warn(`⚠️  ${notesError} The release would stop here.
 
 checkReadyToRelease({ dryRun })
 
-// The packages' dist-tags now, read before anything changes: a stable
-// release drops a `beta` it overtakes
+// The packages' dist-tags now, read before anything changes: a release drops
+// a `beta` it overtakes
 const currentTags = new Map(
     PACKAGE_NAMES.map(({ name }) => [name, npmView(name, 'dist-tags') ?? {}]),
 )
@@ -164,9 +158,9 @@ console.log(
     `\n  version:   ${version}\n  dist-tag:  latest` +
         packages
             .map(
-                ({ name, version, tags: { publish, add, remove } }) =>
-                    `\n  ${name}: ${version} (${[publish, ...add].join(', ')}` +
-                    `${remove.length ? `; removes ${remove.join(', ')}` : ''})`,
+                ({ name, version, stale }) =>
+                    `\n  ${name}: ${version} (latest` +
+                    `${stale.length ? `; removes ${stale.join(', ')}` : ''})`,
             )
             .join('') +
         `\n  tag:       ${tag}`,
@@ -226,31 +220,26 @@ for (const pkg of packages) {
                 '--workspace',
                 pkg.dir,
                 '--tag',
-                pkg.tags.publish,
+                'latest',
                 '--access',
                 'public',
             ],
             { allowFail: true },
         )
-    if (!ok)
-        unpublished.push(
-            `${pkg.name}@${pkg.version} (--tag ${pkg.tags.publish})`,
-        )
+    if (!ok) unpublished.push(`${pkg.name}@${pkg.version}`)
 }
 if (unpublished.length) {
     fail(
         `soaring-symbols@${version} is published but these packages are not: ${unpublished.join(', ')}.` +
-            `\n   Publish each with "npm publish --workspace packages/<name> --tag <tag> --access public",` +
+            `\n   Publish each with "npm publish --workspace packages/<name> --tag latest --access public",` +
             `\n   then commit the release files and tag ${tag} by hand.`,
     )
 }
 
-// Their other dist-tags; what fails is left for the end, the versions
-// being out
-step('Setting the dist-tags')
-const tagsTodo = packages.flatMap((pkg) =>
-    applyDistTags(pkg.name, pkg.version, pkg.tags),
-)
+// Drop a `beta` the release has overtaken; what fails is left for the end,
+// the versions being out
+step('Removing overtaken dist-tags')
+const tagsTodo = packages.flatMap((pkg) => removeDistTags(pkg.name, pkg.stale))
 
 // --- The notes become the release's own file, with the compare link ---
 step(`Moving the notes to ${releaseFile(version)}`)
@@ -283,4 +272,8 @@ console.log(
         `\n   Push both with "git push --atomic ${REMOTE} ${BRANCH} ${tag}"; the release workflow` +
         `\n   then publishes the GitHub release with its notes and purges jsDelivr.`,
 )
-reportDistTags(tagsTodo)
+if (tagsTodo.length) {
+    console.log(
+        `\n⚠️  Some dist-tags were not removed; run these by hand:\n   ${tagsTodo.join('\n   ')}`,
+    )
+}
