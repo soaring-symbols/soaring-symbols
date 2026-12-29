@@ -128,7 +128,7 @@ const unpkgUrl = `https://unpkg.com/soaring-symbols/dist/airlines/${airline.slug
 Without a bundler, a page can import the library from unpkg as an ES module. Name `dist/index.js`: the bare `https://unpkg.com/soaring-symbols` serves the CommonJS build.
 
 ```js
-import { getAirline } from 'https://unpkg.com/soaring-symbols@0.6/dist/index.js'
+import { getAirline } from 'https://unpkg.com/soaring-symbols@1.0/dist/index.js'
 ```
 
 ### `getAssetUrl(airline, type, options?)`
@@ -189,7 +189,7 @@ const { content, fixed, issues, warnings } = fixSvg(svgText, {
 Without a bundler, import it from unpkg with `?module`, which rewrites its `@resvg/resvg-wasm` import to an unpkg URL for the pinned version:
 
 ```js
-import { initSvgFixer, fixSvg } from 'https://unpkg.com/soaring-symbols@0.6/dist/svg-fixer.js?module'
+import { initSvgFixer, fixSvg } from 'https://unpkg.com/soaring-symbols@1.0/dist/svg-fixer.js?module'
 
 await initSvgFixer(fetch('https://unpkg.com/@resvg/resvg-wasm@2.6.2/index_bg.wasm'))
 ```
@@ -556,7 +556,7 @@ Unlike in most npm packages, **a minor release can take something away**: `getAi
 
 | You get | In a CDN link | In `package.json` |
 | :--- | :--- | :--- |
-| Patch releases only, so data isn't removed | `soaring-symbols@0.6` | A `~` range |
+| Patch releases only, so data isn't removed | `soaring-symbols@1.0` | A `~` range |
 | Minor releases too, removals included | `soaring-symbols@1` | A `^` range, which `npm install` writes by default |
 | Nothing new | `soaring-symbols@1.0.0` | The exact version |
 

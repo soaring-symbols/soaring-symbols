@@ -162,8 +162,8 @@ The files come from jsDelivr unless you give a `baseUrl`: the folder that holds 
 
 <!-- /marks/airlines/vietnam-airlines/icon.svg -->
 <AirlineLogo airline="VN" baseUrl="/marks" />
-<!-- https://unpkg.com/soaring-symbols@0.6/dist/airlines/vietnam-airlines/icon.svg -->
-<AirlineLogo airline="VN" baseUrl="https://unpkg.com/soaring-symbols@0.6/dist" />
+<!-- https://unpkg.com/soaring-symbols@1.0/dist/airlines/vietnam-airlines/icon.svg -->
+<AirlineLogo airline="VN" baseUrl="https://unpkg.com/soaring-symbols@1.0/dist" />
 ```
 
 Everything else works as before: `variant="dark"` still shows the color file where a mark has none, `color` masks the file from there, and a missing file renders `fallback`. `''` links the files from your site's root (`/airlines/…`), and a trailing `/` is dropped.

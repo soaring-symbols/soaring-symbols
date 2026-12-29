@@ -20,15 +20,15 @@ Each type of mark comes as two libraries: one in color, and one in mono that you
 
 Each entry is titled with the airline's name. Once a library is open, draw.io's shape search finds an airline by its name, IATA or ICAO code (`VN`, `HVN`), shorter name (SWISS) or former name.
 
-[icons]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/icons.xml
-[icons-mono]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/icons-mono.xml
-[logos]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/logos.xml
-[logos-mono]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/logos-mono.xml
-[tails]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/tails.xml
-[tails-mono]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/tails-mono.xml
-[alliances]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/alliances.xml
-[alliances-mono]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/alliances-mono.xml
-[color]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/icons.xml;Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/logos.xml;Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/tails.xml;Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/alliances.xml
+[icons]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/icons.xml
+[icons-mono]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/icons-mono.xml
+[logos]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/logos.xml
+[logos-mono]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/logos-mono.xml
+[tails]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/tails.xml
+[tails-mono]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/tails-mono.xml
+[alliances]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/alliances.xml
+[alliances-mono]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/alliances-mono.xml
+[color]: https://app.diagrams.net/?clibs=Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/icons.xml;Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/logos.xml;Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/tails.xml;Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/alliances.xml
 
 ## Usage
 
@@ -37,14 +37,14 @@ Each entry is titled with the airline's name. Once a library is open, draw.io's 
 Open a library from its link above, or, with a diagram already open, choose **File > Open Library from > URL** and paste its URL:
 
 ```text
-https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/icons.xml
-https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/icons-mono.xml
-https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/logos.xml
-https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/logos-mono.xml
-https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/tails.xml
-https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/tails-mono.xml
-https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/alliances.xml
-https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@0.6/dist/alliances-mono.xml
+https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/icons.xml
+https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/icons-mono.xml
+https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/logos.xml
+https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/logos-mono.xml
+https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/tails.xml
+https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/tails-mono.xml
+https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/alliances.xml
+https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@1.0/dist/alliances-mono.xml
 ```
 
 ### draw.io desktop

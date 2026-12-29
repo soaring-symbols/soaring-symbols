@@ -167,8 +167,8 @@ import { AirlineLogo } from '@soaring-symbols/vue'
 <template>
   <!-- /marks/airlines/vietnam-airlines/icon.svg -->
   <AirlineLogo airline="VN" base-url="/marks" />
-  <!-- https://unpkg.com/soaring-symbols@0.6/dist/airlines/vietnam-airlines/icon.svg -->
-  <AirlineLogo airline="VN" base-url="https://unpkg.com/soaring-symbols@0.6/dist" />
+  <!-- https://unpkg.com/soaring-symbols@1.0/dist/airlines/vietnam-airlines/icon.svg -->
+  <AirlineLogo airline="VN" base-url="https://unpkg.com/soaring-symbols@1.0/dist" />
 </template>
 ```
 
