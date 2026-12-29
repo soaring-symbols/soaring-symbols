@@ -40,6 +40,7 @@ The first stable release: version numbers now say what a release can change, and
 - Rename Vietravel Airlines to VietPhoenixAir, with its new icon, logo and stacked logo; its 2020 marks, redrawn, move to its history, and its old name and slug still find it
 - Update the primary color and marks of Air Astana (gold, `#9b804d`, icon only), Saudia (green, `#006937`), Shandong Airlines (darker blue, `#051f36`) and Swiss International Air Lines (red, `#cc0000`, with the cross filled in white)
 - Redraw the icons and logos of Juneyao Air, LEVEL, Shandong Airlines and Shenzhen Airlines, Saudia's logo and Sichuan Airlines' icon
+- Update Fiji Airways' logo to the airline's own SVG, with straighter, more even lettering
 - Add Saudia's stacked logo
 - Write LEVEL's name in capitals, as the airline does, instead of Level (its slug stays `level`)
 - Add RwandAir's monochrome icon and logo
