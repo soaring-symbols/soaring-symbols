@@ -184,7 +184,7 @@ Every airline, defunct or not, needs its own `slug`: it names the `airlines/<slu
 IATA and ICAO codes must be unique among active airlines, with three exceptions:
 
 - **A defunct airline** may keep a code that has since been reassigned; `getAirline()` then finds the active airline by that code.
-- **A brand that flies under its parent's codes** (Hawaiian Airlines under Alaska Airlines since 2026) may share them with its `parent`; `getAirline()` then finds the parent by them, and the brand by its slug, its name or its codes from before (`former`).
+- **A brand that flies under its parent's codes** (Hawaiian Airlines under Alaska Airlines since 2026) may share them with its `parent`; `getAirline()` then finds the parent by them, and the brand by its slug, its name or its codes from before (`former`). A cargo brand leaves the codes out instead ([Cargo airlines](#cargo-airlines)).
 - **An IATA controlled duplicate:** IATA gives one code to two airlines whose services don't overlap, and its code search marks all holders but one with an asterisk (`SL*` for SAS Connect; Thai Lion Air also holds SL). Set `iata_duplicate: true` on each starred holder. `getAirline()` then finds the holder without the asterisk by the code, and a starred one by the code with the asterisk (`SL*`), its ICAO code, slug or name.
 
 ### Information to Add Manually
@@ -196,8 +196,8 @@ IATA and ICAO codes must be unique among active airlines, with three exceptions:
 | `aliases` | No | Other names the airline uses now beside its full one, e.g. `[{ "name": "SWISS" }]` for Swiss International Air Lines ([Aliases](#aliases)). |
 | `iata` | If it has one | Two-character IATA code. Leave it out only when [IATA's code search](https://www.iata.org/en/publications/directories/code-search/) finds none for an airline still flying, as for some charter airlines: never use a made-up code or one Wikipedia gives that IATA lists under another airline. |
 | `iata_duplicate` | No | `true` when the IATA code is a controlled duplicate shown with an asterisk on IATA's code search, e.g. `SL*` for SAS Connect. |
-| `icao` | Yes | Three-character ICAO code. |
-| `country` | Yes | The one country the airline is based in, as an [ISO country code](https://countrycode.org). |
+| `icao` | Yes | Three-character ICAO code. Only a cargo brand flying under its parent's codes leaves it out, with `iata`, `callsign` and `country` ([Cargo airlines](#cargo-airlines)). |
+| `country` | Yes | The one country the airline is based in, as an [ISO country code](https://countrycode.org); left out where `icao` is. |
 | `website` | Yes | Official website. |
 | `callsign` | No | ICAO radiotelephony callsign in uppercase, e.g. "VIET NAM AIRLINES". |
 | `former` | No | Names and codes it used before, oldest first, each with the year it stopped ([Renames and mergers](#renames-and-mergers)). |
@@ -256,9 +256,24 @@ A subsidiary needs SVGs only when its logo differs:
 
 ### Cargo airlines
 
-Set `cargo: true` on an airline that flies only freight (Cargolux) and on a passenger airline's cargo brand, not on a passenger airline that also carries cargo in its holds. Otherwise a cargo airline is added like any other: a cargo subsidiary (Cargolux Italia, Lufthansa Cargo) takes `parent`, as above, and a cargo brand that flies under its parent's codes (Qatar Airways Cargo) takes them, as any brand may (see [JSON Data Updates](#3-json-data-updates)).
+Set `cargo: true` on an airline that flies only freight (Cargolux) and on a passenger airline's cargo brand, not on a passenger airline that also carries cargo in its holds. Otherwise a cargo airline is added like any other: a cargo subsidiary (Cargolux Italia, Lufthansa Cargo) takes `parent`, as above.
 
 - **A cargo brand needs a logo of its own:** add one only when the airline shows a cargo logo; freighters in the parent's livery need no entry. It usually takes its parent's icon and tail through `marks_types` (see [Subsidiaries and shared logos](#subsidiaries-and-shared-logos)).
+- **A cargo brand under its parent's codes** (Qatar Airways Cargo) sets `cargo` and `parent` and leaves out `iata`, `icao`, `callsign` and `country`: the build fills in the parent's, so the published catalog has them. It has no `hubs` either, since those are the parent's; `npm run generate` stops on them. Its entry holds only what is its own, each checked on its website: `name`, `website`, `branding`, any `former` name and its marks. `npm run sync:data` skips it.
+
+  ```json
+  {
+      "name": "Qatar Airways Cargo",
+      "slug": "qatar-airways-cargo",
+      "cargo": true,
+      "website": "https://www.qrcargo.com",
+      "parent": "qatar-airways",
+      "marks": "qatar-airways",
+      "marks_types": ["icon"],
+      "branding": { "primary_color": "#662046" }
+  }
+  ```
+
 - **Brands without codes of their own** (DHL, Amazon Air), whose aircraft other airlines fly under their own codes, have no entry yet.
 
 ### Business models

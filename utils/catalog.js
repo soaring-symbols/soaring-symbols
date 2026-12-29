@@ -3,7 +3,8 @@
 // `history`, which come from the SVGs on disk, the slugs of aliases and
 // former names (in `aliases` and `former`), the slug and assets of each other
 // tail (in `tails`), and `predecessors`, the reverse of `successor`, to the copy it publishes
-// (publishCatalog).
+// (publishCatalog). A cargo brand flying under its parent's codes gets those
+// and the country there too (utils/parent-codes.js).
 // Keeping generated fields out of the repo means a pull request that adds an
 // airline only touches its own entry.
 import sortBy from 'lodash.sortby'
@@ -20,6 +21,7 @@ import {
     toFullHex,
     toSlug,
 } from './index.js'
+import { withParentCodes, withoutParentCodes } from './parent-codes.js'
 import { airlineFields, allianceFields } from './schema.js'
 
 // Fields only the published catalog has
@@ -93,7 +95,10 @@ const normalizeEntries = (entries, fields) =>
         return orderKeys(entry, fields)
     })
 
-const normalizeCatalog = (airlines) => normalizeEntries(airlines, airlineFields)
+// An airline catalog also leaves out the codes and country a cargo brand only
+// repeats from its parent
+const normalizeCatalog = (airlines) =>
+    withoutParentCodes(normalizeEntries(airlines, airlineFields))
 
 // The slugs of the defunct airlines each airline carried on, by its slug:
 // those whose `successor` names it, the earliest to cease first
@@ -177,7 +182,7 @@ const sharedTypes = (own, shared, types) =>
     )
 
 const publishCatalog = (airlines, assetsDir = AIRLINES_DIR) => {
-    const catalog = normalizeCatalog(airlines)
+    const catalog = withParentCodes(normalizeCatalog(airlines))
     const predecessorsOf = getPredecessors(catalog)
     const bySlug = new Map(catalog.map((a) => [a.slug, a]))
     const historyOf = new Map(

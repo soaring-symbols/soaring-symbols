@@ -20,6 +20,7 @@ import { spawnSync } from 'child_process'
 import { existsSync, readFileSync, writeFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { parseArgs } from 'util'
+import { withParentCodes } from '../utils/parent-codes.js'
 
 export const REPO_URL = 'https://github.com/soaring-symbols/soaring-symbols'
 
@@ -273,7 +274,7 @@ export function readCommits(from, to = 'HEAD') {
 
 // The catalog at `to`, for the codes of the airlines a release adds
 function readAirlines(to = 'HEAD') {
-    return JSON.parse(git(['show', `${to}:airlines.json`]))
+    return withParentCodes(JSON.parse(git(['show', `${to}:airlines.json`])))
 }
 
 export function releaseNotes({ from, to = 'HEAD', version }) {

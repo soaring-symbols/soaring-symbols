@@ -17,6 +17,7 @@ import {
     readsOnDark,
     toSlug,
 } from './index.js'
+import { PARENT_FIELDS, takesParentCodes } from './parent-codes.js'
 
 const schema = JSON.parse(
     readFileSync(new URL('../airlines.schema.json', import.meta.url), 'utf8'),
@@ -223,6 +224,21 @@ const findAllianceHistoryProblems = (airlines) =>
         ]),
     )
 
+// A cargo brand without an ICAO code takes its codes and country from its
+// parent, and has no hubs: those are the parent's, and no source tells the
+// brand's apart
+const findParentCodeProblems = (airlines) =>
+    airlines
+        .filter(takesParentCodes)
+        .flatMap((a) =>
+            [...PARENT_FIELDS, 'hubs']
+                .filter((field) => field in a)
+                .map(
+                    (field) =>
+                        `${a.name}: has ${field} but no icao, so it is a cargo brand under its parent's codes; leave ${field} out, or add its own icao`,
+                ),
+        )
+
 // A joint flag carrier's countries include its own
 const findFlagCarrierProblems = (airlines) =>
     airlines
@@ -301,12 +317,14 @@ const findBrokenReferences = (airlines) => {
 const validateAirlines = (airlines, { published = false } = {}) => {
     const validate = published ? validatePublished : validateSource
     if (!validate(airlines)) {
-        return validate.errors.map((error) =>
-            formatSchemaError(airlines, error),
-        )
+        // A failed `if` only repeats what its `else` reports
+        return validate.errors
+            .filter((error) => error.keyword !== 'if')
+            .map((error) => formatSchemaError(airlines, error))
     }
 
     return [
+        ...(published ? [] : findParentCodeProblems(airlines)),
         ...findWrongSlugs(airlines),
         ...findDuplicateSlugs(airlines),
         ...findAliasProblems(airlines),

@@ -263,7 +263,7 @@ Returned by `getAirline()` and in `listAirlines()`'s array.
 | `parent` | `string?` | Slug of the group this airline is a subsidiary of, e.g. `"airasia"` for Thai AirAsia; filter on it to list a group's airlines. |
 | `marks` | `string?` | Slug of the airline whose logos this one uses (its older ones, for an airline that ceased before the current ones). Its files are still published under its own slug, so nothing else changes. |
 | `marks_types` | `string[]?` | With `marks`, the only types taken from that airline, e.g. `["icon"]`; the rest are its own. `assets` lists both. |
-| `hubs` | `string[]?` | IATA codes of its hubs, e.g. `["HAN", "SGN"]`. |
+| `hubs` | `string[]?` | IATA codes of its hubs, e.g. `["HAN", "SGN"]`. A cargo brand flying under its parent's codes has none: see its `parent`. |
 | `founded` | `number?` | Year founded, counting from the predecessor its history starts with (e.g. 1956 for Vietnam Airlines). |
 | `defunct` | `boolean?` | `true` if the airline has ceased operations. |
 | `ceased` | `number?` | Year a defunct airline ceased operations. |

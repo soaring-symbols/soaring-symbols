@@ -531,19 +531,12 @@
     {
         "name": "Air India Cargo",
         "slug": "air-india-cargo",
-        "iata": "AI",
-        "icao": "AIC",
-        "callsign": "AIRINDIA",
-        "country": "IN",
         "cargo": true,
         "website": "https://cargo.airindia.com",
         "parent": "air-india",
         "marks": "air-india",
         "marks_types": [
             "icon"
-        ],
-        "hubs": [
-            "DEL"
         ],
         "branding": {
             "primary_color": "#da0e29"
@@ -1720,25 +1713,18 @@
     {
         "name": "Cathay Cargo",
         "slug": "cathay-cargo",
-        "iata": "CX",
-        "icao": "CPA",
-        "callsign": "CATHAY",
         "former": [
             {
                 "name": "Cathay Pacific Cargo",
                 "until": 2022
             }
         ],
-        "country": "HK",
         "cargo": true,
         "website": "https://www.cathaycargo.com",
         "parent": "cathay-pacific",
         "marks": "cathay-pacific",
         "marks_types": [
             "icon"
-        ],
-        "hubs": [
-            "HKG"
         ],
         "branding": {
             "primary_color": "#005d63"
@@ -2171,16 +2157,9 @@
     {
         "name": "Etihad Cargo",
         "slug": "etihad-cargo",
-        "iata": "EY",
-        "icao": "ETD",
-        "callsign": "ETIHAD",
-        "country": "AE",
         "cargo": true,
         "website": "https://www.etihadcargo.com",
         "parent": "etihad-airways",
-        "hubs": [
-            "AUH"
-        ],
         "branding": {
             "primary_color": "#c4921b"
         }
@@ -2945,19 +2924,12 @@
     {
         "name": "Kenya Airways Cargo",
         "slug": "kenya-airways-cargo",
-        "iata": "KQ",
-        "icao": "KQA",
-        "callsign": "KENYA",
-        "country": "KE",
         "cargo": true,
         "website": "https://www.kqcargo.com",
         "parent": "kenya-airways",
         "marks": "kenya-airways",
         "marks_types": [
             "icon"
-        ],
-        "hubs": [
-            "NBO"
         ],
         "branding": {
             "primary_color": "#ed1c24",
@@ -3875,19 +3847,12 @@
     {
         "name": "Qatar Airways Cargo",
         "slug": "qatar-airways-cargo",
-        "iata": "QR",
-        "icao": "QTR",
-        "callsign": "QATARI",
-        "country": "QA",
         "cargo": true,
         "website": "https://www.qrcargo.com",
         "parent": "qatar-airways",
         "marks": "qatar-airways",
         "marks_types": [
             "icon"
-        ],
-        "hubs": [
-            "DOH"
         ],
         "branding": {
             "primary_color": "#662046"
@@ -4321,10 +4286,6 @@
     {
         "name": "Southwest Cargo",
         "slug": "southwest-cargo",
-        "iata": "WN",
-        "icao": "SWA",
-        "callsign": "SOUTHWEST",
-        "country": "US",
         "cargo": true,
         "website": "https://www.swacargo.com",
         "parent": "southwest-airlines",
@@ -4450,10 +4411,6 @@
     {
         "name": "Starlux Cargo",
         "slug": "starlux-cargo",
-        "iata": "JX",
-        "icao": "SJX",
-        "callsign": "STARWALKER",
-        "country": "TW",
         "cargo": true,
         "website": "https://www.starluxcargo.com",
         "parent": "starlux-airlines",
@@ -4461,9 +4418,6 @@
         "marks_types": [
             "icon",
             "tail"
-        ],
-        "hubs": [
-            "TPE"
         ],
         "branding": {
             "primary_color": "#996a4e"
@@ -4933,10 +4887,6 @@
     {
         "name": "Turkish Cargo",
         "slug": "turkish-cargo",
-        "iata": "TK",
-        "icao": "THY",
-        "callsign": "TURKISH",
-        "country": "TR",
         "cargo": true,
         "website": "https://www.turkishcargo.com",
         "parent": "turkish-airlines",
@@ -4944,9 +4894,6 @@
         "marks_types": [
             "icon",
             "tail"
-        ],
-        "hubs": [
-            "IST"
         ],
         "branding": {
             "primary_color": "#c90019"
@@ -5171,19 +5118,12 @@
     {
         "name": "Virgin Atlantic Cargo",
         "slug": "virgin-atlantic-cargo",
-        "iata": "VS",
-        "icao": "VIR",
-        "callsign": "VIRGIN",
-        "country": "GB",
         "cargo": true,
         "website": "https://www.virginatlanticcargo.com",
         "parent": "virgin-atlantic",
         "marks": "virgin-atlantic",
         "marks_types": [
             "icon"
-        ],
-        "hubs": [
-            "LHR"
         ],
         "branding": {
             "primary_color": "#da0530"

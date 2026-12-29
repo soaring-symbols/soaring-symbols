@@ -1477,6 +1477,60 @@ describe('renames and mergers (successor)', () => {
         ])
     })
 
+    it("fills in a cargo brand's codes and country from its parent", () => {
+        const qatar = entry('Qatar Airways', {
+            iata: 'QR',
+            icao: 'QTR',
+            callsign: 'QATARI',
+            country: 'QA',
+        })
+        const { iata, icao, country, ...brand } = entry('Qatar Airways Cargo', {
+            cargo: true,
+            parent: 'qatar-airways',
+        })
+        assert.deepEqual(validateAirlines([qatar, brand]), [])
+        const [, published] = publishCatalog([qatar, brand], noAssets)
+        for (const field of ['iata', 'icao', 'callsign', 'country']) {
+            assert.equal(published[field], qatar[field], field)
+        }
+        // The repo copy leaves out what only repeats the parent's
+        const [, tidied] = normalizeCatalog([qatar, published])
+        for (const field of ['iata', 'icao', 'callsign', 'country']) {
+            assert.equal(field in tidied, false, field)
+        }
+        // Hubs are the parent's, and a code of its own needs an ICAO one
+        assert.deepEqual(
+            validateAirlines([
+                qatar,
+                { ...brand, country: 'QA', hubs: ['DOH'] },
+            ]),
+            ['country', 'hubs'].map(
+                (field) =>
+                    `Qatar Airways Cargo: has ${field} but no icao, so it is a cargo brand under its parent's codes; leave ${field} out, or add its own icao`,
+            ),
+        )
+        // Only a cargo brand with a parent may leave them out
+        for (const field of ['cargo', 'parent']) {
+            const { [field]: _, ...airline } = brand
+            assert.deepEqual(validateAirlines([qatar, airline]), [
+                "Qatar Airways Cargo: (entry) must have required property 'icao'",
+                "Qatar Airways Cargo: (entry) must have required property 'country'",
+            ])
+        }
+        // A cargo airline with codes of its own keeps all it has
+        const italia = entry('Cargolux Italia', {
+            iata: 'C8',
+            icao: 'ICV',
+            country: 'QA',
+            cargo: true,
+            parent: 'qatar-airways',
+            hubs: ['MXP'],
+        })
+        assert.deepEqual(validateAirlines([italia, qatar]), [])
+        assert.deepEqual(normalizeCatalog([italia])[0], italia)
+        assert.equal(normalizeCatalog([italia, qatar])[0].country, 'QA')
+    })
+
     it('lets IATA controlled duplicates share a code', () => {
         const thai = entry('Thai Lion Air', { iata: 'SL', icao: 'TLM' })
         const sas = entry('SAS Connect', {

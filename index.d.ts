@@ -238,7 +238,10 @@ export interface Airline {
      * airline's own. `assets` lists both.
      */
     readonly marks_types?: readonly AssetType[]
-    /** IATA codes of its hub airports (e.g. ["HAN", "SGN"]). */
+    /**
+     * IATA codes of its hub airports (e.g. ["HAN", "SGN"]). A cargo brand
+     * flying under its parent's codes has none: see its `parent`.
+     */
     readonly hubs?: readonly string[]
     /** Year founded, counting from the predecessor its history starts with. */
     readonly founded?: number

@@ -75,10 +75,13 @@ const airlines = normalizeCatalog(
     ),
 )
 
-// Check the catalog the build would publish, with `assets`, before touching
-// any file
+// Check the catalog as the repo keeps it, then as the build would publish it,
+// with `assets`, before touching any file
 const published = publishCatalog(airlines)
-const problems = validateAirlines(published, { published: true })
+const sourceProblems = validateAirlines(airlines)
+const problems = sourceProblems.length
+    ? sourceProblems
+    : validateAirlines(published, { published: true })
 if (problems.length) {
     console.error('❌ airlines.json does not match airlines.schema.json:')
     problems.forEach((problem) => console.error(`  - ${problem}`))

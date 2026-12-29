@@ -49,6 +49,7 @@ The first stable release: version numbers now say what a release can change, and
 - Fix Virgin Australia's icon, whose lettering was cut out instead of white, add its monochrome icon and redraw its stacked logo in a smaller file
 - Correct the callsigns of AJet (ANATOLIA) and Viva (AEROENLACES)
 - Correct China Express Airlines' hub, now Chongqing alone
+- Leave `hubs` out for the cargo brands that fly under their parent's codes, such as Qatar Airways Cargo: they were the parent's, which `parent` leads to
 - Leave `flag_carrier` out for China Southern Airlines, Delta Air Lines, EVA Air, JetBlue Airways and Pacific Airlines, which had `false`, as for every other airline that is no flag carrier
 
 ### Fixes

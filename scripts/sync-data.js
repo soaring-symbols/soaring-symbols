@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { isValidField, validateAirlines } from '../utils/schema.js'
 import { hubCodes } from '../utils/airports.js'
+import { takesParentCodes } from '../utils/parent-codes.js'
 import {
     allianceOf,
     businessModelOf,
@@ -46,30 +47,12 @@ const PAGE_TITLES = {
     Viva: 'Viva (airline)',
 }
 
-// Airlines with no Wikipedia page of their own, named after their own
-// trademark or website instead: not checked, so they aren't reported as
-// missing an infobox every month
-const NO_PAGE = new Set([
-    // Divisions whose title redirects to their parent's page, so its infobox
-    // would give the parent's founding year, alliance and hubs
-    'Cathay Cargo',
-    'Etihad Cargo',
-    'Kenya Airways Cargo',
-    'Qatar Airways Cargo',
-    // A division of Southwest Airlines, flying under its codes
-    'Southwest Cargo',
-])
-
 // Wikipedia values reviewed and rejected, so they stop coming back, e.g.
 // { 'Some Airline': { icao: 'XYZ' } }. A different value is reported again.
 // `former` lists names from the "(as ...)" notes that aren't the airline's
 // own: a company name, a description, or the ancestor of a split.
 const IGNORE = {
     Aeroméxico: { former: ['Aeronaves de México S.A. de C.V.'] },
-    // Its freighters stopped flying in 2012, but it still carries cargo in
-    // Air India's passenger aircraft under the name, so it isn't defunct;
-    // 1932 is when Air India itself began
-    'Air India Cargo': { founded: 1932, defunct: true, ceased: 2012 },
     // Left as it is for now: Wikipedia lists the hubs it had at different
     // times, and the company names it flew under
     Alitalia: {
@@ -111,13 +94,6 @@ const IGNORE = {
     // SYRIANAIR in FAA JO 7340.2, from ICAO Doc 8585; Aleppo is a hub too,
     // which the infobox lists as a secondary one
     'Syrian Airlines': { callsign: 'SYRIAN', hubs: ['DAM'] },
-    // It flies under Turkish Airlines' codes and callsign (TURKISH); 1933 and
-    // "state airlines" are Turkish Airlines' own founding
-    'Turkish Cargo': {
-        callsign: 'TURKAIR',
-        founded: 1933,
-        former: ['state airlines'],
-    },
     // Louisville (SDF) is its main hub; the rest are regional and
     // international ones
     'UPS Airlines': {
@@ -145,7 +121,9 @@ const ALLIANCES = JSON.parse(
     readFileSync(new URL('../airlines.schema.json', import.meta.url), 'utf8'),
 ).$defs.alliance.enum
 const airlines = JSON.parse(readFileSync(airlinesPath, 'utf8'))
-const checked = airlines.filter((a) => !NO_PAGE.has(a.name))
+// A cargo brand under its parent's codes is not checked: it has no Wikipedia
+// page, or one that gives the parent's founding year, callsign and hubs
+const checked = airlines.filter((a) => !takesParentCodes(a))
 const titleOf = (airline) => PAGE_TITLES[airline.name] ?? airline.name
 
 const sameList = (a = [], b = []) =>

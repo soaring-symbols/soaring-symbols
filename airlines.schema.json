@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://github.com/soaring-symbols/soaring-symbols/airlines.schema.json",
     "title": "Soaring Symbols airlines",
-    "description": "The airline catalog in airlines.json, as kept in the repo. The build adds `assets` to every entry of the copy it publishes, `history` to those with older marks, `slug` to each name in `aliases` and `former` with another slug, `slug` and `assets` to each of `tails` and `predecessors` to those that carried on a defunct airline (see $defs/published); leave them out of the repo.",
+    "description": "The airline catalog in airlines.json, as kept in the repo. The build adds `assets` to every entry of the copy it publishes, `history` to those with older marks, `slug` to each name in `aliases` and `former` with another slug, `slug` and `assets` to each of `tails`, `predecessors` to those that carried on a defunct airline, and the parent's codes and country to a cargo brand flying under them (see $defs/published); leave them out of the repo.",
     "type": "array",
     "items": { "$ref": "#/$defs/airline" },
     "$defs": {
@@ -16,7 +16,10 @@
             "items": {
                 "allOf": [
                     { "$ref": "#/$defs/airline" },
-                    { "type": "object", "required": ["assets"] }
+                    {
+                        "type": "object",
+                        "required": ["assets", "icao", "country"]
+                    }
                 ]
             }
         },
@@ -173,11 +176,15 @@
             "required": [
                 "name",
                 "slug",
-                "icao",
-                "country",
                 "website",
                 "branding"
             ],
+            "if": {
+                "description": "A cargo brand flying under its parent's codes, which leaves them and the country out in the repo: the build fills them in.",
+                "required": ["cargo", "parent"],
+                "not": { "required": ["icao"] }
+            },
+            "else": { "required": ["icao", "country"] },
             "dependentSchemas": {
                 "iata_duplicate": { "required": ["iata"] },
                 "cargo": { "not": { "required": ["business_model"] } },
@@ -212,7 +219,7 @@
                 },
                 "iata": {
                     "$ref": "#/$defs/iata",
-                    "description": "Two-character IATA airline code, e.g. \"VN\". Left out when IATA gave the airline none, such as a charter airline that sells no tickets through other airlines or agents."
+                    "description": "Two-character IATA airline code, e.g. \"VN\". Left out when IATA gave the airline none, such as a charter airline that sells no tickets through other airlines or agents, and in the repo for a cargo brand flying under its parent's codes, like `icao`, `callsign` and `country`: the build adds the parent's."
                 },
                 "iata_duplicate": {
                     "description": "The IATA code is a controlled duplicate: IATA gave the same code to another airline whose services don't overlap, and marks this holder with an asterisk (\"SL*\" for SAS Connect, whose SL Thai Lion Air also holds). Only this holder may share the code with another active airline, and getAirline() finds the other one by it; find this one by the code with the asterisk (\"SL*\"), its ICAO code, slug or name.",
@@ -276,7 +283,7 @@
                     "items": { "$ref": "#/$defs/assetType" }
                 },
                 "hubs": {
-                    "description": "IATA codes of the airline's hub airports, e.g. [\"HAN\", \"SGN\"].",
+                    "description": "IATA codes of the airline's hub airports, e.g. [\"HAN\", \"SGN\"]. A cargo brand flying under its parent's codes has none: they are the parent's.",
                     "type": "array",
                     "minItems": 1,
                     "uniqueItems": true,
