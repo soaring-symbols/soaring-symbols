@@ -3988,6 +3988,26 @@
         }
     },
     {
+        "name": "SalamAir",
+        "slug": "salamair",
+        "iata": "OV",
+        "icao": "OMS",
+        "callsign": "MAZOON",
+        "country": "OM",
+        "business_model": "low-cost",
+        "website": "https://www.salamair.com",
+        "hubs": [
+            "MCT"
+        ],
+        "founded": 2016,
+        "branding": {
+            "primary_color": "#84bd00",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "SAS Connect",
         "slug": "sas-connect",
         "aliases": [
