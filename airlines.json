@@ -3809,7 +3809,10 @@
         "founded": 2011,
         "branding": {
             "primary_color": "#ef8da5",
-            "since": 2026
+            "since": 2026,
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {
