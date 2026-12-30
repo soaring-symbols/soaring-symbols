@@ -4512,7 +4512,7 @@
         }
     },
     {
-        "name": "Starlux Airlines",
+        "name": "STARLUX Airlines",
         "slug": "starlux-airlines",
         "iata": "JX",
         "icao": "SJX",
@@ -4532,7 +4532,7 @@
         }
     },
     {
-        "name": "Starlux Cargo",
+        "name": "STARLUX Cargo",
         "slug": "starlux-cargo",
         "cargo": true,
         "website": "https://www.starluxcargo.com",

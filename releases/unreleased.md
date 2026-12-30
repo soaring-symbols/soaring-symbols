@@ -19,6 +19,7 @@ Five new airlines: 9 Air, AirBorneo, Tigerair, Tigerair Australia and Tigerair T
 - Add tails drawn on the shared fin for HK Express, with a monochrome version, and Peach Aviation, in its 2026 livery
 - Add Gol Linhas Aéreas' icon and logo for dark backgrounds
 - Update Frontier Airlines' icon and logo to the airline's own shapes, and its primary color to the green of its website (`#006643`)
+- Write STARLUX Airlines' and STARLUX Cargo's names with STARLUX in capitals, as the airline does, instead of Starlux (their slugs stay `starlux-airlines` and `starlux-cargo`)
 - Add the codes Scoot flew under until 2017 (TZ, SCO), before it took over Tigerair's
 
 ### Fixes
