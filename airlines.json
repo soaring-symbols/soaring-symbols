@@ -4731,6 +4731,60 @@
         }
     },
     {
+        "name": "Tigerair",
+        "slug": "tigerair",
+        "iata": "TR",
+        "icao": "TGW",
+        "callsign": "GO CAT",
+        "former": [
+            {
+                "name": "Tiger Airways",
+                "until": 2013
+            }
+        ],
+        "country": "SG",
+        "business_model": "low-cost",
+        "website": "https://www.tigerair.com",
+        "alliance_history": [
+            {
+                "alliance": "Value Alliance",
+                "since": 2016,
+                "until": 2017
+            }
+        ],
+        "parent": "singapore-airlines",
+        "hubs": [
+            "SIN"
+        ],
+        "founded": 2003,
+        "defunct": true,
+        "ceased": 2017,
+        "successor": "scoot",
+        "branding": {
+            "primary_color": "#f7ae1d",
+            "since": 2013
+        }
+    },
+    {
+        "name": "Tigerair Taiwan",
+        "slug": "tigerair-taiwan",
+        "iata": "IT",
+        "icao": "TTW",
+        "callsign": "SMART CAT",
+        "country": "TW",
+        "business_model": "low-cost",
+        "website": "https://www.tigerairtw.com",
+        "parent": "china-airlines",
+        "hubs": [
+            "TPE",
+            "KHH"
+        ],
+        "founded": 2013,
+        "branding": {
+            "primary_color": "#f7ae1d"
+        }
+    },
+    {
         "name": "Transavia",
         "slug": "transavia",
         "iata": "HV",
