@@ -361,6 +361,34 @@
         }
     },
     {
+        "name": "Air Calédonie",
+        "slug": "air-caledonie",
+        "iata": "TY",
+        "icao": "TPC",
+        "callsign": "AIRCAL",
+        "former": [
+            {
+                "name": "Transpac",
+                "until": 1961
+            }
+        ],
+        "country": "NC",
+        "website": "https://www.air-caledonie.nc",
+        "hubs": [
+            "NOU"
+        ],
+        "founded": 1954,
+        "branding": {
+            "primary_color": "#40413d",
+            "since": 2019,
+            "tagline": "Nos racines ont des ailes",
+            "guidelines": "https://www.air-caledonie.nc/wp-content/uploads/2022/09/2019-01-Charte-Graphique-Air-Caledonie.pdf",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Air Cambodia",
         "slug": "air-cambodia",
         "iata": "K6",

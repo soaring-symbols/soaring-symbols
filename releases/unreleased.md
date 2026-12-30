@@ -7,12 +7,13 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Six new airlines: 9 Air, Air Astra, AirBorneo, Tigerair, Tigerair Australia and Tigerair Taiwan. Air Botswana, HK Express and Peach Aviation get their tails, Gol Linhas Aéreas its marks for dark backgrounds, and Frontier Airlines the airline's own logo and icon.
+Seven new airlines, among them Air Calédonie, AirBorneo and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
 
 ### Airlines
 
 - Add 9 Air (AQ, JYH)
 - Add Air Astra (2A, AWA), with its tail
+- Add Air Calédonie (TY, TPC), with its stacked logo, tail and a link to its brand guidelines
 - Add AirBorneo (MY, MWG), formerly MASwings
 - Add Tigerair (TR, TGW), formerly Tiger Airways, which merged into Scoot in 2017
 - Add Tigerair Australia (TT, TGG), formerly Tiger Airways Australia, which stopped flying in 2020, with Tigerair's logo
