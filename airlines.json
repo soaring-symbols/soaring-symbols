@@ -313,7 +313,10 @@
         ],
         "founded": 1972,
         "branding": {
-            "primary_color": "#3cb4e5"
+            "primary_color": "#3cb4e5",
+            "dark_color": [
+                "tail"
+            ]
         }
     },
     {

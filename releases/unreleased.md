@@ -7,7 +7,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Six new airlines: 9 Air, Air Astra, AirBorneo, Tigerair, Tigerair Australia and Tigerair Taiwan. HK Express and Peach Aviation get their tails, Gol Linhas Aéreas its marks for dark backgrounds, and Frontier Airlines the airline's own logo and icon.
+Six new airlines: 9 Air, Air Astra, AirBorneo, Tigerair, Tigerair Australia and Tigerair Taiwan. Air Botswana, HK Express and Peach Aviation get their tails, Gol Linhas Aéreas its marks for dark backgrounds, and Frontier Airlines the airline's own logo and icon.
 
 ### Airlines
 
@@ -17,7 +17,7 @@ Six new airlines: 9 Air, Air Astra, AirBorneo, Tigerair, Tigerair Australia and 
 - Add Tigerair (TR, TGW), formerly Tiger Airways, which merged into Scoot in 2017
 - Add Tigerair Australia (TT, TGG), formerly Tiger Airways Australia, which stopped flying in 2020, with Tigerair's logo
 - Add Tigerair Taiwan (IT, TTW)
-- Add tails drawn on the shared fin for HK Express, with a monochrome version, and Peach Aviation, in its 2026 livery
+- Add tails drawn on the shared fin for Air Botswana and HK Express, with monochrome versions, and Peach Aviation, in its 2026 livery
 - Add Gol Linhas Aéreas' icon and logo for dark backgrounds
 - Update Frontier Airlines' icon and logo to the airline's own shapes, and its primary color to the green of its website (`#006643`)
 - Write STARLUX Airlines' and STARLUX Cargo's names with STARLUX in capitals, as the airline does, instead of Starlux (their slugs stay `starlux-airlines` and `starlux-cargo`)
