@@ -895,6 +895,32 @@
         }
     },
     {
+        "name": "AirBorneo",
+        "slug": "airborneo",
+        "iata": "MY",
+        "icao": "MWG",
+        "callsign": "MASWINGS",
+        "former": [
+            {
+                "name": "MASwings",
+                "until": 2026
+            }
+        ],
+        "country": "MY",
+        "business_model": "full-service",
+        "website": "https://www.airborneo.com",
+        "hubs": [
+            "KCH",
+            "MYY"
+        ],
+        "founded": 2007,
+        "branding": {
+            "primary_color": "#911a1d",
+            "tagline": "Borneo for You",
+            "since": 2026
+        }
+    },
+    {
         "name": "AirZeta",
         "slug": "airzeta",
         "iata": "KJ",
