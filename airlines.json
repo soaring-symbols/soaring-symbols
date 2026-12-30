@@ -4773,6 +4773,42 @@
         }
     },
     {
+        "name": "Tigerair Australia",
+        "slug": "tigerair-australia",
+        "iata": "TT",
+        "icao": "TGG",
+        "callsign": "TIGGOZ",
+        "former": [
+            {
+                "name": "Tiger Airways Australia",
+                "until": 2013
+            }
+        ],
+        "country": "AU",
+        "business_model": "low-cost",
+        "website": "https://www.tigerair.com.au",
+        "alliance_history": [
+            {
+                "alliance": "Value Alliance",
+                "since": 2016,
+                "until": 2018
+            }
+        ],
+        "parent": "virgin-australia",
+        "marks": "tigerair",
+        "hubs": [
+            "MEL",
+            "SYD",
+            "BNE"
+        ],
+        "founded": 2007,
+        "defunct": true,
+        "ceased": 2020,
+        "branding": {
+            "primary_color": "#f7ae1d"
+        }
+    },
+    {
         "name": "Tigerair Taiwan",
         "slug": "tigerair-taiwan",
         "iata": "IT",
