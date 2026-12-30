@@ -1,5 +1,24 @@
 [
     {
+        "name": "9 Air",
+        "slug": "9-air",
+        "iata": "AQ",
+        "icao": "JYH",
+        "callsign": "TRANS JADE",
+        "country": "CN",
+        "business_model": "low-cost",
+        "website": "https://www.9air.com",
+        "parent": "juneyao-air",
+        "hubs": [
+            "CAN"
+        ],
+        "founded": 2014,
+        "branding": {
+            "primary_color": "#f9007b",
+            "since": 2023
+        }
+    },
+    {
         "name": "Aegean Airlines",
         "slug": "aegean-airlines",
         "iata": "A3",
