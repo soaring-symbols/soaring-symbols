@@ -4151,6 +4151,13 @@
         "iata": "TR",
         "icao": "TGW",
         "callsign": "SCOOTER",
+        "former": [
+            {
+                "iata": "TZ",
+                "icao": "SCO",
+                "until": 2017
+            }
+        ],
         "country": "SG",
         "business_model": "low-cost",
         "website": "https://www.flyscoot.com",
