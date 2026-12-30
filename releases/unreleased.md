@@ -1,0 +1,26 @@
+---
+authors:
+  - anhthang
+  - name: Claude
+    icon: simple-icons:claude
+    color: '#D97757'
+    to: https://claude.com/claude-code
+---
+
+Five new airlines: 9 Air, AirBorneo, Tigerair, Tigerair Australia and Tigerair Taiwan. HK Express and Peach Aviation get their tails, Gol Linhas Aéreas its marks for dark backgrounds, and Frontier Airlines the airline's own logo and icon.
+
+### Airlines
+
+- Add 9 Air (AQ, JYH)
+- Add AirBorneo (MY, MWG), formerly MASwings
+- Add Tigerair (TR, TGW), formerly Tiger Airways, which merged into Scoot in 2017
+- Add Tigerair Australia (TT, TGG), formerly Tiger Airways Australia, which stopped flying in 2020, with Tigerair's logo
+- Add Tigerair Taiwan (IT, TTW)
+- Add tails drawn on the shared fin for HK Express, with a monochrome version, and Peach Aviation, in its 2026 livery
+- Add Gol Linhas Aéreas' icon and logo for dark backgrounds
+- Update Frontier Airlines' icon and logo to the airline's own shapes, and its primary color to the green of its website (`#006643`)
+- Add the codes Scoot flew under until 2017 (TZ, SCO), before it took over Tigerair's
+
+### Fixes
+
+- `lint-svg.js --fix` flattens nested groups that still carry an `id`, a `class`, `data-*` or `stroke="none"` in one run instead of two
