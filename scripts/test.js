@@ -3647,6 +3647,18 @@ describe('svg-fixer', () => {
             { type: 'icon', mergePaths: true },
         ],
         [
+            // An id or class on a group kept it from being flattened, so
+            // only a second --fix did
+            'nested groups with an id, a class or data-*, as design tools export',
+            `<svg role="img" viewBox="0 0 24 24" ${NS}><title>Test Air</title><g id="Layer_1"><g id="mark" class="a"><path fill="#ff0000" d="M0 0h12v24H0z"/></g><g data-name="text"><path fill="#0000ff" d="M12 0h12v24H12z"/></g></g></svg>`,
+            { type: 'icon' },
+        ],
+        [
+            'nested groups with stroke attributes that paint nothing',
+            `<svg role="img" viewBox="0 0 24 24" ${NS}><title>Test Air</title><g><g stroke="none" stroke-width="1" fill="#ff0000"><path d="M0 0h12v24H0z"/></g><path fill="#0000ff" d="M12 0h12v24H12z"/></g></svg>`,
+            { type: 'icon' },
+        ],
+        [
             'a title out of place, with another name',
             `<svg role="img" viewBox="0 0 24 24" ${NS} fill="#123456"><path d="M0 0h24v24H0z"/><title>Old Name</title></svg>`,
             { type: 'icon', airlineName: 'Test Air', isCatalogName: true },

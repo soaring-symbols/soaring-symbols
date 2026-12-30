@@ -39,14 +39,16 @@ export const DOM_RULES = [
     ruleNoScripts,
     ruleNoStyles,
     ruleNoTransforms,
-    // Flattening first, so paths from different groups can meet
+    // Before flattening: a leftover id, class or stroke="none" on a group
+    // would keep it from being flattened until --fix runs again
+    ruleNoStrokes,
+    ruleAttributes,
+    // Flattening before merging, so paths from different groups can meet
     ruleNoNestedGroups,
     ruleOnePathPerColor,
     ruleHexColors,
     ruleFillPlacement,
-    ruleNoStrokes,
     ruleFillRules,
-    ruleAttributes,
     ruleNoDimensions,
     ruleNoEditorData,
     ruleNumberFormat,
