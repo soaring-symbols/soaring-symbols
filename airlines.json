@@ -262,6 +262,25 @@
         }
     },
     {
+        "name": "Air Astra",
+        "slug": "air-astra",
+        "iata": "2A",
+        "icao": "AWA",
+        "callsign": "CAPELLA",
+        "country": "BD",
+        "website": "https://airastra.com",
+        "hubs": [
+            "DAC"
+        ],
+        "founded": 2021,
+        "branding": {
+            "primary_color": "#f9b200",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Air Berlin",
         "slug": "air-berlin",
         "iata": "AB",
