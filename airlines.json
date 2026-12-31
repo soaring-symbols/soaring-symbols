@@ -799,6 +799,44 @@
         }
     },
     {
+        "name": "Air Premia",
+        "slug": "air-premia",
+        "iata": "YP",
+        "icao": "APZ",
+        "callsign": "AIR PREMIA",
+        "country": "KR",
+        "business_model": "hybrid",
+        "website": "https://www.airpremia.com",
+        "hubs": [
+            "ICN"
+        ],
+        "founded": 2017,
+        "branding": {
+            "primary_color": "#e34027",
+            "tagline": "Essentials Meet Premium",
+            "guidelines": "https://company.airpremia.com/1051241786",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
+        "name": "Air Premia Cargo",
+        "slug": "air-premia-cargo",
+        "cargo": true,
+        "website": "https://cargo.airpremia.com",
+        "parent": "air-premia",
+        "marks": "air-premia",
+        "marks_types": [
+            "icon",
+            "tail"
+        ],
+        "branding": {
+            "primary_color": "#e34027",
+            "tagline": "Deliver the Premium"
+        }
+    },
+    {
         "name": "Air Seoul",
         "slug": "air-seoul",
         "iata": "RS",

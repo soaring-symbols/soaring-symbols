@@ -7,13 +7,15 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Eight new airlines, among them Air Calédonie, AirBorneo and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
+Ten new airlines, among them Air Calédonie, AirBorneo and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
 
 ### Airlines
 
 - Add 9 Air (AQ, JYH)
 - Add Air Astra (2A, AWA), with its tail
 - Add Air Calédonie (TY, TPC), with its stacked logo, tail and a link to its brand guidelines
+- Add Air Premia (YP, APZ), with its tail and a link to its brand guidelines
+- Add Air Premia Cargo, with its own logo and Air Premia's icon and tail
 - Add AirBorneo (MY, MWG), formerly MASwings
 - Add Airlink (4Z, LNK), formerly South African Airlink and SA Airlink
 - Add Tigerair (TR, TGW), formerly Tiger Airways, which merged into Scoot in 2017
