@@ -176,7 +176,7 @@ It writes `airlines/example-air/logo.svg`, and never changes the file you give i
 
 `--type=logo-mono` (or `icon-mono`) makes the one-color version of a multi-color mark from the same file, joining every shape into one path. White shapes become holes. Where two other colors meet, one color would lose the line between them, so it stops and names the shapes: make one a hole with `--cut=2`, or fill it in with `--join=2`. When the airline publishes its own one-color version, use that file instead.
 
-The result is compared with the original pixel by pixel at 4096 × 4096, and nothing is written when they differ. It also says how far optimizing moved an outline at most, and uses four decimals rather than three where that is over 0.002 units. **Open the comparison page it prints as well:** it shows the original as your browser reads it, beside the result and over it.
+The result is compared with the original pixel by pixel at 4096 × 4096, and nothing is written when they differ. It also says how far optimizing moved an outline at most. Like `npm run optimize`, it writes three decimals and four only where needed, which here includes an outline moved by more than 0.002 units, and says when it does. **Open the comparison page it prints as well:** it shows the original as your browser reads it, beside the result and over it.
 
 It stops on what filled paths can't draw: text not converted to paths, raster images, soft masks, filters and blend modes. Strokes need [Inkscape](https://inkscape.org) installed, which it runs to outline them. Tails are drawn by hand ([Drawing a Tail](#drawing-a-tail)).
 

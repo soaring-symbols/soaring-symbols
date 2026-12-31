@@ -36,7 +36,12 @@ import { basename, dirname, join, resolve } from 'path'
 import { parseArgs } from 'util'
 import { toSlug } from '../utils/index.js'
 import { fixSvg } from './lint/fix.js'
-import { MAX_SAVING, optimizeSvg, savingOf } from './lint/optimize.js'
+import {
+    PRECISIONS,
+    MAX_SAVING,
+    optimizeSvg,
+    savingOf,
+} from './lint/optimize.js'
 import {
     UnsupportedError,
     flatten,
@@ -195,8 +200,8 @@ export function markFromSvg(
                 label: 'Optimized',
                 pass: optimized.alike && saving <= MAX_SAVING,
                 detail: optimized.alike
-                    ? `${source.length} → ${svg.length} bytes, ${flat.shapes} shapes → ${flat.paths} paths`
-                    : 'SVGO changes how it renders, even at four decimals',
+                    ? `${source.length} → ${svg.length} bytes, ${flat.shapes} shapes → ${flat.paths} paths, ${optimized.precision} decimals`
+                    : `SVGO changes how it renders, even at ${PRECISIONS.at(-1)} decimals`,
             },
         ]
         const notes = [
@@ -246,21 +251,31 @@ export function markFromSvg(
             silhouette: mono ? before : undefined,
             solid: flat.solid,
             shift,
+            precision: optimized.precision,
             pass: checks.every((check) => check.pass),
         }
     }
 
-    const first = attempt({ merge: true, precision: 3 })
+    // The fewest decimals first, as optimizeSvg tries them
+    const [fewest, most] = [PRECISIONS[0], PRECISIONS.at(-1)]
+    const first = attempt({ merge: true, precision: fewest })
     if (first.pass && first.shift <= MAX_SHIFT) return first
     // Three decimals can move an outline, or open a gap between shapes that
     // only touch, too little for optimizeSvg's own check, at 256 pixels, to
     // see
-    const finer = attempt({ merge: true, precision: 4 })
-    if (finer.pass && (!first.pass || finer.shift < first.shift)) return finer
+    const finer = attempt({ merge: true, precision: most })
+    if (finer.pass && (!first.pass || finer.shift < first.shift)) {
+        if (first.precision < finer.precision)
+            finer.checks.at(-1).detail += first.pass
+                ? `, as ${first.precision} moved an outline by ${first.shift.toFixed(5)} units (over ${MAX_SHIFT})`
+                : `, as ${first.precision} changed the drawing`
+
+        return finer
+    }
     if (first.pass) return first
     if (mono) return first
     // A union can go wrong where shapes barely touch: keep them apart then
-    const apart = attempt({ merge: false, precision: 4 })
+    const apart = attempt({ merge: false, precision: most })
     if (!apart.pass) return first
     apart.notes.push(
         'Joining the shapes of one color changed the drawing, so they were kept apart: join them in your editor.',

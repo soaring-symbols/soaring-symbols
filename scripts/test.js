@@ -4229,12 +4229,20 @@ describe('mark-from-svg', () => {
         // Except a point, which draws nothing
         const point = svg('<path d="M0 0h20v20H0zM50 50h0z"/>')
         assert.ok(largestShift(point, one) < 1e-9)
-        // Kept within 0.002 units, with four decimals where three move more
+        // Kept within 0.002 units, with four decimals where three move more:
+        // SVGO draws this dot as arcs
         const mark = make(
-            '<path fill="#ff0000" d="M100 3.3333a47.123 47.123 0 1 0 .001 0zM10 7.7777l33.3333 11.1111-9.8765 21.2345z"/>',
+            '<path fill="#0000ff" d="M0 0h100v9H0zM0 91h100v9H0z"/><path fill="#ff0000" d="M50 45C52.8 45 55 47.2 55 50S52.8 55 50 55 45 52.8 45 50 47.2 45 50 45z"/>',
         )
         passes(mark)
         assert.ok(mark.shift <= 0.002, String(mark.shift))
+        assert.equal(mark.precision, 4)
+        assert.match(mark.checks.at(-1).detail, /4 decimals, as 3 moved/)
+        // Three are kept where they are enough, as `npm run optimize` does
+        assert.equal(
+            make('<path fill="#ff0000" d="M0 0h64v64H0z"/>').precision,
+            3,
+        )
     })
 
     it('writes into the airline’s folder unless told otherwise', () => {
