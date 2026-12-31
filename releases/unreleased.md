@@ -7,7 +7,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Ten new airlines, among them Air Calédonie, AirBorneo and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
+Eleven new airlines, among them Air Calédonie, AirBorneo and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
 
 ### Airlines
 
@@ -18,6 +18,7 @@ Ten new airlines, among them Air Calédonie, AirBorneo and Tigerair, tails for A
 - Add Air Premia Cargo, with its own logo and Air Premia's icon and tail
 - Add AirBorneo (MY, MWG), formerly MASwings
 - Add Airlink (4Z, LNK), formerly South African Airlink and SA Airlink
+- Add Amelia (8R, AIA), formerly Regourd Aviation
 - Add Tigerair (TR, TGW), formerly Tiger Airways, which merged into Scoot in 2017
 - Add Tigerair Australia (TT, TGG), formerly Tiger Airways Australia, which stopped flying in 2020, with Tigerair's logo
 - Add Tigerair Taiwan (IT, TTW)

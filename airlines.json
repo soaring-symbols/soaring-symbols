@@ -1218,6 +1218,28 @@
         }
     },
     {
+        "name": "Amelia",
+        "slug": "amelia",
+        "iata": "8R",
+        "icao": "AIA",
+        "callsign": "AMELIA",
+        "former": [
+            {
+                "name": "Regourd Aviation",
+                "until": 2019
+            }
+        ],
+        "country": "FR",
+        "business_model": "charter",
+        "website": "https://flyamelia.com",
+        "founded": 1976,
+        "branding": {
+            "primary_color": "#005450",
+            "since": 2019,
+            "tagline": "Connecting our horizons"
+        }
+    },
+    {
         "name": "American Airlines",
         "slug": "american-airlines",
         "iata": "AA",
