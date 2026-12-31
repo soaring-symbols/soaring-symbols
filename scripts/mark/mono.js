@@ -2,7 +2,7 @@
 // every shape joined into one, except those cut out as holes. Joining loses
 // the line between two colors that meet, so those are found first, and a
 // person decides which shape becomes a hole.
-import { Resvg } from '@resvg/resvg-js'
+import { render } from '../lint/render.js'
 import { numberOf, placeOriginal, shapesOf } from './flatten.js'
 
 const SIZE = 512
@@ -18,9 +18,7 @@ function repaint(root, paint) {
         const color = paint(el, i)
         for (const name of ['fill', 'stroke']) {
             const value = el.getAttribute(name)
-            // No fill is black, no stroke is none
-            if (value !== 'none' && (value || name === 'fill'))
-                el.setAttribute(name, color)
+            if (value && value !== 'none') el.setAttribute(name, color)
             const opacity = `${name}-opacity`
             if (Number(el.getAttribute(opacity) ?? 1) > 0)
                 el.removeAttribute(opacity)
@@ -43,11 +41,11 @@ export const silhouette = (root, holes, matrix, size) =>
     )
 
 // The pairs of shapes in different colors that meet where both can be seen,
-// so joining them would lose the line between them: [{ over, under, length }]
+// so joining them would lose the line between them: [{ over, under }]
 // by shape number, longest first. `root` has its strokes outlined.
 export function findLostEdges(root, matrix, size, holes) {
     const shapes = shapesOf(root)
-    const fills = shapes.map((el) => el.getAttribute('fill') ?? '#000000')
+    const fills = shapes.map((el) => el.getAttribute('fill'))
     // Each shape in a color of its own, without antialiasing, so every pixel
     // says which shape is on top there
     const idOf = (i) => (i + 1) * 1021
@@ -56,10 +54,7 @@ export function findLostEdges(root, matrix, size, holes) {
         matrix,
         size,
     ).replace('<svg ', '<svg shape-rendering="crispEdges" ')
-    const { pixels, width, height } = new Resvg(painted, {
-        font: { loadSystemFonts: false },
-        fitTo: { mode: 'width', value: SIZE },
-    }).render()
+    const { pixels, width, height } = render(painted, SIZE)
     const at = new Int32Array(width * height).fill(-1)
     for (let i = 0; i < at.length; i++) {
         const [r, g, b, a] = pixels.subarray(i * 4, i * 4 + 4)
@@ -85,9 +80,9 @@ export function findLostEdges(root, matrix, size, holes) {
     return [...lengths]
         .filter(([, length]) => length > EDGE)
         .sort((a, b) => b[1] - a[1])
-        .map(([key, length]) => {
+        .map(([key]) => {
             const [over, under] = key.split(',').map(Number)
 
-            return { over, under, length }
+            return { over, under }
         })
 }

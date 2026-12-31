@@ -38,7 +38,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { basename, dirname, join, resolve } from 'path'
 import { parseArgs } from 'util'
-import { toSlug } from '../utils/index.js'
+import { titleOf, toSlug } from '../utils/index.js'
 import { fixSvg } from './lint/fix.js'
 import {
     PRECISIONS,
@@ -96,7 +96,8 @@ export function parseNumbers(list, count) {
 }
 
 // Makes the mark and compares it with the original. Returns { svg, checks,
-// notes, before, matrix, viewBox, pass }; throws an UnsupportedError on what
+// notes, before, matrix, viewBox, edges, solid, shift, precision, pass };
+// throws an UnsupportedError on what
 // can't be drawn as filled paths. `mono` makes the one-color version, with
 // the shapes in `cut` as holes and those in `join` filled in, and
 // `resolution` how many pixels wide it compares them.
@@ -161,9 +162,6 @@ export function markFromSvg(
             : []
         const saving = savingOf(svg)
         const shift = largestShift(flat.svg, svg)
-        const cutOut = [...(holes ?? [])].filter(
-            (n) => !flat.unused.includes(n),
-        )
         const checks = [
             {
                 label: 'Same drawing',
@@ -210,40 +208,22 @@ export function markFromSvg(
         ]
         const notes = [
             ...left.warnings,
-            ...(shift > MAX_SHIFT
-                ? [
-                      `SVGO moved an outline by ${shift.toFixed(5)} units, as it draws some curves as arcs: compare it closely.`,
-                  ]
-                : []),
-            ...(colors.lost.length
-                ? [
-                      `${colors.lost.join(', ')} is in the original but not in the result: check that it was never visible.`,
-                  ]
-                : []),
-            ...(flat.hidden
-                ? [`${flat.hidden} shape(s) nothing shows of were left out.`]
-                : []),
-            ...(cutOut.length
-                ? [
-                      `Shape(s) ${cutOut.join(', ')} are holes, white ones included: --join fills one in.`,
-                  ]
-                : []),
-            ...(flat.unused.length
-                ? [
-                      `Nothing is under shape(s) ${flat.unused.join(', ')}, so they were left out: --join keeps them.`,
-                  ]
-                : []),
-            ...(mono && flat.solid
-                ? [
-                      'The original has one color, so the build makes this file from it: add only the color version.',
-                  ]
-                : []),
-            ...(flat.background && !mono
-                ? [
-                      'The first shape is a rectangle behind everything: if it is only a background, leave it out with --skip (see --list).',
-                  ]
-                : []),
-        ]
+            shift > MAX_SHIFT &&
+                `SVGO moved an outline by ${shift.toFixed(5)} units, as it draws some curves as arcs: compare it closely.`,
+            colors.lost.length > 0 &&
+                `${colors.lost.join(', ')} is in the original but not in the result: check that it was never visible.`,
+            flat.hidden > 0 &&
+                `${flat.hidden} shape(s) nothing shows of were left out.`,
+            flat.used.length > 0 &&
+                `Shape(s) ${flat.used.join(', ')} are holes, white ones included: --join fills one in.`,
+            flat.unused.length > 0 &&
+                `Nothing is under shape(s) ${flat.unused.join(', ')}, so they were left out: --join keeps them.`,
+            mono &&
+                flat.solid &&
+                'The original has one color, so the build makes this file from it: add only the color version.',
+            flat.background &&
+                'The first shape is a rectangle behind everything: if it is only a background, leave it out with --skip (see --list).',
+        ].filter(Boolean)
 
         return {
             svg,
@@ -252,7 +232,7 @@ export function markFromSvg(
             before,
             matrix: flat.matrix,
             viewBox,
-            silhouette: mono ? before : undefined,
+            edges,
             solid: flat.solid,
             shift,
             precision: optimized.precision,
@@ -264,20 +244,22 @@ export function markFromSvg(
     const [fewest, most] = [PRECISIONS[0], PRECISIONS.at(-1)]
     const first = attempt({ merge: true, precision: fewest })
     if (first.pass && first.shift <= MAX_SHIFT) return first
+    // No number of decimals keeps a line between two colors
+    if (first.edges.length) return first
     // Three decimals can move an outline, or open a gap between shapes that
     // only touch, too little for optimizeSvg's own check, at 256 pixels, to
-    // see
-    const finer = attempt({ merge: true, precision: most })
-    if (finer.pass && (!first.pass || finer.shift < first.shift)) {
-        if (first.precision < finer.precision)
+    // see. It may have gone to four itself.
+    if (first.precision < most) {
+        const finer = attempt({ merge: true, precision: most })
+        if (finer.pass && (!first.pass || finer.shift < first.shift)) {
             finer.checks.at(-1).detail += first.pass
                 ? `, as ${first.precision} moved an outline by ${first.shift.toFixed(5)} units (over ${MAX_SHIFT})`
                 : `, as ${first.precision} changed the drawing`
 
-        return finer
+            return finer
+        }
     }
-    if (first.pass) return first
-    if (mono) return first
+    if (first.pass || mono) return first
     // A union can go wrong where shapes barely touch: keep them apart then
     const apart = attempt({ merge: false, precision: most })
     if (!apart.pass) return first
@@ -376,8 +358,7 @@ function main() {
                 fail(`the slug of "${title}" is ${toSlug(title)}, not ${slug}`)
             out ??= `airlines/${slug}/${type}.svg`
         }
-        title ??=
-            /<title\b[^>]*>([^<]*)<\/title>/.exec(source)?.[1].trim() || name
+        title ??= titleOf(source)?.trim() || name
         if (resolve(out) === resolve(file))
             fail('the original is never overwritten: give another --out')
         if (existsSync(out) && !values.force)
@@ -407,8 +388,8 @@ function main() {
                 ...mark,
                 name: `${basename(file)} → ${type}`,
                 source,
-                result: mark.svg,
                 size,
+                silhouette: mono ? mark.before : undefined,
             }),
         )
         writeFileSync(png, comparisonPng(mark.before, mark.svg))

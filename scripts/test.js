@@ -4311,6 +4311,35 @@ describe('mark-from-svg', () => {
                 { mono: true, resolution: 1024 },
             ).pass
 
+        it('numbers shapes by their order, whatever ids the file has', () => {
+            const shape = (id, x, fill) =>
+                `<path id="shape-${id}" fill="${fill}" d="M${x} 0h10v10h-10z"/>`
+            const { notes } = mono(
+                `<path id="shape-9" d="M0 0h40v40H0z"/>${shape(1, 5, '#ff0000')}${shape(2, 25, '#ff0000')}`,
+                { cut: '2-3' },
+            )
+            assert.ok(notes.some((note) => note.includes('2, 3 are holes')))
+        })
+
+        it('knows which monos the build makes itself', () => {
+            const solid = (content) => mono(content).solid
+            const square = (paint) => `<path ${paint} d="M0 0h20v20H0z"/>`
+            const gradient = (to) =>
+                `<defs><linearGradient id="g"><stop stop-color="#ff0000"/><stop offset="1" ${to}/></linearGradient></defs>${square('fill="url(#g)"')}`
+            assert.equal(solid(square('fill="#ff0000"')), true)
+            assert.equal(
+                solid(
+                    `${square('fill="#ff0000"')}<path fill="#ff0000" fill-opacity=".5" d="M30 0h10v20H30z"/>`,
+                ),
+                true,
+            )
+            assert.equal(solid(gradient('stop-color="#0000ff"')), false)
+            assert.equal(
+                solid(gradient('stop-color="#ff0000" stop-opacity="0"')),
+                false,
+            )
+        })
+
         it('joins every color into one currentColor path', () => {
             const mark = mono(
                 '<path fill="#ff0000" d="M0 0h40v40H0z"/><path fill="#0000ff" d="M60 0h40v40H60z"/>',

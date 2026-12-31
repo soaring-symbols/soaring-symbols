@@ -19,12 +19,13 @@ import { Resvg } from '@resvg/resvg-js'
 import { JSDOM } from 'jsdom'
 // The core build: no canvas, no DOM, no PaperScript
 import paper from 'paper/dist/paper-core.js'
+import { escapeXml } from '../../utils/index.js'
 import { resolveCssVars } from '../lint/css-vars.js'
-import { toFullHex, unprefixSvg } from '../lint/validators.js'
+import { FONT } from '../lint/render.js'
+import { unprefixSvg } from '../lint/validators.js'
 
 export class UnsupportedError extends Error {}
 
-const FONT = { loadSystemFonts: false }
 const XML = { contentType: 'image/svg+xml' }
 
 export const parse = (source) => new JSDOM(source, XML).window.document
@@ -41,18 +42,20 @@ const DEFS = 'defs, clipPath, mask, pattern'
 
 // resvg's own reading of an SVG, written back as SVG: only <g>, <path>,
 // gradients, clips and masks are left, with styles, <use>, basic shapes and
-// units resolved. Returns the root element.
-export function readSvg(source) {
+// units resolved, every fill and stop color explicit, in six-digit hex, and
+// no gradient left that takes its stops from another. Returns the root
+// element, its shapes numbered from 1; `numbered` keeps the numbers of a file
+// this one was made from.
+export function readSvg(source, { numbered = false } = {}) {
     let svg = unprefixSvg(source)
     const drawn = svg.replace(/<!--[\s\S]*?-->/g, '')
-    if (/<(text|image)\b/i.test(drawn)) {
-        const [, tag] = /<(text|image)\b/i.exec(drawn)
+    const tag = /<(text|image)\b/i.exec(drawn)?.[1]
+    if (tag)
         throw new UnsupportedError(
             tag.toLowerCase() === 'text'
                 ? 'it has <text>: convert it to paths first (Inkscape: Path → Object to Path), with the right font installed'
                 : 'it has an <image>: a raster image has no paths to keep',
         )
-    }
     if (/var\(/.test(svg)) {
         const root = parse(svg).documentElement
         resolveCssVars(root)
@@ -63,7 +66,7 @@ export function readSvg(source) {
         new Resvg(svg, { font: FONT }).toString(),
     ).documentElement
     shapesOf(root).forEach((el, i) => {
-        if (!numberOf(el)) el.id = `shape-${i + 1}`
+        if (!numbered || !numberOf(el)) el.id = `shape-${i + 1}`
     })
 
     return root
@@ -124,7 +127,9 @@ export function outlineStrokes(root, inkscape = INKSCAPE) {
             ],
             { stdio: 'ignore', timeout: 120000 },
         )
-        const outlined = readSvg(readFileSync(output, 'utf8'))
+        const outlined = readSvg(readFileSync(output, 'utf8'), {
+            numbered: true,
+        })
         if (shapesOf(outlined).some(strokeOf))
             throw new UnsupportedError(
                 'Inkscape left a stroke it could not outline: use Path → Stroke to Path in your editor first',
@@ -236,7 +241,7 @@ const cut = (path, region) => {
 // Black hides and white shows; anything between fades, which no path can
 const maskShows = (el) => {
     const opacity = Number(el.getAttribute('fill-opacity') ?? 1)
-    const fill = toFullHex(el.getAttribute('fill') ?? '#000000').toLowerCase()
+    const fill = el.getAttribute('fill')
     if (el.closest('mask').getAttribute('mask-type') === 'alpha') {
         if (opacity === 1 && fill.startsWith('#')) return true
     } else if (opacity === 1 && fill === '#ffffff') return true
@@ -326,55 +331,45 @@ const COORDS = {
 // A fill with everything it needs to be written elsewhere: a solid color, or
 // a gradient with the matrix from its units to the root's
 function paintOf(el, matrix, opacity) {
-    const fill = el.getAttribute('fill') ?? '#000000'
+    const fill = el.getAttribute('fill')
     const alpha = Number(el.getAttribute('fill-opacity') ?? 1) * opacity
-    if (!/^url\(/.test(fill)) {
-        const color = toFullHex(fill).toLowerCase()
-
-        return { key: `${color} ${alpha}`, color, alpha }
-    }
+    if (!/^url\(/.test(fill))
+        return {
+            key: `${fill} ${alpha}`,
+            color: fill,
+            colors: [fill],
+            alpha,
+        }
     const node = refOf(el, 'fill')
     if (!node || !COORDS[node.localName])
         throw new UnsupportedError(
             'it has a pattern fill, which a mark can’t use',
         )
-    // Attributes and stops may come from the gradient an href points at
-    const chain = []
-    for (let n = node; n && !chain.includes(n);) {
-        chain.push(n)
-        const href = n.getAttribute('href') ?? n.getAttribute('xlink:href')
-        n = href ? byId(n, href.slice(1)) : null
-    }
-    const get = (name) =>
-        chain.find((n) => n.hasAttribute(name))?.getAttribute(name)
     const units =
-        get('gradientUnits') === 'userSpaceOnUse'
+        node.getAttribute('gradientUnits') === 'userSpaceOnUse'
             ? matrix
             : matrix.appended(unitsOf(el))
+    const full = units.appended(matrixOf(node, 'gradientTransform'))
     const attrs = [...COORDS[node.localName], 'spreadMethod']
-        .filter((name) => get(name) != null)
-        .map((name) => ` ${name}="${get(name)}"`)
+        .filter((name) => node.hasAttribute(name))
+        .map((name) => ` ${name}="${node.getAttribute(name)}"`)
         .join('')
-    const owner = chain.find((n) => n.hasAttribute('gradientTransform'))
-    const own = owner ? matrixOf(owner, 'gradientTransform') : null
-    const stops = [
-        ...(chain.find((n) => n.querySelector('stop'))?.children ?? []),
-    ]
-        .map((stop) => {
+    const colors = [...node.children].map((stop) =>
+        stop.getAttribute('stop-color'),
+    )
+    const stops = [...node.children]
+        .map((stop, i) => {
             const see = stop.getAttribute('stop-opacity') ?? '1'
-            const color = toFullHex(
-                stop.getAttribute('stop-color') ?? '#000000',
-            )
 
-            return `<stop offset="${stop.getAttribute('offset') ?? 0}" stop-color="${color.toLowerCase()}"${see === '1' ? '' : ` stop-opacity="${see}"`}/>`
+            return `<stop offset="${stop.getAttribute('offset')}" stop-color="${colors[i]}"${see === '1' ? '' : ` stop-opacity="${see}"`}/>`
         })
         .join('')
-    const full = own ? units.appended(own) : units
     const body = `${node.localName} ${attrs} ${stops}`
 
     return {
         key: `${body} ${full.values.join()} ${alpha}`,
         gradient: { tag: node.localName, attrs, stops, matrix: full },
+        colors,
         seeThrough: /stop-opacity/.test(stops),
         alpha,
     }
@@ -431,12 +426,10 @@ function mergeShapes(items) {
     for (const { path, paint } of items) {
         let target = null
         for (const other of merged.toReversed()) {
-            const touches = overlap(other.path, path)
-            if (other.paint.key === paint.key) {
-                const solid = paint.alpha === 1 && !paint.seeThrough
-                if (solid || !touches) target = other
-                if (target || touches) break
-            } else if (touches) break
+            const same = other.paint.key === paint.key
+            const solid = paint.alpha === 1 && !paint.seeThrough
+            if (same && (solid || !overlap(other.path, path))) target = other
+            if (target || overlap(other.path, path)) break
         }
         if (target) target.path = join2(target.path, path)
         else merged.push({ path, paint })
@@ -448,14 +441,13 @@ function mergeShapes(items) {
 // The numbers of the shapes a mono has as holes: those asked for, and the
 // white ones, which stand for the background showing through. A file drawn
 // only in white is a mark for dark backgrounds, with nothing to cut.
-export function holesOf(root, { cut = new Set(), join = new Set() } = {}) {
+export function holesOf(root, { cut, join }) {
     const paintsOf = (el) =>
-        [el.getAttribute('fill') ?? '#000000', strokeOf(el)].filter(
+        [el.getAttribute('fill'), strokeOf(el)].filter(
             (paint) => paint && paint !== 'none',
         )
     const shapes = shapesOf(root).filter((el) => paintsOf(el).length)
-    const isWhite = (el) =>
-        paintsOf(el).every((paint) => /^#fff(fff)?$/i.test(paint))
+    const isWhite = (el) => paintsOf(el).every((paint) => paint === '#ffffff')
     const allWhite = shapes.every(isWhite)
 
     return new Set(
@@ -501,8 +493,8 @@ function dropSlivers(path, thin) {
 }
 
 // Every shape as one, in drawing order: a hole cuts what is under it, and a
-// shape over a hole fills it again. `unused` lists the holes nothing was
-// under.
+// shape over a hole fills it again. `used` lists the holes that cut
+// something, `unused` those nothing was under.
 function joinAll(items, holes) {
     let path = new paper.CompoundPath('')
     const used = new Set()
@@ -520,11 +512,12 @@ function joinAll(items, holes) {
         path = dropSlivers(path, Math.max(width, height) * SLIVER)
     }
 
-    return { path, unused: [...holes].filter((n) => !used.has(n)) }
+    return {
+        path,
+        used: [...holes].filter((n) => used.has(n)),
+        unused: [...holes].filter((n) => !used.has(n)),
+    }
 }
-
-const escapeXml = (text) =>
-    text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 const num = (n) => String(Number(n.toFixed(6)))
 
@@ -562,17 +555,16 @@ function write(items, matrix, size, title) {
 // `paths` count before and after joining, `hidden` those a clip hid whole,
 // and `background` says the first shape is a rectangle behind everything.
 // With `holes` (from holesOf), everything is one currentColor path, and
-// `unused` lists the holes that cut nothing; `solid` says the original draws
-// in one color that never fades, whose mono the build makes itself.
+// `used` lists the holes that cut something and `unused` the others; `solid`
+// says the original draws in one color, with no gradient that fades: its mono
+// is one the build makes itself (derivedMonoPairs in utils/index.js).
 export function flatten(root, { size, title, merge = true, holes }) {
     const { items: drawn, hidden } = collect(root)
     const one = holes && joinAll(drawn, holes)
     const mono = { key: 'mono', color: 'currentColor', alpha: 1 }
-    const items = !one
-        ? drawn
-        : one.path.isEmpty()
-          ? []
-          : [{ path: one.path, paint: mono }]
+    const items = (one ? [{ path: one.path, paint: mono }] : drawn).filter(
+        ({ path }) => !path.isEmpty(),
+    )
     if (!items.length) throw new UnsupportedError('it draws nothing')
     const bounds = items
         .map(({ path }) => path.bounds)
@@ -600,10 +592,11 @@ export function flatten(root, { size, title, merge = true, holes }) {
         paths: merged.length,
         hidden,
         background,
+        used: one?.used ?? [],
         unused: one?.unused ?? [],
         solid:
-            new Set(drawn.map(({ paint }) => paint.key)).size === 1 &&
-            !drawn[0].paint.seeThrough,
+            new Set(drawn.flatMap(({ paint }) => paint.colors)).size === 1 &&
+            !drawn.some(({ paint }) => paint.seeThrough),
     }
 }
 
@@ -611,33 +604,45 @@ export function flatten(root, { size, title, merge = true, holes }) {
 // viewBox units: what rounding moved, which is too little for a picture to
 // show. Measured both ways, from points all along each outline.
 export function largestShift(before, after) {
-    const [a, b] = [before, after].map((svg) =>
-        [...parse(svg).querySelectorAll('path')].map(
-            (el) => new paper.CompoundPath(el.getAttribute('d')),
-        ),
-    )
-    const all = (paths) =>
-        new paper.CompoundPath({
-            children: paths.flatMap((p) => p.children.map((c) => c.clone())),
-        })
+    // Every subpath an SVG draws. Their bounds are read once: they rule out
+    // most curves, and finding the nearest point of one is the slow part.
+    const partsOf = (svg) =>
+        [...parse(svg).querySelectorAll('path')]
+            .flatMap(
+                (el) => new paper.CompoundPath(el.getAttribute('d')).children,
+            )
+            .map((part) => ({
+                part,
+                bounds: part.bounds,
+                curves: part.curves.map((curve) => ({
+                    curve,
+                    bounds: curve.bounds,
+                })),
+            }))
+    const distanceTo = ({ left, top, right, bottom }, { x, y }) =>
+        Math.hypot(
+            Math.max(left - x, 0, x - right),
+            Math.max(top - y, 0, y - bottom),
+        )
     const farthest = (from, to) => {
         let most = 0
-        for (const part of from.children) {
+        for (const { part, bounds } of from) {
             // A point draws nothing, and SVGO drops it
             if (part.length < 1e-6) continue
             // Subpaths this one could match: those that reach it
-            const near = to.children.filter((c) =>
-                c.bounds.expand(0.5).intersects(part.bounds),
-            )
+            const near = to
+                .filter((other) => other.bounds.expand(0.5).intersects(bounds))
+                .flatMap(({ curves }) => curves)
             const steps = Math.min(200, Math.max(24, part.segments.length * 4))
             for (let i = 0; i < steps; i++) {
                 const point = part.getPointAt((part.length * i) / steps)
                 if (!point) continue
                 let least = Infinity
-                for (const c of near) {
+                for (const { curve, bounds: box } of near) {
+                    if (distanceTo(box, point) >= least) continue
                     least = Math.min(
                         least,
-                        point.getDistance(c.getNearestPoint(point)),
+                        point.getDistance(curve.getNearestPoint(point)),
                     )
                     if (least < most) break
                 }
@@ -647,7 +652,7 @@ export function largestShift(before, after) {
 
         return most
     }
-    const [one, other] = [all(a), all(b)]
+    const [one, other] = [before, after].map(partsOf)
 
     return Math.max(farthest(one, other), farthest(other, one))
 }

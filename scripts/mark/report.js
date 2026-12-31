@@ -3,6 +3,8 @@
 // not as resvg read it, so a file resvg gets wrong still shows here.
 // Both are <img>s, in which an SVG runs no script and loads nothing.
 
+import { toWhiteSvg } from '../../utils/index.js'
+
 const escape = (text) =>
     String(text).replace(
         /[&<>"]/g,
@@ -18,7 +20,7 @@ const scalable = (svg, [, , width, height]) =>
         ? svg
         : svg.replace(/<svg\b/, `<svg viewBox="0 0 ${width} ${height}"`)
 
-// `source` is the file's own content and `viewBox` its [x, y, width, height],
+// `svg` is the result, `source` the file's own content and `viewBox` its [x, y, width, height],
 // `matrix` where the result has it, `checks` [{ label, pass, detail }] and
 // `notes` lines of text. A mono also has its `silhouette`, the original in
 // black as resvg reads it, for the difference.
@@ -27,7 +29,7 @@ export function reportPage({
     source,
     viewBox,
     matrix,
-    result,
+    svg,
     size,
     checks,
     notes,
@@ -37,11 +39,11 @@ export function reportPage({
     const [x, y, width, height] = viewBox
     const percent = (n) => `${((n / size) * 100).toFixed(4)}%`
     const before = `<img alt="Original" src="${dataUri(scalable(source, viewBox))}" style="left:${percent(x * scale + tx)};top:${percent(y * scale + ty)};width:${percent(width * scale)};height:${percent(height * scale)}">`
-    const fill = (alt, svg) =>
-        `<img alt="${alt}" src="${dataUri(svg)}" style="inset:0;width:100%;height:100%">`
-    const after = fill('Result', result)
+    const fill = (alt, image) =>
+        `<img alt="${alt}" src="${dataUri(image)}" style="inset:0;width:100%;height:100%">`
+    const after = fill('Result', svg)
     // An <img> draws currentColor in black, which a dark page would hide
-    const onDark = fill('Result', result.replace(/currentColor/g, '#ffffff'))
+    const onDark = fill('Result', toWhiteSvg(svg))
     const compared = silhouette ? fill('Original in black', silhouette) : before
     const panel = (title, content, kind = '') =>
         `<figure><div class="box ${kind}">${content}</div><figcaption>${title}</figcaption></figure>`
@@ -60,16 +62,15 @@ figure { margin: 0 }
 .box.dark { background: #15181d }
 .box.difference { background: #000; isolation: isolate; filter: brightness(4) }
 .box img { position: absolute; max-width: none }
-.difference .layer { position: absolute; inset: 0; background: #fff; overflow: hidden }
+.layer { position: absolute; inset: 0; background: #fff; overflow: hidden }
 .difference .layer + .layer { mix-blend-mode: difference }
-.slide .layer { position: absolute; inset: 0; background: #fff; overflow: hidden }
-.slide .layer + .layer { clip-path: inset(0 0 0 var(--at, 50%)); border-left: 0 }
+.slide .layer + .layer { clip-path: inset(0 0 0 var(--at, 50%)) }
 .slide::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--at, 50%); width: 1px; background: #e0004d }
 input { width: 100% }
 li.fail { color: #b00020; font-weight: 600 }
 </style>
 <h1>${escape(name)}</h1>
-<ul>${checks.map(({ label, pass, detail }) => `<li class="${pass ? 'pass' : 'fail'}">${pass ? '✅' : '❌'} ${escape(label)}: ${escape(detail)}</li>`).join('')}${notes.map((note) => `<li>⚠️ ${escape(note)}</li>`).join('')}</ul>
+<ul>${checks.map(({ label, pass, detail }) => `<li${pass ? '' : ' class="fail"'}>${pass ? '✅' : '❌'} ${escape(label)}: ${escape(detail)}</li>`).join('')}${notes.map((note) => `<li>⚠️ ${escape(note)}</li>`).join('')}</ul>
 <main>
 ${panel('Original', before)}
 ${panel('Result', after)}
