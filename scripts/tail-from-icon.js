@@ -5,7 +5,7 @@
 // is that mark on a plain fin. Where the mark goes, its size, angle and
 // colors come from the airline's brand guidelines or its own images
 // (docs/tails.md); the defaults below are only a starting point.
-// docs/tail-from-icon.md is the guide.
+// "Drafting a tail with a script" in docs/mark-from-svg.md is the guide.
 //
 //   node scripts/tail-from-icon.js <slug> [options]
 //

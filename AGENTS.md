@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents working in this repository. Human-facing docs live in `README.md`, `CONTRIBUTING.md` (with `docs/tails.md` for drawing tails, `docs/mark-from-svg.md` and `docs/tail-from-icon.md` for the two scripts), `API.md` and `UPGRADING.md`; read `CONTRIBUTING.md` before adding or changing any airline. [`docs/architecture.md`](docs/architecture.md) explains how the catalog, the build and the tooling fit together, with the functions behind each rule: read its part on whatever you change in `utils/`, `scripts/`, the build or the packages.
+Instructions for AI coding agents working in this repository. Human-facing docs live in `README.md`, `CONTRIBUTING.md` (with `docs/tails.md` for drawing tails, `docs/mark-from-svg.md` for the `mark-from-svg` and `tail-from-icon.js` scripts), `API.md` and `UPGRADING.md`; read `CONTRIBUTING.md` before adding or changing any airline. [`docs/architecture.md`](docs/architecture.md) explains how the catalog, the build and the tooling fit together, with the functions behind each rule: read its part on whatever you change in `utils/`, `scripts/`, the build or the packages.
 
 ## Project
 

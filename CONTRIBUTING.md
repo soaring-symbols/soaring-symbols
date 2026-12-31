@@ -161,15 +161,15 @@ airlines/
 
 ### Making a Mark from an SVG
 
-An airline's own SVG rarely follows the specifications above. Fix it by hand in Inkscape, Figma or another vector editor, then lay the original over it and compare the two; [Making a Mark from an SVG](docs/mark-from-svg.md) has the steps. Don't just release a clip, which only uncovers what it hid: intersect each shape with a copy of it.
+An airline's own SVG rarely follows the specifications above. Fix it by hand in Inkscape, Figma or another vector editor, then lay the original over it and compare the two.
 
-The experimental `npm run mark-from-svg` can save some of those steps, or give you a version to check yours against: it cuts clips and masks into the shapes, joins the shapes of one color, scales and centers the artwork, optimizes and lints it, and compares the result with the original.
+The experimental `npm run mark-from-svg` can save some of that work, or give you a version to check yours against:
 
 ```bash
-npm run mark-from-svg -- ~/Downloads/logo.svg --title="Example Air"
+npm run mark-from-svg -- ~/Downloads/example-air-logo.svg --title="Example Air"
 ```
 
-This writes `airlines/example-air/logo.svg` and never changes the file you give it. Nothing is written when the result differs from the original; open the comparison page it prints as well, and look at the mark as closely as at one you drew. When you use it, say so in the pull request, or in the commit message.
+[Making a Mark from an SVG](docs/mark-from-svg.md) covers both ways, and how to compare. When you use the script, look at its result as closely as at one you drew, and say so in the pull request or the commit message.
 
 ### Redrawing a Logo from an Image
 

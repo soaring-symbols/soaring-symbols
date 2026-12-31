@@ -132,7 +132,7 @@ Whatever runs past the fin is cut off with a boolean intersection (Figma: Boolea
 
 ## The example script (experimental)
 
-Draw a tail by hand, over the source, as the sections above explain. For a tail that really is the airline's icon or logo on a plain fin (Lufthansa's white crane on dark blue), `scripts/tail-from-icon.js` can save the placing and cutting. What it writes is only a draft: the colors, place, size and angle still come from the source, and it is checked against it and finished in the editor like any tail. Say in the pull request, or in the commit message, that you used it, and show the tail beside its source. [Drafting a Tail from an Icon](tail-from-icon.md) has the steps and every option.
+Draw a tail by hand, over the source, as the sections above explain. For a tail that really is the airline's icon or logo on a plain fin (Lufthansa's white crane on dark blue), `scripts/tail-from-icon.js` can save the placing and cutting. What it writes is only a draft: the colors, place, size and angle still come from the source, and it is checked against it and finished in the editor like any tail. Say in the pull request, or in the commit message, that you used it, and show the tail beside its source. [Drafting a tail with a script](mark-from-svg.md#drafting-a-tail-with-a-script-experimental) has the steps and every option.
 
 ## Finishing
 
