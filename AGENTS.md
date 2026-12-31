@@ -21,10 +21,10 @@ Soaring Symbols is an npm package (`soaring-symbols`) that ships a curated colle
 
 Node ≥ 20.12 is required; CI uses Node 24. Dependencies are tracked in `package-lock.json` only (npm, not bun); Husky hooks call `npx`. "Commands in detail" in `docs/architecture.md` says what each does and why.
 
-- `npm run optimize -- <files>`: optimize SVGs in place (`-- --precision=4` keeps more decimals). It prints any bounding box value that changed. Agents never run it: see "SVG files are the maintainer's" below.
+- `npm run optimize -- <files>`: optimize SVGs in place (`-- --precision=4` keeps more decimals). It prints any bounding box value that changed. Agents run it only when the maintainer asks: see "SVG files are the maintainer's" below.
 - `npm run optimize:check`: fail on an SVG changed since `origin/main` that was never optimized (more than 10% left to remove); CI and the pre-commit hook run it on changed SVGs only.
 - `npm run mark-from-svg -- <file.svg>`: make a mark from any SVG (clips and masks cut in, one path per color, fitted to the viewBox, optimized, linted) and compare it with the original. Only when the maintainer asks: see below.
-- `node scripts/lint-svg.js --fix`: lint and fix SVGs in place, the one tool agents may run on SVGs (see below); `--check` lints without writing and fails on any issue (CI); `npm run lint:svg` only reports. `--changed` (experimental) or file arguments limit it to some files: verify a change across the collection with a plain `node scripts/lint-svg.js --check`.
+- `node scripts/lint-svg.js --fix`: lint and fix SVGs in place, the one tool agents may run on SVGs unasked (see below); `--check` lints without writing and fails on any issue (CI); `npm run lint:svg` only reports. `--changed` (experimental) or file arguments limit it to some files: verify a change across the collection with a plain `node scripts/lint-svg.js --check`.
 - `npm run generate`: tidy `airlines.json`, `alliances.json` and `airports.json`, fill in slugs, delete derivable `-mono.svg` files and check the folders and the catalog; it writes nothing unless every check passes.
 - `npm run build`: lint (reporting only), `generate`, then build `dist/`.
 - `npm run lint`, `npm run format:check`: ESLint and oxfmt on `**/*.{js,ts}`; CI fails on either (`lint:fix`, `format` fix them).
@@ -38,7 +38,7 @@ Never change an SVG file unless the maintainer asks you to. The one exception is
 
 When the maintainer asks you to turn an SVG into a mark, follow the [`mark-from-svg`](.claude/skills/mark-from-svg/SKILL.md) skill: `npm run mark-from-svg` may then write the files they asked for, never a tail, and optimizes them itself. Don't edit its output by hand. The script is experimental: the commit message says, above `Sources:`, which files it made and with which `--only`, `--skip`, `--cut` or `--join`, and a pull request shows its comparison PNGs (ask the maintainer to add the images when you can't).
 
-When the maintainer asks you to redraw a logo or an icon from an image, follow the `redraw-logo-svg` skill if you have it ([anhthang/skills](https://github.com/anhthang/skills)): you may then write the files they asked for, never a tail, and `npm run optimize` still runs only when they tell you to. When the wordmark's font is known, the commit message names it above `Sources:`, and says whether the letters are the font's outlines or drawn from the image.
+When the maintainer asks you to redraw a logo or an icon from an image, follow the [`redraw-logo-svg`](.claude/skills/redraw-logo-svg/SKILL.md) skill (an installed copy; its source is [anhthang/skills](https://github.com/anhthang/skills)): you may then write the files they asked for, never a tail, and `npm run optimize` still runs only when they tell you to. When the wordmark's font is known, the commit message names it above `Sources:`, and says whether the letters are the font's outlines or drawn from the image.
 
 ## Adding or updating an airline
 
