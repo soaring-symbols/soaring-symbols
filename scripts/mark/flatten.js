@@ -600,62 +600,63 @@ export function flatten(root, { size, title, merge = true, holes }) {
     }
 }
 
-// How far the outlines of two SVGs of filled paths are apart at most, in
-// viewBox units: what rounding moved, which is too little for a picture to
-// show. Measured both ways, from points all along each outline.
-export function largestShift(before, after) {
-    // Every subpath an SVG draws. Their bounds are read once: they rule out
-    // most curves, and finding the nearest point of one is the slow part.
-    const partsOf = (svg) =>
-        [...parse(svg).querySelectorAll('path')]
-            .flatMap(
-                (el) => new paper.CompoundPath(el.getAttribute('d')).children,
-            )
-            .map((part) => ({
-                part,
-                bounds: part.bounds,
-                curves: part.curves.map((curve) => ({
-                    curve,
-                    bounds: curve.bounds,
-                })),
-            }))
+// How far the outlines of `from` are at most from those of `to`, both lists of
+// closed paths, measured from points all along each
+export function farthest(from, to) {
+    // Bounds are read once: they rule out most curves, and finding the
+    // nearest point of one is the slow part
+    const targets = to.map((path) => ({
+        bounds: path.bounds,
+        curves: path.curves.map((curve) => ({ curve, bounds: curve.bounds })),
+    }))
     const distanceTo = ({ left, top, right, bottom }, { x, y }) =>
         Math.hypot(
             Math.max(left - x, 0, x - right),
             Math.max(top - y, 0, y - bottom),
         )
-    const farthest = (from, to) => {
-        let most = 0
-        for (const { part, bounds } of from) {
-            // A point draws nothing, and SVGO drops it
-            if (part.length < 1e-6) continue
-            // Subpaths this one could match: those that reach it
-            const near = to
-                .filter((other) => other.bounds.expand(0.5).intersects(bounds))
-                .flatMap(({ curves }) => curves)
-            const steps = Math.min(200, Math.max(24, part.segments.length * 4))
-            for (let i = 0; i < steps; i++) {
-                const point = part.getPointAt((part.length * i) / steps)
-                if (!point) continue
-                let least = Infinity
-                for (const { curve, bounds: box } of near) {
-                    if (distanceTo(box, point) >= least) continue
-                    least = Math.min(
-                        least,
-                        point.getDistance(curve.getNearestPoint(point)),
-                    )
-                    if (least < most) break
-                }
-                most = Math.max(most, least)
+    let most = 0
+    for (const path of from) {
+        // A point draws nothing, and SVGO drops it
+        if (path.length < 1e-6) continue
+        // Those this one could match: the ones that reach it
+        const near = targets
+            .filter(({ bounds }) => bounds.expand(0.5).intersects(path.bounds))
+            .flatMap(({ curves }) => curves)
+        const steps = Math.min(200, Math.max(24, path.segments.length * 4))
+        for (let i = 0; i < steps; i++) {
+            const point = path.getPointAt((path.length * i) / steps)
+            if (!point) continue
+            let least = Infinity
+            for (const { curve, bounds } of near) {
+                if (distanceTo(bounds, point) >= least) continue
+                least = Math.min(
+                    least,
+                    point.getDistance(curve.getNearestPoint(point)),
+                )
+                if (least < most) break
             }
+            most = Math.max(most, least)
         }
-
-        return most
     }
-    const [one, other] = [before, after].map(partsOf)
 
-    return Math.max(farthest(one, other), farthest(other, one))
+    return most
 }
+
+// The same both ways
+export const distanceBetween = (a, b) =>
+    Math.max(farthest(a, b), farthest(b, a))
+
+// How far the outlines of two SVGs of filled paths are apart at most, in
+// viewBox units: what rounding moved, which is too little for a picture to
+// show
+export const largestShift = (before, after) =>
+    distanceBetween(
+        ...[before, after].map((svg) =>
+            [...parse(svg).querySelectorAll('path')].flatMap(
+                (el) => new paper.CompoundPath(el.getAttribute('d')).children,
+            ),
+        ),
+    )
 
 // The original as it was read, clips, masks and strokes included, placed
 // where flatten() put the result

@@ -88,6 +88,7 @@ import {
     outlineStrokes,
     readSvg,
 } from './mark/flatten.js'
+import { compareParts, describePart } from './mark/parts.js'
 import { compareColors, comparePixels } from './mark/verify.js'
 import {
     ruleNoGradientTransforms,
@@ -4295,6 +4296,45 @@ describe('mark-from-svg', () => {
         } finally {
             rmSync(dir, { recursive: true, force: true })
         }
+    })
+
+    it('says how each part differs from the original', () => {
+        const drawn = (content) =>
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${content}</svg>`
+        // A square with a hole
+        const part = (x, y, fill = '#003399', height = 10) =>
+            `<path fill="${fill}" d="M${x} ${y}h10v${height}h-10zM${x + 2} ${y + 2}v3h3v-3z"/>`
+        const before = [part(0, 0), part(20, 0), part(40, 0), part(0, 20)]
+        const compare = (...after) =>
+            compareParts(drawn(before.join('')), drawn(after.join('')), 0.002)
+                .filter(({ status }) => status !== 'same')
+                .map(describePart)
+        assert.deepEqual(compare(...before), [])
+        assert.deepEqual(
+            compare(
+                part(0, 0),
+                part(20.25, 0.1),
+                part(40, 0, '#ff0000'),
+                part(0, 20, '#003399', 10.5),
+            ),
+            [
+                'right 0.25, down 0.1',
+                'other color',
+                'other shape, up to 0.5 off',
+            ],
+        )
+        assert.deepEqual(compare(...before.slice(1)), ['missing'])
+        assert.deepEqual(compare(...before, part(40, 40)), ['added'])
+        // Two that touch, drawn as one path around both
+        const pair = (d) => drawn(`<path d="${d}"/>`)
+        assert.deepEqual(
+            compareParts(
+                pair('M0 0h20v20H0zM20 5h9v9h-9z'),
+                pair('M0 0h20v5h9v9h-9v6H0zM20 5v9'),
+                0.002,
+            ).filter(({ status }) => status === 'missing'),
+            [],
+        )
     })
 
     describe('for a mono', () => {

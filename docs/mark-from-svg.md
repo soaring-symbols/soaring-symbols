@@ -87,7 +87,14 @@ Give it the same `--only` or `--skip` as the color version. [One-color versions]
 
 #### 5. Look at the comparison
 
-Each run ends with the path of a page and a PNG showing the original, the result, and what differs in red. Open the page even when every check passes: it shows the original as your browser reads it, beside the result and over it.
+Each run ends with the path of a page and a PNG for the pull request. Both compare the two in the same two ways:
+
+- **Part by part:** each letter or shape that matches is green. One that differs is pink, over the original's dashed outline, with an arrow the way it moved and the distance in `viewBox` units (`right 0.25, down 0.1`), or what else is wrong: `other shape`, `other color`, `missing` or `added`. The terminal lists them too.
+- **Laid over each other:** red is only in the original, blue only in the result, and dark in both. Orange, in the PNG, is another color. A black box is around each difference that fails the check, however small.
+
+On the page, both pictures zoom and move together. Its original is the file as your browser reads it, unless it is a `-mono` or you left shapes out: open it even when every check passes.
+
+They are kept out of the repository, in a `mark-from-svg` folder in the system's temporary one: `$TMPDIR` on macOS, `/tmp` on Linux (or `$TMPDIR`, when set) and `%TEMP%` on Windows, usually `C:\Users\<you>\AppData\Local\Temp`. The system may empty it, and the next run on a file of the same name and type replaces them: keep the PNG elsewhere, or choose the place with `--report`.
 
 ### What the checks mean
 
@@ -134,7 +141,7 @@ Which is right depends on the mark, so compare with how the airline prints it in
 | It has strokes | Install Inkscape, or outline them in an editor (_Path → Stroke to Path_) |
 | It has a soft mask, a filter, a blend mode or a pattern | Redraw that part in an editor: filled paths can't draw it |
 | It has a see-through group whose shapes overlap | Join those shapes in an editor first |
-| "Same drawing" fails | Look at the red parts of the PNG, at the place it names, and make the mark in an editor |
+| "Same drawing" fails | Look at the boxes in the PNG, and make the mark in an editor |
 | "Optimized" fails | SVGO moves the shapes even at four decimals: simplify them in an editor |
 
 ### Options

@@ -59,13 +59,10 @@ import {
     shapesOf,
 } from './mark/flatten.js'
 import { findLostEdges, silhouette } from './mark/mono.js'
+import { compareParts, describePart } from './mark/parts.js'
+import { comparisonPng } from './mark/picture.js'
 import { reportPage } from './mark/report.js'
-import {
-    SIZE,
-    compareColors,
-    comparePixels,
-    comparisonPng,
-} from './mark/verify.js'
+import { SIZE, compareColors, comparePixels } from './mark/verify.js'
 
 // How far optimizing may move an outline, in viewBox units, before four
 // decimals are used rather than three: a third of a pixel in an icon drawn
@@ -96,7 +93,7 @@ export function parseNumbers(list, count) {
 }
 
 // Makes the mark and compares it with the original. Returns { svg, checks,
-// notes, before, matrix, viewBox, edges, solid, shift, precision, pass };
+// notes, before, matrix, viewBox, mono, parts, edges, differs, solid, shift, precision, pass };
 // throws an UnsupportedError on what
 // can't be drawn as filled paths. `mono` makes the one-color version, with
 // the shapes in `cut` as holes and those in `join` filled in, and
@@ -233,6 +230,9 @@ export function markFromSvg(
             matrix: flat.matrix,
             viewBox,
             edges,
+            mono,
+            parts: compareParts(flat.svg, svg, MAX_SHIFT),
+            differs: pixels.differs,
             solid: flat.solid,
             shift,
             precision: optimized.precision,
@@ -387,16 +387,23 @@ function main() {
             reportPage({
                 ...mark,
                 name: `${basename(file)} → ${type}`,
-                source,
+                source: mono || values.only || values.skip ? undefined : source,
                 size,
-                silhouette: mono ? mark.before : undefined,
             }),
         )
-        writeFileSync(png, comparisonPng(mark.before, mark.svg))
+        writeFileSync(png, comparisonPng({ ...mark, size }))
 
         for (const { label, pass, detail } of mark.checks)
             console.log(`${pass ? '✅' : '❌'} ${label}: ${detail}`)
         for (const note of mark.notes) console.log(`⚠️  ${note}`)
+        const off = mark.parts.filter(({ status }) => status !== 'same')
+        for (const part of off.slice(0, 8)) {
+            const { x, y } = part.bounds.center
+            console.log(
+                `↔️  The part at ${x.toFixed(1)}, ${y.toFixed(1)}: ${describePart(part)}`,
+            )
+        }
+        if (off.length > 8) console.log(`↔️  And ${off.length - 8} more`)
         console.log(`\n🔍 Compare: ${report}\n            ${png}`)
         if (!mark.pass)
             fail(`${out} was not written: the result fails a check above`)

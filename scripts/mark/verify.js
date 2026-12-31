@@ -7,6 +7,9 @@ import { toFullHex } from '../lint/validators.js'
 
 // A pixel is 1/64 of a unit in a logo's viewBox, 1/170 in an icon's
 export const SIZE = 4096
+// How many pixels wide the grid is that says where they differ, for the
+// pictures: no more than SIZE, or it has gaps
+export const GRID = 1600
 // Largest channel difference (0-255) of the same color drawn twice
 const SAME = 6
 // Largest one a seam makes: two shapes that touch let a little of what is
@@ -63,9 +66,10 @@ function distances(a, b, width, outside) {
 
 // Compares two SVGs with the same viewBox (`size` units a side), over white
 // and over black so a see-through part counts too. Returns { pass, pixels,
-// box }: how many pixels differ, and where ([x, y, width, height], in
-// viewBox units). A `mono`, whose holes `before` paints white, compares over
-// white only. `resolution` is how many pixels wide they are drawn.
+// box, differs }: how many pixels differ, where ([x, y, width, height], in
+// viewBox units), and which, 1 in a GRID×GRID array. A `mono`, whose holes
+// `before` paints white, compares over white only. `resolution` is how many
+// pixels wide they are drawn.
 export function comparePixels(
     before,
     after,
@@ -102,10 +106,13 @@ export function comparePixels(
             }
         }
     }
+    const differs = new Uint8Array(GRID * GRID)
     let [left, top, right, bottom] = [width, width, 0, 0]
     for (const i of wrong) {
         const x = i % width
         const y = (i - x) / width
+        const [column, row] = [x, y].map((n) => Math.floor((n * GRID) / width))
+        differs[row * GRID + column] = 1
         left = Math.min(left, x)
         top = Math.min(top, y)
         right = Math.max(right, x + 1)
@@ -116,6 +123,7 @@ export function comparePixels(
     return {
         pass: wrong.size === 0,
         pixels: wrong.size,
+        differs,
         box: wrong.size
             ? [unit(left), unit(top), unit(right - left), unit(bottom - top)]
             : null,
@@ -145,39 +153,4 @@ export function compareColors(before, after) {
         lost: [...was].filter((color) => !now.has(color)),
         added: [...now].filter((color) => !was.has(color)),
     }
-}
-
-// The original, the result and what differs, side by side as a PNG
-export function comparisonPng(before, after) {
-    const width = 1000
-    const png = (svg) =>
-        `data:image/png;base64,${render(svg, width).asPng().toString('base64')}`
-    const [a, b] = [before, after].map(
-        (svg) => render(svg, width, '#ffffff').pixels,
-    )
-    // Differences as red squares: resvg has no difference blend
-    const marks = []
-    const step = 4
-    for (let y = 0; y < width; y += step)
-        for (let x = 0; x < width; x += step) {
-            let most = 0
-            for (let j = y; j < y + step; j++)
-                for (let i = x; i < x + step; i++)
-                    for (let c = 0; c < 3; c++) {
-                        const at = (j * width + i) * 4 + c
-                        most = Math.max(most, Math.abs(a[at] - b[at]))
-                    }
-            if (most > SEAM) marks.push(`M${x} ${y}h${step}v${step}h-${step}z`)
-        }
-    const panel = (i, content) =>
-        `<g transform="translate(${i * (width + 20)} 0)"><path fill="#dddddd" d="M0 0h${width}v${width}H0z"/>${content}</g>`
-    const image = (svg) =>
-        `<image width="${width}" height="${width}" href="${png(svg)}"/>`
-    const total = width * 3 + 40
-
-    return render(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${width}">${panel(0, image(before))}${panel(1, image(after))}${panel(2, `<g opacity="0.3">${image(after)}</g><path fill="#ff0000" d="${marks.join('') || 'M0 0'}"/>`)}</svg>`,
-        total,
-        '#ffffff',
-    ).asPng()
 }
