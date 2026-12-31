@@ -607,6 +607,51 @@ export function flatten(root, { size, title, merge = true, holes }) {
     }
 }
 
+// How far the outlines of two SVGs of filled paths are apart at most, in
+// viewBox units: what rounding moved, which is too little for a picture to
+// show. Measured both ways, from points all along each outline.
+export function largestShift(before, after) {
+    const [a, b] = [before, after].map((svg) =>
+        [...parse(svg).querySelectorAll('path')].map(
+            (el) => new paper.CompoundPath(el.getAttribute('d')),
+        ),
+    )
+    const all = (paths) =>
+        new paper.CompoundPath({
+            children: paths.flatMap((p) => p.children.map((c) => c.clone())),
+        })
+    const farthest = (from, to) => {
+        let most = 0
+        for (const part of from.children) {
+            // A point draws nothing, and SVGO drops it
+            if (part.length < 1e-6) continue
+            // Subpaths this one could match: those that reach it
+            const near = to.children.filter((c) =>
+                c.bounds.expand(0.5).intersects(part.bounds),
+            )
+            const steps = Math.min(200, Math.max(24, part.segments.length * 4))
+            for (let i = 0; i < steps; i++) {
+                const point = part.getPointAt((part.length * i) / steps)
+                if (!point) continue
+                let least = Infinity
+                for (const c of near) {
+                    least = Math.min(
+                        least,
+                        point.getDistance(c.getNearestPoint(point)),
+                    )
+                    if (least < most) break
+                }
+                most = Math.max(most, least)
+            }
+        }
+
+        return most
+    }
+    const [one, other] = [all(a), all(b)]
+
+    return Math.max(farthest(one, other), farthest(other, one))
+}
+
 // The original as it was read, clips, masks and strokes included, placed
 // where flatten() put the result
 export const placeOriginal = (root, matrix, size) =>

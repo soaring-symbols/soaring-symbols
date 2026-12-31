@@ -167,7 +167,7 @@ An airline's own SVG rarely follows the specifications above. `npm run mark-from
 npm run mark-from-svg -- ~/Downloads/logo.svg --title="Example Air"
 ```
 
-It writes `logo.mark.svg` beside the file, which it never changes. Add `--type=icon` for a 24×24 icon, or `--airline=<slug>` to write into `airlines/<slug>/`.
+It writes `airlines/example-air/logo.svg`, and never changes the file you give it. Add `--type=icon` for a 24×24 icon. For an airline already in `airlines.json`, `--airline=<slug>` does instead of `--title`. `--force` replaces a mark that is already there, and `--out=<file.svg>` writes anywhere else, for any SVG.
 
 - **Clips and masks** are cut into the shapes. Releasing them in an editor only uncovers what they hid; to do it by hand in Inkscape, release the clip, then use _Path → Intersection_ on each shape with a copy of it.
 - **Shapes of one color** become one path where that doesn't change which color is on top, and holes stay open.
@@ -176,7 +176,7 @@ It writes `logo.mark.svg` beside the file, which it never changes. Add `--type=i
 
 `--type=logo-mono` (or `icon-mono`) makes the one-color version of a multi-color mark from the same file, joining every shape into one path. White shapes become holes. Where two other colors meet, one color would lose the line between them, so it stops and names the shapes: make one a hole with `--cut=2`, or fill it in with `--join=2`. When the airline publishes its own one-color version, use that file instead.
 
-The result is compared with the original pixel by pixel, and nothing is written when they differ. **Open the comparison page it prints as well:** it shows the original as your browser reads it, beside the result and over it.
+The result is compared with the original pixel by pixel at 4096 × 4096, and nothing is written when they differ. It also says how far optimizing moved an outline at most, and uses four decimals rather than three where that is over 0.002 units. **Open the comparison page it prints as well:** it shows the original as your browser reads it, beside the result and over it.
 
 It stops on what filled paths can't draw: text not converted to paths, raster images, soft masks, filters and blend modes. Strokes need [Inkscape](https://inkscape.org) installed, which it runs to outline them. Tails are drawn by hand ([Drawing a Tail](#drawing-a-tail)).
 

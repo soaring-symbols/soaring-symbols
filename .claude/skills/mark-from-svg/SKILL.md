@@ -9,7 +9,7 @@ description: Turn an SVG, such as an airline's own logo file, into a mark that f
 
 ## Steps
 
-1. **Try it outside `airlines/`.** The original is never changed:
+1. **Try it outside `airlines/`,** where it writes unless you give `--out`. The original is never changed:
 
    ```bash
    npm run mark-from-svg -- <file.svg> --type=logo --title="Airline Name" --out=<temporary folder>/logo.svg
@@ -23,9 +23,9 @@ description: Turn an SVG, such as an airline's own logo file, into a mark that f
    npm run mark-from-svg -- <file.svg> --type=logo --airline=<slug>
    ```
 
-   An airline not in `airlines.json` yet also needs `--title`. `--force` replaces an existing mark: use it only when the maintainer asked for that.
+   For an airline not in `airlines.json` yet, give `--title="Airline Name"` instead. `--force` replaces an existing mark: use it only when the maintainer asked for that.
 5. **Make the mono** of a multi-color mark, when the maintainer wants one (see below).
-6. **Report** the files written, what you left out, every ⚠️ line, and the path of the comparison page, for the maintainer to open. Then go on with "Adding or updating an airline" in `AGENTS.md`, if that was the task.
+6. **Report** the files written, what you left out, every ⚠️ line, how far the outlines moved, and the path of the comparison page, for the maintainer to open. Then go on with "Adding or updating an airline" in `AGENTS.md`, if that was the task.
 
 ## The mono
 

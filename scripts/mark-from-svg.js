@@ -10,10 +10,12 @@
 //                        Never a tail: those are drawn by hand
 //                        (docs/TAILS.md)
 //   --size=64|24         the viewBox, instead of --type's
-//   --airline=<slug>     write airlines/<slug>/<type>.svg, with the airline's
-//                        name from airlines.json as its <title>
-//   --title="Name"       the <title>, for an airline not in the catalog yet
-//                        or a file that has none
+//   --airline=<slug>     whose mark it is: writes airlines/<slug>/<type>.svg,
+//                        with the airline's name from airlines.json as its
+//                        <title>
+//   --title="Name"       the same by name, for an airline not in the catalog
+//                        yet: its slug names the folder. With --out, only the
+//                        <title>
 //   --list               only list the file's shapes, with their numbers
 //   --only=1-4,7         keep only these shapes, e.g. a logo's symbol
 //   --skip=1,9           leave these out, e.g. a background or a ®
@@ -21,8 +23,7 @@
 //                        are unless --join names them
 //   --join=3             in a -mono, fill these in, though that loses the
 //                        line where they meet another color
-//   --out=<file.svg>     write here (default <file>.mark.svg beside the file,
-//                        <file>-mono.mark.svg for a -mono)
+//   --out=<file.svg>     write here instead, for an SVG that is no airline's
 //   --report=<file.html> the comparison page (default in the system's
 //                        temporary folder); a .png goes beside it
 //   --force              replace the file in airlines/<slug>/, or --out's
@@ -40,6 +41,7 @@ import {
     UnsupportedError,
     flatten,
     holesOf,
+    largestShift,
     outlineStrokes,
     parse,
     placeOriginal,
@@ -49,8 +51,17 @@ import {
 } from './mark/flatten.js'
 import { findLostEdges, silhouette } from './mark/mono.js'
 import { reportPage } from './mark/report.js'
-import { compareColors, comparePixels, comparisonPng } from './mark/verify.js'
+import {
+    SIZE,
+    compareColors,
+    comparePixels,
+    comparisonPng,
+} from './mark/verify.js'
 
+// How far optimizing may move an outline, in viewBox units, before four
+// decimals are used rather than three: a third of a pixel in an icon drawn
+// 4096 pixels wide
+const MAX_SHIFT = 0.002
 const TYPE = /^(logo|logo-stacked|icon)(-dark|-mono)?$/
 
 const fail = (message) => {
@@ -78,10 +89,20 @@ export function parseNumbers(list, count) {
 // Makes the mark and compares it with the original. Returns { svg, checks,
 // notes, before, matrix, viewBox, pass }; throws an UnsupportedError on what
 // can't be drawn as filled paths. `mono` makes the one-color version, with
-// the shapes in `cut` as holes and those in `join` filled in.
+// the shapes in `cut` as holes and those in `join` filled in, and
+// `resolution` how many pixels wide it compares them.
 export function markFromSvg(
     source,
-    { size = 64, title, only, skip, mono = false, cut, join: fill } = {},
+    {
+        size = 64,
+        title,
+        only,
+        skip,
+        mono = false,
+        cut,
+        join: fill,
+        resolution = SIZE,
+    } = {},
 ) {
     const root = readSvg(source)
     const viewBox = (root.getAttribute('viewBox') ?? '')
@@ -117,7 +138,10 @@ export function markFromSvg(
         const before = mono
             ? silhouette(root, holes, flat.matrix, size)
             : placeOriginal(root, flat.matrix, size)
-        const pixels = comparePixels(before, svg, size, { mono })
+        const pixels = comparePixels(before, svg, size, {
+            mono,
+            resolution,
+        })
         const colors = mono
             ? { lost: [], added: [] }
             : compareColors(before, svg)
@@ -127,6 +151,7 @@ export function markFromSvg(
               )
             : []
         const saving = savingOf(svg)
+        const shift = largestShift(flat.svg, svg)
         const cutOut = [...(holes ?? [])].filter(
             (n) => !flat.unused.includes(n),
         )
@@ -135,7 +160,7 @@ export function markFromSvg(
                 label: 'Same drawing',
                 pass: pixels.pass,
                 detail: pixels.pass
-                    ? 'every pixel matches at 1024 × 1024'
+                    ? `every pixel matches at ${resolution} × ${resolution}, and optimizing moved no outline by more than ${shift.toFixed(5)} of ${size} units`
                     : `${pixels.pixels} pixels differ, within x ${pixels.box[0]}, y ${pixels.box[1]}, ${pixels.box[2]} × ${pixels.box[3]} of the viewBox`,
             },
             mono
@@ -176,6 +201,11 @@ export function markFromSvg(
         ]
         const notes = [
             ...left.warnings,
+            ...(shift > MAX_SHIFT
+                ? [
+                      `SVGO moved an outline by ${shift.toFixed(5)} units, as it draws some curves as arcs: compare it closely.`,
+                  ]
+                : []),
             ...(colors.lost.length
                 ? [
                       `${colors.lost.join(', ')} is in the original but not in the result: check that it was never visible.`,
@@ -215,16 +245,19 @@ export function markFromSvg(
             viewBox,
             silhouette: mono ? before : undefined,
             solid: flat.solid,
+            shift,
             pass: checks.every((check) => check.pass),
         }
     }
 
     const first = attempt({ merge: true, precision: 3 })
-    if (first.pass) return first
-    // Three decimals can open a gap between shapes that only touch, too thin
-    // for optimizeSvg's own check, at 256 pixels, to see
+    if (first.pass && first.shift <= MAX_SHIFT) return first
+    // Three decimals can move an outline, or open a gap between shapes that
+    // only touch, too little for optimizeSvg's own check, at 256 pixels, to
+    // see
     const finer = attempt({ merge: true, precision: 4 })
-    if (finer.pass) return finer
+    if (finer.pass && (!first.pass || finer.shift < first.shift)) return finer
+    if (first.pass) return first
     if (mono) return first
     // A union can go wrong where shapes barely touch: keep them apart then
     const apart = attempt({ merge: false, precision: 4 })
@@ -264,7 +297,7 @@ function main() {
     const { values, positionals } = args
     if (positionals.length !== 1)
         fail(
-            'Usage: npm run mark-from-svg -- <file.svg> [--type=logo|icon|logo-stacked|…-dark|…-mono] [--size=64|24] [--airline=<slug>] [--title="Name"] [--list] [--only=1-4] [--skip=1] [--cut=2] [--join=3] [--out=file.svg] [--report=file.html] [--force]',
+            'Usage: npm run mark-from-svg -- <file.svg> [--type=logo|icon|logo-stacked|…-dark|…-mono] [--size=64|24] (--airline=<slug> | --title="Airline Name" | --out=file.svg) [--list] [--only=1-4] [--skip=1] [--cut=2] [--join=3] [--report=file.html] [--force]',
         )
     const [file] = positionals
     if (!existsSync(file)) fail(`${file} doesn't exist`)
@@ -282,7 +315,8 @@ function main() {
     const typeSize = type.startsWith('icon') ? 24 : 64
     const size = values.size === undefined ? typeSize : Number(values.size)
     if (![24, 64].includes(size)) fail(`--size is 64 or 24, got ${values.size}`)
-    if (values.airline && size !== typeSize)
+    const inCatalog = values.out === undefined
+    if (inCatalog && size !== typeSize)
         fail(`${type}.svg has a ${typeSize}×${typeSize} viewBox`)
 
     const source = readFileSync(file, 'utf8')
@@ -304,12 +338,13 @@ function main() {
             return
         }
 
-        let title = values.title
-        let out =
-            values.out ??
-            join(dirname(file), `${name}${mono ? '-mono' : ''}.mark.svg`)
-        if (values.airline) {
-            const slug = values.airline
+        let { title, out } = values
+        if (inCatalog || values.airline) {
+            const slug = values.airline ?? (title && toSlug(title))
+            if (!slug)
+                fail(
+                    'whose mark is it? Give --airline=<slug>, or --title="Airline Name" for one not in airlines.json yet, to write into airlines/<slug>/, or any other place with --out',
+                )
             const airline = JSON.parse(
                 readFileSync('airlines.json', 'utf8'),
             ).find((entry) => entry.slug === slug)
@@ -318,15 +353,15 @@ function main() {
                 fail(
                     `${slug} is not in airlines.json yet: give the airline's name with --title`,
                 )
-            if (!airline && toSlug(title) !== slug)
+            if (toSlug(title) !== slug)
                 fail(`the slug of "${title}" is ${toSlug(title)}, not ${slug}`)
-            out = values.out ?? `airlines/${slug}/${type}.svg`
+            out ??= `airlines/${slug}/${type}.svg`
         }
         title ??=
             /<title\b[^>]*>([^<]*)<\/title>/.exec(source)?.[1].trim() || name
         if (resolve(out) === resolve(file))
             fail('the original is never overwritten: give another --out')
-        if ((values.airline || values.out) && existsSync(out) && !values.force)
+        if (existsSync(out) && !values.force)
             fail(`${out} exists: add --force to replace it`)
 
         const mark = markFromSvg(source, {
@@ -338,7 +373,7 @@ function main() {
             cut: values.cut,
             join: values.join,
         })
-        if (mono && mark.solid && values.airline)
+        if (mono && mark.solid && inCatalog)
             fail(
                 `it has one color, so the build makes ${type}.svg itself: add only the color version`,
             )

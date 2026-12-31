@@ -2,6 +2,7 @@
 import { Resvg } from '@resvg/resvg-js'
 import { describe, it, before, after, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import {
     existsSync,
@@ -81,7 +82,12 @@ import { bboxChanges, optimizeSvg, precisionArg } from './lint/optimize.js'
 import { measureBBox, rendersAlike } from './lint/render.js'
 import { toCubicPath } from './lint/cubic-path.js'
 import { markFromSvg, parseNumbers } from './mark-from-svg.js'
-import { UnsupportedError, outlineStrokes, readSvg } from './mark/flatten.js'
+import {
+    UnsupportedError,
+    largestShift,
+    outlineStrokes,
+    readSvg,
+} from './mark/flatten.js'
 import { compareColors, comparePixels } from './mark/verify.js'
 import {
     ruleNoGradientTransforms,
@@ -4068,9 +4074,16 @@ describe('mark-from-svg', () => {
     const svg = (content, attrs = 'viewBox="0 0 200 100"') =>
         `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ${attrs}>${content}</svg>`
     const make = (content, options) =>
-        markFromSvg(svg(content), { title: 'Example Air', ...options })
+        // Smaller than the script's own size, for speed; the test that runs
+        // the script compares at that
+        markFromSvg(svg(content), {
+            title: 'Example Air',
+            resolution: 1024,
+            ...options,
+        })
     const passes = (mark) =>
         assert.ok(mark.pass, JSON.stringify([mark.checks, mark.notes]))
+    const small = { resolution: 1024 }
     const pathCount = (mark) => mark.svg.match(/<path/g).length
 
     it('scales and centers the artwork in the viewBox', () => {
@@ -4105,7 +4118,7 @@ describe('mark-from-svg', () => {
             const mark = make(content)
             passes(mark)
             assert.doesNotMatch(mark.svg, /clipPath|mask/, name)
-            assert.ok(comparePixels(plain.svg, mark.svg, 64).pass, name)
+            assert.ok(comparePixels(plain.svg, mark.svg, 64, small).pass, name)
         }
     })
 
@@ -4116,7 +4129,7 @@ describe('mark-from-svg', () => {
         passes(mark)
         const hole =
             '<path fill="#ff0000" fill-rule="evenodd" d="M0 0h100v100H0zM40 40h20v20H40z"/>'
-        assert.ok(comparePixels(make(hole).svg, mark.svg, 64).pass)
+        assert.ok(comparePixels(make(hole).svg, mark.svg, 64, small).pass)
     })
 
     it('joins shapes of one color and keeps their holes', () => {
@@ -4204,6 +4217,78 @@ describe('mark-from-svg', () => {
         assert.throws(() => outlineStrokes(stroked, []), /Inkscape/)
     })
 
+    it('measures how far an outline moved', () => {
+        const at = (x) =>
+            svg(`<path d="M${x} 0h20v20h-20z"/><path d="M40 0h9v9h-9z"/>`)
+        assert.ok(largestShift(at(0), at(0)) < 1e-9)
+        assert.ok(Math.abs(largestShift(at(0), at(0.01)) - 0.01) < 1e-6)
+        // A shape only one of them has is as far off as can be
+        const one = svg('<path d="M0 0h20v20H0z"/>')
+        assert.equal(largestShift(at(0), one), Infinity)
+        assert.equal(largestShift(one, at(0)), Infinity)
+        // Except a point, which draws nothing
+        const point = svg('<path d="M0 0h20v20H0zM50 50h0z"/>')
+        assert.ok(largestShift(point, one) < 1e-9)
+        // Kept within 0.002 units, with four decimals where three move more
+        const mark = make(
+            '<path fill="#ff0000" d="M100 3.3333a47.123 47.123 0 1 0 .001 0zM10 7.7777l33.3333 11.1111-9.8765 21.2345z"/>',
+        )
+        passes(mark)
+        assert.ok(mark.shift <= 0.002, String(mark.shift))
+    })
+
+    it('writes into the airline’s folder unless told otherwise', () => {
+        const script = fileURLToPath(
+            new URL('./mark-from-svg.js', import.meta.url),
+        )
+        const dir = mkdtempSync(join(tmpdir(), 'mark-from-svg-test-'))
+        try {
+            const file = join(dir, 'source.svg')
+            const source = svg(
+                '<path fill="#ff0000" d="M0 0h40v40H0z"/><path fill="#0000ff" d="M60 0h40v40H60z"/>',
+            )
+            writeFileSync(file, source)
+            writeFileSync(
+                join(dir, 'airlines.json'),
+                JSON.stringify([{ name: 'Known Air', slug: 'known-air' }]),
+            )
+            const run = (...args) => {
+                const { status, stderr } = spawnSync(
+                    process.execPath,
+                    [script, file, `--report=${join(dir, 'r.html')}`, ...args],
+                    { cwd: dir, encoding: 'utf8' },
+                )
+
+                return { status, stderr }
+            }
+            const has = (path) => existsSync(join(dir, path))
+
+            assert.match(run().stderr, /whose mark is it/)
+            assert.match(run('--airline=new-air').stderr, /--title/)
+            assert.equal(run('--title=New Air').status, 0)
+            assert.ok(has('airlines/new-air/logo.svg'))
+            assert.match(run('--title=New Air').stderr, /--force/)
+            assert.equal(run('--title=New Air', '--force').status, 0)
+            assert.equal(
+                run('--airline=known-air', '--type=icon-mono').status,
+                0,
+            )
+            assert.match(
+                readFileSync(
+                    join(dir, 'airlines/known-air/icon-mono.svg'),
+                    'utf8',
+                ),
+                /<title>Known Air<\/title>/,
+            )
+            assert.equal(run(`--out=${join(dir, 'any.svg')}`).status, 0)
+            assert.ok(has('any.svg'))
+            assert.match(run(`--out=${file}`).stderr, /never overwritten/)
+            assert.equal(readFileSync(file, 'utf8'), source)
+        } finally {
+            rmSync(dir, { recursive: true, force: true })
+        }
+    })
+
     describe('for a mono', () => {
         const mono = (content, options) =>
             make(content, { mono: true, ...options })
@@ -4215,7 +4300,7 @@ describe('mark-from-svg', () => {
                 make(`<path fill="#000000" fill-rule="evenodd" d="${d}"/>`).svg,
                 mark.svg,
                 64,
-                { mono: true },
+                { mono: true, resolution: 1024 },
             ).pass
 
         it('joins every color into one currentColor path', () => {
@@ -4289,7 +4374,7 @@ describe('mark-from-svg', () => {
                 'viewBox="0 0 64 64"',
             )
         const before = square('d="M2 2h40v40H2z"')
-        const same = (after) => comparePixels(before, after, 64).pass
+        const same = (after) => comparePixels(before, after, 64, small).pass
         assert.ok(same(before))
         assert.ok(same(square('d="M2.01 2h40v40h-40z"')))
         // Another color, slightly; a hole; a hairline; a lost shape
@@ -4308,6 +4393,7 @@ describe('mark-from-svg', () => {
                 white,
                 white.replace(/<path fill="#ffffff"[^>]*>/, ''),
                 64,
+                small,
             ).pass,
         )
         assert.deepEqual(
