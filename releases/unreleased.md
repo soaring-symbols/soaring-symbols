@@ -7,7 +7,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Fourteen new airlines, among them Air Calédonie, AirBorneo, the three BBN Airlines and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
+Fifteen new airlines, among them Air Calédonie, AirBorneo, the three BBN Airlines and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
 
 ### Airlines
 
@@ -19,6 +19,7 @@ Fourteen new airlines, among them Air Calédonie, AirBorneo, the three BBN Airli
 - Add AirBorneo (MY, MWG), formerly MASwings
 - Add Airlink (4Z, LNK), formerly South African Airlink and SA Airlink
 - Add Amelia (8R, AIA), formerly Regourd Aviation
+- Add Arkia (IZ, AIZ), with monochrome versions of its icon and logo
 - Add BBN Airlines Indonesia (0B, BBL), with its tail and its icon and logo for dark backgrounds
 - Add BBN Airlines Thailand (TZ, THB), formerly Thai SmartLynx, with its own logo and BBN Airlines Indonesia's icon and tail
 - Add BBN Airlines Türkiye (B5, BBT), with its tail

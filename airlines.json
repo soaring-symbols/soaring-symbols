@@ -1285,6 +1285,24 @@
         }
     },
     {
+        "name": "Arkia",
+        "slug": "arkia",
+        "iata": "IZ",
+        "icao": "AIZ",
+        "callsign": "ARKIA",
+        "country": "IL",
+        "business_model": "leisure",
+        "website": "https://www.arkia.co.il",
+        "hubs": [
+            "TLV",
+            "ETM"
+        ],
+        "founded": 1949,
+        "branding": {
+            "primary_color": "#0a57a2"
+        }
+    },
+    {
         "name": "Asiana Airlines",
         "slug": "asiana-airlines",
         "iata": "OZ",
