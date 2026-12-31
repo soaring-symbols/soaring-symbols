@@ -24,7 +24,22 @@ description: Turn an SVG, such as an airline's own logo file, into a mark that f
    ```
 
    An airline not in `airlines.json` yet also needs `--title`. `--force` replaces an existing mark: use it only when the maintainer asked for that.
-5. **Report** the files written, what you left out, every ⚠️ line, and the path of the comparison page, for the maintainer to open. Then go on with "Adding or updating an airline" in `AGENTS.md`, if that was the task.
+5. **Make the mono** of a multi-color mark, when the maintainer wants one (see below).
+6. **Report** the files written, what you left out, every ⚠️ line, and the path of the comparison page, for the maintainer to open. Then go on with "Adding or updating an airline" in `AGENTS.md`, if that was the task.
+
+## The mono
+
+The build makes the mono of a single-color mark, so only a multi-color one needs a file: the script says so and stops otherwise. If the airline publishes its own one-color or all-white version, use that file as the source. If not, use the color one:
+
+```bash
+npm run mark-from-svg -- <file.svg> --type=logo-mono --airline=<slug>
+```
+
+Pass the same `--only` or `--skip` as for the color version. Colors that don't meet are simply joined, and white shapes become holes. When "Details kept" fails, two colors meet and the line between them would be lost:
+
+- **Show the maintainer the PNG and ask,** naming the shapes: which become holes (`--cut`), and which are filled in (`--join`). Suggest a choice, such as a hole for a detail lying on a larger shape, but don't settle it yourself: the hand-made monos here go both ways.
+- **Two shapes side by side** can't be told apart by a hole: `--cut` would remove one. They need a gap drawn in an editor, or the airline's own version.
+- **Look at the holes too:** a white shape can be part of the mark rather than the background (Turkish Airlines). `--join` fills it in.
 
 ## When it stops
 
@@ -38,4 +53,4 @@ Nothing is written when a check fails. Never edit the SVG by hand to get past on
 ## Limits
 
 - Never a tail: those are drawn by hand (`docs/TAILS.md`).
-- Only the color versions: `-mono` files are derived by the build. A `-dark` file needs the airline's own dark version as its source, never a recolor.
+- A `-dark` file needs the airline's own dark version as its source, never a recolor.

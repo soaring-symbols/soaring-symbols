@@ -20,7 +20,8 @@ const scalable = (svg, [, , width, height]) =>
 
 // `source` is the file's own content and `viewBox` its [x, y, width, height],
 // `matrix` where the result has it, `checks` [{ label, pass, detail }] and
-// `notes` lines of text.
+// `notes` lines of text. A mono also has its `silhouette`, the original in
+// black as resvg reads it, for the difference.
 export function reportPage({
     name,
     source,
@@ -30,12 +31,18 @@ export function reportPage({
     size,
     checks,
     notes,
+    silhouette,
 }) {
     const [scale, , , , tx, ty] = matrix
     const [x, y, width, height] = viewBox
     const percent = (n) => `${((n / size) * 100).toFixed(4)}%`
     const before = `<img alt="Original" src="${dataUri(scalable(source, viewBox))}" style="left:${percent(x * scale + tx)};top:${percent(y * scale + ty)};width:${percent(width * scale)};height:${percent(height * scale)}">`
-    const after = `<img alt="Result" src="${dataUri(result)}" style="inset:0;width:100%;height:100%">`
+    const fill = (alt, svg) =>
+        `<img alt="${alt}" src="${dataUri(svg)}" style="inset:0;width:100%;height:100%">`
+    const after = fill('Result', result)
+    // An <img> draws currentColor in black, which a dark page would hide
+    const onDark = fill('Result', result.replace(/currentColor/g, '#ffffff'))
+    const compared = silhouette ? fill('Original in black', silhouette) : before
     const panel = (title, content, kind = '') =>
         `<figure><div class="box ${kind}">${content}</div><figcaption>${title}</figcaption></figure>`
 
@@ -67,9 +74,9 @@ li.fail { color: #b00020; font-weight: 600 }
 ${panel('Original', before)}
 ${panel('Result', after)}
 ${panel('Original on dark', before, 'dark')}
-${panel('Result on dark', after, 'dark')}
+${panel('Result on dark', onDark, 'dark')}
 <figure><div class="box slide" id="slide"><div class="layer">${before}</div><div class="layer">${after}</div></div><figcaption>Original on the left of the line, result on the right<input type="range" min="0" max="100" value="50" aria-label="Where the result starts" oninput="document.getElementById('slide').style.setProperty('--at', this.value + '%')"></figcaption></figure>
-${panel('Difference: black where they match (thin lines along edges are antialiasing)', `<div class="layer">${before}</div><div class="layer">${after}</div>`, 'difference')}
+${panel('Difference: black where they match (thin lines along edges are antialiasing)', `<div class="layer">${compared}</div><div class="layer">${after}</div>`, 'difference')}
 </main>
 </html>
 `

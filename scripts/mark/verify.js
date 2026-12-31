@@ -12,6 +12,9 @@ const SAME = 6
 // Largest one a seam makes: two shapes that touch let a little of what is
 // behind through, which goes once they are one path
 const SEAM = 72
+// The same between the black shapes of a mono's original, where a gap too
+// thin to see adds to it
+const MONO_SEAM = 128
 
 const render = (svg, background, size = SIZE) =>
     new Resvg(svg, {
@@ -56,10 +59,13 @@ function distances(a, b, width, height) {
 // Compares two SVGs with the same viewBox (`size` units a side), over white
 // and over black so a see-through part counts too. Returns { pass, pixels,
 // box }: how many pixels differ, and where ([x, y, width, height], in
-// viewBox units).
-export function comparePixels(before, after, size) {
+// viewBox units). A `mono`, whose holes `before` paints white, compares over
+// white only.
+export function comparePixels(before, after, size, { mono = false } = {}) {
+    const backgrounds = mono ? ['#ffffff'] : ['#ffffff', '#000000']
+    const seam = mono ? MONO_SEAM : SEAM
     const wrong = new Uint8Array(SIZE * SIZE)
-    for (const background of ['#ffffff', '#000000']) {
+    for (const background of backgrounds) {
         const [a, b] = [before, after].map((svg) => render(svg, background))
         const { width, height } = a
         const pixels = [a.pixels, b.pixels]
@@ -78,7 +84,7 @@ export function comparePixels(before, after, size) {
                     [-1, 0, 1].every((dy) =>
                         [-1, 0, 1].every((dx) => off[i + dy * width + dx]),
                     )
-                if (off[i] > SEAM || wide()) wrong[i] = 1
+                if (off[i] > seam || wide()) wrong[i] = 1
             }
         }
     }

@@ -174,6 +174,8 @@ It writes `logo.mark.svg` beside the file, which it never changes. Add `--type=i
 - **The artwork** is scaled and centered in the `viewBox`, then optimized and linted.
 - **Leaving parts out:** `--list` numbers the file's shapes, and `--only=1-4` or `--skip=1,9` keeps the symbol alone, or drops a background or a ®.
 
+`--type=logo-mono` (or `icon-mono`) makes the one-color version of a multi-color mark from the same file, joining every shape into one path. White shapes become holes. Where two other colors meet, one color would lose the line between them, so it stops and names the shapes: make one a hole with `--cut=2`, or fill it in with `--join=2`. When the airline publishes its own one-color version, use that file instead.
+
 The result is compared with the original pixel by pixel, and nothing is written when they differ. **Open the comparison page it prints as well:** it shows the original as your browser reads it, beside the result and over it.
 
 It stops on what filled paths can't draw: text not converted to paths, raster images, soft masks, filters and blend modes. Strokes need [Inkscape](https://inkscape.org) installed, which it runs to outline them. Tails are drawn by hand ([Drawing a Tail](#drawing-a-tail)).

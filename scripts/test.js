@@ -4204,6 +4204,84 @@ describe('mark-from-svg', () => {
         assert.throws(() => outlineStrokes(stroked, []), /Inkscape/)
     })
 
+    describe('for a mono', () => {
+        const mono = (content, options) =>
+            make(content, { mono: true, ...options })
+        const failing = (mark) =>
+            mark.checks.filter(({ pass }) => !pass).map(({ label }) => label)
+        // Whether the result is `d`, drawn with evenodd holes
+        const draws = (mark, d) =>
+            comparePixels(
+                make(`<path fill="#000000" fill-rule="evenodd" d="${d}"/>`).svg,
+                mark.svg,
+                64,
+                { mono: true },
+            ).pass
+
+        it('joins every color into one currentColor path', () => {
+            const mark = mono(
+                '<path fill="#ff0000" d="M0 0h40v40H0z"/><path fill="#0000ff" d="M60 0h40v40H60z"/>',
+            )
+            passes(mark)
+            assert.equal(pathCount(mark), 1)
+            assert.match(mark.svg, /<svg[^>]* fill="currentColor"/)
+            assert.doesNotMatch(mark.svg, /#[0-9a-f]{6}/)
+            assert.equal(mark.solid, false)
+            assert.equal(
+                mono('<path fill="#ff0000" d="M0 0h40v40H0z"/>').solid,
+                true,
+            )
+        })
+
+        it('makes white shapes holes, unless told to fill them in', () => {
+            const content =
+                '<path fill="#ff0000" d="M0 0h90v90H0z"/><path fill="#ffffff" d="M30 30h30v30H30z"/>'
+            const hole = mono(content)
+            passes(hole)
+            assert.ok(draws(hole, 'M0 0h90v90H0zM30 30h30v30H30z'))
+            const filled = mono(content, { join: '2' })
+            passes(filled)
+            assert.ok(draws(filled, 'M0 0h90v90H0z'))
+            // All white is a mark for dark backgrounds, not a hole
+            const white = mono(content.replace('#ff0000', '#ffffff'))
+            passes(white)
+            assert.ok(draws(white, 'M0 0h90v90H0z'))
+        })
+
+        it('stops where two colors meet, until told what to do', () => {
+            const over =
+                '<path fill="#ff0000" d="M0 0h90v90H0z"/><path fill="#0000ff" d="M30 30h30v30H30z"/>'
+            const beside =
+                '<path fill="#ff0000" d="M0 0h45v90H0z"/><path fill="#0000ff" d="M45 0h45v90H45z"/>'
+            for (const content of [over, beside]) {
+                const mark = mono(content)
+                assert.deepEqual(failing(mark), ['Details kept'])
+                assert.match(
+                    mark.checks.find(({ pass }) => !pass).detail,
+                    /shape 2 meets 1/,
+                )
+                const filled = mono(content, { join: '2' })
+                passes(filled)
+                assert.ok(draws(filled, 'M0 0h90v90H0z'))
+            }
+            const cutOut = mono(over, { cut: '2' })
+            passes(cutOut)
+            assert.ok(draws(cutOut, 'M0 0h90v90H0zM30 30h30v30H30z'))
+        })
+
+        it('leaves no hairline where joined shapes only touch', () => {
+            const mark = mono(
+                '<path fill="#ff0000" fill-rule="evenodd" d="M0 0h90v90H0zM30 30h30v30H30z"/><path fill="#0000ff" d="M30.005 30.005h29.99v29.99h-29.99z"/>',
+                { join: '2' },
+            )
+            passes(mark)
+            assert.equal(
+                mark.svg.match(/ d="([^"]*)"/)[1].match(/m/gi).length,
+                1,
+            )
+        })
+    })
+
     it('tells a changed drawing from its antialiasing', () => {
         const square = (attrs) =>
             svg(

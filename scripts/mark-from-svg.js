@@ -6,8 +6,9 @@
 //   npm run mark-from-svg -- <file.svg> [options]
 //
 //   --type=logo|icon     logo (64×64, the default) or icon (24×24), also
-//                        logo-stacked and any of them with -dark. Never a
-//                        tail: those are drawn by hand (docs/TAILS.md)
+//                        logo-stacked and any of them with -dark or -mono.
+//                        Never a tail: those are drawn by hand
+//                        (docs/TAILS.md)
 //   --size=64|24         the viewBox, instead of --type's
 //   --airline=<slug>     write airlines/<slug>/<type>.svg, with the airline's
 //                        name from airlines.json as its <title>
@@ -16,7 +17,12 @@
 //   --list               only list the file's shapes, with their numbers
 //   --only=1-4,7         keep only these shapes, e.g. a logo's symbol
 //   --skip=1,9           leave these out, e.g. a background or a ®
-//   --out=<file.svg>     write here (default <file>.mark.svg beside the file)
+//   --cut=2,5            in a -mono, make these shapes holes, as white ones
+//                        are unless --join names them
+//   --join=3             in a -mono, fill these in, though that loses the
+//                        line where they meet another color
+//   --out=<file.svg>     write here (default <file>.mark.svg beside the file,
+//                        <file>-mono.mark.svg for a -mono)
 //   --report=<file.html> the comparison page (default in the system's
 //                        temporary folder); a .png goes beside it
 //   --force              replace the file in airlines/<slug>/, or --out's
@@ -33,6 +39,7 @@ import { MAX_SAVING, optimizeSvg, savingOf } from './lint/optimize.js'
 import {
     UnsupportedError,
     flatten,
+    holesOf,
     outlineStrokes,
     parse,
     placeOriginal,
@@ -40,10 +47,11 @@ import {
     selectShapes,
     shapesOf,
 } from './mark/flatten.js'
+import { findLostEdges, silhouette } from './mark/mono.js'
 import { reportPage } from './mark/report.js'
 import { compareColors, comparePixels, comparisonPng } from './mark/verify.js'
 
-const TYPE = /^(logo|logo-stacked|icon)(-dark)?$/
+const TYPE = /^(logo|logo-stacked|icon)(-dark|-mono)?$/
 
 const fail = (message) => {
     console.error(`❌ ${message}`)
@@ -69,8 +77,12 @@ export function parseNumbers(list, count) {
 
 // Makes the mark and compares it with the original. Returns { svg, checks,
 // notes, before, matrix, viewBox, pass }; throws an UnsupportedError on what
-// can't be drawn as filled paths.
-export function markFromSvg(source, { size = 64, title, only, skip } = {}) {
+// can't be drawn as filled paths. `mono` makes the one-color version, with
+// the shapes in `cut` as holes and those in `join` filled in.
+export function markFromSvg(
+    source,
+    { size = 64, title, only, skip, mono = false, cut, join: fill } = {},
+) {
     const root = readSvg(source)
     const viewBox = (root.getAttribute('viewBox') ?? '')
         .split(/[\s,]+/)
@@ -82,25 +94,42 @@ export function markFromSvg(source, { size = 64, title, only, skip } = {}) {
         selectShapes(root, (n) => (!kept || kept.has(n)) && !left?.has(n))
     }
     const outlined = outlineStrokes(root)
+    const numbers = (list) => (list ? parseNumbers(list, count) : new Set())
+    const joined = numbers(fill)
+    const holes = mono
+        ? holesOf(root, { cut: numbers(cut), join: joined })
+        : undefined
     const type = size === 64 ? 'logo' : 'icon'
 
     const attempt = ({ merge, precision }) => {
-        const flat = flatten(outlined, { size, title, merge })
+        const flat = flatten(outlined, { size, title, merge, holes })
         const lint = (svg) =>
             fixSvg(svg, {
                 parse,
                 type,
-                mono: false,
+                mono,
                 airlineName: title,
                 precision,
             })
         const optimized = optimizeSvg(flat.svg, undefined, { precision })
         const svg = lint(optimized.alike ? optimized.data : flat.svg).content
         const left = lint(svg)
-        const before = placeOriginal(root, flat.matrix, size)
-        const pixels = comparePixels(before, svg, size)
-        const colors = compareColors(before, svg)
+        const before = mono
+            ? silhouette(root, holes, flat.matrix, size)
+            : placeOriginal(root, flat.matrix, size)
+        const pixels = comparePixels(before, svg, size, { mono })
+        const colors = mono
+            ? { lost: [], added: [] }
+            : compareColors(before, svg)
+        const edges = mono
+            ? findLostEdges(outlined, flat.matrix, size, holes).filter(
+                  ({ over, under }) => !joined.has(over) && !joined.has(under),
+              )
+            : []
         const saving = savingOf(svg)
+        const cutOut = [...(holes ?? [])].filter(
+            (n) => !flat.unused.includes(n),
+        )
         const checks = [
             {
                 label: 'Same drawing',
@@ -109,13 +138,29 @@ export function markFromSvg(source, { size = 64, title, only, skip } = {}) {
                     ? 'every pixel matches at 1024 × 1024'
                     : `${pixels.pixels} pixels differ, within x ${pixels.box[0]}, y ${pixels.box[1]}, ${pixels.box[2]} × ${pixels.box[3]} of the viewBox`,
             },
-            {
-                label: 'Same colors',
-                pass: colors.added.length === 0,
-                detail: colors.added.length
-                    ? `${colors.added.join(', ')} not in the original`
-                    : 'none added',
-            },
+            mono
+                ? {
+                      label: 'Details kept',
+                      pass: edges.length === 0,
+                      detail: edges.length
+                          ? `${edges
+                                .slice(0, 8)
+                                .map(
+                                    ({ over, under }) =>
+                                        `shape ${over} meets ${under}`,
+                                )
+                                .join(
+                                    ', ',
+                                )}${edges.length > 8 ? ` and ${edges.length - 8} more pairs` : ''} in another color, and one color loses the line between them. Make one of each pair a hole with --cut, or fill it in with --join (see --list)`
+                          : 'no two colors left to tell apart meet',
+                  }
+                : {
+                      label: 'Same colors',
+                      pass: colors.added.length === 0,
+                      detail: colors.added.length
+                          ? `${colors.added.join(', ')} not in the original`
+                          : 'none added',
+                  },
             {
                 label: 'Lint',
                 pass: left.errorCount === 0,
@@ -139,7 +184,22 @@ export function markFromSvg(source, { size = 64, title, only, skip } = {}) {
             ...(flat.hidden
                 ? [`${flat.hidden} shape(s) nothing shows of were left out.`]
                 : []),
-            ...(flat.background
+            ...(cutOut.length
+                ? [
+                      `Shape(s) ${cutOut.join(', ')} are holes, white ones included: --join fills one in.`,
+                  ]
+                : []),
+            ...(flat.unused.length
+                ? [
+                      `Nothing is under shape(s) ${flat.unused.join(', ')}, so they were left out: --join keeps them.`,
+                  ]
+                : []),
+            ...(mono && flat.solid
+                ? [
+                      'The original has one color, so the build makes this file from it: add only the color version.',
+                  ]
+                : []),
+            ...(flat.background && !mono
                 ? [
                       'The first shape is a rectangle behind everything: if it is only a background, leave it out with --skip (see --list).',
                   ]
@@ -153,19 +213,22 @@ export function markFromSvg(source, { size = 64, title, only, skip } = {}) {
             before,
             matrix: flat.matrix,
             viewBox,
+            silhouette: mono ? before : undefined,
+            solid: flat.solid,
             pass: checks.every((check) => check.pass),
         }
     }
 
-    const joined = attempt({ merge: true, precision: 3 })
-    if (joined.pass) return joined
+    const first = attempt({ merge: true, precision: 3 })
+    if (first.pass) return first
     // Three decimals can open a gap between shapes that only touch, too thin
     // for optimizeSvg's own check, at 256 pixels, to see
     const finer = attempt({ merge: true, precision: 4 })
     if (finer.pass) return finer
+    if (mono) return first
     // A union can go wrong where shapes barely touch: keep them apart then
     const apart = attempt({ merge: false, precision: 4 })
-    if (!apart.pass) return joined
+    if (!apart.pass) return first
     apart.notes.push(
         'Joining the shapes of one color changed the drawing, so they were kept apart: join them in your editor.',
     )
@@ -187,6 +250,8 @@ function main() {
                 title: string,
                 only: string,
                 skip: string,
+                cut: string,
+                join: string,
                 out: string,
                 report: string,
                 list: flag,
@@ -199,7 +264,7 @@ function main() {
     const { values, positionals } = args
     if (positionals.length !== 1)
         fail(
-            'Usage: npm run mark-from-svg -- <file.svg> [--type=logo|icon|logo-stacked|…-dark] [--size=64|24] [--airline=<slug>] [--title="Name"] [--list] [--only=1-4] [--skip=1] [--out=file.svg] [--report=file.html] [--force]',
+            'Usage: npm run mark-from-svg -- <file.svg> [--type=logo|icon|logo-stacked|…-dark|…-mono] [--size=64|24] [--airline=<slug>] [--title="Name"] [--list] [--only=1-4] [--skip=1] [--cut=2] [--join=3] [--out=file.svg] [--report=file.html] [--force]',
         )
     const [file] = positionals
     if (!existsSync(file)) fail(`${file} doesn't exist`)
@@ -208,7 +273,12 @@ function main() {
     if (type.startsWith('tail'))
         fail('tails are drawn by hand, never generated: see docs/TAILS.md')
     if (!TYPE.test(type))
-        fail(`--type is logo, logo-stacked or icon, or one with -dark: ${type}`)
+        fail(
+            `--type is logo, logo-stacked or icon, or one with -dark or -mono: ${type}`,
+        )
+    const mono = type.endsWith('-mono')
+    if (!mono && (values.cut || values.join))
+        fail('--cut and --join are for a -mono: use --skip to leave shapes out')
     const typeSize = type.startsWith('icon') ? 24 : 64
     const size = values.size === undefined ? typeSize : Number(values.size)
     if (![24, 64].includes(size)) fail(`--size is 64 or 24, got ${values.size}`)
@@ -235,7 +305,9 @@ function main() {
         }
 
         let title = values.title
-        let out = values.out ?? join(dirname(file), `${name}.mark.svg`)
+        let out =
+            values.out ??
+            join(dirname(file), `${name}${mono ? '-mono' : ''}.mark.svg`)
         if (values.airline) {
             const slug = values.airline
             const airline = JSON.parse(
@@ -262,7 +334,14 @@ function main() {
             title,
             only: values.only,
             skip: values.skip,
+            mono,
+            cut: values.cut,
+            join: values.join,
         })
+        if (mono && mark.solid && values.airline)
+            fail(
+                `it has one color, so the build makes ${type}.svg itself: add only the color version`,
+            )
         const report = values.report
             ? resolve(values.report)
             : join(tmpdir(), 'mark-from-svg', `${name}-${type}.html`)

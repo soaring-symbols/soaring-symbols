@@ -32,6 +32,9 @@ export const parse = (source) => new JSDOM(source, XML).window.document
 paper.setup(new paper.Size(64, 64))
 paper.settings.insertItems = false
 
+// The widest gap that is no part of a drawing, as a share of the artwork's
+// longer side: 0.02 in a 64×64 viewBox
+const SLIVER = 0.0003
 const DEFS = 'defs, clipPath, mask, pattern'
 
 // --- READING ---
@@ -56,8 +59,22 @@ export function readSvg(source) {
         svg = root.outerHTML
     }
 
-    return parse(new Resvg(svg, { font: FONT }).toString()).documentElement
+    const root = parse(
+        new Resvg(svg, { font: FONT }).toString(),
+    ).documentElement
+    shapesOf(root).forEach((el, i) => {
+        if (!numberOf(el)) el.id = `shape-${i + 1}`
+    })
+
+    return root
 }
+
+// A shape's number, counted from 1 as the file was first read: an id, which
+// lasts through Inkscape, where a shape can become a group of two
+export const numberOf = (el) =>
+    Number(
+        /^shape-(\d+)$/.exec(el.closest('[id^="shape-"]')?.id ?? '')?.[1] ?? 0,
+    )
 
 // The <path>s an SVG from readSvg draws, in document order
 export const shapesOf = (root) =>
@@ -399,7 +416,7 @@ function collect(root) {
         const paint = paintOf(el, matrix, opacity * own)
         const path = all.reduce(cut, pathOf(el, matrix, 'fill-rule'))
         if (path.isEmpty() || paint.alpha === 0) hidden++
-        else items.push({ path, paint })
+        else items.push({ path, paint, number: numberOf(el) })
     }
     walk(root, new paper.Matrix(), [], 1)
 
@@ -426,6 +443,84 @@ function mergeShapes(items) {
     }
 
     return merged
+}
+
+// The numbers of the shapes a mono has as holes: those asked for, and the
+// white ones, which stand for the background showing through. A file drawn
+// only in white is a mark for dark backgrounds, with nothing to cut.
+export function holesOf(root, { cut = new Set(), join = new Set() } = {}) {
+    const paintsOf = (el) =>
+        [el.getAttribute('fill') ?? '#000000', strokeOf(el)].filter(
+            (paint) => paint && paint !== 'none',
+        )
+    const shapes = shapesOf(root).filter((el) => paintsOf(el).length)
+    const isWhite = (el) =>
+        paintsOf(el).every((paint) => /^#fff(fff)?$/i.test(paint))
+    const allWhite = shapes.every(isWhite)
+
+    return new Set(
+        shapes
+            .filter((el) => !allWhite && isWhite(el))
+            .map(numberOf)
+            .filter((n) => !join.has(n))
+            .concat([...cut]),
+    )
+}
+
+// Two shapes drawn to touch rarely share an edge exactly, so joining them
+// leaves gaps and slivers too thin to see at any size but there all the
+// same: subpaths hardly wider than nothing, and a hole filled by a shape of
+// its own size. `thin` is the widest one to drop.
+function dropSlivers(path, thin) {
+    const kept = path.children.filter(
+        (c) => c.length > 0 && (2 * Math.abs(c.area)) / c.length > thin,
+    )
+    const near = (a, b) =>
+        ['left', 'top', 'right', 'bottom'].every(
+            (side) => Math.abs(a.bounds[side] - b.bounds[side]) <= thin,
+        ) &&
+        Math.abs(Math.abs(a.area) - Math.abs(b.area)) <=
+            (thin * (a.length + b.length)) / 2
+    const dropped = new Set()
+    kept.forEach((a, i) => {
+        if (dropped.has(a)) return
+        const twin = kept
+            .slice(i + 1)
+            .find(
+                (b) =>
+                    !dropped.has(b) &&
+                    a.clockwise !== b.clockwise &&
+                    near(a, b),
+            )
+        if (twin) dropped.add(a).add(twin)
+    })
+
+    return new paper.CompoundPath({
+        children: kept.filter((c) => !dropped.has(c)).map((c) => c.clone()),
+    })
+}
+
+// Every shape as one, in drawing order: a hole cuts what is under it, and a
+// shape over a hole fills it again. `unused` lists the holes nothing was
+// under.
+function joinAll(items, holes) {
+    let path = new paper.CompoundPath('')
+    const used = new Set()
+    for (const item of items) {
+        if (!holes.has(item.number))
+            path = path.isEmpty() ? item.path : join2(path, item.path)
+        else if (!path.isEmpty() && overlap(path, item.path)) {
+            path = compound(path.subtract(item.path))
+            used.add(item.number)
+        }
+    }
+
+    if (!path.isEmpty()) {
+        const { width, height } = path.bounds
+        path = dropSlivers(path, Math.max(width, height) * SLIVER)
+    }
+
+    return { path, unused: [...holes].filter((n) => !used.has(n)) }
 }
 
 const escapeXml = (text) =>
@@ -466,8 +561,18 @@ function write(items, matrix, size, title) {
 // background }: `matrix` places the original over the result, `shapes` and
 // `paths` count before and after joining, `hidden` those a clip hid whole,
 // and `background` says the first shape is a rectangle behind everything.
-export function flatten(root, { size, title, merge = true }) {
-    const { items, hidden } = collect(root)
+// With `holes` (from holesOf), everything is one currentColor path, and
+// `unused` lists the holes that cut nothing; `solid` says the original draws
+// in one color that never fades, whose mono the build makes itself.
+export function flatten(root, { size, title, merge = true, holes }) {
+    const { items: drawn, hidden } = collect(root)
+    const one = holes && joinAll(drawn, holes)
+    const mono = { key: 'mono', color: 'currentColor', alpha: 1 }
+    const items = !one
+        ? drawn
+        : one.path.isEmpty()
+          ? []
+          : [{ path: one.path, paint: mono }]
     if (!items.length) throw new UnsupportedError('it draws nothing')
     const bounds = items
         .map(({ path }) => path.bounds)
@@ -491,10 +596,14 @@ export function flatten(root, { size, title, merge = true }) {
     return {
         svg: write(merged, matrix, size, title),
         matrix: matrix.values,
-        shapes: items.length,
+        shapes: drawn.length,
         paths: merged.length,
         hidden,
         background,
+        unused: one?.unused ?? [],
+        solid:
+            new Set(drawn.map(({ paint }) => paint.key)).size === 1 &&
+            !drawn[0].paint.seeThrough,
     }
 }
 
