@@ -80,6 +80,9 @@ import { ruleOptimize } from './lint/rule-optimize.js'
 import { bboxChanges, optimizeSvg, precisionArg } from './lint/optimize.js'
 import { measureBBox, rendersAlike } from './lint/render.js'
 import { toCubicPath } from './lint/cubic-path.js'
+import { markFromSvg, parseNumbers } from './mark-from-svg.js'
+import { UnsupportedError, outlineStrokes, readSvg } from './mark/flatten.js'
+import { compareColors, comparePixels } from './mark/verify.js'
 import {
     ruleNoGradientTransforms,
     ruleNoNestedGroups,
@@ -4058,6 +4061,181 @@ describe('svg-fixer', () => {
             }
         }
         assert.deepEqual(differences, [])
+    })
+})
+
+describe('mark-from-svg', () => {
+    const svg = (content, attrs = 'viewBox="0 0 200 100"') =>
+        `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ${attrs}>${content}</svg>`
+    const make = (content, options) =>
+        markFromSvg(svg(content), { title: 'Example Air', ...options })
+    const passes = (mark) =>
+        assert.ok(mark.pass, JSON.stringify([mark.checks, mark.notes]))
+    const pathCount = (mark) => mark.svg.match(/<path/g).length
+
+    it('scales and centers the artwork in the viewBox', () => {
+        for (const size of [64, 24]) {
+            const mark = make('<path fill="#ff0000" d="M30 20h80v40H30z"/>', {
+                size,
+            })
+            passes(mark)
+            const box = measureBBox(mark.svg)
+            assert.equal(box.width, size)
+            assert.equal(box.height, size / 2)
+            assert.equal(box.y, size / 4)
+            assert.match(
+                mark.svg,
+                new RegExp(
+                    `role="img" viewBox="0 0 ${size} ${size}".*?<title>Example Air</title>`,
+                ),
+            )
+        }
+    })
+
+    it('cuts clips and masks into the shapes', () => {
+        const wedge = 'M10 10h100L60 90z'
+        const plain = make(`<path fill="#ff0000" d="${wedge}"/>`)
+        const cuts = {
+            clip: `<clipPath id="a"><path d="${wedge}"/></clipPath><g clip-path="url(#a)"><path fill="#ff0000" d="M0 0h200v100H0z"/></g>`,
+            mask: `<mask id="a" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="100"><path fill="#fff" d="${wedge}"/></mask><path mask="url(#a)" fill="#ff0000" d="M0 0h200v100H0z"/>`,
+            // Without maskUnits, the mask's own box follows each shape's
+            shared: `<defs><path id="p" d="${wedge}"/></defs><mask id="a" fill="white"><use xlink:href="#p"/></mask><path mask="url(#a)" fill="#ff0000" d="M0 0h60v100H0z"/><path mask="url(#a)" fill="#ff0000" d="M60 0h140v100H60z"/>`,
+        }
+        for (const [name, content] of Object.entries(cuts)) {
+            const mark = make(content)
+            passes(mark)
+            assert.doesNotMatch(mark.svg, /clipPath|mask/, name)
+            assert.ok(comparePixels(plain.svg, mark.svg, 64).pass, name)
+        }
+    })
+
+    it('cuts what is black in a mask out again', () => {
+        const mark = make(
+            '<mask id="a" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="100"><path fill="#fff" d="M0 0h100v100H0z"/><path fill="#000" d="M40 40h20v20H40z"/></mask><path mask="url(#a)" fill="#ff0000" d="M0 0h200v100H0z"/>',
+        )
+        passes(mark)
+        const hole =
+            '<path fill="#ff0000" fill-rule="evenodd" d="M0 0h100v100H0zM40 40h20v20H40z"/>'
+        assert.ok(comparePixels(make(hole).svg, mark.svg, 64).pass)
+    })
+
+    it('joins shapes of one color and keeps their holes', () => {
+        const ring = (x) =>
+            `<path fill="#112233" fill-rule="evenodd" d="M${x} 10h40v40h-40zM${x + 10} 20h20v20h-20z"/>`
+        // Overlapping, apart, and with another color drawn in between
+        const mark = make(
+            `${ring(10)}<path fill="#ff0000" d="M150 60h20v20h-20z"/>${ring(30)}${ring(100)}`,
+        )
+        passes(mark)
+        assert.equal(pathCount(mark), 2)
+    })
+
+    it('never moves a shape past another color it touches', () => {
+        const mark = make(
+            '<path fill="#112233" d="M0 0h100v100H0z"/><path fill="#ff0000" d="M20 20h60v60H20z"/><path fill="#112233" d="M40 40h20v20H40z"/>',
+        )
+        passes(mark)
+        assert.equal(pathCount(mark), 3)
+    })
+
+    it('keeps gradients in place', () => {
+        const stops =
+            '<stop offset="0" stop-color="#ff0000"/><stop offset="1" stop-color="#0000ff"/>'
+        for (const gradient of [
+            `<linearGradient id="g">${stops}</linearGradient>`,
+            `<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="1" gradientTransform="matrix(80 0 0 80 20 0)">${stops}</linearGradient>`,
+            `<radialGradient id="g">${stops}</radialGradient>`,
+        ]) {
+            const mark = make(
+                `${gradient}<g transform="translate(10 5) scale(1.5)"><path fill="url(#g)" d="M10 10h80v40H10z"/></g>`,
+            )
+            passes(mark)
+            assert.match(mark.svg, /Gradient/)
+        }
+    })
+
+    it('keeps only the shapes asked for', () => {
+        const content =
+            '<path fill="#ffffff" d="M0 0h200v100H0z"/><path fill="#ff0000" d="M10 10h50v50H10z"/><path fill="#0000ff" d="M100 10h50v50h-50z"/>'
+        assert.ok(make(content).notes.some((note) => /--skip/.test(note)))
+        const skipped = make(content, { skip: '1' })
+        passes(skipped)
+        assert.equal(pathCount(skipped), 2)
+        const only = make(content, { only: '2' })
+        passes(only)
+        assert.match(only.svg, /fill="#ff0000"/)
+        assert.doesNotMatch(only.svg, /#0000ff|#ffffff/)
+
+        assert.deepEqual([...parseNumbers('1-3,7', 9)], [1, 2, 3, 7])
+        for (const list of ['0', '10', '3-1', 'a', ''])
+            assert.throws(() => parseNumbers(list, 9), UnsupportedError, list)
+    })
+
+    it('stops on what filled paths cannot draw', () => {
+        const shape = 'fill="#ff0000" d="M0 0h50v50H0z"'
+        for (const [content, message] of [
+            ['<text x="0" y="20">Air</text>', /<text>/],
+            ['<image href="a.png" width="9" height="9"/>', /<image>/],
+            [
+                `<mask id="a"><path fill="#808080" d="M0 0h50v50H0z"/></mask><path mask="url(#a)" ${shape}/>`,
+                /soft mask/,
+            ],
+            [
+                `<filter id="f"><feGaussianBlur stdDeviation="2"/></filter><path filter="url(#f)" ${shape}/>`,
+                /filter/,
+            ],
+            [
+                `<g opacity=".5"><path ${shape}/><path fill="#0000ff" d="M20 20h50v50H20z"/></g>`,
+                /see-through group/,
+            ],
+            ['<path fill="none" d="M0 0h9v9z"/>', /draws nothing/],
+        ])
+            assert.throws(
+                () => make(content),
+                (error) =>
+                    error instanceof UnsupportedError &&
+                    message.test(error.message),
+                content,
+            )
+        // Without Inkscape, a stroke stops it too
+        const stroked = readSvg(
+            svg('<path fill="none" stroke="#ff0000" d="M0 0h50v50"/>'),
+        )
+        assert.throws(() => outlineStrokes(stroked, []), /Inkscape/)
+    })
+
+    it('tells a changed drawing from its antialiasing', () => {
+        const square = (attrs) =>
+            svg(
+                `<path fill="#ff0000" ${attrs}/><path fill="#112233" d="M40 40h20v20H40z"/>`,
+                'viewBox="0 0 64 64"',
+            )
+        const before = square('d="M2 2h40v40H2z"')
+        const same = (after) => comparePixels(before, after, 64).pass
+        assert.ok(same(before))
+        assert.ok(same(square('d="M2.01 2h40v40h-40z"')))
+        // Another color, slightly; a hole; a hairline; a lost shape
+        assert.ok(!same(before.replace('#ff0000', '#ee0000')))
+        assert.ok(
+            !same(square('fill-rule="evenodd" d="M2 2h40v40H2zM9 9h1v1H9z"')),
+        )
+        assert.ok(
+            !same(square('fill-rule="evenodd" d="M2 2h40v40H2zM9 9h.1v20H9z"')),
+        )
+        assert.ok(!same(before.replace(/<path fill="#112233"[^>]*>/, '')))
+        // White is lost on white, but not on black
+        const white = before.replace('#112233', '#ffffff')
+        assert.ok(
+            !comparePixels(
+                white,
+                white.replace(/<path fill="#ffffff"[^>]*>/, ''),
+                64,
+            ).pass,
+        )
+        assert.deepEqual(
+            compareColors(before, before.replace('#ff0000', '#fe0000')),
+            { lost: ['#ff0000'], added: ['#fe0000'] },
+        )
     })
 })
 

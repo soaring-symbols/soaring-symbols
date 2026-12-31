@@ -23,6 +23,7 @@ Node ≥ 20.12 is required; CI uses Node 24. Dependencies are tracked in `packag
 
 - `npm run optimize -- <files>`: optimize SVGs in place (`-- --precision=4` keeps more decimals). It prints any bounding box value that changed. Agents never run it: see "SVG files are the maintainer's" below.
 - `npm run optimize:check`: fail on an SVG changed since `origin/main` that was never optimized (more than 10% left to remove); CI and the pre-commit hook run it on changed SVGs only.
+- `npm run mark-from-svg -- <file.svg>`: make a mark from any SVG (clips and masks cut in, one path per color, fitted to the viewBox, optimized, linted) and compare it with the original. Only when the maintainer asks: see below.
 - `node scripts/lint-svg.js --fix`: lint and fix SVGs in place, the one tool agents may run on SVGs (see below); `--check` lints without writing and fails on any issue (CI); `npm run lint:svg` only reports. `--changed` (experimental) or file arguments limit it to some files: verify a change across the collection with a plain `node scripts/lint-svg.js --check`.
 - `npm run generate`: tidy `airlines.json`, `alliances.json` and `airports.json`, fill in slugs, delete derivable `-mono.svg` files and check the folders and the catalog; it writes nothing unless every check passes.
 - `npm run build`: lint (reporting only), `generate`, then build `dist/`.
@@ -34,6 +35,8 @@ Node ≥ 20.12 is required; CI uses Node 24. Dependencies are tracked in `packag
 ## SVG files are the maintainer's
 
 Never change an SVG file unless the maintainer asks you to. The one exception is `node scripts/lint-svg.js --fix`, which you may run: never `npm run optimize`, never a hand edit, and never reverting or restoring a file. Check the rest read-only with `node scripts/check-optimized.js <files>`, then `node scripts/lint-svg.js --check <files>` after the fix, and when either still fails, stop and tell the maintainer which file and what the tool reported, so they fix it themselves. The same goes for a `-mono.svg` that `npm run generate` deletes as derivable: report it rather than commit the deletion unasked.
+
+When the maintainer asks you to turn an SVG into a mark, follow the [`mark-from-svg`](.claude/skills/mark-from-svg/SKILL.md) skill: `npm run mark-from-svg` may then write the files they asked for, never a tail, and optimizes them itself. Don't edit its output by hand.
 
 When the maintainer asks you to redraw a logo or an icon from an image, follow the `redraw-logo-svg` skill if you have it ([anhthang/skills](https://github.com/anhthang/skills)): you may then write the files they asked for, never a tail, and `npm run optimize` still runs only when they tell you to. When the wordmark's font is known, the commit message names it above `Sources:`, and says whether the letters are the font's outlines or drawn from the image.
 

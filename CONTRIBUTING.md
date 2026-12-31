@@ -159,6 +159,25 @@ airlines/
 > - **Visual Verification:** Check the logo/icon visually after optimization for color accuracy and alignment within the `viewBox`.
 > - **Check what `npm run optimize` changed:** it only keeps a result that resvg renders like the original with the artwork on the same viewBox edges and center, and lists any bounding box value that changed (e.g. `y 28.253 → 28.254`), as `node scripts/lint-svg.js --fix` does when it optimizes a file. Compare each file with the original on the [validator page](https://soaringsymbols.org/validate) or in your editor before committing, and revert any that is even slightly off.
 
+### Making a Mark from an SVG
+
+An airline's own SVG rarely follows the specifications above. `npm run mark-from-svg` does most of what you would do in an editor:
+
+```bash
+npm run mark-from-svg -- ~/Downloads/logo.svg --title="Example Air"
+```
+
+It writes `logo.mark.svg` beside the file, which it never changes. Add `--type=icon` for a 24×24 icon, or `--airline=<slug>` to write into `airlines/<slug>/`.
+
+- **Clips and masks** are cut into the shapes. Releasing them in an editor only uncovers what they hid; to do it by hand in Inkscape, release the clip, then use _Path → Intersection_ on each shape with a copy of it.
+- **Shapes of one color** become one path where that doesn't change which color is on top, and holes stay open.
+- **The artwork** is scaled and centered in the `viewBox`, then optimized and linted.
+- **Leaving parts out:** `--list` numbers the file's shapes, and `--only=1-4` or `--skip=1,9` keeps the symbol alone, or drops a background or a ®.
+
+The result is compared with the original pixel by pixel, and nothing is written when they differ. **Open the comparison page it prints as well:** it shows the original as your browser reads it, beside the result and over it.
+
+It stops on what filled paths can't draw: text not converted to paths, raster images, soft masks, filters and blend modes. Strokes need [Inkscape](https://inkscape.org) installed, which it runs to outline them. Tails are drawn by hand ([Drawing a Tail](#drawing-a-tail)).
+
 ### Redrawing a Logo from an Image
 
 When the airline publishes a logo or an icon only as an image (PNG, JPEG), you can redraw it as SVG, by hand in a vector editor or with an AI agent. For an agent, this repository has the experimental [`redraw-logo-svg`](.claude/skills/redraw-logo-svg/SKILL.md) skill: how to find the best source and the wordmark's font, draw the shapes, and compare them with the image.
