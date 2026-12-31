@@ -1787,6 +1787,26 @@
         }
     },
     {
+        "name": "Bluebird Airways",
+        "slug": "bluebird-airways",
+        "iata": "BZ",
+        "icao": "BBG",
+        "callsign": "CANDIA BIRD",
+        "country": "GR",
+        "business_model": "leisure",
+        "website": "https://www.bluebirdair.com",
+        "hubs": [
+            "HER"
+        ],
+        "founded": 2008,
+        "branding": {
+            "primary_color": "#164399",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Boliviana de Aviación",
         "slug": "boliviana-de-aviacion",
         "aliases": [
