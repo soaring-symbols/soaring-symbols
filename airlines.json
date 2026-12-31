@@ -990,6 +990,34 @@
         }
     },
     {
+        "name": "Airlink",
+        "slug": "airlink",
+        "iata": "4Z",
+        "icao": "LNK",
+        "callsign": "LINK",
+        "former": [
+            {
+                "name": "South African Airlink",
+                "until": 2006
+            },
+            {
+                "name": "SA Airlink",
+                "until": 2020
+            }
+        ],
+        "country": "ZA",
+        "business_model": "full-service",
+        "website": "https://www.flyairlink.com",
+        "hubs": [
+            "CPT",
+            "JNB"
+        ],
+        "founded": 1992,
+        "branding": {
+            "primary_color": "#0c0048"
+        }
+    },
+    {
         "name": "AirZeta",
         "slug": "airzeta",
         "iata": "KJ",
