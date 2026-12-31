@@ -2003,6 +2003,23 @@
         }
     },
     {
+        "name": "Carpatair",
+        "slug": "carpatair",
+        "iata": "V3",
+        "icao": "KRP",
+        "callsign": "CARPATAIR",
+        "country": "RO",
+        "business_model": "charter",
+        "website": "https://www.carpatair.com",
+        "founded": 1999,
+        "branding": {
+            "primary_color": "#008861",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Cathay Cargo",
         "slug": "cathay-cargo",
         "former": [
