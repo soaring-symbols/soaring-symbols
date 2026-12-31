@@ -52,5 +52,5 @@ Nothing is written when a check fails. Never edit the SVG by hand to get past on
 
 ## Limits
 
-- Never a tail: those are drawn by hand (`docs/TAILS.md`).
+- Never a tail: those are drawn by hand (`docs/tails.md`).
 - A `-dark` file needs the airline's own dark version as its source, never a recolor.

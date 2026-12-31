@@ -8,7 +8,7 @@
 //   --type=logo|icon     logo (64×64, the default) or icon (24×24), also
 //                        logo-stacked and any of them with -dark or -mono.
 //                        Never a tail: those are drawn by hand
-//                        (docs/TAILS.md)
+//                        (docs/tails.md)
 //   --size=64|24         the viewBox, instead of --type's
 //   --airline=<slug>     whose mark it is: writes airlines/<slug>/<type>.svg,
 //                        with the airline's name from airlines.json as its
@@ -319,7 +319,7 @@ function main() {
 
     const type = values.type ?? (values.size === '24' ? 'icon' : 'logo')
     if (type.startsWith('tail'))
-        fail('tails are drawn by hand, never generated: see docs/TAILS.md')
+        fail('tails are drawn by hand, never generated: see docs/tails.md')
     if (!TYPE.test(type))
         fail(
             `--type is logo, logo-stacked or icon, or one with -dark or -mono: ${type}`,

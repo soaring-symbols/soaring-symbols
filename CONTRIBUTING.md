@@ -52,7 +52,7 @@ airlines/
 
 ### Drawing a Tail
 
-`tail.svg` is the airline's livery on the tail fin, seen from the aircraft's left side: the leading edge on the left, sweeping up and back to the right. [`docs/TAILS.md`](docs/TAILS.md) explains how to draw one, with the guides for placing a mark and the steps in Figma and Inkscape. Every tail:
+`tail.svg` is the airline's livery on the tail fin, seen from the aircraft's left side: the leading edge on the left, sweeping up and back to the right. [`docs/tails.md`](docs/tails.md) explains how to draw one, with the guides for placing a mark and the steps in Figma and Inkscape. Every tail:
 
 - **Is drawn by hand,** in a vector editor over the source, never made by a script or an AI tool: they guess what only the source can tell.
 - **Shows only what the airline paints,** as its brand guidelines show it, else the fleet page on its website (guidelines seldom show the tail), else its own images or a recent photo of its aircraft, linked in the pull request. Never a design of your own: an airline whose tail you can't find a source for gets no tail yet.
