@@ -14,7 +14,11 @@
 // - inlines a <style> rule into every element it matches, not only into one
 //   (design tools share a class such as .cls-1 between many paths), before
 //   the <style> is dropped
+// - applies a gradient's gradientTransform to its coordinates, as lint-svg
+//   expects, before anything is rounded
 // - drops width/height, raster images, off-canvas paths, <style> and scripts
+import { gradientWithoutTransform } from './scripts/lint/validators.js'
+
 const EDITOR_NS = /inkscape\.org|sodipodi\.sourceforge\.net/
 const EDITOR_PREFIX = /^(ns\d+|sodipodi|inkscape)$/
 
@@ -125,12 +129,55 @@ function expandNodeColors(node, keepInStyle) {
     }
 }
 
+// SVGO's node behind the few DOM methods gradientWithoutTransform reads, so
+// `npm run optimize` and `lint-svg.js --fix` share one calculation
+const asElement = (node, svg) => ({
+    localName: node.name,
+    getAttribute: (name) => node.attributes[name] ?? null,
+    hasAttribute: (name) => name in node.attributes,
+    closest: () => svg,
+})
+
+const GRADIENTS = ['linearGradient', 'radialGradient']
+
+const gradientsIn = (node) =>
+    (node.children ?? []).flatMap((child) => [
+        ...(GRADIENTS.includes(child.name) ? [child] : []),
+        ...gradientsIn(child),
+    ])
+
+// SVGO leaves gradientTransform alone. A radial gradient squeezed into an
+// ellipse keeps it: nothing else draws one.
+const applyGradientTransforms = {
+    name: 'applyGradientTransforms',
+    fn: (root) => {
+        const svgNode = root.children.find((child) => child.name === 'svg')
+        if (!svgNode) return null
+        const nodes = gradientsIn(svgNode)
+        const svg = {
+            ...asElement(svgNode),
+            querySelectorAll: () => elements,
+        }
+        const elements = nodes.map((node) => asElement(node, svg))
+        nodes.forEach((node, i) => {
+            if (!('gradientTransform' in node.attributes)) return
+            const coords = gradientWithoutTransform(elements[i])
+            if (!coords) return
+            Object.assign(node.attributes, coords)
+            delete node.attributes.gradientTransform
+        })
+
+        return null
+    },
+}
+
 export default {
     multipass: true,
     floatPrecision: 3,
     plugins: [
         removeEditorMetadata,
         expandColors,
+        applyGradientTransforms,
         {
             name: 'preset-default',
             params: {

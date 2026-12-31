@@ -1,6 +1,8 @@
 import {
     validateViewBox,
     validateNoTransforms,
+    validateNoGradientTransforms,
+    gradientWithoutTransform,
     validateNoNestedGroups,
     validateOnePathPerColor,
     validateAttributes,
@@ -91,6 +93,27 @@ export function ruleNoTransforms({ svgElement, issues }) {
     if (!pass) {
         issues.push(`Structure: Transform attributes found: ${detail}`)
     }
+}
+
+// RULE: No gradientTransform where the gradient's own coordinates can say the
+// same: --fix writes them, when the result renders the same. A radial
+// gradient squeezed into an ellipse needs its transform and passes.
+export function ruleNoGradientTransforms({ svgElement, issues }) {
+    const { pass, detail } = validateNoGradientTransforms(svgElement)
+    if (pass) return
+    const outcome = applyIfAlike(svgElement, (svg) => {
+        for (const el of validateNoGradientTransforms(svg).found) {
+            // Asked again: fixing one gradient may settle another
+            const coords = gradientWithoutTransform(el)
+            if (!coords) continue
+            for (const [name, value] of Object.entries(coords))
+                el.setAttribute(name, value)
+            el.removeAttribute('gradientTransform')
+        }
+    })
+    issues.push(
+        `Structure: gradientTransform should be applied to the gradient's coordinates: ${detail}${outcome === 'fixed' ? '' : ' (--fix left it: the rendering changes)'}`,
+    )
 }
 
 // RULE (warning): groups may share attributes such as fill or clip-path,

@@ -4,6 +4,7 @@ import {
     validateTitleFirst,
     validateNoScripts,
     validateNoTransforms,
+    validateNoGradientTransforms,
     validateNoNestedGroups,
     validateOnePathPerColor,
     validateNoDimensions,
@@ -56,6 +57,11 @@ export function runSvgValidations(svg, type, bbox = null, options = {}) {
         row('Structure', 'Title first', validateTitleFirst(svg)),
         row('Structure', 'No embedded scripts', validateNoScripts(svg)),
         row('Structure', 'No transforms', validateNoTransforms(svg)),
+        row(
+            'Structure',
+            'No gradient transforms',
+            validateNoGradientTransforms(svg),
+        ),
         // The unknown ones go only where the SVG renders the same without
         row('Structure', 'Known attributes', validateAttributes(svg)),
         row(

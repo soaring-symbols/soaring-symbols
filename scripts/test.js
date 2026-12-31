@@ -1,4 +1,5 @@
 // Tests for the built package in dist/. Run with `npm test` (builds first).
+import { Resvg } from '@resvg/resvg-js'
 import { describe, it, before, after, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -80,6 +81,7 @@ import { bboxChanges, optimizeSvg, precisionArg } from './lint/optimize.js'
 import { measureBBox, rendersAlike } from './lint/render.js'
 import { toCubicPath } from './lint/cubic-path.js'
 import {
+    ruleNoGradientTransforms,
     ruleNoNestedGroups,
     ruleOnePathPerColor,
     ruleTitle,
@@ -3434,6 +3436,80 @@ describe('svg-validator', () => {
         assert.deepEqual(issues, [])
         assert.equal(warnings.length, 1)
         assert.equal(paths.length, 2)
+    })
+
+    it('applies gradientTransform to the coordinates of a gradient', () => {
+        const STOPS =
+            '<stop stop-color="#ff0000"/><stop offset="1" stop-color="#0000ff"/>'
+        const run = (gradients) => {
+            const svgElement = parse(
+                `<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><path fill="url(#a)" d="M0 0h24v12H0z"/><defs>${gradients}</defs></svg>`,
+            )
+            const before = svgElement.outerHTML
+            const issues = []
+            ruleNoGradientTransforms({ svgElement, issues })
+
+            return { before, after: svgElement.outerHTML, issues }
+        }
+        // Far stricter than rendersAlike, which lets edges differ
+        const largestDifference = (before, after) => {
+            const [a, b] = [before, after].map(
+                (svg) => new Resvg(svg).render().pixels,
+            )
+
+            return a.reduce((max, v, i) => Math.max(max, Math.abs(v - b[i])), 0)
+        }
+        const user = 'gradientUnits="userSpaceOnUse"'
+        const line = `${user} x1="1" y1="2" x2="9" y2="5"`
+        for (const gradients of [
+            `<linearGradient id="a" ${line} gradientTransform="translate(2 1)scale(1.5)">${STOPS}</linearGradient>`,
+            `<linearGradient id="a" ${line} gradientTransform="rotate(30 4 4) scale(2 -1)">${STOPS}</linearGradient>`,
+            // Stretched and skewed: the ends alone would tilt the colors
+            `<linearGradient id="a" ${line} gradientTransform="matrix(2 .5 -1 1.2 3 1)">${STOPS}</linearGradient>`,
+            `<linearGradient id="a" ${line} gradientTransform="skewX(40)">${STOPS}</linearGradient>`,
+            `<linearGradient id="a" gradientTransform="rotate(35)">${STOPS}</linearGradient>`,
+            `<linearGradient id="a" ${user} x1="10%" x2="50%" gradientTransform="scale(1.5)">${STOPS}</linearGradient>`,
+            `<radialGradient id="a" ${user} cx="4" cy="3" r="5" fx="5" gradientTransform="rotate(20)scale(-1.5 1.5)translate(-9 0)">${STOPS}</radialGradient>`,
+            // Stops, or everything, taken from another gradient
+            `<linearGradient id="b">${STOPS}</linearGradient><linearGradient id="a" href="#b" ${line} gradientTransform="scale(2)"/>`,
+            `<linearGradient id="b" ${line} gradientTransform="scale(2)">${STOPS}</linearGradient><linearGradient id="a" href="#b"/>`,
+        ]) {
+            const { before, after, issues } = run(gradients)
+            assert.equal(issues.length, 1, gradients)
+            assert.doesNotMatch(after, /gradientTransform/, gradients)
+            assert.ok(largestDifference(before, after) <= 3, gradients)
+        }
+        for (const gradients of [
+            // An ellipse, which only a transform can draw
+            `<radialGradient id="a" ${user} cx="4" cy="3" r="5" gradientTransform="scale(2 1)">${STOPS}</radialGradient>`,
+            // Taken in part by another gradient, which would change
+            `<linearGradient id="b" ${line} gradientTransform="scale(2)">${STOPS}</linearGradient><linearGradient id="a" href="#b" x2="4"/>`,
+            `<linearGradient id="a" ${line}>${STOPS}</linearGradient>`,
+        ]) {
+            const { before, after, issues } = run(gradients)
+            assert.deepEqual(issues, [], gradients)
+            assert.equal(after, before)
+        }
+    })
+
+    it('applies gradientTransform when optimizing, as --fix does', () => {
+        const optimizeGradient = (gradient) =>
+            optimizeSvg(
+                `<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><path fill="url(#a)" d="M0 0h24v24H0z"/><defs><linearGradient id="b"><stop stop-color="#ff0000"/><stop offset="1" stop-color="#0000ff"/></linearGradient>${gradient}</defs></svg>`,
+            )
+        const linear = optimizeGradient(
+            '<linearGradient id="a" href="#b" gradientUnits="userSpaceOnUse" x1="1" y1="2" x2="9" y2="5" gradientTransform="translate(2 1)scale(1.5)"/>',
+        )
+        assert.ok(linear.alike)
+        assert.doesNotMatch(linear.data, /gradientTransform/)
+        for (const coord of ['x1="3.5"', 'y1="4"', 'x2="15.5"', 'y2="8.5"'])
+            assert.ok(linear.data.includes(coord), coord)
+
+        const ellipse = optimizeGradient(
+            '<radialGradient id="a" href="#b" gradientUnits="userSpaceOnUse" cx="4" cy="9" r="5" gradientTransform="scale(2 1)"/>',
+        )
+        assert.ok(ellipse.alike)
+        assert.match(ellipse.data, /gradientTransform="(scale|matrix)\(/)
     })
 
     it('runs SVGO on what only SVGO fixes, keeping the rendering', () => {

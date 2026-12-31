@@ -136,7 +136,7 @@ airlines/
 
 - **No Trademark Symbols**: Leave out the ® and ™ an airline prints beside its logo. They are legal notices, not part of the mark, can't be read at icon size, and pull the artwork off center, since the geometry checks measure them with the rest. Keep one only when the airline's brand guidelines make it part of the mark itself, and link them in the pull request. Remove it from every version of a mark (color, `-mono`, `-dark`, stacked) alike.
 
-- **No Transforms or Scripts**: Apply `transform` attributes to the path data instead of leaving them in the file (SVGO bakes most of them, and ungrouping in your editor often helps). No `<script>` elements or `on*` event attributes either. `npm run lint:svg` reports transforms and `<script>` elements.
+- **No Transforms or Scripts**: Apply `transform` attributes to the path data instead of leaving them in the file (SVGO bakes most of them, and ungrouping in your editor often helps). No `<script>` elements or `on*` event attributes either. `npm run lint:svg` reports transforms and `<script>` elements. A gradient's `gradientTransform` is reported too: `npm run optimize` applies it to the gradient's coordinates (`x1`, `y1`…), and so does `node scripts/lint-svg.js --fix`; only a radial gradient squeezed into an ellipse may keep it, as nothing else can draw one.
 
 - **No Styles**: Write every color and property as an attribute (`fill="#ff6600"`, `stop-color="#ff6600"`), not in a `style` attribute or a `<style>` element. `npm run optimize` and `node scripts/lint-svg.js --fix` both turn `style` attributes into attributes; `npm run optimize` also inlines `<style>` elements, as does `--fix` when the result renders the same.
 

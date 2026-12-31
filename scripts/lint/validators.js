@@ -162,6 +162,193 @@ export function validateNoTransforms(svg) {
     return { pass, detail }
 }
 
+// A gradientTransform as a matrix [a, b, c, d, e, f], or null when it can't
+// be read
+function parseTransform(value) {
+    const multiply = ([a, b, c, d, e, f], [g, h, i, j, k, l]) => [
+        a * g + c * h,
+        b * g + d * h,
+        a * i + c * j,
+        b * i + d * j,
+        a * k + c * l + e,
+        b * k + d * l + f,
+    ]
+    const rotate = (angle) => {
+        const rad = (angle * Math.PI) / 180
+
+        return [Math.cos(rad), Math.sin(rad), -Math.sin(rad), Math.cos(rad)]
+    }
+    const tan = (angle) => Math.tan((angle * Math.PI) / 180)
+    const matrices = {
+        matrix: (...m) => m,
+        translate: (x, y = 0) => [1, 0, 0, 1, x, y],
+        scale: (x, y = x) => [x, 0, 0, y, 0, 0],
+        rotate: (angle, x = 0, y = 0) =>
+            multiply(multiply([1, 0, 0, 1, x, y], [...rotate(angle), 0, 0]), [
+                1,
+                0,
+                0,
+                1,
+                -x,
+                -y,
+            ]),
+        skewX: (angle) => [1, 0, tan(angle), 1, 0, 0],
+        skewY: (angle) => [1, tan(angle), 0, 1, 0, 0],
+    }
+    let result = [1, 0, 0, 1, 0, 0]
+    const rest = value.replace(/(\w+)\s*\(([^)]*)\)/g, (match, name, args) => {
+        const numbers = args.match(/[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/gi)
+        const matrix = matrices[name]?.(...(numbers ?? []).map(Number))
+        if (!matrix) return match
+        result = multiply(result, matrix)
+
+        return ''
+    })
+    const read = /^[\s,]*$/.test(rest) && result.length === 6
+
+    return read && result.every(Number.isFinite) ? result : null
+}
+
+// The coordinates that draw a gradient the same without its
+// gradientTransform, as { x1: '1.5', … }, or null when there are none: a
+// radial gradient squeezed into an ellipse, a transform that can't be read or
+// flattens the gradient to nothing, or one another gradient inherits in part.
+// Shared by the check and by --fix (ruleNoGradientTransforms).
+export function gradientWithoutTransform(el) {
+    const matrix = parseTransform(el.getAttribute('gradientTransform') ?? '')
+    if (!matrix) return null
+    const [a, b, c, d, e, f] = matrix
+    const det = a * d - b * c
+    if (Math.abs(det) < 1e-12) return null
+
+    const svg = el.closest('svg')
+    const gradients = [
+        ...svg.querySelectorAll('linearGradient, radialGradient'),
+    ]
+    const linear = el.localName === 'linearGradient'
+    const coords = linear
+        ? ['x1', 'y1', 'x2', 'y2']
+        : ['cx', 'cy', 'r', 'fx', 'fy', 'fr']
+    const hrefOf = (node) =>
+        node.getAttribute('href') ?? node.getAttribute('xlink:href')
+
+    // A gradient that takes everything from this one follows it, and one that
+    // sets everything itself doesn't care; anything between would change
+    const geometry = [...coords, 'gradientUnits', 'gradientTransform']
+    const needed = linear
+        ? geometry
+        : ['cx', 'cy', 'r', 'gradientUnits', 'gradientTransform']
+    const follows = (node) =>
+        node.localName === el.localName &&
+        (geometry.every((name) => !node.hasAttribute(name)) ||
+            needed.every((name) => node.hasAttribute(name)))
+    const id = el.getAttribute('id')
+    if (id && gradients.some((n) => hrefOf(n) === `#${id}` && !follows(n)))
+        return null
+
+    // An attribute of the gradient, or of the one its href points at
+    const valueOf = (name) => {
+        const seen = new Set()
+        for (let node = el; node && !seen.has(node);) {
+            if (node.hasAttribute(name)) return node.getAttribute(name).trim()
+            seen.add(node)
+            const href = hrefOf(node)
+            node = gradients.find((n) => `#${n.getAttribute('id')}` === href)
+        }
+
+        return null
+    }
+    const inUserSpace = valueOf('gradientUnits') === 'userSpaceOnUse'
+    const [, , width, height] = (svg.getAttribute('viewBox') ?? '')
+        .trim()
+        .split(/[\s,]+/)
+        .map(Number)
+    const numberOf = (name, fallback) => {
+        const value = valueOf(name) ?? fallback
+        if (!/%$/.test(value)) return Number(value)
+        // A percentage of the viewBox, or a fraction of the shape's box
+        const full = !inUserSpace
+            ? 1
+            : /^(x|cx|fx)/.test(name)
+              ? width
+              : /^(y|cy|fy)/.test(name)
+                ? height
+                : Math.hypot(width, height) / Math.SQRT2
+
+        return (parseFloat(value) / 100) * full
+    }
+    const move = (x, y) => [a * x + c * y + e, b * x + d * y + f]
+    // Fractions of the shape's box need more decimals than viewBox units
+    const write = (n) =>
+        String(Number(n.toFixed(inUserSpace ? 3 : 5)))
+            .replace(/^-0$/, '0')
+            .replace(/^(-?)0\./, '$1.')
+    const written = (values) =>
+        Object.values(values).every(Number.isFinite)
+            ? Object.fromEntries(
+                  Object.entries(values).map(([k, v]) => [k, write(v)]),
+              )
+            : null
+
+    if (linear) {
+        const [x1, y1] = [numberOf('x1', '0'), numberOf('y1', '0')]
+        const vx = numberOf('x2', '100%') - x1
+        const vy = numberOf('y2', '0') - y1
+        // The lines of one color stay straight under any transform, but not
+        // square to the moved vector once it skews or stretches: the new
+        // vector is the one square to them that spans the same distance
+        const wx = d * vx - b * vy
+        const wy = a * vy - c * vx
+        const k = (det * (vx * vx + vy * vy)) / (wx * wx + wy * wy)
+        const [x, y] = move(x1, y1)
+
+        return written({ x1: x, y1: y, x2: x + wx * k, y2: y + wy * k })
+    }
+
+    // Only a transform that keeps circles round: moved, turned, mirrored or
+    // scaled alike both ways
+    const scale = Math.sqrt(Math.abs(det))
+    const near = (m, n) => Math.abs(m - n) <= scale * 1e-3
+    const sign = Math.sign(det)
+    if (!near(a, sign * d) || !near(b, -sign * c)) return null
+    const [cx, cy] = [numberOf('cx', '50%'), numberOf('cy', '50%')]
+    const [x, y] = move(cx, cy)
+    const values = { cx: x, cy: y, r: numberOf('r', '50%') * scale }
+    if (valueOf('fx') !== null || valueOf('fy') !== null) {
+        const [fx, fy] = move(numberOf('fx', `${cx}`), numberOf('fy', `${cy}`))
+        Object.assign(values, { fx, fy })
+    }
+    if (valueOf('fr') !== null) values.fr = numberOf('fr', '0') * scale
+
+    return written(values)
+}
+
+// Check: no gradientTransform a gradient could do without. One that squeezes
+// a radial gradient into an ellipse has no other way to be written.
+export function validateNoGradientTransforms(svg) {
+    const found = Array.from(
+        svg.querySelectorAll('linearGradient, radialGradient'),
+    ).filter(
+        (el) =>
+            el.hasAttribute('gradientTransform') &&
+            gradientWithoutTransform(el),
+    )
+    const pass = found.length === 0
+
+    return {
+        pass,
+        found,
+        detail: pass
+            ? 'clean'
+            : found
+                  .map(
+                      (el) =>
+                          `<${el.localName} gradientTransform="${el.getAttribute('gradientTransform')}">`,
+                  )
+                  .join(', '),
+    }
+}
+
 // Check: no <g> inside another <g> (a single level is fine for shared attributes)
 export function validateNoNestedGroups(svg) {
     const nested = svg.querySelectorAll('g g').length

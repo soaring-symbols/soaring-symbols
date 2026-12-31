@@ -8,6 +8,7 @@ import {
     ruleViewBox,
     ruleRequiredAttrs,
     ruleNoTransforms,
+    ruleNoGradientTransforms,
     ruleOnePathPerColor,
     ruleNoNestedGroups,
     ruleAttributes,
@@ -39,6 +40,7 @@ export const DOM_RULES = [
     ruleNoScripts,
     ruleNoStyles,
     ruleNoTransforms,
+    ruleNoGradientTransforms,
     // Before flattening: a leftover id, class or stroke="none" on a group
     // would keep it from being flattened until --fix runs again
     ruleNoStrokes,
@@ -68,6 +70,7 @@ export const BROWSER_CHECKS = new Map([
     [ruleNoScripts, { labels: ['No embedded scripts'] }],
     [ruleNoStyles, { labels: ['No styles'] }],
     [ruleNoTransforms, { labels: ['No transforms'] }],
+    [ruleNoGradientTransforms, { labels: ['No gradient transforms'] }],
     [ruleOnePathPerColor, { labels: ['One path per color'], warning: true }],
     [ruleNoNestedGroups, { labels: ['No nested groups'], warning: true }],
     [ruleHexColors, { labels: ['Hex colors'] }],

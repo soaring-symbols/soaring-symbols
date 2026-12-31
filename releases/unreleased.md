@@ -34,3 +34,5 @@ Fourteen new airlines, among them Air Calédonie, AirBorneo, the three BBN Airli
 ### Fixes
 
 - `lint-svg.js --fix` flattens nested groups that still carry an `id`, a `class`, `data-*` or `stroke="none"` in one run instead of two
+- `lint-svg.js` and the SVG validator report a gradient's `gradientTransform`, and `--fix` and `npm run optimize` apply it to the gradient's coordinates, except where a radial gradient is squeezed into an ellipse
+- Apply `gradientTransform` in 23 SVGs of 10 airlines, such as Air India, British Airways and Iberia, which look the same
