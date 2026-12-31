@@ -7,9 +7,6 @@ import { toFullHex } from '../lint/validators.js'
 
 // A pixel is 1/64 of a unit in a logo's viewBox, 1/170 in an icon's
 export const SIZE = 4096
-// How many pixels wide the grid is that says where they differ, for the
-// pictures: no more than SIZE, or it has gaps
-export const GRID = 1600
 // Largest channel difference (0-255) of the same color drawn twice
 const SAME = 6
 // Largest one a seam makes: two shapes that touch let a little of what is
@@ -64,12 +61,53 @@ function distances(a, b, width, outside) {
     return { out, found }
 }
 
+// Boxes around `pixels`, indexes in a picture `width` a side, [x, y, width,
+// height] in viewBox units: those close to each other in one, and none too
+// small to see
+function boxesAround(pixels, width, size) {
+    const across = 40
+    const cells = new Set()
+    for (const i of pixels) {
+        const x = i % width
+        const [column, row] = [x, (i - x) / width].map((n) =>
+            Math.floor((n * across) / width),
+        )
+        cells.add(row * across + column)
+    }
+    const boxes = []
+    for (const start of cells) {
+        cells.delete(start)
+        const group = [start]
+        // Grows while it is read, until no neighbor is left
+        for (const at of group)
+            for (const near of [...cells]) {
+                const dx = Math.abs((near % across) - (at % across))
+                const dy = Math.abs(
+                    Math.floor(near / across) - Math.floor(at / across),
+                )
+                if (dx > 1 || dy > 1) continue
+                cells.delete(near)
+                group.push(near)
+            }
+        const xs = group.map((n) => n % across)
+        const ys = group.map((n) => Math.floor(n / across))
+        const [x, y] = [Math.min(...xs), Math.min(...ys)]
+        boxes.push(
+            [x, y, Math.max(...xs) - x + 1, Math.max(...ys) - y + 1].map(
+                (n) => (n * size) / across,
+            ),
+        )
+    }
+
+    return boxes
+}
+
 // Compares two SVGs with the same viewBox (`size` units a side), over white
 // and over black so a see-through part counts too. Returns { pass, pixels,
-// box, differs }: how many pixels differ, where ([x, y, width, height], in
-// viewBox units), and which, 1 in a GRID×GRID array. A `mono`, whose holes
-// `before` paints white, compares over white only. `resolution` is how many
-// pixels wide they are drawn.
+// box, boxes }: how many pixels differ, where ([x, y, width, height], in
+// viewBox units), and a larger box around each group of them, for the
+// pictures. A `mono`, whose holes `before` paints white, compares over white
+// only. `resolution` is how many pixels wide they are drawn.
 export function comparePixels(
     before,
     after,
@@ -106,13 +144,10 @@ export function comparePixels(
             }
         }
     }
-    const differs = new Uint8Array(GRID * GRID)
     let [left, top, right, bottom] = [width, width, 0, 0]
     for (const i of wrong) {
         const x = i % width
         const y = (i - x) / width
-        const [column, row] = [x, y].map((n) => Math.floor((n * GRID) / width))
-        differs[row * GRID + column] = 1
         left = Math.min(left, x)
         top = Math.min(top, y)
         right = Math.max(right, x + 1)
@@ -123,10 +158,10 @@ export function comparePixels(
     return {
         pass: wrong.size === 0,
         pixels: wrong.size,
-        differs,
         box: wrong.size
             ? [unit(left), unit(top), unit(right - left), unit(bottom - top)]
             : null,
+        boxes: boxesAround(wrong, width, size),
     }
 }
 

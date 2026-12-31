@@ -88,7 +88,7 @@ import {
     outlineStrokes,
     readSvg,
 } from './mark/flatten.js'
-import { compareParts, describePart } from './mark/parts.js'
+import { compareParts, describePart, differing } from './mark/parts.js'
 import { compareColors, comparePixels } from './mark/verify.js'
 import {
     ruleNoGradientTransforms,
@@ -4306,9 +4306,13 @@ describe('mark-from-svg', () => {
             `<path fill="${fill}" d="M${x} ${y}h10v${height}h-10zM${x + 2} ${y + 2}v3h3v-3z"/>`
         const before = [part(0, 0), part(20, 0), part(40, 0), part(0, 20)]
         const compare = (...after) =>
-            compareParts(drawn(before.join('')), drawn(after.join('')), 0.002)
-                .filter(({ status }) => status !== 'same')
-                .map(describePart)
+            differing(
+                compareParts(
+                    drawn(before.join('')),
+                    drawn(after.join('')),
+                    0.002,
+                ),
+            ).map(describePart)
         assert.deepEqual(compare(...before), [])
         assert.deepEqual(
             compare(

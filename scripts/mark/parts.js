@@ -46,6 +46,22 @@ function partsOf(svg) {
 
 const dataOf = ({ shapes }) => shapes.map((shape) => shape.pathData).join('')
 
+// How `b` differs from `a`, the same part `by` apart at most and [x, y] from
+// where it was
+function statusOf(a, b, { by, x, y }, limit) {
+    if (by <= limit) return a.fill === b.fill ? 'same' : 'recolored'
+    const back = b.shapes.map((shape) => {
+        const copy = shape.clone()
+        copy.translate(new paper.Point(-x, -y))
+
+        return copy
+    })
+
+    return distanceBetween(a.shapes, back) <= Math.max(limit, by / 10)
+        ? 'moved'
+        : 'changed'
+}
+
 // The parts of `before` and `after`, two SVGs of filled paths in the same
 // viewBox: [{ status, by, x, y, was, now, bounds }]. `status` is
 //   same     nowhere more than `limit` apart
@@ -57,26 +73,22 @@ export function compareParts(before, after, limit) {
     const [was, now] = [before, after].map(partsOf)
     const pairs = was
         .flatMap((a) =>
-            now.map((b) => {
+            now.flatMap((b) => {
                 const [p, q] = [a.bounds, b.bounds]
                 const grown = Math.max(
                     Math.abs(p.width - q.width),
                     Math.abs(p.height - q.height),
                 )
+                // One of another size is another part
+                if (grown > Math.max(p.width, p.height) / 4) return []
+                const far =
+                    grown +
+                    p.center.getDistance(q.center) +
+                    (a.fill === b.fill ? 0 : 1)
 
-                return {
-                    a,
-                    b,
-                    // One of another size is another part
-                    alike: grown <= Math.max(p.width, p.height) / 4,
-                    far:
-                        grown +
-                        p.center.getDistance(q.center) +
-                        (a.fill === b.fill ? 0 : 1),
-                }
+                return [{ a, b, far }]
             }),
         )
-        .filter(({ alike }) => alike)
         .sort((one, other) => one.far - other.far)
     const found = new Map()
     const taken = new Set()
@@ -92,42 +104,19 @@ export function compareParts(before, after, limit) {
             part.shapes,
             others.flatMap(({ shapes }) => shapes),
         ) <= limit
-    const alone = (part, status) => ({
-        status,
-        [status === 'missing' ? 'was' : 'now']: dataOf(part),
-        bounds: part.bounds,
-    })
 
     return [
         ...was.map((a) => {
             const b = found.get(a)
             const by = b ? distanceBetween(a.shapes, b.shapes) : Infinity
             if (by > limit && isIn(a, now))
-                return {
-                    status: 'same',
-                    now: dataOf(a),
-                    bounds: a.bounds,
-                }
-            if (!b) return alone(a, 'missing')
+                return { status: 'same', now: dataOf(a), bounds: a.bounds }
+            if (!b)
+                return { status: 'missing', was: dataOf(a), bounds: a.bounds }
             const { x, y } = b.bounds.center.subtract(a.bounds.center)
-            const moved = b.shapes.map((shape) => {
-                const back = shape.clone()
-                back.translate(new paper.Point(-x, -y))
-
-                return back
-            })
-            const status =
-                by <= limit
-                    ? a.fill === b.fill
-                        ? 'same'
-                        : 'recolored'
-                    : distanceBetween(a.shapes, moved) <=
-                        Math.max(limit, by / 10)
-                      ? 'moved'
-                      : 'changed'
 
             return {
-                status,
+                status: statusOf(a, b, { by, x, y }, limit),
                 by,
                 x,
                 y,
@@ -138,9 +127,16 @@ export function compareParts(before, after, limit) {
         }),
         ...now
             .filter((b) => !taken.has(b) && !isIn(b, was))
-            .map((b) => alone(b, 'added')),
+            .map((b) => ({
+                status: 'added',
+                now: dataOf(b),
+                bounds: b.bounds,
+            })),
     ]
 }
+
+export const differing = (parts) =>
+    parts.filter(({ status }) => status !== 'same')
 
 const amount = (n) => String(Number(Math.abs(n).toPrecision(2)))
 

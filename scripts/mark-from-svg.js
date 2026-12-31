@@ -59,7 +59,7 @@ import {
     shapesOf,
 } from './mark/flatten.js'
 import { findLostEdges, silhouette } from './mark/mono.js'
-import { compareParts, describePart } from './mark/parts.js'
+import { compareParts, describePart, differing } from './mark/parts.js'
 import { comparisonPng } from './mark/picture.js'
 import { reportPage } from './mark/report.js'
 import { SIZE, compareColors, comparePixels } from './mark/verify.js'
@@ -93,11 +93,11 @@ export function parseNumbers(list, count) {
 }
 
 // Makes the mark and compares it with the original. Returns { svg, checks,
-// notes, before, matrix, viewBox, mono, parts, edges, differs, solid, shift, precision, pass };
-// throws an UnsupportedError on what
-// can't be drawn as filled paths. `mono` makes the one-color version, with
-// the shapes in `cut` as holes and those in `join` filled in, and
-// `resolution` how many pixels wide it compares them.
+// notes, before, flat, boxes, matrix, viewBox, size, mono, edges, solid,
+// shift, precision, pass }, `flat` being the mark before it was optimized;
+// throws an UnsupportedError on what can't be drawn as filled paths. `mono`
+// makes the one-color version, with the shapes in `cut` as holes and those in
+// `join` filled in, and `resolution` is how many pixels wide it compares them.
 export function markFromSvg(
     source,
     {
@@ -231,8 +231,9 @@ export function markFromSvg(
             viewBox,
             edges,
             mono,
-            parts: compareParts(flat.svg, svg, MAX_SHIFT),
-            differs: pixels.differs,
+            size,
+            flat: flat.svg,
+            boxes: pixels.boxes,
             solid: flat.solid,
             shift,
             precision: optimized.precision,
@@ -377,6 +378,7 @@ function main() {
             fail(
                 `it has one color, so the build makes ${type}.svg itself: add only the color version`,
             )
+        mark.parts = compareParts(mark.flat, mark.svg, MAX_SHIFT)
         const report = values.report
             ? resolve(values.report)
             : join(tmpdir(), 'mark-from-svg', `${name}-${type}.html`)
@@ -384,19 +386,17 @@ function main() {
         mkdirSync(dirname(report), { recursive: true })
         writeFileSync(
             report,
-            reportPage({
-                ...mark,
+            reportPage(mark, {
                 name: `${basename(file)} → ${type}`,
                 source: mono || values.only || values.skip ? undefined : source,
-                size,
             }),
         )
-        writeFileSync(png, comparisonPng({ ...mark, size }))
+        writeFileSync(png, comparisonPng(mark))
 
         for (const { label, pass, detail } of mark.checks)
             console.log(`${pass ? '✅' : '❌'} ${label}: ${detail}`)
         for (const note of mark.notes) console.log(`⚠️  ${note}`)
-        const off = mark.parts.filter(({ status }) => status !== 'same')
+        const off = differing(mark.parts)
         for (const part of off.slice(0, 8)) {
             const { x, y } = part.bounds.center
             console.log(

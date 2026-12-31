@@ -3,16 +3,8 @@
 // not as resvg read it, so a file resvg gets wrong still shows here.
 // Both are images, in which an SVG runs no script and loads nothing.
 
-import { BLUE, BOTH, RED, draw, summary } from './picture.js'
-
-const escape = (text) =>
-    String(text).replace(
-        /[&<>"]/g,
-        (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
-    )
-
-const dataUri = (svg) =>
-    `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
+import { escapeXml } from '../../utils/index.js'
+import { BLUE, BOTH, PAPER, RED, draw, overlay, summary } from './picture.js'
 
 // An image only scales an SVG that has a viewBox
 const scalable = (svg, [, , width, height]) =>
@@ -20,33 +12,25 @@ const scalable = (svg, [, , width, height]) =>
         ? svg
         : svg.replace(/<svg\b/, `<svg viewBox="0 0 ${width} ${height}"`)
 
-// `mark` is what markFromSvg returns, and `size` its viewBox. `source` is the
-// file's own content, left out when the mark isn't all of it or has other
-// colors: the original is then as resvg reads it.
-export function reportPage({ name, source, size, ...mark }) {
-    const { before, svg, viewBox, matrix, mono, checks, notes } = mark
-    const { frame, boxes, parts } = draw({ size, ...mark })
+// `mark` is what markFromSvg returns, with its `parts`. `source` is the file's
+// own content, left out when the mark isn't all of it or has other colors:
+// the original is then as resvg reads it.
+export function reportPage(mark, { name, source }) {
+    const { before, size, viewBox, matrix, checks, notes } = mark
+    const { frame, failing, parts } = draw(mark)
     const [scale, , , , tx, ty] = matrix
     const [x, y, width, height] = viewBox
-    const image = (uri, color, [left, top, w, h]) =>
-        `<image href="${uri}" x="${left}" y="${top}" width="${w}" height="${h}" filter="url(#${color})"/>`
-    const whole = [0, 0, size, size]
     const original = source
-        ? image(dataUri(scalable(source, viewBox)), 'red', [
-              x * scale + tx,
-              y * scale + ty,
-              width * scale,
-              height * scale,
-          ])
-        : image(dataUri(before), 'red', whole)
-    // Paints what is drawn in one color. A mono's original has white holes.
-    const paint = (id, hex, holes) => {
-        const [r, g, b] = [1, 3, 5].map(
-            (i) => parseInt(hex.slice(i, i + 2), 16) / 255,
-        )
-
-        return `<filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} ${holes ? '-1 0 0 1 0' : '0 0 0 1 0'}"/></filter>`
-    }
+        ? {
+              original: scalable(source, viewBox),
+              place: [
+                  x * scale + tx,
+                  y * scale + ty,
+                  width * scale,
+                  height * scale,
+              ],
+          }
+        : { original: before }
     const view = (content) =>
         `<svg class="view" viewBox="${frame.join(' ')}">${content}</svg>`
 
@@ -54,27 +38,25 @@ export function reportPage({ name, source, size, ...mark }) {
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>${escape(name)}: original and result</title>
+<title>${escapeXml(name)}: original and result</title>
 <style>
 body { font: 15px/1.5 system-ui, sans-serif; margin: 24px auto; padding: 0 20px; max-width: 1100px; color: #222 }
 h1 { font-size: 20px; overflow-wrap: anywhere }
 h2 { font-size: 17px; margin: 28px 0 8px }
-.view { display: block; width: 100%; max-height: 80vh; background: #f3f3f3; border-radius: 8px; cursor: grab; touch-action: none }
-.both { isolation: isolate }
-.both image + image { mix-blend-mode: multiply }
+.view { display: block; width: 100%; max-height: 80vh; background: ${PAPER}; border-radius: 8px; cursor: grab; touch-action: none }
 nav { position: sticky; top: 0; z-index: 1; background: #fff; padding: 8px 0 }
 button { font: inherit; margin-right: 4px }
 ul { padding: 0; list-style: none; overflow-wrap: anywhere }
 li.fail { color: #b00020; font-weight: 600 }
 </style>
-<h1>${escape(name)}</h1>
-<ul>${checks.map(({ label, pass, detail }) => `<li${pass ? '' : ' class="fail"'}>${pass ? '✅' : '❌'} ${escape(label)}: ${escape(detail)}</li>`).join('')}${notes.map((note) => `<li>⚠️ ${escape(note)}</li>`).join('')}</ul>
+<h1>${escapeXml(name)}</h1>
+<ul>${checks.map(({ label, pass, detail }) => `<li${pass ? '' : ' class="fail"'}>${pass ? '✅' : '❌'} ${escapeXml(label)}: ${escapeXml(detail)}</li>`).join('')}${notes.map((note) => `<li>⚠️ ${escapeXml(note)}</li>`).join('')}</ul>
 <nav><button data-by="0.5">Zoom in</button><button data-by="2">Zoom out</button><button data-by="0">Whole mark</button> Drag to move, Ctrl or ⌘ and scroll to zoom: both pictures follow.</nav>
-<h2>${escape(summary(mark.parts))}</h2>
+<h2>${escapeXml(summary(mark.parts))}</h2>
 ${view(parts)}
 <p>Green parts match. An arrow points where a part of the result has moved, and the words say how far, in units of the ${size}×${size} viewBox.</p>
 <h2><span style="color:${RED}">Only the original</span> · <span style="color:${BLUE}">Only the result</span> · <span style="color:${BOTH}">Both</span></h2>
-${view(`<defs>${paint('red', RED, mono)}${paint('blue', BLUE)}</defs><g class="both">${original}${image(dataUri(svg), 'blue', whole)}</g>${boxes}`)}
+${view(overlay({ ...mark, ...original }) + failing)}
 <p>A black box is around what fails the check.</p>
 <script>
 const views = [...document.querySelectorAll('.view')]
