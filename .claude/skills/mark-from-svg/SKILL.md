@@ -5,7 +5,7 @@ description: Turn an SVG, such as an airline's own logo file, into a mark that f
 
 # Make a mark from an SVG
 
-`npm run mark-from-svg` does the drawing work and the checks. Your part is choosing what goes into the mark, and looking at the result. Read "SVG Specifications" in `CONTRIBUTING.md` first; the script's options are in the header of `scripts/mark-from-svg.js`.
+`npm run mark-from-svg` is experimental: it does the drawing work and the checks, and the maintainer compares the result with the original, or with one made by hand. Your part is choosing what goes into the mark, and looking at the result. Read "SVG Specifications" in `CONTRIBUTING.md` first; the script's options, checks and messages are in `docs/mark-from-svg.md`.
 
 ## Steps
 
@@ -25,7 +25,7 @@ description: Turn an SVG, such as an airline's own logo file, into a mark that f
 
    For an airline not in `airlines.json` yet, give `--title="Airline Name"` instead. `--force` replaces an existing mark: use it only when the maintainer asked for that.
 5. **Make the mono** of a multi-color mark, when the maintainer wants one (see below).
-6. **Report** the files written, what you left out, every ⚠️ line, how far the outlines moved, and the path of the comparison page, for the maintainer to open. Then go on with "Adding or updating an airline" in `AGENTS.md`, if that was the task.
+6. **Report** the files written, what you left out, every ⚠️ line, how far the outlines moved, and the path of the comparison page, for the maintainer to open. Then go on with "Adding or updating an airline" in `AGENTS.md`, if that was the task. The commit message says, above `Sources:`, that the script made the files and with which options, and the pull request shows the PNGs.
 
 ## The mono
 

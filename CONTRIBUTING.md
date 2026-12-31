@@ -161,24 +161,15 @@ airlines/
 
 ### Making a Mark from an SVG
 
-An airline's own SVG rarely follows the specifications above. `npm run mark-from-svg` does most of what you would do in an editor:
+An airline's own SVG rarely follows the specifications above. Fix it by hand in Inkscape, Figma or another vector editor, then lay the original over it and compare the two; [Making a Mark from an SVG](docs/mark-from-svg.md) has the steps. Don't just release a clip, which only uncovers what it hid: intersect each shape with a copy of it.
+
+The experimental `npm run mark-from-svg` can save some of those steps, or give you a version to check yours against: it cuts clips and masks into the shapes, joins the shapes of one color, scales and centers the artwork, optimizes and lints it, and compares the result with the original.
 
 ```bash
 npm run mark-from-svg -- ~/Downloads/logo.svg --title="Example Air"
 ```
 
-It writes `airlines/example-air/logo.svg`, and never changes the file you give it. Add `--type=icon` for a 24×24 icon. For an airline already in `airlines.json`, `--airline=<slug>` does instead of `--title`. `--force` replaces a mark that is already there, and `--out=<file.svg>` writes anywhere else, for any SVG.
-
-- **Clips and masks** are cut into the shapes. Releasing them in an editor only uncovers what they hid; to do it by hand in Inkscape, release the clip, then use _Path → Intersection_ on each shape with a copy of it.
-- **Shapes of one color** become one path where that doesn't change which color is on top, and holes stay open.
-- **The artwork** is scaled and centered in the `viewBox`, then optimized and linted.
-- **Leaving parts out:** `--list` numbers the file's shapes, and `--only=1-4` or `--skip=1,9` keeps the symbol alone, or drops a background or a ®.
-
-`--type=logo-mono` (or `icon-mono`) makes the one-color version of a multi-color mark from the same file, joining every shape into one path. White shapes become holes. Where two other colors meet, one color would lose the line between them, so it stops and names the shapes: make one a hole with `--cut=2`, or fill it in with `--join=2`. When the airline publishes its own one-color version, use that file instead.
-
-The result is compared with the original pixel by pixel at 4096 × 4096, and nothing is written when they differ. It also says how far optimizing moved an outline at most. Like `npm run optimize`, it writes three decimals and four only where needed, which here includes an outline moved by more than 0.002 units, and says when it does. **Open the comparison page it prints as well:** it shows the original as your browser reads it, beside the result and over it.
-
-It stops on what filled paths can't draw: text not converted to paths, raster images, soft masks, filters and blend modes. Strokes need [Inkscape](https://inkscape.org) installed, which it runs to outline them. Tails are drawn by hand ([Drawing a Tail](#drawing-a-tail)).
+This writes `airlines/example-air/logo.svg` and never changes the file you give it. Nothing is written when the result differs from the original; open the comparison page it prints as well, and look at the mark as closely as at one you drew. When you use it, say so in the pull request, or in the commit message.
 
 ### Redrawing a Logo from an Image
 
@@ -448,7 +439,7 @@ Don't add `assets` to `airlines.json`: `npm run generate` removes it, as it does
 1. Prepare your SVGs following the naming and specifications above, optimize them with `npm run optimize`, and check them with `npm run lint:svg`.
 2. Add the airline's base information to `airlines.json`, keeping it sorted alphabetically.
 3. Run `node scripts/lint-svg.js --fix` and `npm run generate`, which sorts `airlines.json`, checks it against the schema and removes the `-mono.svg` files the build makes itself (and `AIRLINES.md`, which is no longer kept).
-4. Open a pull request with the SVGs and your `airlines.json` entry. In the pull request template, link each SVG's source file or page (the airline's website, brand guidelines or press kit first; Wikimedia Commons or Wikipedia only when the airline publishes no SVG; never a third-party logo site) and say what you changed, such as recoloring, cropping the icon from the logo or vectorizing a PNG by hand. Check the source file's license:
+4. Open a pull request with the SVGs and your `airlines.json` entry. In the pull request template, link each SVG's source file or page (the airline's website, brand guidelines or press kit first; Wikimedia Commons or Wikipedia only when the airline publishes no SVG; never a third-party logo site) and say what you changed, such as recoloring, cropping the icon from the logo or vectorizing a PNG by hand, and any script you used (`mark-from-svg`, `tail-from-icon.js`). Add a picture comparing each mark or tail with its source ([how to compare](docs/mark-from-svg.md#comparing-with-the-original)). Check the source file's license:
    - **Public domain or CC0** (`PD-textlogo` on Commons), or a non-free logo on Wikipedia: nothing more to do.
    - **CC BY**: credit it in the airline's `attribution` in `airlines.json` (an alliance's in `alliances.json`), one item per source file: the source file's page, its author, the license and version, and what you changed. For an older mark in `history/<year>/`, add `"since": <year>`; the build moves the item to that mark in the published `history`, so it never credits the current marks. The website's disclaimer page lists every item, and the published `airlines.json` carries them to whoever uses the marks:
 

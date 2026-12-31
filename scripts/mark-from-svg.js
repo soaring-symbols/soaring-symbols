@@ -1,4 +1,7 @@
-// Make a mark from any SVG, such as the one on an airline's website: clips
+// An experiment: marks are made by hand in a vector editor, and what this
+// writes is compared with the original as closely as one (docs/mark-from-svg.md).
+//
+// Makes a mark from any SVG, such as the one on an airline's website: clips
 // and masks cut into the shapes, transforms applied, one path per color,
 // scaled and centered in the viewBox, then optimized and linted. The result
 // is compared with the original before it is written.
@@ -29,7 +32,8 @@
 //   --force              replace the file in airlines/<slug>/, or --out's
 //
 // The original is never changed, and nothing but the comparison is written
-// when a check fails. See scripts/mark/ for each step.
+// when a check fails. docs/mark-from-svg.md is the guide; see scripts/mark/
+// for each step.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { basename, dirname, join, resolve } from 'path'
@@ -418,6 +422,9 @@ function main() {
         mkdirSync(dirname(out), { recursive: true })
         writeFileSync(out, mark.svg)
         console.log(`✅ ${out}`)
+        console.log(
+            '🧪 EXPERIMENTAL: compare it yourself, then say in the pull request or commit message that mark-from-svg made it, and add the PNG to the pull request.',
+        )
     } catch (error) {
         if (!(error instanceof UnsupportedError)) throw error
         fail(`${file}: ${error.message}`)

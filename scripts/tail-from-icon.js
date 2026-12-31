@@ -5,6 +5,7 @@
 // is that mark on a plain fin. Where the mark goes, its size, angle and
 // colors come from the airline's brand guidelines or its own images
 // (docs/tails.md); the defaults below are only a starting point.
+// docs/tail-from-icon.md is the guide.
 //
 //   node scripts/tail-from-icon.js <slug> [options]
 //
@@ -521,6 +522,9 @@ console.log(
     `✅ Wrote ${out}: ${paths.length - 1} shapes of ${markFile} on the fin, ${cut} of them cut to its outline.`,
 )
 console.log(`   Made with: ${command}`)
+console.log(
+    '🧪 EXPERIMENTAL: only a draft. Say in the pull request or commit message that the tail started from it, and show it beside the source.',
+)
 console.log(
     `   Next: compare it with a photo of the tail, then npm run optimize -- ${out} and node scripts/lint-svg.js --fix ${out}`,
 )

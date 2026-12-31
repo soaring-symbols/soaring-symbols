@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents working in this repository. Human-facing docs live in `README.md`, `CONTRIBUTING.md` (with `docs/tails.md` for drawing tails), `API.md` and `UPGRADING.md`; read `CONTRIBUTING.md` before adding or changing any airline. [`docs/architecture.md`](docs/architecture.md) explains how the catalog, the build and the tooling fit together, with the functions behind each rule: read its part on whatever you change in `utils/`, `scripts/`, the build or the packages.
+Instructions for AI coding agents working in this repository. Human-facing docs live in `README.md`, `CONTRIBUTING.md` (with `docs/tails.md` for drawing tails, `docs/mark-from-svg.md` and `docs/tail-from-icon.md` for the two scripts), `API.md` and `UPGRADING.md`; read `CONTRIBUTING.md` before adding or changing any airline. [`docs/architecture.md`](docs/architecture.md) explains how the catalog, the build and the tooling fit together, with the functions behind each rule: read its part on whatever you change in `utils/`, `scripts/`, the build or the packages.
 
 ## Project
 
@@ -36,7 +36,7 @@ Node ≥ 20.12 is required; CI uses Node 24. Dependencies are tracked in `packag
 
 Never change an SVG file unless the maintainer asks you to. The one exception is `node scripts/lint-svg.js --fix`, which you may run: never `npm run optimize`, never a hand edit, and never reverting or restoring a file. Check the rest read-only with `node scripts/check-optimized.js <files>`, then `node scripts/lint-svg.js --check <files>` after the fix, and when either still fails, stop and tell the maintainer which file and what the tool reported, so they fix it themselves. The same goes for a `-mono.svg` that `npm run generate` deletes as derivable: report it rather than commit the deletion unasked.
 
-When the maintainer asks you to turn an SVG into a mark, follow the [`mark-from-svg`](.claude/skills/mark-from-svg/SKILL.md) skill: `npm run mark-from-svg` may then write the files they asked for, never a tail, and optimizes them itself. Don't edit its output by hand.
+When the maintainer asks you to turn an SVG into a mark, follow the [`mark-from-svg`](.claude/skills/mark-from-svg/SKILL.md) skill: `npm run mark-from-svg` may then write the files they asked for, never a tail, and optimizes them itself. Don't edit its output by hand. The script is experimental: the commit message says, above `Sources:`, which files it made and with which `--only`, `--skip`, `--cut` or `--join`, and a pull request shows its comparison PNGs (ask the maintainer to add the images when you can't).
 
 When the maintainer asks you to redraw a logo or an icon from an image, follow the `redraw-logo-svg` skill if you have it ([anhthang/skills](https://github.com/anhthang/skills)): you may then write the files they asked for, never a tail, and `npm run optimize` still runs only when they tell you to. When the wordmark's font is known, the commit message names it above `Sources:`, and says whether the letters are the font's outlines or drawn from the image.
 
