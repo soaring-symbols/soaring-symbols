@@ -24,7 +24,7 @@ The project is "color-first": the default asset is the full-color version.
 
     Only the proportions come from the guidelines or the PNG: the shapes are the airline's own SVG, never traced from the raster. In the pull request, link the SVG and the guidelines or PNG, and say which measurements you used.
 - **Monochrome Assets**: Named with a `-mono` suffix (`icon-mono.svg`, `logo-mono.svg`) and drawn with `fill="currentColor"`.
-  - **Single-color assets:** don't add one. The build writes it into the published package from the color file (its one color becomes `currentColor`), and `npm run generate` deletes any committed copy.
+  - **Single-color assets:** don't add one. The build writes it into the published package from the color file (its one color becomes `currentColor`), and `npm run generate` deletes any committed copy. The one exception is a color file with a gradient that fades (`stop-opacity`): draw its mono by hand as one solid path, which `generate` keeps (BBN Airlines Indonesia's icon).
   - **Multi-color assets:** a hand-made mono is optional but welcome. A single-color asset that becomes multi-color no longer gets a generated mono: draw one by hand if you want it. When the airline has an all-white version (on dark or colored backgrounds), draw the mono from that artwork, as one path, even where it differs from the color mark.
 - **Dark Background Assets**: `<type>-dark.svg` is the version for dark backgrounds. Brand guidelines keep the full-color mark for light backgrounds and show it in white on dark ones, so the build makes it from the mono file in white; a multi-color mark without a mono gets its color file when every color reads on dark (3:1 against `#1e1e1e`), and none otherwise. Two exceptions, each only with a source showing what the airline does on a dark background:
   - **The airline keeps its colors:** list the type in `branding.dark_color` in `airlines.json` (`"dark_color": ["icon"]`), and the build uses the color file. `npm run generate` warns about any of its colors under 3:1 on `#1e1e1e` so the pull request can confirm it against the source, but what the airline does wins. A tail is the livery on the fin and keeps its colors on dark too: `npm run generate` lists `tail` there for every airline with a `tail.svg` of its own and no `tail-dark.svg`, and doesn't warn about its colors.
@@ -33,8 +33,8 @@ The project is "color-first": the default asset is the full-color version.
 
       > **Note:** a version on a background in the brand's own color (white lettering on a red header) is made for that color and may not be what the airline does on dark backgrounds. When it is your only source, say so in the pull request, so it can be checked again once a dark one turns up.
 
-    - **Not all white:** an all-white version is a monochrome one: draw it as `<type>-mono.svg` instead, and the build makes the white `-dark.svg` from it.
-    - **Same canvas:** the same `viewBox`, `<title>` and SVG specifications as the color file. `npm run generate` stops on a dark file without its color file, with another `viewBox`, identical to the color file, all in white or for a type in `branding.dark_color`, and warns about colors that hardly read on dark.
+    - **Not all white:** an all-white version is a monochrome one: draw it as `<type>-mono.svg` instead, and the build makes the white `-dark.svg` from it. The one exception is a white version with a gradient that fades (`stop-opacity`), as the airline draws it for dark backgrounds only (BBN Airlines Indonesia's icon).
+    - **Same canvas:** the same `viewBox`, `<title>` and SVG specifications as the color file. `npm run generate` stops on a dark file without its color file, with another `viewBox`, identical to the color file, all in white without such a gradient or for a type in `branding.dark_color`, and warns about colors that hardly read on dark.
 
 **Correct Structure Example:**
 

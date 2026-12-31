@@ -153,8 +153,15 @@ const findAllianceFileProblems = (slug, assetsDir = ALLIANCES_DIR) => {
 const markFilePath = (assetsDir, dir, assetType, suffix = '') =>
     join(assetsDir, dir, `${assetType}${suffix}.svg`)
 
+// Whether an SVG paints with a gradient that fades out (BBN Airlines
+// Indonesia's icon). Its mono is a solid shape drawn by hand, not the same
+// fade in currentColor, which draw.io's mono libraries refuse; its white
+// version for dark backgrounds may fade too.
+const fades = (svg) => svg.includes('stop-opacity=')
+
 // The <type>.svg / <type>-mono.svg pairs of an airline whose color file is
-// single-color: their mono file is derived from it, never drawn by hand
+// single-color: their mono file is derived from it, never drawn by hand,
+// unless the color file fades and has a hand-made one
 const derivedMonoPairs = (slug, assetsDir) =>
     assetTypes
         .map((assetType) => ({
@@ -162,9 +169,13 @@ const derivedMonoPairs = (slug, assetsDir) =>
             monoPath: markFilePath(assetsDir, slug, assetType, '-mono'),
         }))
         .filter(
-            ({ colorPath }) =>
+            ({ colorPath, monoPath }) =>
                 existsSync(colorPath) &&
-                extractColorsFromSvg(colorPath).length === 1,
+                extractColorsFromSvg(colorPath).length === 1 &&
+                !(
+                    existsSync(monoPath) &&
+                    fades(readFileSync(colorPath, 'utf8'))
+                ),
         )
 
 // Write <type>-mono.svg next to every single-color <type>.svg, so each such
@@ -254,7 +265,8 @@ const viewBoxOf = (svg) => svg.match(/viewBox="([^"]*)"/)?.[1]
 // What is wrong with the hand-made <type>-dark.svg files in an airline's or
 // alliance's folder (one of getAssetDirs): one without its color file, with
 // another viewBox, a copy of the color file, all white, which the build makes
-// from the monochrome file, or a type branding.dark_color (`keepColor`) keeps
+// from the monochrome file (unless it fades: a white gradient the airline draws
+// for dark backgrounds, as BBN Airlines Indonesia does), or a type branding.dark_color (`keepColor`) keeps
 // in color. One color other than white is the airline's own (Canaryfly's light
 // blue). `warnings` lists colors that hardly read on dark.
 const findDarkProblems = (dir, assetsDir = AIRLINES_DIR, keepColor = []) => {
@@ -285,7 +297,7 @@ const findDarkProblems = (dir, assetsDir = AIRLINES_DIR, keepColor = []) => {
             problems.push(
                 `${where} is the same as ${assetType}.svg; leave it out, and list ${assetType} in branding.dark_color to keep the color file on dark`,
             )
-        } else if (colors.every((c) => c === '#ffffff')) {
+        } else if (colors.every((c) => c === '#ffffff') && !fades(dark)) {
             problems.push(
                 `${where} is all white: draw it as ${assetType}-mono.svg in currentColor, the build makes the white -dark.svg from it`,
             )

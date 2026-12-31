@@ -1624,6 +1624,76 @@
         }
     },
     {
+        "name": "BBN Airlines Indonesia",
+        "slug": "bbn-airlines-indonesia",
+        "iata": "0B",
+        "icao": "BBL",
+        "callsign": "IRON BIRD",
+        "country": "ID",
+        "business_model": "charter",
+        "website": "https://bbnairlines.id",
+        "hubs": [
+            "CGK"
+        ],
+        "founded": 2022,
+        "branding": {
+            "primary_color": "#183760",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
+        "name": "BBN Airlines Thailand",
+        "slug": "bbn-airlines-thailand",
+        "iata": "TZ",
+        "iata_duplicate": true,
+        "icao": "THB",
+        "callsign": "BLUE WINGS",
+        "former": [
+            {
+                "name": "Thai SmartLynx",
+                "until": 2025
+            }
+        ],
+        "country": "TH",
+        "business_model": "charter",
+        "website": "https://th.bbn.aero",
+        "marks": "bbn-airlines-indonesia",
+        "marks_types": [
+            "icon",
+            "tail"
+        ],
+        "hubs": [
+            "BKK"
+        ],
+        "founded": 2023,
+        "branding": {
+            "primary_color": "#183760"
+        }
+    },
+    {
+        "name": "BBN Airlines Türkiye",
+        "slug": "bbn-airlines-turkiye",
+        "iata": "B5",
+        "icao": "BBT",
+        "callsign": "BIG BLUE",
+        "country": "TR",
+        "business_model": "charter",
+        "website": "https://bbnairlines.aero",
+        "hubs": [
+            "AYT",
+            "IST",
+            "SAW"
+        ],
+        "branding": {
+            "primary_color": "#1c2408",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Belavia",
         "slug": "belavia",
         "iata": "B2",

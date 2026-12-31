@@ -1,5 +1,5 @@
 // Tests for the built package in dist/. Run with `npm test` (builds first).
-import { describe, it, before, after } from 'node:test'
+import { describe, it, before, after, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import {
@@ -28,7 +28,9 @@ import {
     getAssetDirs,
     findTailFolderProblems,
     isHistoryDir,
+    removeDerivedMonos,
     toSlug,
+    writeDerivedMonos,
 } from '../utils/index.js'
 import {
     normalizeAlliances,
@@ -2340,6 +2342,21 @@ describe('hand-made -dark.svg files', () => {
         })
     })
 
+    it('accepts an all-white one that fades', () => {
+        write('icon.svg', svg('0 0 24 24', '#4da7d0'))
+        write(
+            'icon-dark.svg',
+            svg('0 0 24 24', '#ffffff').replace(
+                '</svg>',
+                '<defs><linearGradient id="a"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs></svg>',
+            ),
+        )
+        assert.deepEqual(findDarkProblems('x', assetsDir), {
+            problems: [],
+            warnings: [],
+        })
+    })
+
     it('refuses one where branding.dark_color keeps the color file', () => {
         const { problems } = findDarkProblems('x', assetsDir, ['logo'])
         assert.deepEqual(problems, [
@@ -2364,6 +2381,44 @@ describe('hand-made -dark.svg files', () => {
         // The copy keeps its navy, which hardly reads on dark
         assert.equal(warnings.length, 1)
         assert.match(warnings[0], /#073590 under 3:1/)
+    })
+})
+
+describe('derived mono files', () => {
+    let assetsDir
+    const path = (name) => join(assetsDir, 'x', name)
+    const svg = (paint) =>
+        `<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title>${paint}</svg>`
+    const solid = svg('<path fill="#4da7d0" d="M0 0h1v1H0z"/>')
+    const faded = svg(
+        '<path fill="url(#a)" d="M0 0h1v1H0z"/><defs><linearGradient id="a"><stop stop-color="#4da7d0"/><stop offset="1" stop-color="#4da7d0" stop-opacity="0"/></linearGradient></defs>',
+    )
+    const drawn = svg('<path fill="currentColor" d="M0 0h2v2H0z"/>')
+
+    beforeEach(() => {
+        assetsDir = mkdtempSync(join(tmpdir(), 'mono-'))
+        mkdirSync(join(assetsDir, 'x'))
+        writeFileSync(path('icon-mono.svg'), drawn)
+    })
+    afterEach(() => rmSync(assetsDir, { recursive: true, force: true }))
+
+    it('replaces a hand-made one of a single-color mark', () => {
+        writeFileSync(path('icon.svg'), solid)
+        assert.deepEqual(removeDerivedMonos('x', assetsDir), [
+            path('icon-mono.svg'),
+        ])
+        writeDerivedMonos('x', assetsDir)
+        assert.equal(
+            readFileSync(path('icon-mono.svg'), 'utf8'),
+            solid.replace('#4da7d0', 'currentColor'),
+        )
+    })
+
+    it('keeps the hand-made one of a mark that fades', () => {
+        writeFileSync(path('icon.svg'), faded)
+        assert.deepEqual(removeDerivedMonos('x', assetsDir), [])
+        writeDerivedMonos('x', assetsDir)
+        assert.equal(readFileSync(path('icon-mono.svg'), 'utf8'), drawn)
     })
 })
 

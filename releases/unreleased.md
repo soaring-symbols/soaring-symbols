@@ -7,7 +7,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Eleven new airlines, among them Air Calédonie, AirBorneo and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
+Fourteen new airlines, among them Air Calédonie, AirBorneo, the three BBN Airlines and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
 
 ### Airlines
 
@@ -19,6 +19,9 @@ Eleven new airlines, among them Air Calédonie, AirBorneo and Tigerair, tails fo
 - Add AirBorneo (MY, MWG), formerly MASwings
 - Add Airlink (4Z, LNK), formerly South African Airlink and SA Airlink
 - Add Amelia (8R, AIA), formerly Regourd Aviation
+- Add BBN Airlines Indonesia (0B, BBL), with its tail and its icon and logo for dark backgrounds
+- Add BBN Airlines Thailand (TZ, THB), formerly Thai SmartLynx, with its own logo and BBN Airlines Indonesia's icon and tail
+- Add BBN Airlines Türkiye (B5, BBT), with its tail
 - Add Tigerair (TR, TGW), formerly Tiger Airways, which merged into Scoot in 2017
 - Add Tigerair Australia (TT, TGG), formerly Tiger Airways Australia, which stopped flying in 2020, with Tigerair's logo
 - Add Tigerair Taiwan (IT, TTW)
