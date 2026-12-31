@@ -27,9 +27,11 @@ const render = (svg, background, size = SIZE) =>
 // How far each pixel of `a` is outside the colors `b` has in the 3×3 pixels
 // around it: 0 along an edge that moved by less than a pixel, and large where
 // a shape is missing, filled in or in another color. Returns the distances,
-// and the pixels that have one. Nearly every row of two like pictures is the
+// and the pixels that have one. Past the picture's edge is `outside`, the
+// background's value: a mark fills its viewBox, so its own edges are there.
+// Nearly every row of two like pictures is the
 // same, so those are skipped whole.
-function distances(a, b, width, height) {
+function distances(a, b, width, height, outside) {
     const out = new Uint8Array(width * height)
     const found = []
     const row = width * 4
@@ -42,8 +44,10 @@ function distances(a, b, width, height) {
             for (let c = 0; c < 3; c++) {
                 const value = a[at + c]
                 if (Math.abs(value - b[at + c]) <= SAME) continue
-                let low = 255
-                let high = 0
+                const atEdge =
+                    x === 0 || y === 0 || x === width - 1 || y === height - 1
+                let low = atEdge ? outside : 255
+                let high = atEdge ? outside : 0
                 for (let j = Math.max(0, y - 1); j <= y + 1 && j < height; j++)
                     for (
                         let i = Math.max(0, x - 1);
@@ -87,7 +91,13 @@ export function comparePixels(
         // Read once: resvg copies the whole image on every read of `pixels`
         const pixels = images.map((image) => image.pixels)
         for (const [one, other] of [pixels, pixels.toReversed()]) {
-            const { out, found } = distances(one, other, width, height)
+            const { out, found } = distances(
+                one,
+                other,
+                width,
+                height,
+                background === '#ffffff' ? 255 : 0,
+            )
             for (const i of found) {
                 // Faint and thin is a seam; faint and wide, another color
                 const x = i % width

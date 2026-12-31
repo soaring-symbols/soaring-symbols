@@ -4394,6 +4394,16 @@ describe('mark-from-svg', () => {
             !same(square('fill-rule="evenodd" d="M2 2h40v40H2zM9 9h.1v20H9z"')),
         )
         assert.ok(!same(before.replace(/<path fill="#112233"[^>]*>/, '')))
+        // Along the picture's own edge too, where a mark's edges are
+        const filling = (bottom) =>
+            svg(
+                `<path fill="#ff0000" d="M0 0h64v${bottom}H0z"/>`,
+                'viewBox="0 0 64 64"',
+            )
+        const atEdge = (after) =>
+            comparePixels(filling(63.969), filling(after), 64, small).pass
+        assert.ok(atEdge(63.994))
+        assert.ok(!atEdge(63.8))
         // White is lost on white, but not on black
         const white = before.replace('#112233', '#ffffff')
         assert.ok(
