@@ -375,7 +375,7 @@
         "country": "NC",
         "website": "https://www.air-caledonie.nc",
         "hubs": [
-            "NOU"
+            "GEA"
         ],
         "founded": 1954,
         "branding": {
@@ -586,7 +586,7 @@
         "website": "https://www.airindia.com",
         "alliance": "Star Alliance",
         "hubs": [
-            "DEL"
+            "BOM"
         ],
         "founded": 1932,
         "branding": {
@@ -708,9 +708,7 @@
         "country": "VN",
         "website": "https://www.airmekong.vn",
         "hubs": [
-            "PQC",
-            "HAN",
-            "SGN"
+            "PQC"
         ],
         "founded": 2009,
         "defunct": true,
@@ -1017,8 +1015,7 @@
         "business_model": "full-service",
         "website": "https://www.airborneo.com",
         "hubs": [
-            "KCH",
-            "MYY"
+            "KCH"
         ],
         "founded": 2007,
         "branding": {
@@ -1294,7 +1291,6 @@
         "business_model": "leisure",
         "website": "https://www.arkia.co.il",
         "hubs": [
-            "TLV",
             "ETM"
         ],
         "founded": 1949,
