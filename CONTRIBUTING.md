@@ -52,7 +52,7 @@ airlines/
 
 ### Drawing a Tail
 
-`tail.svg` is the airline's livery on the tail fin, seen from the aircraft's left side: the leading edge on the left, sweeping up and back to the right. [`docs/TAILS.md`](docs/TAILS.md) explains how to draw one, with the guides for placing a mark and the steps in Figma and Inkscape. Every tail:
+`tail.svg` is the airline's livery on the tail fin, seen from the aircraft's left side: the leading edge on the left, sweeping up and back to the right. [`docs/tails.md`](docs/tails.md) explains how to draw one, with the guides for placing a mark and the steps in Figma and Inkscape. Every tail:
 
 - **Is drawn by hand,** in a vector editor over the source, never made by a script or an AI tool: they guess what only the source can tell.
 - **Shows only what the airline paints,** as its brand guidelines show it, else the fleet page on its website (guidelines seldom show the tail), else its own images or a recent photo of its aircraft, linked in the pull request. Never a design of your own: an airline whose tail you can't find a source for gets no tail yet.
@@ -158,6 +158,18 @@ airlines/
 > - **Preserve White Paths:** Keep legitimate white paths in a logo; don't let optimization remove or fill them.
 > - **Visual Verification:** Check the logo/icon visually after optimization for color accuracy and alignment within the `viewBox`.
 > - **Check what `npm run optimize` changed:** it only keeps a result that resvg renders like the original with the artwork on the same viewBox edges and center, and lists any bounding box value that changed (e.g. `y 28.253 → 28.254`), as `node scripts/lint-svg.js --fix` does when it optimizes a file. Compare each file with the original on the [validator page](https://soaringsymbols.org/validate) or in your editor before committing, and revert any that is even slightly off.
+
+### Making a Mark from an SVG
+
+An airline's own SVG rarely follows the specifications above. Fix it by hand in Inkscape, Figma or another vector editor, then lay the original over it and compare the two.
+
+The experimental `npm run mark-from-svg` can save some of that work, or give you a version to check yours against:
+
+```bash
+npm run mark-from-svg -- ~/Downloads/example-air-logo.svg --title="Example Air"
+```
+
+[Making a Mark from an SVG](docs/mark-from-svg.md) covers both ways, and how to compare. When you use the script, look at its result as closely as at one you drew, and say so in the pull request or the commit message.
 
 ### Redrawing a Logo from an Image
 
@@ -427,7 +439,7 @@ Don't add `assets` to `airlines.json`: `npm run generate` removes it, as it does
 1. Prepare your SVGs following the naming and specifications above, optimize them with `npm run optimize`, and check them with `npm run lint:svg`.
 2. Add the airline's base information to `airlines.json`, keeping it sorted alphabetically.
 3. Run `node scripts/lint-svg.js --fix` and `npm run generate`, which sorts `airlines.json`, checks it against the schema and removes the `-mono.svg` files the build makes itself (and `AIRLINES.md`, which is no longer kept).
-4. Open a pull request with the SVGs and your `airlines.json` entry. In the pull request template, link each SVG's source file or page (the airline's website, brand guidelines or press kit first; Wikimedia Commons or Wikipedia only when the airline publishes no SVG; never a third-party logo site) and say what you changed, such as recoloring, cropping the icon from the logo or vectorizing a PNG by hand. Check the source file's license:
+4. Open a pull request with the SVGs and your `airlines.json` entry. In the pull request template, link each SVG's source file or page (the airline's website, brand guidelines or press kit first; Wikimedia Commons or Wikipedia only when the airline publishes no SVG; never a third-party logo site) and say what you changed, such as recoloring, cropping the icon from the logo or vectorizing a PNG by hand, and any script you used (`mark-from-svg`, `tail-from-icon.js`). Add a picture comparing each mark or tail with its source ([how to compare](docs/mark-from-svg.md#comparing-with-the-original)). Check the source file's license:
    - **Public domain or CC0** (`PD-textlogo` on Commons), or a non-free logo on Wikipedia: nothing more to do.
    - **CC BY**: credit it in the airline's `attribution` in `airlines.json` (an alliance's in `alliances.json`), one item per source file: the source file's page, its author, the license and version, and what you changed. For an older mark in `history/<year>/`, add `"since": <year>`; the build moves the item to that mark in the published `history`, so it never credits the current marks. The website's disclaimer page lists every item, and the published `airlines.json` carries them to whoever uses the marks:
 

@@ -1,5 +1,5 @@
 // The packages in packages/ (npm workspaces) and how their versions follow
-// soaring-symbols (docs/RELEASING.md). Each release of soaring-symbols
+// soaring-symbols (docs/releasing.md). Each release of soaring-symbols
 // carries every one of them, under its own version, and each depends on the
 // release it came with: the draw.io libraries (packages/drawio) build from
 // it, and the framework packages (AirlineLogo, AllianceLogo) depend on it or

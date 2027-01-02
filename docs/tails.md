@@ -132,26 +132,7 @@ Whatever runs past the fin is cut off with a boolean intersection (Figma: Boolea
 
 ## The example script (experimental)
 
-Draw a tail by hand: in Figma, Inkscape or another vector editor, over the source, as the sections above explain. `scripts/tail-from-icon.js` is an experiment, not the way tails are made here, and neither is an AI tool drawing one on its own: both only guess what the source shows. The script can save some steps for a tail that really is the airline's icon or logo on a plain fin (Lufthansa's white crane on dark blue), placing and cutting the mark with its curves kept, but what it writes is a draft: the colors, place, size and angle still come from the source, and the draft is checked against it and finished in the editor like any tail drawn by hand. Its output also isn't optimized yet, so run `npm run optimize` and `node scripts/lint-svg.js --fix` on it before anything else.
-
-It puts the mark on the fin, paints the fin in `branding.primary_color` (or `--fin-color`) and writes `airlines/<slug>/tail.svg` (or `--out`). By default it puts the mark's own shape (the bounds of its shapes, after `--skip`; `--fit viewbox` for its whole `viewBox`) at the low level, fitted to the circle, and moves it sideways until it is as far from both edges, as the sections above do by hand: `--level high`, `frame` (with `--size`, the source's), `centroid` or `root` for another level; `--frame outer` for the outer circle, `--frame inside` for all of the mark's shape inside the circle, `--frame height` for a mark of one height (`--height`, else 12; centroid and root only), and `--frame square` for the largest square by the root; or `--guide large`, `leading`, `trailing`, `leading-large` or `trailing-large` for a guide whose edges set the place, where a mark narrower than a tilted square keeps to the edge it follows, 0.5 off it (`--align center` keeps it in the middle, or name the sides: `left`, `right`, `top`, `bottom`). Place it elsewhere with `--at x,y` (the center of the mark, in the fin's 24×24 units, not moved sideways), `--size` (the mark's larger side, in the same units) and `--rotate` (degrees, clockwise); `--color #ffffff` paints a mark in one color, such as white on a fin of its own color, and `--skip` leaves out some of its shapes, such as a ring around it. It needs `paper` (`npm i -D paper`), stops on a mark with a gradient, clip, mask, stroke or transparency, and prints the command it ran, for the pull request. Its defaults (the low level's circle, no turn) are a starting point, never an answer.
-
-```bash
-# 2a, high, circle: the crane, in white
-node scripts/tail-from-icon.js lufthansa --level high --color '#ffffff'
-# 2c, high, inside: a mark that fills its corners, all of it inside the circle
-node scripts/tail-from-icon.js <slug> --level high --frame inside
-# 3c, 12: centroid, a large mark of one height
-node scripts/tail-from-icon.js <slug> --level centroid
-# 7, 16: root, without its first shape (a ring around it)
-node scripts/tail-from-icon.js <slug> --level root --height 16 --skip 1
-# 5d, a mark leaning with the trailing edge, large and kept to that edge
-node scripts/tail-from-icon.js <slug> --guide trailing-large
-# or where the source puts it: --at, --size and --rotate measured on it
-node scripts/tail-from-icon.js lufthansa --at 14,12 --size 10 --color '#ffffff'
-# a draft to look at first, written outside the airline's folder
-node scripts/tail-from-icon.js <slug> --guide leading --out /tmp/tail-draft.svg
-```
+Draw a tail by hand, over the source, as the sections above explain. For a tail that really is the airline's icon or logo on a plain fin (Lufthansa's white crane on dark blue), `scripts/tail-from-icon.js` can save the placing and cutting. What it writes is only a draft: the colors, place, size and angle still come from the source, and it is checked against it and finished in the editor like any tail. Say in the pull request, or in the commit message, that you used it, and show the tail beside its source. [Drafting a tail with a script](mark-from-svg.md#drafting-a-tail-with-a-script-experimental) has the steps and every option.
 
 ## Finishing
 

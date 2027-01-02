@@ -1,10 +1,11 @@
 // An experiment, not a source of tails nor a way to make them: tails are
-// drawn by hand in a vector editor over the source (docs/TAILS.md), never by
+// drawn by hand in a vector editor over the source (docs/tails.md), never by
 // this script or an AI tool on their own. It drafts a tail.svg from an
 // airline's icon or logo placed on a fin, for an airline whose tail really
 // is that mark on a plain fin. Where the mark goes, its size, angle and
 // colors come from the airline's brand guidelines or its own images
-// (docs/TAILS.md); the defaults below are only a starting point.
+// (docs/tails.md); the defaults below are only a starting point.
+// "Drafting a tail with a script" in docs/mark-from-svg.md is the guide.
 //
 //   node scripts/tail-from-icon.js <slug> [options]
 //
@@ -14,7 +15,7 @@
 // with a boolean intersection, so the file has no <clipPath> or <mask> and
 // nothing drawn outside the fin. Curves stay curves.
 //
-// Placement, in the fin's 24×24 units (docs/TAILS.md, "On a guide"): a
+// Placement, in the fin's 24×24 units (docs/tails.md, "On a guide"): a
 // level sets the height the mark's middle sits at, a frame its size, and the
 // mark then moves sideways until its nearest points are as far from both
 // edges, measured square to them
@@ -521,6 +522,9 @@ console.log(
     `✅ Wrote ${out}: ${paths.length - 1} shapes of ${markFile} on the fin, ${cut} of them cut to its outline.`,
 )
 console.log(`   Made with: ${command}`)
+console.log(
+    '🧪 EXPERIMENTAL: only a draft. Say in the pull request or commit message that the tail started from it, and show it beside the source.',
+)
 console.log(
     `   Next: compare it with a photo of the tail, then npm run optimize -- ${out} and node scripts/lint-svg.js --fix ${out}`,
 )

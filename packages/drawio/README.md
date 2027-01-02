@@ -69,7 +69,7 @@ npm run build
 npm test --workspace packages/drawio
 ```
 
-`npm run build --workspace packages/drawio` rebuilds the libraries into `packages/drawio/dist/` alone. Each soaring-symbols release publishes them under its own version (see its `docs/RELEASING.md`).
+`npm run build --workspace packages/drawio` rebuilds the libraries into `packages/drawio/dist/` alone. Each soaring-symbols release publishes them under its own version (see its `docs/releasing.md`).
 
 ## License
 

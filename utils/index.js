@@ -404,21 +404,25 @@ const borrowedEra = ({ ceased }, lender) => {
     )
 }
 
+const escapeXml = (text) =>
+    text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+// The text of an SVG's <title>, undefined without one
+const titleOf = (svg) =>
+    svg
+        .match(/<title\b[^>]*>([^<]*)<\/title>/)?.[1]
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&amp;/g, '&')
+
 // The airline name on a set of marks: the <title> of its first SVG, which
 // for an older mark may be a name the airline flew under before
 const getMarkName = (dir) => {
     const file = readdirSync(dir)
         .filter((f) => f.endsWith('.svg'))
         .sort()[0]
-    const title = file
-        ? readFileSync(join(dir, file), 'utf8').match(/<title>([^<]*)<\/title>/)
-        : null
 
-    // The reverse of escapeXml in scripts/build.js
-    return title?.[1]
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .replace(/&amp;/g, '&')
+    return file ? titleOf(readFileSync(join(dir, file), 'utf8')) : undefined
 }
 
 // What is wrong with an airline's history folders, as readable messages:
@@ -569,7 +573,10 @@ export {
     formerSlugs,
     aliasNames,
     aliasSlugs,
+    escapeXml,
+    titleOf,
     toFullHex,
+    toWhiteSvg,
     getAirlineAssets,
     writeDerivedMonos,
     removeDerivedMonos,

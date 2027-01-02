@@ -4,7 +4,7 @@
 // refuses to run without, moved to releases/v<version>.md) and tag it
 // v<version>. Nothing is pushed: pushing the tag makes the release workflow
 // publish a GitHub release with those notes and purge jsDelivr's cache of
-// the changed files (scripts/purge-cdn.js). See docs/RELEASING.md.
+// the changed files (scripts/purge-cdn.js). See docs/releasing.md.
 //
 // Usage: npm run release -- [bump] [--dry-run]
 //   bump: patch (default), minor, major or an exact version such as 0.2.0.

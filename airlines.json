@@ -2106,6 +2106,37 @@
         }
     },
     {
+        "name": "Chair Airlines",
+        "slug": "chair-airlines",
+        "iata": "CS",
+        "icao": "CSW",
+        "callsign": "EIGER",
+        "former": [
+            {
+                "name": "Germania Flug",
+                "until": 2019
+            },
+            {
+                "iata": "GM",
+                "icao": "GSW",
+                "until": 2025
+            }
+        ],
+        "country": "CH",
+        "business_model": "leisure",
+        "website": "https://www.chair.ch",
+        "hubs": [
+            "ZRH"
+        ],
+        "founded": 2014,
+        "branding": {
+            "primary_color": "#00a3e0",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Chengdu Airlines",
         "slug": "chengdu-airlines",
         "iata": "EU",

@@ -7,7 +7,7 @@
 //
 // Usage: npm run release:packages -- [--dry-run]
 //
-// See docs/RELEASING.md for when fixes go out.
+// See docs/releasing.md for when fixes go out.
 import { readFileSync, writeFileSync } from 'fs'
 import { parseArgs } from 'util'
 import { BETA, FRAMEWORK_PACKAGES as PACKAGES, nextFix } from './packages.js'

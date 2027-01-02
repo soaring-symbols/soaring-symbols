@@ -2,7 +2,7 @@
 // tag. The draft is the starting point for the notes written by hand in
 // releases/unreleased.md before the release, which `npm run release` refuses
 // to run without and turns into releases/v<version>.md ("Releasing" in
-// docs/RELEASING.md). The GitHub releases are copies of those files.
+// docs/releasing.md). The GitHub releases are copies of those files.
 //
 // Usage: node scripts/release-notes.js [--from <ref>] [--to <ref>] [--version <x.y.z>] [--write]
 //   --from:    the previous release (default: the latest v* tag before --to)

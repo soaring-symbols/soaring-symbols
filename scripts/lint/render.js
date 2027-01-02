@@ -11,13 +11,16 @@ const SIZE = 256
 const TOLERANCE = 96
 
 // No SVG uses <text>, and loading system fonts is the slow part
-const FONT = { loadSystemFonts: false }
+export const FONT = { loadSystemFonts: false }
 
-const render = (svgString) =>
+// An SVG drawn `width` pixels wide, over `background` if there is one. Read
+// its `pixels` once: resvg copies the whole image on every read.
+export const render = (svgString, width, background) =>
     new Resvg(svgString, {
-        fitTo: { mode: 'width', value: SIZE },
+        fitTo: { mode: 'width', value: width },
         font: FONT,
-    }).render().pixels
+        background,
+    }).render()
 
 // The artwork's bounding box in viewBox units ({ x, y, width, height }), as
 // the browser's getBBox() gives it (both leave strokes out); undefined for an
@@ -33,8 +36,8 @@ export function measureBBox(svgString) {
 // shapes share. The --fix steps that rewrite shapes or groups check their
 // result with it and keep the original when it doesn't.
 export function rendersAlike(before, after) {
-    const a = render(before)
-    const b = render(after)
+    const a = render(before, SIZE).pixels
+    const b = render(after, SIZE).pixels
     if (a.length !== b.length) return false
     for (let i = 0; i < a.length; i++) {
         if (Math.abs(a[i] - b[i]) > TOLERANCE) return false

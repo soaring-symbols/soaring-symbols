@@ -7,6 +7,7 @@ import {
     assetTypes,
     borrowedEra,
     borrowedTypes,
+    escapeXml,
     getAssetDirs,
     HISTORY_DIR,
     keepColorIn,
@@ -147,9 +148,6 @@ async function copyFiles() {
     await copySharedMarks(catalog)
     await copyFormerSlugs(catalog)
 }
-
-const escapeXml = (text) =>
-    text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 // Copy the marks in dist/airlines/<from>/ (an airline's current files, never
 // its history/, or one history/<year>/ folder) to dist/airlines/<to>/, titled with the airline's name: those of `types`

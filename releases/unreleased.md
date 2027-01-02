@@ -7,7 +7,11 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Seventeen new airlines, among them Air Calédonie, AirBorneo, the three BBN Airlines and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
+Eighteen new airlines, among them Air Calédonie, AirBorneo, the three BBN Airlines and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
+
+### Features
+
+- `npm run mark-from-svg`, an experiment for contributors, makes an icon, a logo or its monochrome version from any SVG and compares it with the original; [Making a Mark from an SVG](https://github.com/soaring-symbols/soaring-symbols/blob/main/docs/mark-from-svg.md) covers it and doing the same by hand (#126)
 
 ### Airlines
 
@@ -25,6 +29,7 @@ Seventeen new airlines, among them Air Calédonie, AirBorneo, the three BBN Airl
 - Add BBN Airlines Türkiye (B5, BBT), with its tail
 - Add Bluebird Airways (BZ, BBG), with its tail, its icon and logo for dark backgrounds and a monochrome logo
 - Add Carpatair (V3, KRP), with its tail and a monochrome version of its logo
+- Add Chair Airlines (CS, CSW), formerly Germania Flug, with its tail and monochrome versions of its icon and logo
 - Add Tigerair (TR, TGW), formerly Tiger Airways, which merged into Scoot in 2017
 - Add Tigerair Australia (TT, TGG), formerly Tiger Airways Australia, which stopped flying in 2020, with Tigerair's logo
 - Add Tigerair Taiwan (IT, TTW)
