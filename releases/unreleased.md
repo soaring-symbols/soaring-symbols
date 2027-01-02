@@ -7,7 +7,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Twenty-five new airlines, among them Air Calédonie, AirBorneo, China Cargo Airlines, Corsair International, the three BBN Airlines and Tigerair, tails for three more, and new marks for Frontier Airlines and Gol Linhas Aéreas.
+Twenty-six new airlines, among them Air Calédonie, AirBorneo, China Cargo Airlines, Corsair International, the three BBN Airlines and Tigerair, tails for three more, and new marks for Frontier Airlines and Gol Linhas Aéreas.
 
 ### Features
 
@@ -37,6 +37,7 @@ Twenty-five new airlines, among them Air Calédonie, AirBorneo, China Cargo Airl
 - Add Corsair International (SS, CRL), formerly Corse Air International and Corsairfly
 - Add Dan Air (DN, DNA), formerly Just Us Air, with its tail and its own logo for dark backgrounds
 - Add DHL Air UK (D0, DHK), formerly Elan Air, with its tail and a link to its brand guidelines
+- Add Discover Airlines (4Y, OCN), formerly Eurowings Discover, with its stacked logo, no icon yet
 - Add Tigerair (TR, TGW), formerly Tiger Airways, which merged into Scoot in 2017, logo only
 - Add Tigerair Australia (TT, TGG), formerly Tiger Airways Australia, which stopped flying in 2020, with Tigerair's logo
 - Add Tigerair Taiwan (IT, TTW), logo only

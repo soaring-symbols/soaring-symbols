@@ -50,10 +50,9 @@ export function overlay({ original, place, svg, size, mono }) {
     const compare = [
         tint(RED, '1 -1', 'original'),
         tint(BLUE, '-1 1', 'result'),
-        // What the original draws, less what only it draws
-        tint(BOTH, '1 0', 'all'),
-        tint(BOTH, '1 -1', 'only'),
-        '<feComposite in="all" in2="only" operator="arithmetic" k1="0" k2="1" k3="-1" k4="0" result="both"/>',
+        // All the original draws: the red goes over what only it does. Not
+        // subtracted with feComposite, which crashes resvg on some long logos.
+        tint(BOTH, '1 0', 'both'),
         `<feMerge>${['both', 'original', 'result'].map((layer) => `<feMergeNode in="${layer}"/>`).join('')}</feMerge>`,
     ].join('')
 

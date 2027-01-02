@@ -2522,6 +2522,30 @@
         }
     },
     {
+        "name": "Discover Airlines",
+        "slug": "discover-airlines",
+        "iata": "4Y",
+        "icao": "OCN",
+        "callsign": "OCEAN",
+        "former": [
+            {
+                "name": "Eurowings Discover",
+                "until": 2023
+            }
+        ],
+        "country": "DE",
+        "business_model": "leisure",
+        "website": "https://www.discover-airlines.com",
+        "hubs": [
+            "FRA",
+            "MUC"
+        ],
+        "founded": 2021,
+        "branding": {
+            "primary_color": "#1e73af"
+        }
+    },
+    {
         "name": "Eastar Jet",
         "slug": "eastar-jet",
         "iata": "ZE",

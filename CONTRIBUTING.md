@@ -256,6 +256,7 @@ A subsidiary is an entry of its own, with its own codes, country and website, pl
 
 - **Flies under a group's brand** (its name or logo, as Jetstar Japan or Thai AirAsia do): that group, even when another shareholder owns more. Jetstar Japan is `jetstar`, although Japan Airlines holds 50% and Qantas a third. When the group is a holding company rather than an airline in the catalog, none: LATAM Airlines Brasil and LATAM Airlines Chile are sisters under LATAM Airlines Group, so neither is the other's `parent`, and they share the brand through `marks`.
 - **A brand of its own:** its largest shareholder that is an airline in the catalog, e.g. `vietnam-airlines` for Pacific Airlines or `air-china` for Shenzhen Airlines. If there is none, no `parent`.
+- **A group of airlines side by side:** none, even when the group is named after one of them. Iberia and Vueling are sisters under IAG, as Eurowings and SWISS are under Lufthansa Group. Where one airline leads the group, it is the others' `parent`, even when a holding company owns them all: `singapore-airlines` for Scoot, `all-nippon-airways` for Peach Aviation.
 - **Each name is an entry:** when a subsidiary leaves a group's brand, its new name is a new entry with its own `parent` (see [Renames and mergers](#renames-and-mergers)). Jetstar Pacific stays under `jetstar`, and Pacific Airlines, its name since 2020, is under `vietnam-airlines`.
 
 A subsidiary needs SVGs only when its logo differs:

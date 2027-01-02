@@ -89,6 +89,7 @@ import {
     readSvg,
 } from './mark/flatten.js'
 import { compareParts, describePart, differing } from './mark/parts.js'
+import { comparisonPng } from './mark/picture.js'
 import { compareColors, comparePixels } from './mark/verify.js'
 import {
     ruleNoGradientTransforms,
@@ -4446,6 +4447,28 @@ describe('mark-from-svg', () => {
                 1,
             )
         })
+    })
+
+    // resvg aborts the whole process on some filters over such a mark
+    it('draws the comparison of a long, low mark', () => {
+        const path = 'M0 28.5h64v7H0z'
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="${path}"/></svg>`
+        const bounds = {
+            x: 0,
+            y: 28.5,
+            right: 64,
+            bottom: 35.5,
+            center: { x: 32, y: 32 },
+        }
+        const png = comparisonPng({
+            before: svg,
+            svg,
+            size: 64,
+            boxes: [],
+            parts: [{ status: 'same', bounds, now: path }],
+        })
+
+        assert.equal(png.subarray(1, 4).toString(), 'PNG')
     })
 
     it('tells a changed drawing from its antialiasing', () => {
