@@ -7,7 +7,7 @@ authors:
     to: https://claude.com/claude-code
 ---
 
-Twenty new airlines, among them Air Calédonie, AirBorneo, the three BBN Airlines and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
+Twenty-one new airlines, among them Air Calédonie, AirBorneo, the three BBN Airlines and Tigerair, tails for Air Botswana, HK Express and Peach Aviation, and new marks for Frontier Airlines and Gol Linhas Aéreas.
 
 ### Features
 
@@ -32,6 +32,7 @@ Twenty new airlines, among them Air Calédonie, AirBorneo, the three BBN Airline
 - Add Chalair Aviation (CE, CLG), with monochrome versions of its icon and logo
 - Add Chair Airlines (CS, CSW), formerly Germania Flug, with its tail and monochrome versions of its icon and logo
 - Add Corendon Airlines (XC, CAI), with its tail
+- Add Corsair International (SS, CRL), formerly Corse Air International and Corsairfly
 - Add Tigerair (TR, TGW), formerly Tiger Airways, which merged into Scoot in 2017
 - Add Tigerair Australia (TT, TGG), formerly Tiger Airways Australia, which stopped flying in 2020, with Tigerair's logo
 - Add Tigerair Taiwan (IT, TTW)

@@ -2375,6 +2375,33 @@
         }
     },
     {
+        "name": "Corsair International",
+        "slug": "corsair-international",
+        "iata": "SS",
+        "icao": "CRL",
+        "callsign": "CORSAIR",
+        "former": [
+            {
+                "name": "Corse Air International",
+                "until": 1990
+            },
+            {
+                "name": "Corsairfly",
+                "until": 2012
+            }
+        ],
+        "country": "FR",
+        "business_model": "leisure",
+        "website": "https://www.flycorsair.com",
+        "hubs": [
+            "ORY"
+        ],
+        "founded": 1981,
+        "branding": {
+            "primary_color": "#282b62"
+        }
+    },
+    {
         "name": "Cubana de Aviación",
         "slug": "cubana-de-aviacion",
         "aliases": [
