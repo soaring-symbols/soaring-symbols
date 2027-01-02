@@ -2495,6 +2495,33 @@
         }
     },
     {
+        "name": "DHL Air UK",
+        "slug": "dhl-air-uk",
+        "iata": "D0",
+        "icao": "DHK",
+        "callsign": "WORLD EXPRESS",
+        "former": [
+            {
+                "name": "Elan Air",
+                "until": 1989
+            }
+        ],
+        "country": "GB",
+        "cargo": true,
+        "website": "https://www.dhl.com",
+        "hubs": [
+            "EMA"
+        ],
+        "founded": 1982,
+        "branding": {
+            "primary_color": "#ffcc00",
+            "guidelines": "https://www.brandhub.dhl/en",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Eastar Jet",
         "slug": "eastar-jet",
         "iata": "ZE",
