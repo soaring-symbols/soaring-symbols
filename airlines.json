@@ -2271,6 +2271,28 @@
         }
     },
     {
+        "name": "Clic Air",
+        "slug": "clic-air",
+        "iata": "VE",
+        "icao": "EFY",
+        "callsign": "EASYFLY",
+        "former": [
+            {
+                "name": "EasyFly",
+                "until": 2023
+            }
+        ],
+        "country": "CO",
+        "website": "https://clicair.co",
+        "hubs": [
+            "BOG"
+        ],
+        "founded": 2006,
+        "branding": {
+            "primary_color": "#e40046"
+        }
+    },
+    {
         "name": "Condor",
         "slug": "condor",
         "iata": "DE",
