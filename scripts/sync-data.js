@@ -53,6 +53,12 @@ const PAGE_TITLES = {
 // own: a company name, a description, or the ancestor of a split.
 const IGNORE = {
     Aeroméxico: { former: ['Aeronaves de México S.A. de C.V.'] },
+    // It moved from Magenta (GEA) to La Tontouta in March 2026; the infobox
+    // still lists Magenta
+    'Air Calédonie': { hubs: ['GEA'] },
+    // Delhi is still a main hub. Mumbai grows into another one from April
+    // 2027: look at its hubs again then
+    'Air India': { hubs: ['BOM'] },
     // Left as it is for now: Wikipedia lists the hubs it had at different
     // times, and the company names it flew under
     Alitalia: {
@@ -63,6 +69,8 @@ const IGNORE = {
         ],
     },
     'American Airlines': { former: ['a union of more than 80 airlines'] },
+    // Ben Gurion (TLV) is its main base, which the infobox lists under `bases`
+    Arkia: { hubs: ['ETM'] },
     // The airline was set up and first flew in 1968; Glos Air, its founder's
     // earlier company, dates from 1964
     'Aurigny Air Services': { founded: 1964 },
