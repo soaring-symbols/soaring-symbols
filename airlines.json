@@ -2197,6 +2197,28 @@
         }
     },
     {
+        "name": "China Cargo Airlines",
+        "slug": "china-cargo-airlines",
+        "iata": "CK",
+        "icao": "CKK",
+        "callsign": "CARGO KING",
+        "country": "CN",
+        "cargo": true,
+        "website": "https://www.ckair.com",
+        "parent": "china-eastern-airlines",
+        "marks": "china-eastern-airlines",
+        "marks_types": [
+            "tail"
+        ],
+        "hubs": [
+            "PVG"
+        ],
+        "founded": 1998,
+        "branding": {
+            "primary_color": "#de0112"
+        }
+    },
+    {
         "name": "China Eastern Airlines",
         "slug": "china-eastern-airlines",
         "iata": "MU",
