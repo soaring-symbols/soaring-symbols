@@ -2333,6 +2333,26 @@
         }
     },
     {
+        "name": "Corendon Airlines",
+        "slug": "corendon-airlines",
+        "iata": "XC",
+        "icao": "CAI",
+        "callsign": "CORENDON",
+        "country": "TR",
+        "business_model": "leisure",
+        "website": "https://www.corendonairlines.com",
+        "hubs": [
+            "AYT"
+        ],
+        "founded": 2004,
+        "branding": {
+            "primary_color": "#d51317",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Cubana de Aviación",
         "slug": "cubana-de-aviacion",
         "aliases": [
