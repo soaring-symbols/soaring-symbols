@@ -2133,6 +2133,24 @@
         }
     },
     {
+        "name": "Chalair Aviation",
+        "slug": "chalair-aviation",
+        "aliases": [
+            {
+                "name": "Chalair"
+            }
+        ],
+        "iata": "CE",
+        "icao": "CLG",
+        "callsign": "CHALLAIR",
+        "country": "FR",
+        "website": "https://www.chalair.fr",
+        "founded": 1986,
+        "branding": {
+            "primary_color": "#ed1c24"
+        }
+    },
+    {
         "name": "Chengdu Airlines",
         "slug": "chengdu-airlines",
         "iata": "EU",
