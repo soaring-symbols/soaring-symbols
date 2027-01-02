@@ -85,7 +85,28 @@ npm run mark-from-svg -- ~/Downloads/example-air-logo.svg --type=logo-mono --air
 
 Give it the same `--only` or `--skip` as the color version. [One-color versions](#one-color-versions) explains what to do when it stops.
 
-#### 5. Look at the comparison
+#### 5. Make the version for dark backgrounds
+
+Only for an airline that recolors its mark on dark backgrounds, in part or whole. Vietnam Airlines keeps its lotus gold and turns the lettering from blue to white. When it keeps its colors instead, list the type in `branding.dark_color`; when it shows the mark all in white, make a `-mono` ([Dark Background Assets](../CONTRIBUTING.md#1-folder--file-naming) has the rules).
+
+Give the script the airline's own dark version. It often comes on a colored background, which `--list` shows and `--skip` leaves out:
+
+```bash
+npm run mark-from-svg -- ~/Downloads/example-air-logo-dark.svg --type=logo-dark --airline=example-air --skip=1
+```
+
+White shapes stay white here; only a `-mono` has them cut out as holes.
+
+When the airline shows its dark version only in an image or on its website, the script can't make it: it never changes a color. Make it by hand from the color mark:
+
+1. Check that the shapes and their layout are the same in both. If they aren't, the dark version is another drawing, to be [redrawn from the image](../CONTRIBUTING.md#redrawing-a-logo-from-an-image).
+2. Save a copy of `logo.svg` as `logo-dark.svg`, and change only the colors the airline changes, to the ones it uses.
+3. Run `npm run optimize -- airlines/example-air/logo-dark.svg`, `node scripts/lint-svg.js --fix airlines/example-air/logo-dark.svg` and `npm run generate`, which checks it against the color file.
+4. Link the image in the pull request, and say so when its background is the brand's own color rather than a dark one.
+
+Without a source that shows the airline's dark version, leave it out.
+
+#### 6. Look at the comparison
 
 Each run ends with the path of a page and a PNG for the pull request. Both compare the two in the same two ways:
 
