@@ -375,7 +375,7 @@
         "country": "NC",
         "website": "https://www.air-caledonie.nc",
         "hubs": [
-            "GEA"
+            "NOU"
         ],
         "founded": 1954,
         "branding": {
@@ -586,7 +586,7 @@
         "website": "https://www.airindia.com",
         "alliance": "Star Alliance",
         "hubs": [
-            "BOM"
+            "DEL"
         ],
         "founded": 1932,
         "branding": {
@@ -1291,6 +1291,7 @@
         "business_model": "leisure",
         "website": "https://www.arkia.co.il",
         "hubs": [
+            "TLV",
             "ETM"
         ],
         "founded": 1949,
