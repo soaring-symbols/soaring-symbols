@@ -111,7 +111,7 @@ Without a source that shows the airline's dark version, leave it out.
 Each run ends with the path of a page and a PNG for the pull request. Both compare the two in the same two ways:
 
 - **Part by part:** each letter or shape that matches is green. One that differs is pink, over the original's dashed outline, with an arrow the way it moved and the distance in `viewBox` units (`right 0.25, down 0.1`), or what else is wrong: `other shape`, `other color`, `missing` or `added`. The terminal lists them too.
-- **Laid over each other:** red is only in the original, blue only in the result, and dark in both. A black box is around each difference that fails the check, however small.
+- **Laid over each other:** red is only in the original, blue only in the result, and pale gray in both. A black box is around each difference that fails the check, however small.
 
 On the page, both pictures zoom and move together. Its original is the file as your browser reads it, unless it is a `-mono` or you left shapes out: open it even when every check passes.
 

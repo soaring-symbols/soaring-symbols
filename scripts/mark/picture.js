@@ -6,32 +6,58 @@ import { describePart, differing } from './parts.js'
 
 export const RED = '#ff4d5e'
 export const BLUE = '#2f7bff'
-// The two multiplied, as `overlay` draws them
-export const BOTH = '#2f255e'
+// Pale, so the other two stand out next to it
+export const BOTH = '#b4b8bf'
 export const PAPER = '#f3f3f3'
 const FONT = "Arial, Helvetica, 'DejaVu Sans', sans-serif"
 
 const dataUri = (svg) =>
     `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
 
-// Both laid over each other, as markup for a `size`-unit viewBox: `original`
-// (an SVG) in red and `svg` in blue, dark where both draw. `place` is the
-// [x, y, width, height] the original's own viewBox takes up there.
+// Both laid over each other, as markup for a `size`-unit viewBox: RED where
+// only `original` (an SVG) draws, BLUE where only `svg` does and BOTH where
+// both do. `place` is the [x, y, width, height] the original's own viewBox
+// takes up there.
+//
+// The original is drawn into the red channel and the result into the green one,
+// over black, and a filter colors each pixel by the difference of the two:
+// edges that match stay free of red and blue, which two translucent layers
+// would leave along them.
 export function overlay({ original, place, svg, size, mono }) {
     const whole = [0, 0, size, size]
-    // Paints all an image draws in one color. A mono's original has white
-    // holes.
-    const paint = (id, hex, holes) => {
-        const [r, g, b] = [1, 3, 5].map(
-            (i) => parseInt(hex.slice(i, i + 2), 16) / 255,
+    const matrix = (rows, attrs = '') =>
+        `<feColorMatrix ${attrs} values="${rows}"/>`
+    const filter = (id, content) =>
+        `<filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">${content}</filter>`
+    // All an image draws, in one channel. A mono's original has white holes.
+    const channel = (id, rgb, holes) =>
+        filter(
+            id,
+            matrix(
+                `${rgb.map((value) => `0 0 0 0 ${value}`).join(' ')} ${holes ? '-1 0 0 1 0' : '0 0 0 1 0'}`,
+            ),
         )
+    // A color, as opaque as `alpha` (of the red and green channels) says
+    const tint = (hex, alpha, result) =>
+        matrix(
+            `${[1, 3, 5].map((i) => `0 0 0 0 ${parseInt(hex.slice(i, i + 2), 16) / 255}`).join(' ')} ${alpha} 0 0 0`,
+            `in="SourceGraphic" result="${result}"`,
+        )
+    const image = (drawn, id, [x, y, width, height]) =>
+        `<image href="${dataUri(drawn)}" x="${x}" y="${y}" width="${width}" height="${height}" filter="url(#${id})" style="mix-blend-mode:screen"/>`
+    const black = ([x, y, width, height]) =>
+        `<rect x="${x}" y="${y}" width="${width}" height="${height}"/>`
+    const compare = [
+        tint(RED, '1 -1', 'original'),
+        tint(BLUE, '-1 1', 'result'),
+        // What the original draws, less what only it draws
+        tint(BOTH, '1 0', 'all'),
+        tint(BOTH, '1 -1', 'only'),
+        '<feComposite in="all" in2="only" operator="arithmetic" k1="0" k2="1" k3="-1" k4="0" result="both"/>',
+        `<feMerge>${['both', 'original', 'result'].map((layer) => `<feMergeNode in="${layer}"/>`).join('')}</feMerge>`,
+    ].join('')
 
-        return `<filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} ${holes ? '-1 0 0 1 0' : '0 0 0 1 0'}"/></filter>`
-    }
-    const image = (drawn, color, [x, y, width, height]) =>
-        `<image href="${dataUri(drawn)}" x="${x}" y="${y}" width="${width}" height="${height}" filter="url(#${color})"/>`
-
-    return `<defs>${paint('red', RED, mono)}${paint('blue', BLUE)}</defs><g style="isolation:isolate">${image(original, 'red', place ?? whole)}<g style="mix-blend-mode:multiply">${image(svg, 'blue', whole)}</g></g>`
+    return `<defs>${channel('first', [1, 0, 0], mono)}${channel('second', [0, 1, 0])}${filter('compare', compare)}</defs><g filter="url(#compare)">${black(whole)}${place ? black(place) : ''}${image(original, 'first', place ?? whole)}${image(svg, 'second', whole)}</g>`
 }
 
 const text = (content, x, y, size, attrs) =>

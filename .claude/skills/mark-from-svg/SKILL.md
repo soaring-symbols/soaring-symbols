@@ -15,7 +15,7 @@ description: Turn an SVG, such as an airline's own logo file, into a mark that f
    npm run mark-from-svg -- <file.svg> --type=logo --title="Airline Name" --out=<temporary folder>/logo.svg
    ```
 
-2. **Look at the PNG it prints:** each part that differs is pink, with an arrow and how far it moved, and the two are laid over each other, red where only the original draws and blue where only the result does, with a box around what fails the check. Do this even when every check passes.
+2. **Look at the PNG it prints:** each part that differs is pink, with an arrow and how far it moved, and the two are laid over each other, red where only the original draws and blue where only the result does, pale gray where both do, with a box around what fails the check. Do this even when every check passes.
 3. **Leave out what isn't the mark:** a background, a ® or ™, a tagline, or everything but the symbol for an icon. `--list` numbers the shapes with their colors; pass the numbers to `--skip` or `--only`, and look again. If it isn't clear which parts belong to the mark, ask.
 4. **Write it into the project** once it looks right, with the same `--only` or `--skip`:
 
