@@ -222,7 +222,7 @@ IATA and ICAO codes must be unique among active airlines, with three exceptions:
 | `parent` | No | Slug of the airline group it is a subsidiary of, e.g. "airasia". |
 | `marks` | No | Slug of the airline whose SVGs it uses, when it has none of its own (see below). |
 | `marks_types` | No | With `marks`, only these types come from that airline, e.g. `["icon"]`; the others are in its own folder (see below). |
-| `hubs` | No | IATA codes of its hub airports, e.g. `["HAN", "SGN"]`. Each needs coordinates in `airports.json`: `npm run sync:data -- --write` adds them from Wikidata, else by hand. |
+| `hubs` | No | IATA codes of its main hub airports, e.g. `["HAN", "SGN"]`: several when they rank equally, never secondary hubs, bases or focus cities beside a main one. Each needs coordinates in `airports.json`: `npm run sync:data -- --write` adds them from Wikidata, else by hand. |
 | `founded` | No | Year founded, as the first date in the airline's Wikipedia infobox. |
 | `defunct` | No | `true` if the airline has ceased operations. |
 | `ceased` | No | Year a defunct airline ceased operations; requires `defunct`. |

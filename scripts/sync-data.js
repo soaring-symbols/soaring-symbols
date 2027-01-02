@@ -69,7 +69,8 @@ const IGNORE = {
         ],
     },
     'American Airlines': { former: ['a union of more than 80 airlines'] },
-    // Ben Gurion (TLV) is its main base, which the infobox lists under `bases`
+    // Ben Gurion (TLV) is its main base, which the infobox lists under
+    // `bases`; Ramon is the smaller one
     Arkia: { hubs: ['ETM'] },
     // The airline was set up and first flew in 1968; Glos Air, its founder's
     // earlier company, dates from 1964
@@ -99,9 +100,8 @@ const IGNORE = {
     SpiceJet: { founded: 1994, former: ['ModiLuft'] },
     // A trucking company before it flew as Charter One Airlines
     'Spirit Airlines': { former: ['Clippert Trucking Company'] },
-    // SYRIANAIR in FAA JO 7340.2, from ICAO Doc 8585; Aleppo is a hub too,
-    // which the infobox lists as a secondary one
-    'Syrian Airlines': { callsign: 'SYRIAN', hubs: ['DAM'] },
+    // SYRIANAIR in FAA JO 7340.2, from ICAO Doc 8585
+    'Syrian Airlines': { callsign: 'SYRIAN' },
     // Louisville (SDF) is its main hub; the rest are regional and
     // international ones
     'UPS Airlines': {
