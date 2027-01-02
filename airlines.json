@@ -2442,6 +2442,32 @@
         }
     },
     {
+        "name": "Dan Air",
+        "slug": "dan-air",
+        "iata": "DN",
+        "icao": "DNA",
+        "callsign": "DAN AIR",
+        "former": [
+            {
+                "name": "Just Us Air",
+                "until": 2021
+            }
+        ],
+        "country": "RO",
+        "website": "https://danair.ro",
+        "hubs": [
+            "BCM",
+            "OTP"
+        ],
+        "founded": 2017,
+        "branding": {
+            "primary_color": "#063197",
+            "dark_color": [
+                "tail"
+            ]
+        }
+    },
+    {
         "name": "Delta Air Lines",
         "slug": "delta-air-lines",
         "iata": "DL",
